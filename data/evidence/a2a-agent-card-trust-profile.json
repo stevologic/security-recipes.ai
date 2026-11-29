@@ -322,11 +322,11 @@
     },
     "agent_handoff_boundary_pack": {
       "path": "data/evidence/agent-handoff-boundary-pack.json",
-      "sha256": "c0a5b5391cf43334db1a6168f659957f5341a5c6d9f129e234f9957c0071c01b"
+      "sha256": "c86b615549d52a8dbc20712870d9eb4cac70614c1bafd8f6d02ed7b029c91060"
     },
     "agentic_threat_radar": {
       "path": "data/evidence/agentic-threat-radar.json",
-      "sha256": "7fc4d2b8a7b50acb820f960ac7a092a35822ce90a3dbf5ee1cb8d18ca6130ef2"
+      "sha256": "b66666d36699fdf9b3d3269a9586ee5444271087b0421b9fe1731b144819b898"
     }
   },
   "standards_alignment": [
@@ -455,6 +455,15 @@
       "signal_id": "mcp-token-passthrough-and-scope-creep",
       "strategic_score": 95,
       "title": "MCP token audience, passthrough, and scope creep are control-plane risks"
+    },
+    {
+      "mapped_capability_ids": [
+        "agent-identity-ledger"
+      ],
+      "priority": "high",
+      "signal_id": "runtime-protection-lifecycle-controls",
+      "strategic_score": 90,
+      "title": "Runtime protection is a builder-defender lifecycle control, not a post-deployment memo"
     }
   ],
   "trust_contract": {
