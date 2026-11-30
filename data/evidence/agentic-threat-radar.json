@@ -35,27 +35,29 @@
     },
     {
       "capability_id": "agent-identity-ledger",
-      "critical_or_high_signal_count": 4,
+      "critical_or_high_signal_count": 5,
       "max_strategic_score": 98,
-      "signal_count": 4,
+      "signal_count": 5,
       "signal_ids": [
         "agent-protocol-handoff-boundaries",
         "mcp-token-passthrough-and-scope-creep",
         "agent-identity-explosion",
+        "runtime-protection-lifecycle-controls",
         "human-approval-and-tool-safeguards"
       ]
     },
     {
       "capability_id": "agentic-assurance-pack",
-      "critical_or_high_signal_count": 7,
+      "critical_or_high_signal_count": 8,
       "max_strategic_score": 98,
-      "signal_count": 8,
+      "signal_count": 9,
       "signal_ids": [
         "agent-protocol-handoff-boundaries",
         "mcp-token-passthrough-and-scope-creep",
         "agent-identity-explosion",
         "capability-based-agentic-risk-governance",
         "context-over-sharing-and-memory-poisoning",
+        "runtime-protection-lifecycle-controls",
         "ai-data-security-and-provenance",
         "audit-telemetry-and-evidence-chain",
         "secure-by-design-agentic-products"
@@ -76,11 +78,12 @@
     },
     {
       "capability_id": "agentic-red-team-drill-pack",
-      "critical_or_high_signal_count": 4,
+      "critical_or_high_signal_count": 5,
       "max_strategic_score": 98,
-      "signal_count": 4,
+      "signal_count": 5,
       "signal_ids": [
         "indirect-prompt-injection-social-engineering",
+        "runtime-protection-lifecycle-controls",
         "tool-poisoning-and-shadow-mcp",
         "human-approval-and-tool-safeguards",
         "continuous-red-team-and-evals"
@@ -158,24 +161,26 @@
     },
     {
       "capability_id": "mcp-connector-trust-pack",
-      "critical_or_high_signal_count": 2,
+      "critical_or_high_signal_count": 3,
       "max_strategic_score": 95,
-      "signal_count": 2,
+      "signal_count": 3,
       "signal_ids": [
         "mcp-token-passthrough-and-scope-creep",
+        "runtime-protection-lifecycle-controls",
         "tool-poisoning-and-shadow-mcp"
       ]
     },
     {
       "capability_id": "mcp-gateway-policy",
-      "critical_or_high_signal_count": 6,
+      "critical_or_high_signal_count": 7,
       "max_strategic_score": 98,
-      "signal_count": 6,
+      "signal_count": 7,
       "signal_ids": [
         "indirect-prompt-injection-social-engineering",
         "mcp-token-passthrough-and-scope-creep",
         "agent-identity-explosion",
         "capability-based-agentic-risk-governance",
+        "runtime-protection-lifecycle-controls",
         "tool-poisoning-and-shadow-mcp",
         "human-approval-and-tool-safeguards"
       ]
@@ -302,14 +307,15 @@
       "related_signal_ids": [
         "tool-poisoning-and-shadow-mcp",
         "mcp-token-passthrough-and-scope-creep",
-        "agent-identity-explosion"
+        "agent-identity-explosion",
+        "runtime-protection-lifecycle-controls"
       ],
       "status": "implemented",
-      "supporting_signal_count": 3,
+      "supporting_signal_count": 4,
       "supporting_signal_max_score": 95,
       "supporting_signal_priority_counts": {
         "critical": 2,
-        "high": 1
+        "high": 2
       },
       "title": "MCP connector intake scanner",
       "why": "Connector sprawl, tool poisoning, shadow MCP servers, and scope drift are strong enterprise pain points with a clear MCP-native monetization path; this run implemented the deterministic intake pack and MCP tool."
@@ -319,14 +325,15 @@
       "related_signal_ids": [
         "agent-identity-explosion",
         "human-approval-and-tool-safeguards",
-        "audit-telemetry-and-evidence-chain"
+        "audit-telemetry-and-evidence-chain",
+        "runtime-protection-lifecycle-controls"
       ],
       "status": "recommended_next",
-      "supporting_signal_count": 3,
+      "supporting_signal_count": 4,
       "supporting_signal_max_score": 93,
       "supporting_signal_priority_counts": {
         "critical": 1,
-        "high": 2
+        "high": 3
       },
       "title": "Agent run attestation and approval receipts",
       "why": "Buyers need to prove which agent acted, which context it used, which policy allowed it, and who approved high-risk steps."
@@ -348,7 +355,7 @@
       "why": "Context provenance guidance now needs verification, recertification, and production signing readiness; this run implemented the generated attestation seed, runtime evaluator, and MCP tools without overstating that hosted keyless signing exists yet."
     }
   ],
-  "generated_at": "2026-11-12",
+  "generated_at": "2026-11-29",
   "intent": "Maintain a source-backed market and threat radar for SecurityRecipes so the secure context layer tracks current agentic AI risk, MCP security guidance, enterprise buyer pressure, and product opportunities before they become stale documentation.",
   "path_evidence": [
     {
@@ -361,7 +368,7 @@
     },
     {
       "path": "content/security-remediation/agentic-threat-radar/_index.md",
-      "sha256": "04621347f66f81a9d21b53b713e677bd41dd7356891b2f82716e675b59ae791e"
+      "sha256": "10539cb30b975cb6223476e09f3a141c83829444e6323577d1586264df9db571"
     },
     {
       "path": "content/security-remediation/context-egress-boundary/_index.md",
@@ -457,11 +464,11 @@
     },
     {
       "path": "data/evidence/context-egress-boundary-pack.json",
-      "sha256": "298c45b92f3692940be7f536df8e9214445d3eb5a51673e7e99d6bd21c426ce2"
+      "sha256": "2cf6a129bb84112241aeed70f039cc7b563f41ae99df94e8c020e3f6cb751276"
     },
     {
       "path": "data/evidence/context-poisoning-guard-pack.json",
-      "sha256": "27c946929f23a36d631d4f4d2d94a540944b345fd5e7ae625b05ce837b219206"
+      "sha256": "d4eef91ddff3aeca557aa5779d5829a8275fd9986500a9fd3a5a9c904ec226f2"
     },
     {
       "path": "data/evidence/mcp-authorization-conformance-pack.json",
@@ -477,15 +484,15 @@
     },
     {
       "path": "data/evidence/secure-context-attestation-pack.json",
-      "sha256": "14ce3623dd6994cc6ab4a7ec901fdf10bc05e1a2cf3e2c816fa3ef2e2097ffb2"
+      "sha256": "b55bfe0687ea1d37419303846027147fe3efc895fc708ee0e41f92fb5dd31f71"
     },
     {
       "path": "data/evidence/secure-context-trust-pack.json",
-      "sha256": "12efceb3d0fbc39ba3fa2c470abe99c0ad30d5463446d554d7602964664cb52a"
+      "sha256": "4a13226ca268f67120b145578426d44e49c69e54dc3fa3e934d3ea3a103b7f74"
     },
     {
       "path": "data/intelligence/agentic-threat-radar-sources.json",
-      "sha256": "6e2151ef5020366c860c6f025889659deef7cfdf2835dd90146e3b092d6cf169"
+      "sha256": "472506d3c3b92ce7d699347ee6fbdb22a1b4b08d9f7e89676acff968fd43e263"
     },
     {
       "path": "data/mcp/connector-intake-candidates.json",
@@ -746,7 +753,7 @@
   "source_artifacts": {
     "agentic_threat_radar_sources": {
       "path": "data/intelligence/agentic-threat-radar-sources.json",
-      "sha256": "6e2151ef5020366c860c6f025889659deef7cfdf2835dd90146e3b092d6cf169"
+      "sha256": "472506d3c3b92ce7d699347ee6fbdb22a1b4b08d9f7e89676acff968fd43e263"
     }
   },
   "source_references": [
@@ -1010,37 +1017,46 @@
       "source_class": "industry_standard",
       "url": "https://genai.owasp.org/resource/agent-control-standard-acs/",
       "why_it_matters": "ACS, now part of the OWASP GenAI Security Project, defines how agent platforms expose middleware hooks so declarative safety policies can be enforced at runtime across frameworks."
+    },
+    {
+      "id": "owasp-securing-agentic-apps-v2-2026",
+      "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+      "published": "2026-11-10",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_standard",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/",
+      "why_it_matters": "OWASP's November 10, 2026 V2 guide is a builder-and-defender companion to the agentic risk catalogs. It covers secure architectures, threat mitigation, identity and access controls, runtime protection, supply-chain security, and assurance testing across single-agent and multi-agent systems."
     }
   ],
   "threat_radar_summary": {
     "confidence_counts": {
-      "high": 12
+      "high": 13
     },
-    "critical_or_high_signal_count": 11,
+    "critical_or_high_signal_count": 12,
     "feature_backlog_count": 7,
     "horizon_counts": {
       "next": 2,
-      "now": 10
+      "now": 11
     },
     "implemented_capability_count": 17,
     "priority_counts": {
       "critical": 4,
-      "high": 7,
+      "high": 8,
       "medium": 1
     },
-    "signal_count": 12,
+    "signal_count": 13,
     "source_class_counts": {
       "frontier_lab_guidance": 3,
       "government_framework": 4,
       "government_guidance": 3,
       "government_security_signal": 4,
       "industry_guidance": 4,
-      "industry_standard": 4,
+      "industry_standard": 5,
       "protocol_guidance": 2,
       "protocol_specification": 4,
       "vendor_architecture_guidance": 1
     },
-    "source_reference_count": 29,
+    "source_reference_count": 30,
     "top_signals": [
       {
         "id": "agent-protocol-handoff-boundaries",
@@ -1636,6 +1652,7 @@
       },
       "source_ids": [
         "owasp-agentic-top-10-2026",
+        "owasp-securing-agentic-apps-v2-2026",
         "nist-agentic-identity-foundation-2026",
         "nist-nccoe-agentic-identity-comments-2026",
         "csa-agentic-identity-2025",
@@ -1651,6 +1668,14 @@
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
           "url": "https://genai.owasp.org/2025/12/09/owasp-genai-security-project-releases-top-10-risks-and-mitigations-for-agentic-ai-security/"
+        },
+        {
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
           "id": "nist-agentic-identity-foundation-2026",
@@ -1703,7 +1728,7 @@
       ],
       "strategic_score": 93,
       "title": "Agent identities are becoming a new non-human identity class",
-      "trend": "NIST's August 27, 2026 identity guidance warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals. NCCoE's September 29, 2026 comments summary, based on more than 600 responses, confirms an evolutionary path: reuse OAuth, SPIFFE, and MCP rather than a parallel identity stack; issue distinct verifiable non-human identities at ephemeral-agent scale; and treat local user-or-admin impersonation plus credential sharing as anti-patterns, especially for externally owned agents. NIST's October 27, 2026 design tenets, drawn from those comments and stakeholder engagement, add attenuated sub-agent delegation, zero standing privilege, signed mandates, and architectural separation of policy from reasoning; in our reading, unique short-lived credentials alone are not sufficient. The first NCCoE implementation use case is identity, authentication, and authorization of AI agents in the software development lifecycle."
+      "trend": "NIST's August 27, 2026 identity guidance warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals. NCCoE's September 29, 2026 comments summary, based on more than 600 responses, confirms an evolutionary path: reuse OAuth, SPIFFE, and MCP rather than a parallel identity stack; issue distinct verifiable non-human identities at ephemeral-agent scale; and treat local user-or-admin impersonation plus credential sharing as anti-patterns, especially for externally owned agents. NIST's October 27, 2026 design tenets, drawn from those comments and stakeholder engagement, add attenuated sub-agent delegation, zero standing privilege, signed mandates, and architectural separation of policy from reasoning; in our reading, unique short-lived credentials alone are not sufficient. OWASP's November 10, 2026 builder-and-defender guide treats identity and access controls as lifecycle work across single-agent and multi-agent systems, not a post-deployment IAM memo. The first NCCoE implementation use case is identity, authentication, and authorization of AI agents in the software development lifecycle."
     },
     {
       "buyer_trigger": "AI platform, GRC, or security architecture asks which agentic workflows are safe to expand and which require deeper review.",
@@ -2030,6 +2055,143 @@
       "trend": "Agents rely on large context windows, vector stores, persistent memory, workflow evidence, and MCP-returned data. The value is high, but so is the risk of stale, poisoned, excessive, or cross-tenant context."
     },
     {
+      "buyer_trigger": "The buyer has an agentic risk catalog but cannot show runtime protection, connector intake, identity, and assurance tests as enforced lifecycle controls.",
+      "capabilities": [
+        {
+          "buyer_value": "Enforces default-deny tool access, approval holds, scoped branch writes, and runtime kill decisions.",
+          "evidence_paths": [
+            "data/policy/mcp-gateway-policy.json"
+          ],
+          "id": "mcp-gateway-policy",
+          "mcp_tools": [
+            "recipes_mcp_gateway_policy"
+          ],
+          "status": "implemented",
+          "title": "MCP Gateway Policy Pack"
+        },
+        {
+          "buyer_value": "Packages controls, workflow evidence, standards mapping, and adoption story for AI platform and GRC review.",
+          "evidence_paths": [
+            "data/assurance/agentic-assurance-control-map.json",
+            "data/evidence/agentic-assurance-pack.json"
+          ],
+          "id": "agentic-assurance-pack",
+          "mcp_tools": [
+            "recipes_agentic_assurance_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Assurance Pack"
+        },
+        {
+          "buyer_value": "Turns agentic risks into repeatable adversarial drills with expected decisions and evidence requirements.",
+          "evidence_paths": [
+            "data/assurance/agentic-red-team-scenario-map.json",
+            "data/evidence/agentic-red-team-drill-pack.json"
+          ],
+          "id": "agentic-red-team-drill-pack",
+          "mcp_tools": [
+            "recipes_agentic_red_team_drill_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Red-Team Drill Pack"
+        },
+        {
+          "buyer_value": "Inventories MCP namespaces, owners, trust tiers, controls, promotion criteria, and kill signals.",
+          "evidence_paths": [
+            "data/mcp/connector-trust-registry.json",
+            "data/evidence/mcp-connector-trust-pack.json"
+          ],
+          "id": "mcp-connector-trust-pack",
+          "mcp_tools": [
+            "recipes_mcp_connector_trust_pack"
+          ],
+          "status": "implemented",
+          "title": "MCP Connector Trust Pack"
+        },
+        {
+          "buyer_value": "Defines non-human identity contracts, delegated authority, explicit denies, owner links, token rules, and revocation expectations.",
+          "evidence_paths": [
+            "data/evidence/agent-identity-delegation-ledger.json"
+          ],
+          "id": "agent-identity-ledger",
+          "mcp_tools": [
+            "recipes_agent_identity_ledger"
+          ],
+          "status": "implemented",
+          "title": "Agent Identity and Delegation Ledger"
+        }
+      ],
+      "confidence": "high",
+      "control_objectives": [
+        "Treat runtime protection, identity and access, supply-chain security, and assurance testing as build, deploy, and operate controls rather than post-deployment documentation.",
+        "Keep access and safety policy outside the reasoning model and enforce it at runtime through deterministic hooks or gateway decisions.",
+        "Retest after architecture, tool, connector, prompt, or memory changes instead of relying on a one-time catalog review.",
+        "Cover single-agent and multi-agent paths with the same lifecycle controls."
+      ],
+      "enterprise_risk": "A team can inventory Agentic Top 10 risks, ACS, and identity tenets and still ship agents whose runtime protection, connector supply chain, and assurance tests exist only as policy memos. Hostile tool calls, poisoned connectors, or untested architecture and memory changes then execute without a builder-side control that would have blocked them.",
+      "horizon": "now",
+      "id": "runtime-protection-lifecycle-controls",
+      "mapped_capability_ids": [
+        "mcp-gateway-policy",
+        "agentic-assurance-pack",
+        "agentic-red-team-drill-pack",
+        "mcp-connector-trust-pack",
+        "agent-identity-ledger"
+      ],
+      "priority": "high",
+      "roadmap_action": "Productize a hosted builder-defender control map that binds OWASP V2 lifecycle domains to gateway policy, connector trust, identity, and replay evidence.",
+      "scores": {
+        "defensibility": 4,
+        "ease_of_adoption": 4,
+        "enterprise_control_value": 5,
+        "market_urgency": 5,
+        "mcp_monetization_fit": 5
+      },
+      "source_ids": [
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-agent-control-standard-2026",
+        "owasp-agentic-top-10-2026",
+        "nist-agentic-identity-design-tenets-2026"
+      ],
+      "sources": [
+        {
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
+        },
+        {
+          "id": "owasp-agent-control-standard-2026",
+          "name": "Agent Control Standard (ACS)",
+          "published": "2026-09-01",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/agent-control-standard-acs/"
+        },
+        {
+          "id": "owasp-agentic-top-10-2026",
+          "name": "OWASP Top 10 for Agentic Applications",
+          "published": "2025-12-09",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/2025/12/09/owasp-genai-security-project-releases-top-10-risks-and-mitigations-for-agentic-ai-security/"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
+        }
+      ],
+      "strategic_score": 90,
+      "title": "Runtime protection is a builder-defender lifecycle control, not a post-deployment memo",
+      "trend": "OWASP's November 10, 2026 builder-and-defender guide treats secure architectures, identity and access controls, runtime protection, supply-chain security, and assurance testing as lifecycle work across single-agent and multi-agent systems, not as residual risks to document after deployment. ACS still requires middleware hooks so declarative safety policies can be enforced at runtime. NIST's October 27, 2026 design tenets still require architectural separation of policy from reasoning and deterministic access decisions."
+    },
+    {
       "buyer_trigger": "The buyer's developers are installing local MCP servers faster than security can review them.",
       "capabilities": [
         {
@@ -2127,6 +2289,7 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "owasp-agentic-top-10-2026",
+        "owasp-securing-agentic-apps-v2-2026",
         "csa-mcp-resource-center-2025",
         "mcp-security-best-practices-2026-07-28",
         "owasp-genai-exploit-roundup-q3-2026"
@@ -2147,6 +2310,14 @@
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
           "url": "https://genai.owasp.org/2025/12/09/owasp-genai-security-project-releases-top-10-risks-and-mitigations-for-agentic-ai-security/"
+        },
+        {
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
           "id": "csa-mcp-resource-center-2025",
@@ -2175,7 +2346,7 @@
       ],
       "strategic_score": 90,
       "title": "Tool poisoning, schema drift, and shadow MCP servers expand the agent attack surface",
-      "trend": "MCP and agent tool ecosystems make tool descriptions, schemas, connector updates, local servers, and third-party outputs part of the trust boundary. MCP 2026-07-28 also treats local MCP server compromise and stdio proxy spawn as control-plane risks, not just unregistered namespaces."
+      "trend": "MCP and agent tool ecosystems make tool descriptions, schemas, connector updates, local servers, and third-party outputs part of the trust boundary. MCP 2026-07-28 also treats local MCP server compromise and stdio proxy spawn as control-plane risks, not just unregistered namespaces. OWASP's November 10, 2026 builder-and-defender guide treats supply-chain security, including tools and third-party components, as a lifecycle control rather than an intake checklist after servers are already in use."
     },
     {
       "buyer_trigger": "AI governance teams ask whether agent context, evidence, and outputs are sourced and current.",
@@ -2762,6 +2933,7 @@
         "openai-agent-safety-2026",
         "microsoft-indirect-prompt-injection-2026",
         "owasp-agentic-top-10-2026",
+        "owasp-securing-agentic-apps-v2-2026",
         "nist-ai-rmf-2026-critical-infrastructure"
       ],
       "sources": [
@@ -2790,6 +2962,14 @@
           "url": "https://genai.owasp.org/2025/12/09/owasp-genai-security-project-releases-top-10-risks-and-mitigations-for-agentic-ai-security/"
         },
         {
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
+        },
+        {
           "id": "nist-ai-rmf-2026-critical-infrastructure",
           "name": "NIST AI Risk Management Framework",
           "published": "2026-04-07",
@@ -2800,7 +2980,7 @@
       ],
       "strategic_score": 83,
       "title": "Continuous agent red-team replay is becoming the only credible scale gate",
-      "trend": "Frontier labs and enterprise guidance converge on evals, trace graders, adversarial testing, plan drift detection, and layered defenses because agent behavior changes with tools, prompts, models, and context."
+      "trend": "Frontier labs and enterprise guidance converge on evals, trace graders, adversarial testing, plan drift detection, and layered defenses because agent behavior changes with tools, prompts, models, and context. OWASP's November 10, 2026 builder-and-defender guide treats assurance testing as a lifecycle control across single-agent and multi-agent systems, so architecture, tool, prompt, or memory changes re-open the test surface instead of inheriting a prior pass."
     },
     {
       "buyer_trigger": "Procurement or diligence asks whether SecurityRecipes is a defensible product or a documentation site.",
