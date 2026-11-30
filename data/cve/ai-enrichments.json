@@ -25274,93 +25274,47 @@
       "verification_steps": []
     },
     "CVE-2024-54085": {
-      "business_risk": "Critical (CVSS 4.0 score 10.0) unauthenticated remote authentication bypass in BMC firmware that can cause loss of confidentiality, integrity, and availability. Listed in the CISA Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "AMI MegaRAC-SPx / MegaRAC SPx",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2024-54085"
-        },
-        {
-          "claim": "Affected from 12.0 before 12.7 and from 13.0 before 13.5 (default status unaffected)",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-54085"
-        },
-        {
-          "claim": "An attacker may bypass authentication remotely through the Redfish Host Interface",
-          "kind": "exposure",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-54085"
-        },
-        {
-          "claim": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-54085"
-        },
-        {
-          "claim": "AMI MegaRAC SPx versions 12.0 prior to 12.7 and 13.0 prior to 13.5; NetApp products that incorporate the component should follow the NetApp advisory",
-          "kind": "remediation",
-          "source_url": "https://security.netapp.com/advisory/ntap-20250328-0003/"
-        }
-      ],
-      "exposure_conditions": [
-        "AMI MegaRAC SPx (MegaRAC-SPx) firmware in the 12.0-before-12.7 or 13.0-before-13.5 ranges",
-        "Redfish Host Interface reachable by a remote unauthenticated attacker"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-09-29T16:10:28Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-11-30T09:45:46Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update AMI MegaRAC SPx to the vendor-listed fix versions SPx 12.7 or later (12.x) or SPx 13.5 (13.x).",
-        "For OEM/integrator BMC implementations (including listed NetApp StorageGRID models), obtain and apply the corresponding patched firmware from the hardware vendor.",
-        "If a patch is unavailable, apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2024-54085",
         "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-54085",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-54000",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-54021",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-54015",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-53685",
-        "https://nvd.nist.gov/vuln/detail/cve-2024-54485",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-53985",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-54015/change-record?changeRecordedOn=02/11/2025T06:15:15.227-0500",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2024-57885",
         "https://security.netapp.com/advisory/ntap-20250328-0003/",
-        "https://arstechnica.com/security/2025/06/active-exploitation-of-ami-management-tool-imperils-thousands-of-servers/",
         "https://www.cve.org/CVERecord?id=CVE-2024-54085",
-        "https://www.gigabyte.com/Support/Security/2273",
+        "https://www.immunitysec.com/vulnerabilities/cve-2024-54085/",
         "https://secalerts.co/vulnerability/CVE-2024-54085",
-        "https://avd.aquasec.com/nvd/2024/cve-2024-54085/",
-        "https://dailysecurityreview.com/security-spotlight/critical-megarac-bug-lets-attackers-hijack-and-brick-servers/",
-        "https://www.broadcom.com/support/security-center/protection-bulletin/cve-2024-54085-ami-megarac-bmc-authentication-bypass-vulnerability",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:ami:megarac_sp-x:12:-:*:*:*:*:*:*",
+        "https://cubepath.com/security/cve/CVE-2024-54085",
+        "https://www.cvedetails.com/cve/CVE-2024-54085/",
+        "https://app.opencve.io/cve/CVE-2024-54085",
+        "https://cvefeed.io/vuln/detail/CVE-2024-54085",
+        "https://www.fortiguard.com/encyclopedia/ips/58061",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2024-54085/",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:netapp:sgf6112_firmware:-:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-54021",
+        "https://security.netapp.com/advisory/ntap-20250328-0003",
         "https://censys.com/advisory/cve-2024-54085/",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-135-07",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-54085",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-134-13",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=Fortinet&field_date_added_wrapper=year&field_cve=&sort_by=field_date_added&items_per_page=20&url=",
-        "https://www.ami.com/megarac/"
+        "https://cve.circl.lu/search?vendor=ami&product=megarac_sp-x",
+        "https://x.com/valuecm/status/2124170981858279667",
+        "https://its.ny.gov/2025-028",
+        "https://cipherssecurity.com/cve/CVE-2024-54085/",
+        "https://www.cisa.gov/news-events/alerts/2025/06/25/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+        "https://www.supermicro.com/en/support/security_BIOS_AMI-SA-2025003"
       ],
       "schema_version": 2,
       "source_fingerprint": "5e9adfd8e14e51caeabaf7a88b58121bdfc4370baab7d9222eabd60a384e7da6",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2024-54085",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-54085",
-        "https://security.netapp.com/advisory/ntap-20250328-0003/",
-        "https://www.cve.org/CVERecord?id=CVE-2024-54085"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "OEM and server-vendor firmware version strings and patch availability are not fully enumerated in the core AMI/NVD/CISA sources.",
-        "Some NetApp products that incorporate AMI MegaRAC are documented as not affected.",
-        "Whether the Redfish Host Interface is network-reachable depends on deployment and configuration.",
-        "In-the-wild exploitation details beyond the CISA KEV listing are not provided in the consulted sources."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Obtain the running MegaRAC SPx or OEM BMC firmware version from the vendor-provided management interface, inventory records, or support documentation.",
-        "Compare that version to the AMI fix versions (12.7+ or 13.5) or the OEM published patched firmware version."
-      ]
+      "verification_steps": []
     },
     "CVE-2024-55591": {
       "business_risk": "Critical unauthenticated authentication bypass on FortiOS and FortiProxy that can grant super-admin privileges, enabling full device control, rogue admin or VPN user creation, and policy changes. CISA lists it as known exploited, including ransomware campaigns.",
@@ -26775,92 +26729,41 @@
       ]
     },
     "CVE-2025-0108": {
-      "business_risk": "An unauthenticated attacker who can reach the PAN-OS management web interface can bypass authentication and invoke certain PHP scripts. The vendor states this does not itself enable remote code execution, but it can affect confidentiality and integrity. Vendor severity is HIGH (CVSS 4.0 base 8.8) when the interface is reachable from external addresses, and lower when access is restricted. Palo Alto Networks reports observed exploit attempts against unpatched, unsecured management interfaces, including attempts chained with CVE-2024-9474 and CVE-2025-0111.",
-      "claim_evidence": [
-        {
-          "claim": "Palo Alto Networks PAN-OS is affected. Cloud NGFW and Prisma Access software are not affected.",
-          "kind": "affected_product",
-          "source_url": "https://security.paloaltonetworks.com/CVE-2025-0108"
-        },
-        {
-          "claim": "Affected ranges include PAN-OS 11.2 before 11.2.4-h4 and before 11.2.5; PAN-OS 11.1 before 11.1.2-h18, 11.1.4-h13, and 11.1.6-h1; PAN-OS 10.2 before 10.2.7-h24, 10.2.8-h21, 10.2.9-h21, 10.2.10-h14, 10.2.11-h12, 10.2.12-h6, and 10.2.13-h3; and PAN-OS 10.1 before 10.1.14-h9. PAN-OS 11.0, 10.0, 9.1, 9.0, and older end-of-life releases are presumed affected.",
-          "kind": "affected_version",
-          "source_url": "https://security.paloaltonetworks.com/CVE-2025-0108"
-        },
-        {
-          "claim": "Exploitation requires network access to the management web interface. Risk is greatest when that access is allowed from the internet or an untrusted network, either directly or through a dataplane interface with a management interface profile.",
-          "kind": "exposure",
-          "source_url": "https://security.paloaltonetworks.com/CVE-2025-0108"
-        },
-        {
-          "claim": "Unaffected versions are PAN-OS 11.2.4-h4 and later and 11.2.5 and later; 11.1.2-h18, 11.1.4-h13, and 11.1.6-h1 and later; 10.2.7-h24, 10.2.8-h21, 10.2.9-h21, 10.2.10-h14, 10.2.11-h12, 10.2.12-h6, and 10.2.13-h3 and later; and 10.1.14-h9 and later.",
-          "kind": "fixed_version",
-          "source_url": "https://security.paloaltonetworks.com/CVE-2025-0108"
-        },
-        {
-          "claim": "The vendor solution is to upgrade to the listed fixed release for the installed train, restrict management interface access to trusted internal IP addresses, and, with a Threat Prevention subscription, enable Threat IDs 510000 and 510001 introduced in Applications and Threats content version 8943.",
-          "kind": "remediation",
-          "source_url": "https://security.paloaltonetworks.com/CVE-2025-0108"
-        },
-        {
-          "claim": "The vendor directs customers to review Products, Assets, All Assets, Remediation Required in the Customer Support Portal for devices tagged with an internet-facing management interface, and states that the list may be incomplete so every firewall's configuration should still be verified.",
-          "kind": "verification",
-          "source_url": "https://security.paloaltonetworks.com/CVE-2025-0108"
-        }
-      ],
-      "exposure_conditions": [
-        "The device runs an affected PAN-OS release. Cloud NGFW and Prisma Access are not affected.",
-        "An unauthenticated attacker has network access to the PAN-OS management web interface.",
-        "Risk is greatest when that interface is reachable from the internet or another untrusted network, either directly or through a dataplane interface that includes a management interface profile.",
-        "GlobalProtect portals and gateways are not themselves vulnerable, but a management profile on those interfaces exposes the management web interface, which the vendor says is typically accessible on port 4443."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-30T00:07:40Z",
+      "generated_at": "2026-11-30T09:47:40Z",
       "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "specific",
-      "remediation_steps": [
-        "Upgrade to the fixed release listed by Palo Alto Networks for the installed train: PAN-OS 10.1 to 10.1.14-h9 or later; PAN-OS 10.2 to the applicable listed hotfix (10.2.7-h24, 10.2.8-h21, 10.2.9-h21, 10.2.10-h14, 10.2.11-h12, 10.2.12-h6, or 10.2.13-h3) or later; PAN-OS 11.1 to 11.1.2-h18, 11.1.4-h13, or 11.1.6-h1 or later as applicable; PAN-OS 11.2 to 11.2.4-h4 or 11.2.5 or later as applicable.",
-        "Upgrade end-of-life PAN-OS versions that the vendor presumes affected, including PAN-OS 11.0 and older unsupported releases, to a supported fixed version.",
-        "Restrict management web interface access to trusted internal IP addresses according to the vendor's critical deployment guidelines.",
-        "Where a Threat Prevention subscription is present, enable Threat IDs 510000 and 510001 from Applications and Threats content version 8943 as an additional mitigation. This does not replace upgrading."
-      ],
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://security.paloaltonetworks.com/CVE-2025-0108",
         "https://security.paloaltonetworks.com/?version=PAN-OS+11.1.6&product=PAN-OS&sort=-date",
         "https://security.paloaltonetworks.com/csv?sort=-date&limit=300",
-        "https://security.paloaltonetworks.com/?severity=CRITICAL&severity=HIGH&product=GlobalProtect+App&product=PAN-OS&sort=-updated&limit=100",
-        "https://www.cve.org/CVERecord?id=CVE-2025-0108&ref=thestack.technology",
-        "https://www.csirt.cy/images/upload/CVEs_pdf_2025/CVE-2025-0108.pdf",
+        "https://security.paloaltonetworks.com/?product=PAN-OS&sort=-date&limit=100",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-0108/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2025-0108/",
+        "https://cubepath.com/security/cve/CVE-2025-0108",
         "https://www.tenable.com/cve/CVE-2025-0108",
         "https://socradar.io/free-tools/cve-radar/CVE-2025-0108",
-        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-KSO4MORE-CVE-2025-0108",
         "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2025-0108",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-0107",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-10108",
-        "https://www.cyber-defence.io/tools/cve/CVE-2025-0108",
-        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories"
+        "https://www.csirt.cy/images/upload/CVEs_pdf_2025/CVE-2025-0108.pdf",
+        "https://www.cve.org/CVERecord?id=CVE-2025-0108&ref=thestack.technology",
+        "https://www.cisa.gov/news-events/alerts/2025/02/18/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "b9e1dabc58d73493a4a60da2602e6229e98ea6bb93db62772c43369af4a9639e",
-      "source_urls": [
-        "https://security.paloaltonetworks.com/CVE-2025-0108"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page did not return content in this session, so the NVD CVSS 3.1 score and CPE rows were not revalidated here.",
-        "A CISA KEV catalog page for this CVE was not retrieved in this session, so known-exploited status is not restated from CISA; the exploitation statement comes from the vendor advisory.",
-        "A hotfix fixes only the trains for which the vendor lists it as unaffected. An unrelated hotfix or an earlier hotfix on the same base version remains affected.",
-        "The vendor presumes end-of-life PAN-OS releases are affected but states they were not evaluated and have no planned fixes.",
-        "Absence from the vendor's internet-scan asset list is not proof that management access is restricted or that the installed version is fixed."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Compare the installed PAN-OS version shown in existing inventory or the administrative interface with the unaffected versions published in the Palo Alto Networks advisory for that train. Do not probe the management interface.",
-        "Review the management-access configuration and confirm that only trusted internal IP addresses can reach the management web interface, and that it is not exposed directly to untrusted networks or through a dataplane management profile.",
-        "Use the vendor's Customer Support Portal path Products, Assets, All Assets, Remediation Required to review devices the vendor tagged as having an internet-facing management interface. Treat that list as incomplete, as the vendor states."
-      ]
+      "verification_steps": []
     },
     "CVE-2025-0111": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -27913,76 +27816,49 @@
       "verification_steps": []
     },
     "CVE-2025-22224": {
-      "business_risk": "Critical guest-to-host VM escape: an attacker with local administrative privileges inside a virtual machine can execute code as the VMX process on the ESXi or Workstation host. The issue is known to be exploited in the wild and is listed in the CISA Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "Affected 8.0 < ESXi80U3d-24585383; Affected 8.0 < ESXi80U2d-24585300; Affected 7.0 < ESXi70U3s-24585291; Workstation Affected 17.x < 17.6.3",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-22224"
-        }
-      ],
-      "exposure_conditions": [
-        "A malicious actor already has local administrative privileges on a guest virtual machine.",
-        "The host runs VMware ESXi 7.0 or 8.0, VMware Workstation 17.x, or an embedding product (Cloud Foundation or Telco Cloud) that includes an affected ESXi build.",
-        "No vendor workarounds are documented."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-09-29T16:11:23Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-11-30T09:46:41Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the patches listed in the Fixed Version column of the VMSA-2025-0004 Response Matrix for the installed product.",
-        "For ESXi 8.0, install ESXi80U3d-24585383 or ESXi80U2d-24585300 as applicable to the running update stream.",
-        "For ESXi 7.0, install ESXi70U3s-24585291.",
-        "For Workstation 17.x, upgrade to 17.6.3.",
-        "For VMware Cloud Foundation 5.x and 4.5.x, apply the asynchronous ESXi patch described in the advisory.",
-        "For Telco Cloud Platform and Telco Cloud Infrastructure, follow the product-specific guidance in the advisory.",
-        "If vendor patches cannot be applied, discontinue use of the product per CISA KEV required action. No workarounds are available."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-22224/change-record?changeRecordedOn=03/05/2025T11:18:36.103-0500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-22224",
-        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:vmware:workstation:17.5.0:*:*:*:*:*:*:*&resultType=records",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-0224",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-22233",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-21824",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22224/change-record?changeRecordedOn=10/20/2022T16:08:09.737-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-21224",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-22024",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-22422",
-        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/VMSA-2025-0004--VMware-ESXi--Workstation--and-Fusion-updates-address-multiple-vulnerabilities--CVE-2025-22224--CVE-2025-22225--CVE-2025-22226-/25390",
-        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/36320",
-        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/25312",
+        "https://www.cve.org/CVERecord?id=CVE-2025-22224",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-22224/",
+        "https://threatprotect.qualys.com/2025/03/05/vmware-esxi-workstation-and-fusion-vulnerabilities-added-to-cisa-kev-cve-2025-22224-cve-2025-22225-cve-2025-22226/",
+        "https://www.cvedetails.com/cve/CVE-2025-22224/",
+        "https://www.securityweek.com/broadcom-patches-3-vmware-zero-days-exploited-in-the-wild/",
+        "https://cipherssecurity.com/cve/CVE-2025-22224/",
+        "https://www.fortra.com/security/emerging-threats/multiple-vulnerabilities-impacting-vmware-esxi-workstation-and-fusion-updates",
+        "https://exchange.xforce.ibmcloud.com/vulnerabilities/402067",
+        "https://vulnerability.circl.lu/bundle/f5e26632-2e27-44d4-8620-cfc829f6488a",
+        "https://cubepath.com/security/cve/CVE-2025-22224",
+        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/25390",
         "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/25329",
+        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/25312",
         "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/37260",
         "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/35972",
-        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/35969",
-        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/25738",
-        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/36909",
-        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/24999",
-        "https://www.cve.org/CVERecord?id=CVE-2025-22224&ref=security.land",
-        "https://digital.nhs.uk/cyber-alerts/2025/cc-4627",
-        "https://web.archive.org/web/20250306215329/https://www.theregister.com/2025/03/04/vmware_plugs_three_hypervisorhijack_holes/",
+        "https://cve.now/CVE-2025-22224",
+        "https://avd.aquasec.com/nvd/2025/cve-2025-22224/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-22224",
+        "https://www.dell.com/support/kbdoc/en-us/000291002/vxrail-vmsa-2025-0004-information",
+        "https://www.virtualizationhowto.com/2025/03/vmsa-2025-0004-critical-vmware-esxi-workstation-and-fusion-vulnerability-patch-now/",
+        "https://community.hpe.com/t5/hpe-synergy/vmware-esxi-vulnerability-vmsa-2025-0004/td-p/7241235?nobounce",
+        "https://www.dell.com/community/en/conversations/poweredge-hardware-general/vmsa-2025-0004-vmware-esxi-vulnerability/6810b7aa8d9378252baa3621",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-22224",
         "https://www.cisa.gov/news-events/ics-advisories/icsa-25-077-02"
       ],
       "schema_version": 2,
       "source_fingerprint": "e07da9e7bf39bf30cedae255c165d11e751851a7e7adb0847d7ee38c0f4f2d56",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-22224"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "ESXi 6.5 and 6.7 are discussed in supplemental vendor FAQ material but are not listed in the official VMSA Response Matrix because they are past End of General Support.",
-        "VMware Fusion is addressed in the same advisory for a related CVE but is not listed as affected by CVE-2025-22224.",
-        "Hosted or cloud-managed instances may be updated by the service provider rather than the customer.",
-        "No additional configuration-specific exposure conditions beyond guest administrative privileges are documented in the advisory."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "In the vSphere Client, review the ESXi build number shown on the host Summary tab and confirm it matches a fixed build published in VMSA-2025-0004.",
-        "For Workstation, confirm the installed product version shown in the application is 17.6.3 or later.",
-        "Compare the observed version or build against the Fixed Version column and linked release notes in the vendor advisory."
-      ]
+      "verification_steps": []
     },
     "CVE-2025-22225": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -28219,238 +28095,133 @@
       ]
     },
     "CVE-2025-24016": {
-      "business_risk": "Critical remote code execution on Wazuh servers via unsafe deserialization, listed in CISA Known Exploited Vulnerabilities Catalog and associated by the vendor with botnet activity.",
-      "claim_evidence": [
-        {
-          "claim": "Wazuh Server (package wazuh-manager)",
-          "kind": "affected_product",
-          "source_url": "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh"
-        },
-        {
-          "claim": "Affected versions are >= 4.4.0 and prior to 4.9.1 (explicitly 4.4.0 to 4.9.0)",
-          "kind": "affected_version",
-          "source_url": "https://wazuh.com/blog/addressing-the-cve-2025-24016-vulnerability/"
-        },
-        {
-          "claim": "The vulnerability can be triggered by anybody with API access (compromised dashboard or Wazuh servers in the cluster) or, in certain configurations, even by a compromised agent; it requires valid administrator-level API credentials and API accessibility",
-          "kind": "exposure",
-          "source_url": "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh"
-        },
-        {
-          "claim": "Version 4.9.1 contains a fix; patched versions are >= 4.9.1",
-          "kind": "fixed_version",
-          "source_url": "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh"
-        },
-        {
-          "claim": "Upgrade if using a version between 4.4.0 and 4.9.0; change default credentials; do not expose Wazuh APIs to the internet",
-          "kind": "remediation",
-          "source_url": "https://wazuh.com/blog/addressing-the-cve-2025-24016-vulnerability/"
-        },
-        {
-          "claim": "Any instance running 4.9.1 or later is fully patched and secure",
-          "kind": "verification",
-          "source_url": "https://wazuh.com/blog/addressing-the-cve-2025-24016-vulnerability/"
-        }
-      ],
-      "exposure_conditions": [
-        "Wazuh server running a version from 4.4.0 through 4.9.0",
-        "Attacker has API access, such as via a compromised dashboard or other Wazuh servers in the cluster",
-        "In certain configurations, a compromised agent can trigger the issue",
-        "Valid administrator-level API credentials are required",
-        "Wazuh server API is accessible to the attacker (vendor strongly discourages internet exposure)"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-09-29T16:12:44Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-11-30T09:48:48Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade the Wazuh deployment to version 4.9.1 or later",
-        "Change default credentials during or after Wazuh deployment",
-        "Do not expose Wazuh APIs to the internet"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24016",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24016/change-record?changeRecordedOn=02%2F10%2F2025T15%3A15%3A42.540-0500",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-31616",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-25916",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-38616",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-40016",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-37816/change-record?changeRecordedOn=05/08/2025T03:15:52.837-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-38016",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-38016/change-record?changeRecordedOn=06/18/2025T06:15:33.187-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-38716",
-        "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-24016",
         "https://wazuh.com/blog/addressing-the-cve-2025-24016-vulnerability/",
-        "https://cti.wazuh.com/vulnerabilities/cves/CVE-2025-24016",
-        "https://wazuh.com/blog/addressing-the-cve-2025-24016-vulnerability/embed/",
-        "https://wazuh.com/blog/securing-web-applications-with-coraza-waf-and-wazuh/",
-        "https://wazuh.com/blog/detecting-common-windows-privilege-escalation-techniques-with-wazuh/",
-        "https://wazuh.com/blog/detecting-peaklight-malware-with-wazuh/",
-        "https://wazuh.com/blog/detecting-cve-2026-33017-exploitation-in-langflow-with-wazuh/",
-        "https://wazuh.com/blog/wazuh-and-ai-cyber-consulting-announce-partnership-to-strengthen-soc-services/",
-        "https://wazuh.com/blog/detecting-next-js-cve-2025-66478-rce-vulnerability-with-wazuh/",
-        "https://cti.wazuh.com/vulnerabilities/cves/CVE-2025-21864",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24016",
-        "https://www.cisa.gov/news-events/bulletins/sb25-097",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-181-01"
+        "https://www.cve.org/CVERecord?id=CVE-2025-24016",
+        "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh",
+        "https://app.opencve.io/cve/CVE-2025-24016",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-24016/",
+        "https://osv.dev/vulnerability/CVE-2025-24016",
+        "https://www.cvedetails.com/cve/CVE-2025-24016/",
+        "https://www.cyber-defence.io/tools/cve/CVE-2025-24016",
+        "https://togithub.com/rxerium/CVE-2025-24016",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-24016/change-record?changeRecordedOn=02%2F10%2F2025T15%3A15%3A42.540-0500",
+        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-40316",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-24916",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-22016",
+        "https://github.com/advisories/GHSA-hcrc-79hj-m3qh",
+        "https://radar.offseq.com/threat/cve-2025-24016-cwe-502-deserialization-of-untruste-c86cccb8",
+        "https://www.tenable.com/plugins/nessus/235712",
+        "https://github.com/cybersecplayground/CVE-2025-24016-Wazuh-Remote-Code-Execution-RCE-PoC"
       ],
       "schema_version": 2,
       "source_fingerprint": "12f84a7c77a4b87857544ec9cd8bb5580ec132f26eb9c80fe542e8fae9d6c719",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24016",
-        "https://github.com/wazuh/wazuh/security/advisories/GHSA-hcrc-79hj-m3qh",
-        "https://wazuh.com/blog/addressing-the-cve-2025-24016-vulnerability/",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24016"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD page content could not be retrieved; details were corroborated from the GitHub CNA advisory, vendor blog, CISA KEV entry, and 4.9.1 release notes",
-        "Exact configurations that allow triggering via a compromised agent are described only as 'certain configurations'",
-        "Vendor describes exploitation likelihood as low due to authentication and access requirements, while CISA lists the CVE as known exploited"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the Wazuh instance is running version 4.9.1 or later"
-      ]
+      "verification_steps": []
     },
     "CVE-2025-24085": {
-      "business_risk": "Critical use-after-free in CoreMedia on multiple Apple operating systems that can allow a malicious application to elevate privileges; listed in the CISA Known Exploited Vulnerabilities catalog based on evidence of active exploitation, including a vendor report of possible exploitation against iOS versions before iOS 17.2.",
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
-      "exposure_conditions": [
-        "A malicious application is able to execute on the device",
-        "The device runs an Apple OS release that had not yet received the CoreMedia memory-management fix documented in the January 2025 and March 2025 Apple security content pages"
-      ],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-09-29T16:13:43Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-11-30T09:50:20Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install the Apple releases that address the issue: iOS 18.3 and iPadOS 18.3, iPadOS 17.7.6, macOS Sequoia 15.3, macOS Sonoma 14.7.5, macOS Ventura 13.7.5, tvOS 18.3, visionOS 2.3, and watchOS 11.3, as applicable to the device.",
-        "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2025-24085",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-24086",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24084",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-71085",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-24185",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-22085",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-39885",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-68285",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24985/change-record?changeRecordedOn=10%2F27%2F2025T13%3A14%3A06.520-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-38085",
-        "https://support.apple.com/zh-cn/122068",
-        "https://support.apple.com/ar-ae/122073",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-43529",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:apple:iphone_os:15.7.1:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:apple:xcode:15.0:*:*:*:*:*:*:*",
+        "https://cve.report/CVE-2025-24085.pdf",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-24085/",
+        "https://www.cvedetails.com/reference-url-info/107V9Tspn7F21vNRMqpy_MklvG0.html",
+        "https://app.opencve.io/cve/CVE-2025-24085",
+        "https://www.theregister.com/2025/01/28/apple_cve_2025_24085/",
+        "https://www.theregister.com/security/2025/01/28/apple-plugs-exploited-security-hole-in-ios-updates-macos/1141952",
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2025-007/",
+        "https://www.cvedetails.com/cve/CVE-2025-24085/",
+        "https://support.apple.com/ja-jp/122073",
+        "https://support.apple.com/en-ca/122375",
         "https://support.apple.com/ko-kr/122068",
+        "https://support.apple.com/th-th/122073",
         "https://support.apple.com/en-eg/122068",
+        "https://support.apple.com/ar-ae/122073",
+        "https://support.apple.com/fi-fi/122068",
         "https://support.apple.com/cs-cz/122068",
-        "https://support.apple.com/da-dk/122068",
+        "https://support.apple.com/no-no/122068",
         "https://support.apple.com/pt-pt/122068",
-        "https://support.apple.com/pl-pl/122068",
-        "https://support.apple.com/ko-kr/122375",
-        "https://support.apple.com/ro-md/122068",
-        "https://support.apple.com/id-id/122073",
-        "https://support.apple.com/sk-sk/122068",
-        "https://support.apple.com/sv-se/122068",
-        "https://support.apple.com/id-id/122374"
+        "https://support.apple.com/en-us/122174"
       ],
       "schema_version": 2,
       "source_fingerprint": "6f7d7253a05d8e28bb73dfea424128a189d65eee226959605233d2ad2269ae29",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24085"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page did not return content.",
-        "The CVE.org record page requires JavaScript and did not return full content.",
-        "Apple security content pages name the releases that address the issue but do not enumerate complete prior affected version ranges.",
-        "Consulted advisories do not provide device UI paths or other inert verification procedures beyond identifying the listed fixed releases."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Compare the operating-system version displayed by the device against the fixed releases named in the Apple security content documents for CVE-2025-24085."
-      ]
+      "verification_steps": []
     },
     "CVE-2025-24201": {
-      "business_risk": "Known-exploited WebKit out-of-bounds write (CISA KEV) that can allow maliciously crafted web content to break out of the Web Content sandbox on multiple Apple products; Apple reports a possible extremely sophisticated targeted attack on iOS versions before iOS 17.2.",
-      "claim_evidence": [
-        {
-          "claim": "Apple Safari on macOS Ventura and macOS Sonoma",
-          "kind": "affected_product",
-          "source_url": "https://support.apple.com/en-us/122285"
-        },
-        {
-          "claim": "Safari 18.3.1",
-          "kind": "fixed_version",
-          "source_url": "https://support.apple.com/en-us/122285"
-        },
-        {
-          "claim": "Maliciously crafted web content may be able to break out of Web Content sandbox",
-          "kind": "exposure",
-          "source_url": "https://support.apple.com/en-us/122285"
-        }
-      ],
-      "exposure_conditions": [
-        "Maliciously crafted web content processed by WebKit (Safari or Web Content)",
-        "Unpatched Apple Safari, iOS, iPadOS, macOS Sequoia, visionOS, or watchOS as listed in vendor security content documents",
-        "CISA notes possible impact to other HTML parsers that use WebKit"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-09-29T16:09:39Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-11-30T09:44:32Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install Safari 18.3.1 on macOS Ventura and macOS Sonoma",
-        "Install iOS 18.3.2 and iPadOS 18.3.2 on supported devices",
-        "Install macOS Sequoia 15.3.2",
-        "Install visionOS 2.3.2 on Apple Vision Pro",
-        "Install iOS 15.8.4 and iPadOS 15.8.4 on supported older devices",
-        "Install iOS 16.7.11 and iPadOS 16.7.11 on supported devices",
-        "Install iPadOS 17.7.6 on supported iPads",
-        "Install watchOS 11.4 on Apple Watch Series 6 and later"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2025-24201/change-record?changeRecordedOn=04/11/2025T10:15:24.497-0400",
         "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2025-24201",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-21701",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-38201",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-24021",
         "https://nvd.nist.gov/vuln/detail/cve-2025-26601",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-34201",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2025-21901",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-21801",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-71201",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-0201",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-21801",
         "https://support.apple.com/en-us/122285",
-        "https://support.apple.com/zh-mo/122285",
-        "https://support.apple.com/no-no/122285",
         "https://support.apple.com/ko-kr/122285",
-        "https://support.apple.com/de-de/122285",
-        "https://support.apple.com/es-es/122285",
-        "https://support.apple.com/ro-ro/122285",
-        "https://support.apple.com/ru-ru/122285",
-        "https://support.apple.com/tr-tr/122285",
-        "https://support.apple.com/it-it/122285",
-        "https://support.apple.com/sv-se/122285",
-        "https://support.apple.com/he-il/122285",
-        "https://support.apple.com/el-gr/122285",
-        "https://support.apple.com/nl-nl/122285"
+        "https://support.apple.com/de-li/122285",
+        "https://support.apple.com/nl-be/122285",
+        "https://support.apple.com/en-us/149527",
+        "https://support.apple.com/ja-jp/125640",
+        "https://support.apple.com/el-cy/125637",
+        "https://support.apple.com/en-mz/125640?displayMode=headless",
+        "https://support.apple.com/hu-hu/125632",
+        "https://support.apple.com/zh-mo/125640",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-24201/",
+        "https://sploitus.com/cve/CVE-2025-24201",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24201",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2025-24201/",
+        "https://cve.report/CVE-2025-24201",
+        "https://support.apple.com/zh-tw/122285",
+        "https://support.apple.com/ja-jp/122285",
+        "https://support.apple.com/zh-hk/122285",
+        "https://support.apple.com/en-us/122281?displayMode=headless"
       ],
       "schema_version": 2,
       "source_fingerprint": "070f12443a8ee196300b8786d86b5dff1533d8313ebefeae747ff69fb4974db2",
-      "source_urls": [
-        "https://support.apple.com/en-us/122285"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page content was not retrieved by the search tools",
-        "Apple advisories name the fixed releases and supported devices rather than exhaustive lower-bound version ranges",
-        "CISA notes possible impact on non-Apple WebKit HTML parsers; no third-party product versions were confirmed from the consulted sources"
+        "Authoritative sources have not yet been consulted."
       ],
-      "verification_steps": [
-        "On the device, open Settings then General then About (or the equivalent About screen) and confirm the OS or Safari version is at or above the fixed version named in the matching Apple security content advisory",
-        "Confirm no remaining vendor security update for this CVE is offered in Software Update"
-      ]
+      "verification_steps": []
     },
     "CVE-2025-24813": {
       "business_risk": "Critical-severity path-equivalence issue in Apache Tomcat that can enable remote code execution, information disclosure, or injection of malicious content into uploaded files when Default Servlet writes and partial PUT are in use; added to the CISA Known Exploited Vulnerabilities catalog.",
@@ -29439,157 +29210,126 @@
       "verification_steps": []
     },
     "CVE-2025-31200": {
-      "business_risk": "Memory corruption in CoreAudio can allow code execution when a maliciously crafted media file's audio stream is processed. Apple reported awareness of possible exploitation in extremely sophisticated targeted attacks on iOS before the patch. CISA added the CVE to the Known Exploited Vulnerabilities catalog.",
+      "business_risk": "CoreAudio memory corruption can lead to code execution when an affected Apple device processes an audio stream in a maliciously crafted media file. Apple reports possible exploitation in an extremely sophisticated attack against specific targeted individuals on iOS before iOS 18.4.1, and CISA lists the issue in the Known Exploited Vulnerabilities catalog. Ransomware use is unknown, and no configuration workaround is documented.",
       "claim_evidence": [
         {
-          "claim": "Apple iOS, iPadOS, macOS, and other Apple products contain a memory corruption vulnerability that allows for code execution when processing an audio stream in a maliciously crafted media file",
-          "kind": "exposure",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-31200"
-        },
-        {
-          "claim": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-31200"
+          "claim": "Apple CNA product status lists the issue as affected from version 0 before 18.4.1 for iOS and iPadOS, before 15.4.1 for macOS, before 18.4.1 for tvOS, before 2.4.1 for visionOS, and before 11.5 for watchOS.",
+          "kind": "affected_version",
+          "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-31200"
         }
       ],
       "exposure_conditions": [
-        "Processing an audio stream in a maliciously crafted media file",
-        "Unpatched iOS, iPadOS, macOS Sequoia, tvOS, visionOS, or watchOS"
+        "An affected device processes an audio stream in a maliciously crafted media file through CoreAudio.",
+        "iPhone XS and later, or the listed iPad models, running iOS or iPadOS before the fixed 18.4.1 release.",
+        "A Mac running macOS Sequoia before 15.4.1. These sources do not establish exposure for earlier macOS major versions.",
+        "Apple TV HD or Apple TV 4K running tvOS before 18.4.1.",
+        "Apple Vision Pro running visionOS before 2.4.1.",
+        "Apple Watch Series 6 and later running watchOS before 11.5.",
+        "Apple reports the issue may have been exploited against specific targeted individuals on iOS versions released before iOS 18.4.1."
       ],
       "gaps": [],
-      "generated_at": "2026-09-29T16:08:52Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-11-30T09:42:25Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [
-        "Install iOS 18.4.1 and iPadOS 18.4.1 (or later) on supported iPhone and iPad hardware.",
-        "Install macOS Sequoia 15.4.1 (or later).",
-        "Install tvOS 18.4.1 (or later) on Apple TV HD and Apple TV 4K.",
-        "Install visionOS 2.4.1 (or later) on Apple Vision Pro.",
-        "Install watchOS 11.5 (or later) on Apple Watch Series 6 and later.",
-        "Apply vendor updates per Apple security content documents, or follow CISA KEV required action if mitigations are unavailable."
+        "Install the vendor release that Apple identifies as containing the fix for the applicable product. No alternate configuration mitigation is stated in the Apple security notes.",
+        "For iPhone and iPad, install iOS 18.4.1 and iPadOS 18.4.1.",
+        "For Macs on macOS Sequoia, install macOS Sequoia 15.4.1.",
+        "For Apple TV HD and Apple TV 4K, install tvOS 18.4.1.",
+        "For Apple Vision Pro, install visionOS 2.4.1.",
+        "For Apple Watch Series 6 and later, install watchOS 11.5.",
+        "If the vendor update cannot be applied, follow the CISA required action to discontinue use of the affected product until a mitigation is available."
       ],
       "retrieved_source_urls": [
+        "https://www.cve.org/CVERecord?id=CVE-2025-31200",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-31200/",
+        "https://cve.report/CVE-2025-31200",
+        "https://cybersixt.com/cve/CVE-2025-31200",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2025-31200/",
+        "https://app.opencve.io/cve/CVE-2025-31200",
+        "https://www.cvedetails.com/cve/CVE-2025-31200/",
+        "https://github.com/advisories/GHSA-8f6m-fvf9-6397",
+        "https://cubepath.com/security/cve/CVE-2025-31200",
+        "https://socradar.io/free-tools/cve-radar/CVE-2025-31200",
+        "https://support.apple.com/zh-tw/122400",
+        "https://support.apple.com/ml-in/122402",
+        "https://support.apple.com/ja-jp/122400",
+        "https://support.apple.com/zh-mo/122402",
+        "https://support.apple.com/de-de/122400?displayMode=headless",
         "https://nvd.nist.gov/vuln/detail/cve-2025-31200",
         "https://nvd.nist.gov/vuln/detail/cve-2025-3120",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-21700",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-3160",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-31120",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-38500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-32800",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-30400",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-68800",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-40320",
-        "https://support.apple.com/zh-tw/122400",
-        "https://support.apple.com/zh-hk/122402",
-        "https://support.apple.com/ja-jp/122400",
-        "https://support.apple.com/ko-kr/122400",
-        "https://support.apple.com/ru-ru/122401",
-        "https://support.apple.com/fr-ca/122402",
-        "https://support.apple.com/de-de/122400",
-        "https://support.apple.com/no-no/122402",
-        "https://support.apple.com/pl-pl/122722",
-        "https://support.apple.com/he-il/122402",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-31200",
-        "https://www.cisa.gov/news-events/bulletins/sb25-111",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-181-05",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-24-319-08"
+        "https://support.apple.com/ja-jp/122722?displayMode=headless&src=support_app",
+        "https://support.apple.com/en-ph/122722",
+        "https://support.apple.com/zh-cn/122722",
+        "https://support.apple.com/zh-hk/122722",
+        "https://support.apple.com/ko-kr/122722",
+        "https://support.apple.com/es-lamr/122722"
       ],
       "schema_version": 2,
       "source_fingerprint": "bf5197a744d26210105f6a0969ecf163a8aeeb306cc3e7e5f75f904d11ce3f3e",
       "source_urls": [
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-31200"
+        "https://www.cve.org/CVERecord?id=CVE-2025-31200"
       ],
       "status": "complete",
       "uncertainty": [
-        "Apple security content documents list the versions that contain the fix and the hardware for which updates are available, but do not publish a complete lower-bound affected-version range.",
-        "The NVD detail page could not be retrieved.",
-        "Advisories do not describe a procedure to verify the CoreAudio bounds-checking change beyond OS version.",
-        "watchOS 11.5 was released later than the April 16 2025 updates for the other platforms."
+        "Apple names the release that fixes each product but does not publish a tested minimum vulnerable build. The CNA version status starts at version 0, which may be broader than the builds that actually contain the vulnerable code.",
+        "The macOS advisory covers macOS Sequoia only. These sources do not establish whether macOS versions before Sequoia are affected or separately patched.",
+        "The notes do not specify delivery method, whether user interaction is required, or the privilege level obtained after code execution.",
+        "CISA records ransomware campaign use as Unknown.",
+        "The NVD detail page did not return content in this session, so NVD CPE ranges were not independently confirmed."
       ],
       "verification_steps": [
-        "Confirm each device reports an OS version at or above the Apple-listed fixed release in the corresponding security content document."
+        "Read the installed operating-system version from the device software information and compare it with the fixed release named in the matching Apple security note.",
+        "Treat iOS 18.4.1, iPadOS 18.4.1, macOS Sequoia 15.4.1, tvOS 18.4.1, visionOS 2.4.1, and watchOS 11.5 as the fixed releases stated by Apple. Do not use crafted media files or exploit activity to test the issue.",
+        "Confirm the device family is one named in the advisory: supported iPhone and iPad models, macOS Sequoia, Apple TV HD or Apple TV 4K, Apple Vision Pro, or Apple Watch Series 6 and later."
       ]
     },
     "CVE-2025-31201": {
-      "business_risk": "CISA Known Exploited Vulnerability in multiple Apple operating systems. An attacker who already has arbitrary read and write capability may bypass Pointer Authentication. Apple reported awareness of possible use in an extremely sophisticated targeted attack against specific individuals on iOS. Pointer Authentication bypass can enable further compromise of device integrity.",
-      "claim_evidence": [
-        {
-          "claim": "iOS, iPadOS, macOS Sequoia, tvOS, and visionOS",
-          "kind": "affected_product",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-31201"
-        },
-        {
-          "claim": "affected from 0 before 18.4.1 for iOS/iPadOS/tvOS, before 15.4.1 for macOS, and before 2.4.1 for visionOS",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-31201"
-        },
-        {
-          "claim": "iOS 18.4.1 and iPadOS 18.4.1, macOS Sequoia 15.4.1, tvOS 18.4.1, visionOS 2.4.1",
-          "kind": "fixed_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-31201"
-        }
-      ],
-      "exposure_conditions": [
-        "iOS, iPadOS, or tvOS versions before 18.4.1, macOS Sequoia before 15.4.1, or visionOS before 2.4.1",
-        "Attacker already possesses arbitrary read and write capability",
-        "Possible targeting of specific individuals on iOS per Apple advisory language"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-09-29T16:08:03Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-11-30T09:41:24Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install iOS 18.4.1 and iPadOS 18.4.1 on eligible devices listed in the Apple iOS/iPadOS security content document",
-        "Install macOS Sequoia 15.4.1",
-        "Install tvOS 18.4.1 on Apple TV HD and Apple TV 4K",
-        "Install visionOS 2.4.1 on Apple Vision Pro",
-        "Apply mitigations per vendor instructions as stated in the CISA KEV required action"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://www.cve.org/CVERecord?id=CVE-2025-31201",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-31201/",
+        "https://cve.report/CVE-2025-31201",
+        "https://www.cvedetails.com/cve/CVE-2025-31201/",
+        "https://app.opencve.io/cve/CVE-2025-31201",
+        "https://avd.aquasec.com/nvd/2025/cve-2025-31201/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2025-31201",
+        "https://cvefeed.io/vuln/detail/CVE-2025-31201",
+        "https://cipherssecurity.com/cve/CVE-2025-31201/",
+        "https://ismalicious.com/cve/CVE-2025-31201",
         "https://nvd.nist.gov/vuln/detail/cve-2025-31201",
         "https://nvd.nist.gov/vuln/detail/cve-2025-31001",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-68301",
         "https://nvd.nist.gov/vuln/detail/cve-2021-31201",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-21701",
-        "https://support.apple.com/en-us/122402",
+        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-68801",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-30201",
         "https://support.apple.com/ja-jp/122400",
-        "https://support.apple.com/zh-tw/122402",
+        "https://support.apple.com/es-us/122402",
+        "https://support.apple.com/zh-tw/122400",
         "https://support.apple.com/ko-kr/122400",
-        "https://support.apple.com/fr-ca/122402",
-        "https://support.apple.com/es-es/122400",
-        "https://support.apple.com/da-dk/122402",
-        "https://support.apple.com/de-de/122400",
-        "https://support.apple.com/ru-ru/122400",
         "https://support.apple.com/tr-tr/122402",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-181-05",
-        "https://www.cisa.gov/news-events/bulletins/sb25-342",
-        "https://www.cisa.gov/news-events/bulletins/sb25-021",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-345-05",
-        "https://www.notebookcheck.net/Apple-patches-exploited-iOS-26-flaw-for-anyone-skipping-iOS-27.1410971.0.html",
-        "https://www.cve.org/CVERecord?id=CVE-2025-31201",
-        "https://www.techradar.com/pro/security/apple-patches-coregraphics-zero-day-used-in-extremely-sophisticated-targeted-attacks-on-ios-devices",
-        "https://www.bleepingcomputer.com/news/security/apple-patches-coregraphics-zero-day-flaw-exploited-in-attacks/"
+        "https://support.apple.com/de-de/122400",
+        "https://support.apple.com/fr-ca/122402",
+        "https://support.apple.com/ca-es/122400",
+        "https://support.apple.com/no-no/122400"
       ],
       "schema_version": 2,
       "source_fingerprint": "32c74d675dc8f67ac86f99cd50f19f580ae1254753e85fcbb5fd20ca435d4e3a",
-      "source_urls": [
-        "https://support.apple.com/en-us/122402",
-        "https://www.cve.org/CVERecord?id=CVE-2025-31201",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-31201"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD record (including any CVSS or CWE details) could not be retrieved from the NVD page",
-        "CVE product status describes affected versions as from 0 before the listed fixed releases without additional lower bounds for every product",
-        "Advisories do not describe a detailed verification procedure beyond naming the fixed releases",
-        "No additional technical conditions for obtaining the prerequisite arbitrary read/write access are provided in the consulted vendor or CISA sources"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Compare the installed operating system version on each device against the fixed versions named in the Apple security content documents for iOS 18.4.1 and iPadOS 18.4.1, macOS Sequoia 15.4.1, tvOS 18.4.1, and visionOS 2.4.1"
-      ]
+      "verification_steps": []
     },
     "CVE-2025-31277": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -30974,80 +30714,49 @@
       "verification_steps": []
     },
     "CVE-2025-43300": {
-      "business_risk": "Known-exploited out-of-bounds write in ImageIO can cause memory corruption when a malicious image is processed, with Apple reporting possible use in extremely sophisticated targeted attacks; CISA added it to the KEV catalog.",
-      "claim_evidence": [
-        {
-          "claim": "Apple iOS, iPadOS, and macOS contain an out-of-bounds write vulnerability in the Image I/O framework",
-          "kind": "affected_product",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-43300"
-        },
-        {
-          "claim": "macOS Sequoia 15.6.1",
-          "kind": "fixed_version",
-          "source_url": "https://support.apple.com/en-us/124927"
-        },
-        {
-          "claim": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-43300"
-        }
-      ],
-      "exposure_conditions": [
-        "Processing a malicious image file on unpatched iOS, iPadOS, or macOS",
-        "Image I/O framework handling of untrusted images"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-09-29T16:07:06Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-11-30T09:39:55Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install the applicable Apple security update: iOS 18.6.2 and iPadOS 18.6.2, iPadOS 17.7.10, iOS 16.7.12 and iPadOS 16.7.12, iOS 15.8.5 and iPadOS 15.8.5, macOS Sequoia 15.6.1, macOS Sonoma 14.7.8, or macOS Ventura 13.7.8",
-        "Apply mitigations per vendor instructions or discontinue use if updates are unavailable"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-43300",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-4330",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-43350",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-43302",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-43306",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-43330",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-43300",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-43200/change-record?changeRecordedOn=06%2F16%2F2025T18%3A16%3A41.120-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-43200",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-43303",
-        "https://support.apple.com/en-us/124927",
+        "https://www.cve.org/CVERecord?id=CVE-2025-43300",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-43300/",
+        "https://secalerts.co/vulnerability/CVE-2025-43300",
+        "https://cve.report/CVE-2025-43300",
+        "https://cybersixt.com/cve/CVE-2025-43300",
+        "https://stack.watch/vuln/CVE-2025-43300/",
+        "https://cubepath.com/security/cve/CVE-2025-43300",
+        "https://radar.offseq.com/threat/cve-2025-43300-processing-a-malicious-image-file-m-e2bce306",
+        "https://cipherssecurity.com/cve/CVE-2025-43300/",
+        "https://cvefeed.io/vuln/detail/CVE-2025-43300",
         "https://support.apple.com/ja-jp/124929",
-        "https://support.apple.com/ko-kr/124926",
+        "https://support.apple.com/en-tm/124929",
         "https://support.apple.com/zh-mo/124929",
-        "https://support.apple.com/ro-ro/125142",
+        "https://support.apple.com/sv-se/125141",
         "https://support.apple.com/no-no/124929",
-        "https://support.apple.com/pt-pt/125141",
-        "https://support.apple.com/fr-ca/124929",
-        "https://support.apple.com/ru-ru/125141",
-        "https://support.apple.com/es-es/124929",
+        "https://support.apple.com/es-es/124927",
+        "https://support.apple.com/ko-kr/124929",
+        "https://support.apple.com/ro-ro/125142",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-43300",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-43309",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:webkitgtk:webkitgtk:2.48.6:*:*:*:*:*:*:*",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-43300",
-        "https://www.cisa.gov/news-events/bulletins/sb25-265",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-142-01",
-        "https://www.cisa.gov/news-events/bulletins/sb25-349"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=iOS&sort_by=field_date_added&items_per_page=20",
+        "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "e9d2ed2d8f6e1dae6e2c1a2adb5e0bf52dacb9ca903e102ae0793bed43dc20db",
-      "source_urls": [
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-43300",
-        "https://support.apple.com/en-us/124927",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-43300"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD page content including CVSS, CWE, and full CPE ranges was not retrievable",
-        "Apple advisories list only the fixing releases and eligible hardware, not exhaustive prior affected version ranges",
-        "No source describes additional non-patch mitigations or explicit verification procedures beyond applying the listed updates",
-        "Exploitation details are limited to reports of targeted sophisticated attacks"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the device OS version shown in Settings (iOS/iPadOS) or System Settings/About This Mac (macOS) matches or exceeds the patched release listed in the corresponding Apple security content advisory"
-      ]
+      "verification_steps": []
     },
     "CVE-2025-43510": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -34789,6 +34498,53 @@
       ],
       "verification_steps": []
     },
+    "CVE-2026-111497": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [
+        "generic_ecosystem"
+      ],
+      "generated_at": "2026-11-30T09:38:35Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://www.cve.org/CVERecord?id=CVE-2026-111497&ref=blog.invidelabs.com",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-111497/",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:google:brotli:1.2.0:rc1:*:*:*:-:*:*&resultType=records",
+        "https://access.redhat.com/security/vulnerabilities/RHSB-2026-015",
+        "https://sploitus.com/exploit?id=9D6C1179-343F-5F43-9E3E-825A965D4E41",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-111497",
+        "https://www.tuskira.ai/advisories/cve-2026-111497",
+        "https://stackurity.ai/cve/CVE-2026-111497",
+        "https://github.com/paulmann/CVE-2026-111497/blob/main/CHANGELOG.md",
+        "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
+        "https://github.com/paulmann/CVE-2026-111497",
+        "https://github.com/EQSTLab/CVE-2026-111497/blob/main/README.md",
+        "https://github.com/paulmann/CVE-2026-111497/tags",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-111497",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:anthropic:bun:0.0.35:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-89811",
+        "https://github.com/paulmann/CVE-2026-111497/blob/main/SECURITY.md",
+        "https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-321-03.json",
+        "https://github.com/paulmann/CVE-2026-111497/wiki",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-03",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+        "https://github.com/google/brotli/tags",
+        "https://nodejs.org/en/blog/release/v24.22.1"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "cc00fefc923364ab2fd47afe616c372c729eb4c18da24e210bf7559e61e5292a",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "The available sources were insufficient for CVE-specific remediation guidance."
+      ],
+      "verification_steps": []
+    },
     "CVE-2026-114625": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -35429,6 +35185,50 @@
       "status": "insufficient_evidence",
       "uncertainty": [
         "Authoritative sources have not yet been retrieved."
+      ],
+      "verification_steps": []
+    },
+    "CVE-2026-133303": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [
+        "generic_ecosystem"
+      ],
+      "generated_at": "2026-11-30T09:36:17Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-133303",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-133303/",
+        "https://securityonline.info/cve-watchtower/cve-2026-133303/",
+        "https://its.ny.gov/multiple-vulnerabilities-mitel-micollab-could-allow-arbitrary-code-execution",
+        "https://www.cve.org/CVERecord?id=CVE-2026-133303",
+        "https://www.logicde.com/cve/cve-2026-133303/",
+        "https://labs.beazley.security/advisories/BSL-A1254",
+        "https://www.secure.com/cve/cve-2026-133303",
+        "https://radar.offseq.com/threat/a-vulnerability-in-the-audio-web-and-video-conferencing-awv-component-of-mitel-micollab-through-103-be79b0be9468255f",
+        "https://www.upguard.com/vulnerabilities/cve-2026-133303",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-133743",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-133774",
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
+        "https://www.mitel.com/products/micollab-collaboration-software",
+        "https://www.mitel.com/sites/default/files/s3_imports/Applications/Collaboration/MiCollab/MiCollab%20Client/10.3/en/MiCollab%20What%27s%20New%20Guide.pdf",
+        "https://www.mitel.com/products/applications/collaboration/micollab",
+        "https://www.mitel.com/sites/default/files/s3_imports/Applications/Collaboration/MiCollab/MiCollab%20Client/10.3/en/MiCollab%20Client%20Administrator%20Guide.pdf",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-133303/",
+        "https://braindetox.kr/en/posts/mitel_micollab_kev_2026_11.html",
+        "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+        "https://blog.ostorlab.co/mitel-micollab-awv-command-injection-cve-2026-133323.html"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "efb3ca947119b2c3e44b4d85f63ac81eebfc1b86ba3a3974c99c8a3a7386340f",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
