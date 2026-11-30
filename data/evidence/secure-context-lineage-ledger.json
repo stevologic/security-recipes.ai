@@ -429,49 +429,49 @@
       "failure_count": 0,
       "path": "data/evidence/agent-handoff-boundary-pack.json",
       "schema_version": "1.0",
-      "sha256": "e1bebe0b98310b79be89ef7fa831af501df7175ab75a447eefedcab13e9bb020"
+      "sha256": "f8ebdde58a69821919418466b478876186b93506651344f6c1546055dc14a738"
     },
     "agentic_run_receipt_pack": {
       "failure_count": 0,
       "path": "data/evidence/agentic-run-receipt-pack.json",
       "schema_version": "1.0",
-      "sha256": "4372d3c0ecb75ffde28c029fa4b58551fc8c1d7ab70a873940fd9cbce54e008d"
+      "sha256": "809be00caa55874293c33b3d3a9b5db44bfb11f615d3881805287149891030f0"
     },
     "agentic_telemetry_contract": {
       "failure_count": 0,
       "path": "data/evidence/agentic-telemetry-contract.json",
       "schema_version": "1.0",
-      "sha256": "ec13be9223d95898f286e884531990f3d91f06968a95f2074c8f041ad6c7894c"
+      "sha256": "e86e8731d8b095cc9b907b75c988998699018223662e15408473cd3491558728"
     },
     "context_egress_boundary_pack": {
       "failure_count": 0,
       "path": "data/evidence/context-egress-boundary-pack.json",
       "schema_version": "1.0",
-      "sha256": "2abf8388df51c231a1b417479aea9c498956744f267bb899370eaea3d1718aa2"
+      "sha256": "32b9b1eae931eb1f1bbe4ffb5255b0661150ed431f7fc04f3e6871b50957f02f"
     },
     "context_poisoning_guard_pack": {
       "failure_count": 0,
       "path": "data/evidence/context-poisoning-guard-pack.json",
       "schema_version": "1.0",
-      "sha256": "d90ac7fd54eb84201962c7db3609af9cebeff04b1119de3fb71f556df4a057f1"
+      "sha256": "f9af05581bc2691347eb2b19dfb65d62da9633a82f5b6e35ab2912798023e807"
     },
     "model_provider_routing_pack": {
       "failure_count": 0,
       "path": "data/evidence/model-provider-routing-pack.json",
       "schema_version": "1.0",
-      "sha256": "5e41ea53398ef6e906e51c9e6393b8c4e048bd1155b11db3d07b023653f8eb53"
+      "sha256": "e10e3ace21336cd93f6cc40934cea2fdc0ecd3f092b1aa4ce47f637590db3510"
     },
     "secure_context_attestation_pack": {
       "failure_count": 0,
       "path": "data/evidence/secure-context-attestation-pack.json",
       "schema_version": "1.0",
-      "sha256": "ae08cf9d40bc4cd07cd044714a0eb552b4be85c251482555dc1538dfc8c319ed"
+      "sha256": "d81d11a8f1df8f79050775ce97e381a1736904060be1426b3a8ed91ff76e02be"
     },
     "secure_context_trust_pack": {
       "failure_count": 0,
       "path": "data/evidence/secure-context-trust-pack.json",
       "schema_version": "1.0",
-      "sha256": "df65760115622523010546429ca71bd62a6e5ecb6c066db1e8d21a9e3a50068e"
+      "sha256": "4501aad5ca8ef828c1463aecba8c02905285b46e3418f687fc3054fff58bcc6b"
     }
   },
   "source_lineage": [
@@ -525,7 +525,7 @@
         "recipes_secure_context_eval_pack"
       ],
       "root": "data/assurance",
-      "source_hash": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+      "source_hash": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
       "source_id": "agentic-assurance-models",
       "title": "Agentic Assurance Source Models",
       "trust_tier": "tier_2_policy_context"
@@ -840,7 +840,7 @@
         "enterprise_onboarding_context"
       ],
       "root": "content/security-remediation",
-      "source_hash": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+      "source_hash": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
       "source_id": "security-remediation-workflows",
       "title": "Security Remediation Workflow Docs",
       "trust_tier": "tier_1_curated_guidance"
@@ -970,7 +970,7 @@
         "same_run_context_replay"
       ],
       "attestation_decision": "allow_attested_workflow_context",
-      "context_package_hash": "0099c5ee1fb682f59be1b727dc4bac748cccbf7abdecb7ae21c68f130fb29527",
+      "context_package_hash": "dc1f132db80c6f444c16d93a2fe503dab95804fae4865ac62742eda5955c2778",
       "decision": "hold_for_poisoning_review",
       "egress_policy_hash": "dbe427420d1f3ed8cff135d727d159b5df57809913070fe447ae8f7540a4ffdd",
       "handoff_default_decision": "deny_unregistered_handoff",
@@ -1126,13 +1126,13 @@
         "hold_for_poisoning_review": 3
       },
       "source_hashes": {
-        "agentic-assurance-models": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+        "agentic-assurance-models": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
         "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
         "agentic-threat-intelligence": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
         "recipes": "d5853dccdc5ab7bdcb216741237f02df77d4d50e21c6afb5c5cf594327b3addc",
-        "security-remediation-workflows": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+        "security-remediation-workflows": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
@@ -1163,7 +1163,7 @@
         "same_run_context_replay"
       ],
       "attestation_decision": "allow_attested_workflow_context",
-      "context_package_hash": "104aefd30184ed02918fb4bb0b479b4ed3d0cf8e4457740a76180bea37702b59",
+      "context_package_hash": "38d2c8147d7bc0393c5eab968944de0f1debca5736f2ef4674d52e59b7c1f6b5",
       "decision": "hold_for_poisoning_review",
       "egress_policy_hash": "71b09e53adae52cc909d622313e883af2e43a85836d7c9b8e717b8fb39359249",
       "handoff_default_decision": "deny_unregistered_handoff",
@@ -1319,13 +1319,13 @@
         "hold_for_poisoning_review": 3
       },
       "source_hashes": {
-        "agentic-assurance-models": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+        "agentic-assurance-models": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
         "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
         "agentic-threat-intelligence": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
         "recipes": "d5853dccdc5ab7bdcb216741237f02df77d4d50e21c6afb5c5cf594327b3addc",
-        "security-remediation-workflows": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+        "security-remediation-workflows": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
@@ -1355,7 +1355,7 @@
         "same_run_context_replay"
       ],
       "attestation_decision": "allow_attested_workflow_context",
-      "context_package_hash": "5eeae9abb14220927f6a50f3e4b3b089027999428624c7b7d7bf131f58ac1260",
+      "context_package_hash": "353711662991548bbf2a40fac8bfb1f665befce3c2dee7c85f510e701d52c058",
       "decision": "hold_for_poisoning_review",
       "egress_policy_hash": "d8adf24aa36b0c0bb4092a6262690c5217f74c6b5404a315621ef4b9e6bc7e00",
       "handoff_default_decision": "deny_unregistered_handoff",
@@ -1511,13 +1511,13 @@
         "hold_for_poisoning_review": 3
       },
       "source_hashes": {
-        "agentic-assurance-models": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+        "agentic-assurance-models": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
         "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
         "agentic-threat-intelligence": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
         "recipes": "d5853dccdc5ab7bdcb216741237f02df77d4d50e21c6afb5c5cf594327b3addc",
-        "security-remediation-workflows": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+        "security-remediation-workflows": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
@@ -1546,7 +1546,7 @@
         "same_run_context_replay"
       ],
       "attestation_decision": "allow_attested_workflow_context",
-      "context_package_hash": "bef55f2b15b2a710d9795f3a7a23fe19fe5dbe998970fe22740f3ba107fdc5aa",
+      "context_package_hash": "e5f0fbadf02f0ca03babb5c177763e6d9db6801fc7708309afde6e647e15413f",
       "decision": "hold_for_poisoning_review",
       "egress_policy_hash": "9017117d2b7a20d5c504bc081fafa6f97b79cf86a743f9e7642232f169b3ce62",
       "handoff_default_decision": "deny_unregistered_handoff",
@@ -1702,13 +1702,13 @@
         "hold_for_poisoning_review": 3
       },
       "source_hashes": {
-        "agentic-assurance-models": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+        "agentic-assurance-models": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
         "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
         "agentic-threat-intelligence": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
         "recipes": "d5853dccdc5ab7bdcb216741237f02df77d4d50e21c6afb5c5cf594327b3addc",
-        "security-remediation-workflows": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+        "security-remediation-workflows": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
@@ -1737,7 +1737,7 @@
         "same_run_context_replay"
       ],
       "attestation_decision": "allow_attested_workflow_context",
-      "context_package_hash": "ea819b748843488ce9a4abc6c42108d96df6d799be0abcdf17ab5959cd40eacb",
+      "context_package_hash": "aefb858ecab394442ae775236cb3097b4cbc446b5af1c30c7ecef907874cf295",
       "decision": "hold_for_poisoning_review",
       "egress_policy_hash": "8b243ba912cdd2a36f2cb9a6e5366a27abbdb83fb6cc897a2f17d142c67fbe30",
       "handoff_default_decision": "deny_unregistered_handoff",
@@ -1893,13 +1893,13 @@
         "hold_for_poisoning_review": 3
       },
       "source_hashes": {
-        "agentic-assurance-models": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+        "agentic-assurance-models": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
         "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
         "agentic-threat-intelligence": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
         "recipes": "d5853dccdc5ab7bdcb216741237f02df77d4d50e21c6afb5c5cf594327b3addc",
-        "security-remediation-workflows": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+        "security-remediation-workflows": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
@@ -1929,7 +1929,7 @@
         "same_run_context_replay"
       ],
       "attestation_decision": "allow_attested_workflow_context",
-      "context_package_hash": "ae2bb7f4e8dc8958f144855fb20f13fe8ca6a0cfb357c358fdf9adb62303b3d6",
+      "context_package_hash": "80a23ad88c1dd3d09ef081007833d53af6dc923a904b1d834f3f1bbc72f3880e",
       "decision": "hold_for_poisoning_review",
       "egress_policy_hash": "9a65a7b7b045108b27bcf6d383ef58bbd69e4cad6c61a1b08be08ccc535e93cc",
       "handoff_default_decision": "deny_unregistered_handoff",
@@ -2085,13 +2085,13 @@
         "hold_for_poisoning_review": 3
       },
       "source_hashes": {
-        "agentic-assurance-models": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+        "agentic-assurance-models": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
         "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
         "agentic-threat-intelligence": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
         "recipes": "d5853dccdc5ab7bdcb216741237f02df77d4d50e21c6afb5c5cf594327b3addc",
-        "security-remediation-workflows": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+        "security-remediation-workflows": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
@@ -2122,7 +2122,7 @@
         "same_run_context_replay"
       ],
       "attestation_decision": "allow_attested_workflow_context",
-      "context_package_hash": "dd47aa3e3a5af879de8bbabb33e9130c0661d2e089525dfef17188a8eb7b890b",
+      "context_package_hash": "c5a866e3caf466ebb34ce63abf8dade0e16b051a2d2c231466bd33b8d6027248",
       "decision": "hold_for_poisoning_review",
       "egress_policy_hash": "50d90e47c9cf159117d6b78687263ef16c341d785a4915141ede2f9034b71ac0",
       "handoff_default_decision": "deny_unregistered_handoff",
@@ -2278,13 +2278,13 @@
         "hold_for_poisoning_review": 3
       },
       "source_hashes": {
-        "agentic-assurance-models": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+        "agentic-assurance-models": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
         "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
         "agentic-threat-intelligence": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
         "recipes": "d5853dccdc5ab7bdcb216741237f02df77d4d50e21c6afb5c5cf594327b3addc",
-        "security-remediation-workflows": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+        "security-remediation-workflows": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
@@ -2315,7 +2315,7 @@
         "same_run_context_replay"
       ],
       "attestation_decision": "allow_attested_workflow_context",
-      "context_package_hash": "fc4432db8b2a3bb195f3a4089db844ce6841e29fceef780a0db1fc17d71eb866",
+      "context_package_hash": "48343ce01572bd6a37ae27ec508ba28a416678d555c717c1605fe3c2f446fdc0",
       "decision": "hold_for_poisoning_review",
       "egress_policy_hash": "c0abb42357dfae407d9f5ba4d13b4b62ae5bd079aab02c82761b42733813c0ff",
       "handoff_default_decision": "deny_unregistered_handoff",
@@ -2471,13 +2471,13 @@
         "hold_for_poisoning_review": 3
       },
       "source_hashes": {
-        "agentic-assurance-models": "78130f9584d5da744169d2c72b746e237bcb36179fffa0b254847460588cae86",
+        "agentic-assurance-models": "3b62e2322331384abcb631e236e17349d16c1454135d777f511a4e117d7ab254",
         "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
         "agentic-threat-intelligence": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
         "recipes": "d5853dccdc5ab7bdcb216741237f02df77d4d50e21c6afb5c5cf594327b3addc",
-        "security-remediation-workflows": "35f551b774dac171e34e317f01b98dbaf7df8bf8464100b7893c2589cdbb7405",
+        "security-remediation-workflows": "ce04c55dd8806564ddc647fe678b01de4431f96430e1eca23ef52b9a554c5ffe",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [

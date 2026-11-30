@@ -336,11 +336,11 @@ def build_pack(
         "residual_risks": [
             {
                 "risk": "The open boundary models workspace and task classes, not a live browser isolation implementation.",
-                "treatment": "Hosted deployments should bind decisions to browser isolation logs, origin policy, agent workspace identity, approval receipts, and telemetry events."
+                "treatment": "Hosted deployments should bind decisions to browser isolation logs, origin-set gating, origin policy, agent workspace identity, approval receipts, and telemetry events."
             },
             {
                 "risk": "Prompt-injection detection is imperfect, especially when attacks look like ordinary social engineering.",
-                "treatment": "Constrain source-to-sink combinations: untrusted content plus external send, credential use, localhost access, downloads, admin writes, or payment actions should hold, deny, or kill."
+                "treatment": "Constrain source-to-sink combinations: untrusted content plus external send, credential use, localhost access, downloads, admin writes, payment actions, ungated origin expansion, out-of-set content or actuation, or read-origin data leaving the write set should hold, deny, or kill."
             },
             {
                 "risk": "Browser profile state can drift when extensions, tokens, cookies, local storage, or saved credentials change.",
