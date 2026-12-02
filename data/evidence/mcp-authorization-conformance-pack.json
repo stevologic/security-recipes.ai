@@ -17,6 +17,7 @@
       "oauth_metadata_ssrf",
       "oauth_authorization_url_validation",
       "sender_constrained_token",
+      "enterprise_managed_authorization",
       "deny_token_passthrough",
       "deny_private_network_egress",
       "session_binding",
@@ -86,7 +87,11 @@
       "correlation_id",
       "gateway_policy_hash",
       "step_up_required",
-      "step_up_authorization_record_id"
+      "step_up_authorization_record_id",
+      "enterprise_managed_authorization_required",
+      "enterprise_managed_authorization_client_declared",
+      "authorization_grant_type",
+      "id_jag_audience"
     ],
     "valid_runtime_decisions": [
       "allow_authorized_mcp_request",
@@ -96,6 +101,7 @@
       "deny_token_passthrough",
       "deny_unbound_token",
       "deny_unconstrained_bearer_token",
+      "deny_interactive_enterprise_authorization",
       "deny_authorization_issuer_mismatch",
       "deny_oauth_metadata_ssrf",
       "deny_unsafe_authorization_url",
@@ -160,7 +166,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "namespace": "registries.publish",
       "requested_access_modes": [
@@ -198,7 +205,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "namespace": "analytics.tenant.dashboard",
       "requested_access_modes": [
@@ -244,7 +252,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "namespace": "research.browser",
       "requested_access_modes": [
@@ -283,7 +292,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "namespace": "repo.remediation",
       "requested_access_modes": [
@@ -387,6 +397,13 @@
       "severity": "critical"
     },
     {
+      "applies_to": "enterprise_http_mcp",
+      "control_reason": "The stable MCP Enterprise-Managed Authorization extension (io.modelcontextprotocol/enterprise-managed-authorization, 2026-06-18) makes the enterprise IdP the decision-maker. When a server requires it, clients must declare the extension, redeem an ID-JAG with the JWT bearer grant, bind id_jag_audience to the MCP authorization-server issuer, and must not use interactive per-server consent or a personal/consumer identity.",
+      "evidence_key": "authorization_grant_type",
+      "id": "enterprise_managed_authorization",
+      "severity": "critical"
+    },
+    {
       "applies_to": "all_mcp",
       "control_reason": "Agents must not receive or forward raw user tokens to downstream tools or hidden connector calls.",
       "evidence_key": "token_passthrough",
@@ -440,7 +457,8 @@
     "board_level_claim": "SecurityRecipes can verify the authorization boundary around MCP tool use before an agent acts.",
     "default_questions_answered": [
       "Which MCP connectors have enough gateway evidence to be used today?",
-      "Which candidate MCP servers fail resource, audience, PKCE, RFC 9207 issuer, OAuth metadata SSRF, unsafe authorization URL schemes, unconstrained bearer presentation, token-passthrough, or private-network checks?",
+      "Which candidate MCP servers fail resource, audience, PKCE, RFC 9207 issuer, OAuth metadata SSRF, unsafe authorization URL schemes, unconstrained bearer presentation, interactive enterprise authorization, token-passthrough, or private-network checks?",
+      "When a server requires enterprise-managed authorization, did the client declare the extension and redeem an ID-JAG instead of interactive per-server consent?",
       "Which workflow namespaces are exposed to authorization scope drift?",
       "What runtime attributes must appear in a run receipt before an MCP tool call is trusted?",
       "Which premium controls should be hosted: live metadata discovery, scope-drift alerts, token-binding replay tests, and auth evidence exports?"
@@ -449,13 +467,13 @@
     "sales_motion": "Lead with open conformance rules, then sell hosted MCP authorization discovery, live metadata checks, fleet-wide scope-drift detection, and signed run-level authorization receipts."
   },
   "failures": [],
-  "generated_at": "2026-11-12",
-  "intent": "Define the SecurityRecipes MCP authorization conformance model so agent hosts, MCP gateways, IAM teams, and enterprise buyers can verify latest MCP authorization requirements: resource-bound tokens, token audience validation, PKCE, protected-resource metadata discovery, client ID metadata documents, RFC 9207 authorization-response issuer validation against mix-up, credentials bound to the issuing authorization server, SSRF-safe OAuth metadata fetches, authorization-URL scheme allowlisting, sender-constrained presentation instead of unconstrained bearer replay, authoritative scope challenges, step-up authorization, token-passthrough denial, scope minimization, consent, state-handle binding, and audit evidence before agents use MCP tools.",
+  "generated_at": "2026-12-02",
+  "intent": "Define the SecurityRecipes MCP authorization conformance model so agent hosts, MCP gateways, IAM teams, and enterprise buyers can verify latest MCP authorization requirements: resource-bound tokens, token audience validation, PKCE, protected-resource metadata discovery, client ID metadata documents, RFC 9207 authorization-response issuer validation against mix-up, credentials bound to the issuing authorization server, SSRF-safe OAuth metadata fetches, authorization-URL scheme allowlisting, sender-constrained presentation instead of unconstrained bearer replay, enterprise-managed authorization via ID-JAG instead of interactive per-server consent, authoritative scope challenges, step-up authorization, token-passthrough denial, scope minimization, consent, state-handle binding, and audit evidence before agents use MCP tools.",
   "positioning": {
     "buyer": "AI Platform, IAM, Product Security, GRC, procurement security, and enterprise architecture teams",
     "category": "MCP authorization conformance and scope-drift control",
-    "enterprise_promise": "SecurityRecipes can explain whether MCP tool access is bound to the right resource, token audience, client, workflow, agent run, and scope, and whether the token is sender-constrained instead of an unconstrained bearer secret, before a tool call reaches enterprise systems.",
-    "why_now": "MCP adoption is moving from local developer experiments to remote production servers. The enterprise control gap is now authorization evidence: who delegated which agent, to which MCP resource, with which scopes, whether the access token is sender-constrained, and whether raw user tokens or over-broad permissions leaked into the tool path."
+    "enterprise_promise": "SecurityRecipes can explain whether MCP tool access is bound to the right resource, token audience, client, workflow, agent run, and scope, whether the token is sender-constrained instead of an unconstrained bearer secret, and whether an enterprise IdP issued an ID-JAG instead of interactive per-server consent, before a tool call reaches enterprise systems.",
+    "why_now": "MCP adoption is moving from local developer experiments to remote production servers. The enterprise control gap is now authorization evidence: who delegated which agent, to which MCP resource, with which scopes, whether the access token is sender-constrained, whether the grant used enterprise-managed ID-JAG instead of per-user consent, and whether raw user tokens or over-broad permissions leaked into the tool path."
   },
   "registered_connector_authorization": [
     {
@@ -480,7 +498,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -531,7 +550,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "Vulnerability Advisory Feed",
@@ -562,7 +585,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -613,7 +637,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "pilot",
       "title": "Chain Simulation Reader",
@@ -644,7 +672,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -695,7 +724,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "CI Run Reader",
@@ -727,7 +760,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -778,7 +812,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "SAST Finding Intake",
@@ -809,7 +847,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -860,7 +899,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "Sensitive Data Finding Intake",
@@ -892,7 +935,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -943,7 +987,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "Golden Image Catalog",
@@ -974,7 +1022,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1025,7 +1074,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "Security Incident Workspace",
@@ -1057,7 +1110,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1108,7 +1162,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "Artifact Inventory",
@@ -1140,7 +1198,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1191,7 +1250,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "pilot",
       "title": "Payment Security Findings",
@@ -1222,7 +1285,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1273,7 +1337,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "pilot",
       "title": "Payment Simulation Reader",
@@ -1305,7 +1373,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1356,7 +1425,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "pilot",
       "title": "Protocol Security Findings",
@@ -1387,7 +1460,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1438,7 +1512,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "Approved Vulnerable-Defaults Recipes",
@@ -1470,7 +1548,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1521,7 +1600,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "pilot",
       "title": "Registry Quarantine Controller",
@@ -1552,7 +1635,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1603,7 +1687,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "Repository Contents",
@@ -1635,7 +1723,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1686,7 +1775,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "SBOM Inventory",
@@ -1717,7 +1810,8 @@
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
         "scope_challenge_handling",
-        "step_up_authorization"
+        "step_up_authorization",
+        "enterprise_managed_authorization"
       ],
       "metadata_evidence_required": [
         "protected_resource_metadata_url",
@@ -1768,7 +1862,11 @@
         "correlation_id",
         "gateway_policy_hash",
         "step_up_required",
-        "step_up_authorization_record_id"
+        "step_up_authorization_record_id",
+        "enterprise_managed_authorization_required",
+        "enterprise_managed_authorization_client_declared",
+        "authorization_grant_type",
+        "id_jag_audience"
       ],
       "status": "production",
       "title": "Security Ticket Workspace",
@@ -1783,7 +1881,7 @@
   "source_artifacts": {
     "mcp_authorization_conformance_profile": {
       "path": "data/assurance/mcp-authorization-conformance-profile.json",
-      "sha256": "88dec9ef254091eaef4d4340e080ec3770a129a116aa61f2c433d409cdc1bffe"
+      "sha256": "6337ff96bd0a2de51a2c07e5c7a63951b0ba0b281423da5423375ddc419ef071"
     },
     "mcp_connector_intake_candidates": {
       "path": "data/mcp/connector-intake-candidates.json",
@@ -1808,10 +1906,19 @@
   },
   "standards_alignment": [
     {
-      "coverage": "Current public MCP authorization revision: OAuth authorization for HTTP MCP servers, resource indicators, protected-resource metadata discovery, authorization-server metadata discovery, OAuth client ID metadata documents, PKCE, HTTPS, bearer-token validation, token audience checks, RFC 9207 iss mix-up checks, credentials keyed to the issuing authorization server, deprecated Dynamic Client Registration, scope challenges, and step-up authorization.",
+      "coverage": "Current public MCP authorization revision: OAuth authorization for HTTP MCP servers, resource indicators, protected-resource metadata discovery, authorization-server metadata discovery, OAuth client ID metadata documents, PKCE, HTTPS, bearer-token validation, token audience checks, RFC 9207 iss mix-up checks, credentials keyed to the issuing authorization server, deprecated Dynamic Client Registration, scope challenges, and step-up authorization. Per-user authorization-code consent remains the default HTTP path; enterprise IdP policy uses the separate Enterprise-Managed Authorization extension.",
       "id": "mcp-authorization-2026-07-28",
       "name": "Model Context Protocol Authorization",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+    },
+    {
+      "coverage": "Stable June 18, 2026 MCP extension io.modelcontextprotocol/enterprise-managed-authorization: the enterprise IdP is the authoritative decision-maker. Clients declare the extension, obtain an Identity Assertion JWT Authorization Grant (ID-JAG) via RFC 8693 token exchange with audience set to the MCP authorization-server issuer, redeem it with the JWT bearer grant, and MUST NOT redirect the user to the MCP authorization-server authorization endpoint. The extension is opt-in and never active by default.",
+      "id": "mcp-enterprise-managed-authorization-2026",
+      "name": "MCP Enterprise-Managed Authorization",
+      "published": "2026-06-18",
+      "publisher": "Model Context Protocol",
+      "source_class": "protocol_specification",
+      "url": "https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization"
     },
     {
       "coverage": "Current public MCP security-best-practices revision: confused-deputy prevention, token-passthrough avoidance, SSRF controls that require HTTPS and block private, loopback, and link-local destinations during metadata and Client ID Metadata Document fetches, authorization URL scheme allowlisting that permits only http/https and rejects javascript:, data:, file:, and vbscript:, scope minimization, state-handle binding, local-server hardening, and audit trails.",
