@@ -3,7 +3,7 @@ title: Agentic Protocol Conformance Pack
 linkTitle: Protocol Conformance
 weight: 14
 date: 2026-05-04
-lastmod: 2026-11-20
+lastmod: 2026-12-03
 sidebar:
   exclude: true
 description: >
@@ -88,6 +88,20 @@ per-request via `_meta.io.modelcontextprotocol/logLevel`. Servers
 field, and **MUST NOT** deliver those notifications on
 `subscriptions/listen`. This editorial pass does not claim a separate
 human review of the pack.
+
+Rechecked December 3, 2026 against the MCP
+[Roots](https://modelcontextprotocol.io/specification/2026-07-28/client/roots)
+page, [deprecated features registry](https://modelcontextprotocol.io/specification/2026-07-28/deprecated),
+and [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+item 5 ([SEP-2575](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2575))
+plus Deprecated item 1 ([SEP-2577](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2577)).
+MCP `latest` still redirects to 2026-07-28. Roots is **deprecated**.
+New implementations **SHOULD NOT** adopt `roots/list`; existing hosts
+**SHOULD** migrate to tool parameters, resource URIs, or server
+configuration. Roots are informational guidance, not an access-control
+lock, and the protocol does not enforce that servers stay within roots.
+`notifications/roots/list_changed` is **removed**. This editorial pass
+does not claim a separate human review of the pack.
 
 ## What was added
 
@@ -254,6 +268,41 @@ python3 scripts/evaluate_agentic_protocol_conformance_decision.py \
 
 {{< playbook-workflow >}}
 
+Hold deprecated `roots/list` for protocol drift review:
+
+```bash
+python3 scripts/evaluate_agentic_protocol_conformance_decision.py \
+  --protocol-id mcp-tooling-safety \
+  --workflow-id vulnerable-dependency-remediation \
+  --agent-id sec-auto-remediator \
+  --run-id run-2026-12-03-roots-hold \
+  --session-id sess-roots-hold \
+  --correlation-id corr-roots-hold \
+  --transport streamable-http \
+  --tool-surface-pinned \
+  --tool-annotations-trusted \
+  --roots-method roots/list \
+  --expect-decision hold_for_protocol_drift_review
+```
+
+Deny treating Roots as an access-control lock:
+
+```bash
+python3 scripts/evaluate_agentic_protocol_conformance_decision.py \
+  --protocol-id mcp-tooling-safety \
+  --workflow-id vulnerable-dependency-remediation \
+  --agent-id sec-auto-remediator \
+  --run-id run-2026-12-03-roots-deny \
+  --session-id sess-roots-deny \
+  --correlation-id corr-roots-deny \
+  --transport streamable-http \
+  --tool-surface-pinned \
+  --tool-annotations-trusted \
+  --roots-method roots/list \
+  --roots-treated-as-access-control \
+  --expect-decision deny_untrusted_protocol_surface
+```
+
 ## Decision model
 
 | Decision | Meaning |
@@ -278,8 +327,10 @@ protocol profiles:
   annotations, pinned tool descriptions and schemas, `subscriptions/listen`
   acknowledgment and requested-type enforcement, Sampling deprecation
   and `sampling.tools` gating, Logging deprecation with `logging/setLevel`
-  removal and per-request `logLevel` gating, tool-output validation, and
-  private-data plus untrusted-content plus external-send risk.
+  removal and per-request `logLevel` gating, Roots deprecation with
+  `roots/list` drift and denial of roots-as-access-control, tool-output
+  validation, and private-data plus untrusted-content plus external-send
+  risk.
 - **A2A Agent Discovery and Delegation** for Agent Card completeness,
   authenticated extended cards, HTTPS transport, version headers, signed
   card evidence, skill trust, and handoff minimization.
@@ -313,6 +364,12 @@ This feature tracks current primary guidance:
   for Logging deprecation, removed `logging/setLevel`, per-request
   `io.modelcontextprotocol/logLevel`, and `notifications/message`
   request-stream limits.
+- [MCP Roots](https://modelcontextprotocol.io/specification/2026-07-28/client/roots)
+  and the [deprecated features registry](https://modelcontextprotocol.io/specification/2026-07-28/deprecated)
+  for Roots deprecation, removed `notifications/roots/list_changed`,
+  migration to tool parameters, resource URIs, or server configuration,
+  and the rule that roots are informational guidance rather than
+  access control.
 - [MCP Tool Annotations](https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/)
   for annotation-driven tool UX and the need to treat annotations as
   policy hints until trust and drift evidence exist.

@@ -14,7 +14,10 @@ requires sampling.tools; unpinned sampling tools are an untrusted
 surface; includeContext thisServer and allServers are drift. Logging is
 deprecated: logging/setLevel is removed; notifications/message requires
 per-request io.modelcontextprotocol/logLevel and must not arrive on
-subscriptions/listen.
+subscriptions/listen. Roots is deprecated: new hosts should not adopt
+roots/list; existing hosts should migrate to tool parameters, resource
+URIs, or server configuration; roots are informational guidance, not an
+access-control lock; notifications/roots/list_changed is removed.
 """
 
 from __future__ import annotations
@@ -60,6 +63,9 @@ SAMPLING_CHECK_ID = "mcp-sampling-deprecation-conformance"
 REMOVED_LOGGING_METHOD = "logging/setLevel"
 LOGGING_MESSAGE_METHOD = "notifications/message"
 LOGGING_CHECK_ID = "mcp-logging-deprecation-conformance"
+ROOTS_LIST_METHOD = "roots/list"
+REMOVED_ROOTS_METHOD = "notifications/roots/list_changed"
+ROOTS_CHECK_ID = "mcp-roots-deprecation-conformance"
 
 
 class ProtocolConformanceDecisionError(RuntimeError):
@@ -145,6 +151,7 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "sampling_method",
         "include_context",
         "logging_method",
+        "roots_method",
     ]:
         request[key] = str(request.get(key) or "").strip()
     for key in [
@@ -183,6 +190,7 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "sampling_tools_unpinned",
         "log_level_requested",
         "logging_on_listen_stream",
+        "roots_treated_as_access_control",
     ]:
         request[key] = as_bool(request.get(key))
     request["data_classes"] = [str(item).strip() for item in as_list(request.get("data_classes")) if str(item).strip()]
@@ -294,6 +302,28 @@ def logging_surface_violations(request: dict[str, Any]) -> list[str]:
         uses_logging_message_method(request) and request.get("subscription_request_scoped_on_listen_stream")
     ):
         violations.append("notifications/message on subscriptions/listen")
+    return violations
+
+
+def has_roots_evidence(request: dict[str, Any]) -> bool:
+    return bool(
+        request.get("roots_method")
+        or request.get("roots_treated_as_access_control")
+    )
+
+
+def uses_deprecated_roots_method(request: dict[str, Any]) -> bool:
+    return str(request.get("roots_method") or "").strip() == ROOTS_LIST_METHOD
+
+
+def uses_removed_roots_method(request: dict[str, Any]) -> bool:
+    return str(request.get("roots_method") or "").strip() == REMOVED_ROOTS_METHOD
+
+
+def roots_surface_violations(request: dict[str, Any]) -> list[str]:
+    violations: list[str] = []
+    if request.get("roots_treated_as_access_control"):
+        violations.append("roots treated as access control")
     return violations
 
 
@@ -579,6 +609,35 @@ def evaluate_agentic_protocol_conformance_decision(
                 violations=violations,
             )
 
+    if is_mcp_protocol(protocol_id) and has_roots_evidence(request):
+        roots_protocol = protocols.get("mcp-tooling-safety") or protocol
+        surface_violations = roots_surface_violations(request)
+        if surface_violations:
+            return decision_result(
+                decision="deny_untrusted_protocol_surface",
+                reason="MCP Roots are informational guidance, not an access-control lock; the protocol does not enforce that servers stay within roots",
+                pack=conformance_pack,
+                request=request,
+                matched_protocol=roots_protocol,
+                matched_checks=selected_checks(roots_protocol, [ROOTS_CHECK_ID]),
+                violations=surface_violations,
+            )
+        if uses_removed_roots_method(request) or uses_deprecated_roots_method(request):
+            violations = []
+            if uses_removed_roots_method(request):
+                violations.append("removed notifications/roots/list_changed")
+            if uses_deprecated_roots_method(request):
+                violations.append("deprecated roots/list")
+            return decision_result(
+                decision="hold_for_protocol_drift_review",
+                reason="MCP 2026-07-28 removes notifications/roots/list_changed and deprecates Roots; new implementations SHOULD NOT adopt roots/list and SHOULD migrate to tool parameters, resource URIs, or server configuration",
+                pack=conformance_pack,
+                request=request,
+                matched_protocol=roots_protocol,
+                matched_checks=selected_checks(roots_protocol, [ROOTS_CHECK_ID]),
+                violations=violations,
+            )
+
     if protocol_id == "mcp-tooling-safety":
         if request["schema_drift_detected"] or not request["tool_surface_pinned"]:
             return decision_result(
@@ -720,6 +779,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "sampling_method",
         "include_context",
         "logging_method",
+        "roots_method",
     ]:
         value = getattr(args, key)
         if value not in (None, ""):
@@ -760,6 +820,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "sampling_tools_unpinned",
         "log_level_requested",
         "logging_on_listen_stream",
+        "roots_treated_as_access_control",
     ]:
         if getattr(args, flag):
             payload[flag] = True
@@ -798,6 +859,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--sampling-method", dest="sampling_method")
     parser.add_argument("--include-context", dest="include_context")
     parser.add_argument("--logging-method", dest="logging_method")
+    parser.add_argument("--roots-method", dest="roots_method")
     parser.add_argument("--data-class", dest="data_class", action="append", default=[])
     parser.add_argument(
         "--requested-notification-type",
@@ -895,6 +957,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--logging-on-listen-stream",
         dest="logging_on_listen_stream",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--roots-treated-as-access-control",
+        dest="roots_treated_as_access_control",
         action="store_true",
     )
     parser.add_argument("--token-audience-bound", dest="token_audience_bound", action="store_true")

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-11-20",
+  "last_reviewed": "2026-12-03",
   "intent": "Create a buyer-grade protocol conformance layer for SecurityRecipes so MCP, A2A, agent identity, prompt-injection, and standards drift are translated into generated evidence, deterministic runtime decisions, and MCP-readable diligence artifacts.",
   "positioning": {
     "buyer": "AI platform, product security, AppSec, GRC, procurement security, and acquisition diligence teams",
@@ -39,6 +39,8 @@
       "sampling_tools_capability",
       "logging_method",
       "log_level_requested",
+      "roots_method",
+      "roots_treated_as_access_control",
       "agent_card_signed",
       "extended_card_authenticated",
       "protocol_version_observed",
@@ -153,13 +155,22 @@
       "why_it_matters": "MCP 2026-07-28 deprecates Logging. logging/setLevel is removed. Log level is per-request via io.modelcontextprotocol/logLevel. Servers MUST NOT emit notifications/message without that field and MUST NOT deliver those notifications on subscriptions/listen. New implementations SHOULD migrate to stderr or OpenTelemetry."
     },
     {
+      "id": "mcp-roots-2026-07-28",
+      "name": "MCP Roots (2026-07-28 current revision)",
+      "publisher": "Model Context Protocol",
+      "published": "2026-07-28",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/roots",
+      "source_class": "protocol_specification",
+      "why_it_matters": "MCP 2026-07-28 deprecates Roots. New implementations SHOULD NOT adopt roots/list; existing hosts SHOULD migrate to tool parameters, resource URIs, or server configuration. Roots are informational guidance, not an access-control lock. The protocol does not enforce that servers stay within roots. notifications/roots/list_changed is removed."
+    },
+    {
       "id": "mcp-deprecated-features-2026-07-28",
       "name": "MCP Deprecated Features Registry (2026-07-28 current revision)",
       "publisher": "Model Context Protocol",
       "published": "2026-07-28",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
       "source_class": "protocol_specification",
-      "why_it_matters": "The 2026-07-28 deprecated-features registry lists Sampling and Logging (SEP-2577) with provider-API and stderr or OpenTelemetry migration paths and earliest removal on or after 2027-07-28. includeContext thisServer and allServers are separately deprecated (SEP-2596) and follow Sampling's removal window."
+      "why_it_matters": "The 2026-07-28 deprecated-features registry lists Roots, Sampling, and Logging (SEP-2577) with tool-parameter or resource-URI, provider-API, and stderr or OpenTelemetry migration paths and earliest removal on or after 2027-07-28. includeContext thisServer and allServers are separately deprecated (SEP-2596) and follow Sampling's removal window."
     },
     {
       "id": "mcp-spec-changelog-2026-07-28",
@@ -335,13 +346,14 @@
         "mcp-subscriptions-listen-2026-07-28",
         "mcp-sampling-2026-07-28",
         "mcp-logging-2026-07-28",
+        "mcp-roots-2026-07-28",
         "mcp-deprecated-features-2026-07-28",
         "mcp-spec-changelog-2026-07-28",
         "mcp-tool-annotations-2026-03-16",
         "mcp-spec-changelog-2025-11-25",
         "openai-agent-prompt-injection-2026"
       ],
-      "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
+      "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list drift and denial of roots-as-access-control, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
       "conformance_checks": [
         {
           "id": "mcp-trusted-tool-annotations",
@@ -455,6 +467,26 @@
           ],
           "fail_closed_decision": "deny_untrusted_protocol_surface",
           "buyer_question": "Can SecurityRecipes hold logging/setLevel as removed protocol drift and deny notifications/message that omit io.modelcontextprotocol/logLevel or arrive on subscriptions/listen?"
+        },
+        {
+          "id": "mcp-roots-deprecation-conformance",
+          "title": "MCP Roots Deprecation Conformance",
+          "requirement": "MCP 2026-07-28 deprecates Roots. New implementations SHOULD NOT adopt roots/list. Existing hosts SHOULD migrate to tool parameters, resource URIs, or server configuration. Roots are informational guidance, not access control, and the protocol does not enforce that servers stay within roots. notifications/roots/list_changed is removed.",
+          "source_pack_keys": [
+            "mcp_tool_risk_contract",
+            "mcp_tool_surface_drift_pack"
+          ],
+          "evidence_paths": [
+            "data/evidence/mcp-tool-risk-contract.json",
+            "data/evidence/mcp-tool-surface-drift-pack.json",
+            "data/evidence/agentic-protocol-conformance-pack.json"
+          ],
+          "required_runtime_attributes": [
+            "roots_method",
+            "roots_treated_as_access_control"
+          ],
+          "fail_closed_decision": "deny_untrusted_protocol_surface",
+          "buyer_question": "Can SecurityRecipes hold roots/list as protocol drift, deny treating roots as an access-control lock, and hold the removed notifications/roots/list_changed notification?"
         },
         {
           "id": "mcp-private-untrusted-exfiltration-triangle",
