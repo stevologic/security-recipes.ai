@@ -12183,74 +12183,46 @@
       ]
     },
     "CVE-2022-24990": {
-      "business_risk": "CISA lists this as a known-exploited TerraMaster OS remote command execution vulnerability used in ransomware campaigns; MITRE describes unauthenticated remote disclosure of the administrative password on TOS 4.2.29 and earlier.",
-      "claim_evidence": [
-        {
-          "claim": "NVD CPE: cpe:2.3:o:terra-master:terramaster_operating_system versions up to (excluding) 4.2.31 on multiple TerraMaster hardware models",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-24990/change-record?changeRecordedOn=02%2F16%2F2023T09%3A24%3A23.680-0500"
-        },
-        {
-          "claim": "4.2.31",
-          "kind": "fixed_version",
-          "source_url": "https://forum.terra-master.com/en/viewtopic.php?t=5843&start=10"
-        }
-      ],
-      "exposure_conditions": [
-        "TerraMaster Operating System (TOS) versions prior to 4.2.31 on listed NAS hardware",
-        "Unauthenticated network access to the device management or API interface"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-02T16:19:49Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-04T09:47:08Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply updates per vendor instructions.",
-        "Upgrade TOS to 4.2.31 or later via Control Panel > General settings > Software update (online or manual package)."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2022-24990",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24990/change-record?changeRecordedOn=02%2F16%2F2023T09%3A24%3A23.680-0500",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-24999",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24910",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-24950",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-24919",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24900",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-24903",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-24890",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-23949",
-        "https://www.cisa.gov/news-events/bulletins/sb22-122",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24990",
-        "https://us-cert.cisa.gov/ncas/bulletins/sb22-059",
-        "https://www.cisa.gov/news-events/bulletins/sb22-052",
-        "https://www.cisa.gov/news-events/bulletins/sb22-361",
-        "https://feedly.com/cve/CVE-2022-24990",
-        "https://sploitus.com/cve/CVE-2022-24990",
+        "https://nvd.nist.gov/vuln/detail/cve-2022-24990",
+        "https://cve.report/CVE-2022-24990.pdf",
+        "https://www.cve.org/CVERecord?id=CVE-2022-24990",
         "https://avd.aquasec.com/nvd/2022/cve-2022-24990/",
-        "https://cyberveille.esante.gouv.fr/alertes/terramaster-cve-2022-24990-2023-02-13",
-        "https://www.sentinelone.com/vulnerability-database/cve-2022-24990/",
-        "https://github.com/advisories/GHSA-hp68-7f8q-r2qj",
+        "https://forum.terra-master.com/en/viewtopic.php?t=8703",
+        "https://www.terra-master.com/blogs/faq/where-can-i-download-tos-software-or-get-updates",
+        "https://forum.terra-master.com/en/viewtopic.php?t=9879",
+        "https://forum.terra-master.com/en/viewtopic.php?t=10980",
+        "https://forum.terra-master.com/en/viewtopic.php?t=10446",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-24990/change-record?changeRecordedOn=02%2F16%2F2023T09%3A24%3A23.680-0500",
+        "https://cybersixt.com/cve/CVE-2022-24990",
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-ZZ-SOCMAP-CVE-2022-24990",
         "https://www.cvedetails.com/cve/CVE-2022-24990/",
-        "https://forum.terra-master.com/en/viewtopic.php?t=5843&start=10",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-215a"
+        "https://feedly.com/cve/CVE-2022-24990",
+        "https://forum.terra-master.com/en/viewtopic.php?t=3030&view=print",
+        "https://forum.terra-master.com/cn/viewtopic.php?t=2016",
+        "https://forum.terra-master.com/en/viewtopic.php?t=3030&start=20",
+        "https://www.cisa.gov/news-events/bulletins/sb20-363",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
+        "https://www.cisa.gov/sites/default/files/2023-08/CSRB_Lapsus%24_508c.pdf"
       ],
       "schema_version": 2,
       "source_fingerprint": "6a1ff3e11e46bad02db21d4de6338f6f765da798cefbbf0ece6fe0d8d1c782ca",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24990/change-record?changeRecordedOn=02%2F16%2F2023T09%3A24%3A23.680-0500",
-        "https://forum.terra-master.com/en/viewtopic.php?t=5843&start=10",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24990"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "CISA KEV catalogs the CVE as unauthenticated remote command execution while the MITRE description is administrative password disclosure via a specific User-Agent to an API endpoint (RCE may require chaining).",
-        "Vendor 4.2.31 ARM release notes mention fixing login information encryption vulnerabilities without naming this CVE in the retrieved text.",
-        "Full NVD detail page could not be retrieved; affected-range data comes from the NVD change record and CVE.org."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "In the TOS web interface, open Control Panel > General settings and confirm the displayed software version is 4.2.31 or later."
-      ]
+      "verification_steps": []
     },
     "CVE-2022-2586": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -12506,68 +12478,46 @@
       "verification_steps": []
     },
     "CVE-2022-26486": {
-      "business_risk": "Critical use-after-free in the WebGPU IPC framework of Mozilla Firefox and related products that can enable an exploitable sandbox escape. The flaw has been reported as abused in attacks in the wild and is listed in the CISA Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "This vulnerability affects Firefox < 97.0.2, Firefox ESR < 91.6.1, Firefox for Android < 97.3.0, Thunderbird < 91.6.2, and Focus < 97.3.0",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2022-26486"
-        }
-      ],
-      "exposure_conditions": [
-        "Affected versions of Mozilla Firefox, Firefox ESR, Firefox for Android, Thunderbird, or Focus that process WebGPU IPC messages",
-        "An unexpected message in the WebGPU IPC framework",
-        "Known exploitation in the wild"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-02T16:22:18Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-04T09:48:15Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update Firefox to 97.0.2 or later",
-        "Update Firefox ESR to 91.6.1 or later",
-        "Update Firefox for Android to 97.3 or later",
-        "Update Thunderbird to 91.6.2 or later",
-        "Update Focus to 97.3 or later",
-        "Apply updates per vendor instructions"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2022-26486",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-26485",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-26498",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-26486",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-24786",
-        "https://bugzilla.mozilla.org/show_bug.cgi?id=1758070",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-26486",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-26486/",
+        "https://radar.offseq.com/threat/cve-2022-26486-mozilla-firefox-use-after-free-vulnerability-2aa37ae284b5de42",
+        "https://cvetodo.com/cve/CVE-2022-26486",
+        "https://socradar.io/free-tools/cve-radar/CVE-2022-26486",
+        "https://vulnerability.circl.lu/vuln/rhsa-2022:0816",
+        "https://www.cvedetails.com/cve/CVE-2022-26486/",
+        "https://security.snyk.io/vuln/SNYK-ALPINE319-FIREFOX-6108544",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2022-26486",
+        "https://turingpoint.de/en/cve/CVE-2022-26486/",
         "https://mozilla.org/en-US/security/advisories/mfsa2022-09/",
         "https://bugzilla.mozilla.org/show_bug.cgi?id=1758062",
-        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Drawing_graphics",
-        "https://www.cve.org/CVERecord?id=CVE-2022-26486",
-        "https://access.redhat.com/security/cve/cve-2022-26486",
-        "https://www.rapid7.com/db/vulnerabilities/mfsa2022-09-cve-2022-26486/",
-        "https://cve.yack.one/cve/CVE-2022-26486",
-        "https://cve.report/CVE-2022-26486",
-        "https://www.cisa.gov/news-events/bulletins/sb22-136",
-        "https://www.cisa.gov/uscert/ics/advisories/icsa-22-102-05",
-        "https://us-cert.cisa.gov/ncas/bulletins/sb22-150",
-        "https://www.cisa.gov/news-events/bulletins/sb24-176",
-        "https://www.cisa.gov/ncas/bulletins/sb22-087"
+        "https://redirect.viglink.com/?u=http%3A%2F%2Fplanet.mozilla.org%2F&key=a7e37b5f6ff1de9cb410158b1013e54a&prodOvrd=RAC&opt=false",
+        "https://www.mozilla.org/en-US/security/advisories/mfsa2022-10/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-26498",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-26486",
+        "https://www.cisa.gov/news-events/alerts/2022/03/07/cisa-adds-11-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26485",
+        "https://www.cisa.gov/news-events/alerts/2022/06/29/mozilla-releases-security-updates-firefox-firefox-esr-and-thunderbird",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/news-events/bulletins/sb22-361"
       ],
       "schema_version": 2,
       "source_fingerprint": "2069f9f2e2aaec82c6f60e266ee015c3daef74688b03b03d2aa8282da1f8e92b",
-      "source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2022-26486"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page content could not be retrieved",
-        "Firefox for Android and Focus fixed versions are listed as 97.3 in the vendor advisory and as 97.3.0 in the CVE description",
-        "No explicit verification procedure is documented in the retrieved sources",
-        "Additional configuration or WebGPU-specific exposure details are not provided"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed Mozilla product version is at or above the fixed versions published in the vendor advisory"
-      ]
+      "verification_steps": []
     },
     "CVE-2022-26501": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -15067,88 +15017,49 @@
       "verification_steps": []
     },
     "CVE-2023-2136": {
-      "business_risk": "High-severity integer overflow in Chrome Skia enabling potential sandbox escape after renderer compromise via crafted HTML, with confirmed in-the-wild exploitation and CISA KEV listing requiring prioritized patching.",
-      "claim_evidence": [
-        {
-          "claim": "Integer overflow in Skia in Google Chrome",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-2136"
-        },
-        {
-          "claim": "Google Chrome prior to 112.0.5615.137",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-2136"
-        },
-        {
-          "claim": "allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-2136"
-        },
-        {
-          "claim": "Google is aware that an exploit for CVE-2023-2136 exists in the wild",
-          "kind": "exposure",
-          "source_url": "https://chromereleases.googleblog.com/2023/04/stable-channel-update-for-desktop_18.html"
-        },
-        {
-          "claim": "The Stable and extended stable channel has been updated to 112.0.5615.137/138 for Windows and 112.0.5615.137 for Mac and 112.0.5615.165 for Linux",
-          "kind": "fixed_version",
-          "source_url": "https://chromereleases.googleblog.com/2023/04/stable-channel-update-for-desktop_18.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Remote attacker who has compromised the renderer process",
-        "Crafted HTML page triggering Skia integer overflow",
-        "Google Chrome versions prior to 112.0.5615.137"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-02T16:14:39Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-04T09:42:43Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update to the Chrome stable channel versions announced on 18 April 2023 (112.0.5615.137/138 Windows, 112.0.5615.137 Mac, 112.0.5615.165 Linux)",
-        "Apply updates per vendor instructions as directed by CISA for this known-exploited vulnerability"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2023-2136",
-        "https://nvd.nist.gov/vuln/detail/cve-2023-2136",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-21336",
-        "https://nvd.nist.gov/vuln/detail/cve-2023-20236",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-2136",
-        "https://chromereleases.googleblog.com/2023/04/long-term-support-channel-update-for_27.html",
+        "https://cve.report/CVE-2023-2136.pdf",
+        "https://github.com/advisories/GHSA-63j8-q3xx-g3c2",
+        "https://secalerts.co/vulnerability/CVE-2023-2136",
+        "https://www.immunitysec.com/vulnerabilities/cve-2023-2136/",
+        "https://www.cvedetails.com/cve/CVE-2023-2136/",
+        "https://avd.aquasec.com/nvd/2023/cve-2023-2136/",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-2136",
         "https://chromereleases.googleblog.com/2023/04/stable-channel-update-for-desktop_18.html",
         "https://chromereleases.googleblog.com/search?q=stable%2Bchannel%2Bupdate%2B138",
-        "https://chromereleases.googleblog.com/search/label/Beta%20updates?max-results=100",
-        "https://chromereleases.googleblog.com/search/label/Extended%20Stable%20updates",
-        "https://www.cisa.gov/news-events/alerts/2023/04/21/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/bulletins/sb23-310",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-105-08",
-        "https://www.cve.org/CVERecord?id=CVE-2023-2136",
-        "https://secalerts.co/vulnerability/CVE-2023-2136",
-        "https://issues.chromium.org/issues/499152771",
-        "https://github.com/advisories/GHSA-63j8-q3xx-g3c2",
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-2136",
-        "https://cve.report/CVE-2023-2136",
-        "https://www.cvedetails.com/cve/CVE-2023-2136/",
-        "https://www.cve.news/cve-2023-2136/amp/"
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos.html",
+        "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html",
+        "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop.html",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2023-2136/",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2023-2136",
+        "https://ctid.mitre.org/mappings/external/kev/attack-16.1/domain-enterprise/kev-07.28.2025/CVE-2023-2136/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-6345",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
+        "https://www.debian.org/security/dsa-5393-1",
+        "https://www.cisa.gov/news-events/bulletins/sb23-310"
       ],
       "schema_version": 2,
       "source_fingerprint": "2b1c5f8977d5af4109897a6a4e0c5add163e53b731e524504b689612d00e4962",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-2136",
-        "https://chromereleases.googleblog.com/2023/04/stable-channel-update-for-desktop_18.html",
-        "https://www.cisa.gov/news-events/alerts/2023/04/21/cisa-adds-three-known-exploited-vulnerabilities-catalog"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD CPE configurations and CVSS details were not retrievable from the NVD page",
-        "Linux fixed version (112.0.5615.165) differs from the CVE description threshold of 112.0.5615.137",
-        "CISA notes possible impact on ChromeOS, Android and Flutter without version specifics in consulted sources",
-        "No explicit vendor verification procedure (beyond version comparison) is documented in the advisories"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the running Chrome version is no longer listed as prior to 112.0.5615.137 by comparing against the versions published in the vendor stable-channel advisory"
-      ]
+      "verification_steps": []
     },
     "CVE-2023-21529": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -15524,105 +15435,26 @@
       ]
     },
     "CVE-2023-23397": {
-      "business_risk": "Critical (CVSS 9.8) elevation of privilege in Microsoft Outlook for Windows that enables unauthenticated remote theft of a user's Net-NTLMv2 hash via a crafted email, calendar item, or task. The hash can be relayed to authenticate as the victim. The vulnerability requires no user interaction if Outlook is open when a reminder fires, was exploited in the wild, and is listed in CISA's Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "Microsoft Outlook for Windows products including Microsoft Outlook 2016, Microsoft Outlook 2013 Service Pack 1, Microsoft 365 Apps for Enterprise, Microsoft Office 2019, and Microsoft Office LTSC 2021 are affected; Outlook for Android, iOS, Mac, and Outlook on the web are not affected.",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23397"
-        },
-        {
-          "claim": "Microsoft Outlook 2016 is affected from version 16.0.0.0 before 16.0.5387.1000.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23397"
-        },
-        {
-          "claim": "Microsoft Outlook 2013 Service Pack 1 is affected from version 15.0.0.0 before 15.0.5537.1000.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23397"
-        },
-        {
-          "claim": "Microsoft 365 Apps for Enterprise, Microsoft Office 2019, and Microsoft Office LTSC 2021 are affected from the listed starting versions before the builds published at the Office security releases page.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23397"
-        },
-        {
-          "claim": "Microsoft Outlook 2016 versions 16.0.5387.1000 and later are not listed as affected.",
-          "kind": "fixed_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23397"
-        },
-        {
-          "claim": "Microsoft Outlook 2013 Service Pack 1 versions 15.0.5537.1000 and later are not listed as affected.",
-          "kind": "fixed_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23397"
-        },
-        {
-          "claim": "CISA requires applying updates per vendor instructions; due date was 2023-04-04.",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-23397"
-        }
-      ],
-      "exposure_conditions": [
-        "Microsoft Outlook for Windows (not Outlook for Mac, Android, iOS, or Outlook on the web) is used to process mail, calendar, or tasks",
-        "A specially crafted message containing the PidLidReminderFileParameter extended MAPI property set to a UNC path on an attacker-controlled SMB share is received",
-        "Outlook is running when the associated reminder is triggered",
-        "Outbound SMB (TCP 445) to untrusted networks is possible and NTLM authentication is enabled"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-02T16:18:08Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-04T09:44:32Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the Microsoft security updates for Outlook listed in the vendor Security Update Guide for each affected product",
-        "For Microsoft 365 Apps, Office 2019, and Office LTSC 2021, install the applicable Office security update referenced by the vendor Office security releases page",
-        "As a mitigation while patching, add high-value accounts to the Protected Users security group to prevent NTLM use",
-        "For on-premises Exchange Server, apply the March 2023 Security Update for defense-in-depth (the property is dropped on TNEF conversion)",
-        "Restrict outbound SMB to untrusted networks"
-      ],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-23397",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-23397",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2023-23597",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-22397/change-record?changeRecordedOn=01/24/2023T13:56:10.807-0500",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2023-52597",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28997",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28097",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-40397",
-        "https://nvd.nist.gov/vuln/detail/cve-2023-53397",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-30797",
-        "https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2023-23397",
-        "https://msrc.microsoft.com/update-guide/vulnerability/cve-2023-23397",
-        "https://msrc.microsoft.com/update-guide/zh-cn/vulnerability/CVE-2023-23397",
-        "https://msrc.microsoft.com/update-guide/ja-JP/vulnerability/CVE-2023-23397",
-        "https://msrc.microsoft.com/update-guide/fr-fr/vulnerability/CVE-2023-23397",
-        "https://msrc.microsoft.com/update-guide/de-DE/vulnerability/CVE-2023-23397",
-        "https://msrc.microsoft.com/csaf/advisories/2025/msrc_cve-2025-53797.json",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2023-24897",
-        "https://msrc.microsoft.com/update-guide/zh-tw/vulnerability/CVE-2023-24897",
-        "https://msrc.microsoft.com/update-guide/ko-kr/vulnerability/CVE-2023-24897",
-        "https://www.cisa.gov/news-events/alerts/2023/03/14/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-23397",
-        "https://www.cisa.gov/news-events/bulletins/sb23-065",
-        "https://www.cisa.gov/news-events/bulletins/sb23-079"
-      ],
+      "remediation_steps": [],
+      "retrieved_source_urls": [],
       "schema_version": 2,
       "source_fingerprint": "c7a86724e31370b64253937a075479c3761d1dc05128452eb88acd167cc4a271",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-23397",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-23397"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "MSRC Security Update Guide pages returned only JavaScript placeholders and did not include complete KB or download tables",
-        "Click-to-Run products (Microsoft 365 Apps for Enterprise, Office 2019, Office LTSC 2021) are listed as affected relative to a living OfficeSecurityReleases URL rather than a single numeric build",
-        "Exact historical March 2023 KB article numbers were not present in the successfully retrieved page content"
+        "Exact Click-to-Run channel build numbers for Microsoft 365 Apps, Office 2019, and Office LTSC 2021 were not fully extracted as discrete version strings from the opened pages and are published via aka.ms/OfficeSecurityReleases; do not treat a single numeric build as the fixed version for those channels without checking that page.",
+        "This enrichment does not independently re-validate every SKU, architecture, or servicing channel beyond the vendor pages consulted.",
+        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
       ],
-      "verification_steps": [
-        "Compare the installed Outlook or Office build against the patched version thresholds published by Microsoft for the specific product edition",
-        "Follow Microsoft's published investigation guidance to identify messages that contain the PidLidReminderFileParameter property using official vendor methods",
-        "Confirm whether NTLM has been restricted for high-value accounts via the Protected Users group or equivalent policy"
-      ]
+      "verification_steps": []
     },
     "CVE-2023-23529": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -16412,178 +16244,209 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-02T16:16:02Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-04T09:44:21Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2023-28461",
-        "https://www.cvedetails.com/cve/CVE-2023-28461/",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28461/change-record?changeRecordedOn=03%2F14%2F2025T16%3A01%3A09.890-0400",
-        "https://avd.aquasec.com/nvd/2023/cve-2023-28461/",
-        "https://stack.watch/vuln/CVE-2023-28461/",
-        "https://cvefeed.io/vuln/detail/CVE-2023-28461",
-        "https://app.opencve.io/cve/CVE-2023-28461",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2023-28461",
-        "https://cvetodo.com/cve/CVE-2023-28461",
-        "https://socradar.io/free-tools/cve-radar/CVE-2023-28461",
-        "https://www.rainforest.tech/en/cves/CVE-2023-28461",
-        "https://github.com/cisagov/vulnrichment/blob/develop/2023/28xxx/CVE-2023-28461.json",
-        "https://www.tenable.com/cve/CVE-2023-28461",
-        "https://vulnerability.circl.lu/vuln/CVE-2023-28461",
-        "https://www.thehackerwire.com/vulnerability/CVE-2023-28461/",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2023-28464",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-28461",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28661",
-        "https://www.cisa.gov/news-events/bulletins/sb23-079",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-180-04",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-103-07",
         "https://www.cve.org/CVERecord?id=CVE-2023-28461",
-        "https://support.arraynetworks.net/prx/001/http/supportportal.arraynetworks.net/vxag.html"
+        "https://cve.yack.one/cve/CVE-2023-28461",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2023-28461/",
+        "https://cve.report/CVE-2023-28461.pdf",
+        "https://www.immunitysec.com/vulnerabilities/cve-2023-28461/",
+        "https://avd.aquasec.com/nvd/2023/cve-2023-28461/",
+        "https://www.cvedetails.com/cve/CVE-2023-28461/",
+        "https://cubepath.com/security/cve/CVE-2023-28461",
+        "https://radar.offseq.com/threat/cve-2023-28461-cwe-306-missing-authentication-for-critical-function-in-array-networks-agvxag-arrayos-63a337c8ba6e37e0",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-28461?ref=jark.me",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-28461/change-record?changeRecordedOn=03%2F14%2F2025T16%3A01%3A09.890-0400",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a",
+        "https://censys.com/advisory/cve-2023-28461/",
+        "https://eztoolset.com/chinese-linked-earth-kasha-hackers-exploited-critical-array-networks-gateway-flaw/",
+        "https://cvetodo.com/cve/CVE-2023-28461",
+        "https://www.cloudanix.com/vulndb/cve/CVE-2023-28461",
+        "https://eztoolset.com/cisa-added-critical-array-networks-vpn-flaw-to-kev-after-active-exploitation/",
+        "https://www.cisa.gov/news-events/alerts/2024/11/25/cisa-adds-one-known-exploited-vulnerability-catalog",
+        "https://web.archive.org/web/20120130081114if_/http:/www.eecs.umich.edu/acal/swerve/docs/38-1.pdf",
+        "https://www.cisa.gov/news-events/bulletins/sb23-079",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-103-07"
       ],
       "schema_version": 2,
       "source_fingerprint": "6fb0421bb84421ce33454b50cbf01905e0813188ba9f239cce6eb361ec5125e2",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28461"
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-28461",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-28461?ref=jark.me",
+        "https://www.cve.org/CVERecord?id=CVE-2023-28461",
+        "https://www.cisa.gov/news-events/alerts/2024/11/25/cisa-adds-one-known-exploited-vulnerability-catalog",
+        "https://www.cisa.gov/news-events/bulletins/sb23-079"
       ],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "The vendor security advisory PDF could not be retrieved, so concrete vendor-fixed versions, site-command workarounds, and other vendor-specific mitigations are not confirmed from the primary advisory.",
-        "NVD and CISA describe affected ArrayOS AG through 9.4.0.481 and require vendor mitigations, but neither lists an excluding/fixed version in the retrieved records.",
-        "No authoritative source provided inert, non-destructive verification procedures."
+        "The vendor advisory PDF linked by NVD and CISA could not be retrieved because the support portal required login, so its mitigation text and any fixed release were not confirmed.",
+        "NVD and the CVE description do not name a concrete fixed version. They only quote the 2023-03-09 advisory statement that a new Array AG release with the fix would be available soon.",
+        "Secondary reports of a specific fixed build, unaffected 10.x releases, and a configuration workaround were not confirmed from an authoritative retrieved advisory and are omitted.",
+        "No vendor-published safe verification procedure was retrieved, so verification is limited to version and mitigation-record checks."
       ],
       "verification_steps": []
     },
     "CVE-2023-2868": {
-      "business_risk": "Critical unauthenticated remote command injection in Barracuda Email Security Gateway appliances (KEV-listed), exploited in the wild to install persistent malware and backdoors with potential for email-system compromise and follow-on intrusion.",
-      "claim_evidence": [
-        {
-          "claim": "Barracuda Email Security Gateway (appliance form factor only)",
-          "kind": "affected_product",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2023-2868&ref=thestack.technology"
-        },
-        {
-          "claim": "versions 5.1.3.001-9.2.0.006",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2023-2868&ref=thestack.technology"
-        },
-        {
-          "claim": "fixed as part of BNSF-36456 patch automatically applied to all customer appliances",
-          "kind": "fixed_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2023-2868&ref=thestack.technology"
-        }
-      ],
-      "exposure_conditions": [
-        "Barracuda Email Security Gateway appliance form factor only (SaaS email products unaffected)",
-        "Firmware versions 5.1.3.001 through 9.2.0.006",
-        "Incoming email attachments processed as .tar archives whose internal file names are not fully sanitized"
-      ],
-      "gaps": [],
-      "generated_at": "2026-10-02T16:11:53Z",
-      "model": "grok-4.6",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "The BNSF-36456 patch was automatically applied by the vendor to all ESG appliances on 20 May 2023, followed by a containment patch on 21 May 2023.",
-        "Impacted customers received notifications in the ESG user interface and should follow Barracuda guidance, including replacement of any compromised appliance regardless of patch status.",
-        "Apply updates per vendor instructions (CISA KEV required action).",
-        "Contact Barracuda support to obtain a replacement appliance if compromise is indicated."
-      ],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-2868",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28683",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-20268",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-2863",
-        "https://nvd.nist.gov/vuln/detail/cve-2023-0286",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2023-3268",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-52886",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-53468",
-        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2023-072/",
-        "https://www.cve.org/CVERecord?id=CVE-2023-2868&ref=thestack.technology",
-        "https://www.securityweek.com/zero-day-vulnerability-exploited-to-hack-barracuda-email-security-gateway-appliances/",
-        "https://nacsa.gov.my/advisory_barracuda.php",
-        "https://www.mandiant.com/resources/blog/barracuda-esg-exploited-globally",
-        "https://trust.barracuda.com/security/esg-vulnerability",
-        "https://socradar.io/free-tools/cve-radar/CVE-2023-2868",
-        "https://cve.report/CVE-2023-2868.pdf",
-        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/services-policies-for-government/information-management-technology/information-security/vulnerability-risk-management/vulnerability-reports/n23-215_barracuda_email_security_gateway_appliances_security_advisory.pdf",
-        "https://cvetodo.com/cve/CVE-2023-2868",
-        "https://www.cisa.gov/news-events/analysis-reports/ar23-209c",
-        "https://www.cisa.gov/sites/default/files/2023-07/MAR-10454006.r1.v2.CLEAR_.pdf",
-        "https://nvd.nist.gov/vuln/detail/cve-2023-2868"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "c3951d7020686e404a3df875891e16efe51b7d571fcd80cf1f7bf081667887b9",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-2868",
-        "https://www.cve.org/CVERecord?id=CVE-2023-2868&ref=thestack.technology",
-        "https://trust.barracuda.com/security/esg-vulnerability"
-      ],
-      "status": "complete",
-      "uncertainty": [
-        "CVE description lists affected versions 5.1.3.001-9.2.0.006 while CNA product status lists affected from 5.1.3.001 before 9.2.0.006.",
-        "No subsequent public firmware version number is identified as containing the fix; the remedy is the auto-deployed BNSF-36456 patch.",
-        "Public sources do not confirm patch application success on every individual appliance.",
-        "Compromised appliances may retain persistence even after the vulnerability patch, requiring replacement."
-      ],
-      "verification_steps": [
-        "Check the Email Security Gateway user interface for vendor notifications of impact.",
-        "Contact Barracuda support to confirm whether a given appliance was identified as compromised.",
-        "Review vendor Trust Center guidance and published indicators of compromise if replacement is advised."
-      ]
-    },
-    "CVE-2023-28771": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-02T16:13:15Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-04T09:39:28Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28771",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-28771",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28571",
-        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:zlib:zlib:1.3:*:*:*:*:*:*:*&resultType=records",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2023-25671",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28371?ref=cve.news",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2024-53171",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-38571",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2023-25171",
-        "https://nvd.nist.gov/vuln/detail/cve-2023-35171",
-        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls",
-        "https://www.cve.org/CVERecord?id=CVE-2023-28771",
-        "https://cve.report/CVE-2023-28771.pdf",
-        "https://avd.aquasec.com/nvd/2023/cve-2023-28771/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-2868?_sp=8b548b08-13bd-4213-9776-fc6105076c68",
+        "https://www.cve.org/CVERecord?id=CVE-2023-2868",
+        "https://www.immunitysec.com/vulnerabilities/cve-2023-2868/",
+        "https://cve.report/CVE-2023-2868.pdf",
+        "https://cubepath.com/security/cve/CVE-2023-2868",
+        "https://socradar.io/free-tools/cve-radar/CVE-2023-2868",
+        "https://isdown.app/status/barracuda-networks/incidents/198527-barracuda-identified-a-vulnerability-cve-pending-in-our-email-security-gateway-appliance-esg-on-may-19-2023",
+        "https://www.cvedetails.com/cve/CVE-2023-2868/",
+        "https://cybersixt.com/cve/CVE-2023-2868",
+        "https://cvetodo.com/cve/CVE-2023-2868",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-2868",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-28568",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-2828",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-2868",
+        "https://trust.barracuda.com/security/esg-vulnerability",
+        "https://www.barracuda.com/company/legal/esg-vulnerability",
+        "https://ilt.campus.barracuda.com/",
+        "https://blog.barracuda.com/2023/08/08/owasp-top-10-api-improper-inventory-management",
+        "http://campus.barracuda.com/doc/528547877/",
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2023-072/",
+        "https://trust.barracuda.com/security/rce-vulnerability-in-esg-appliances",
+        "https://www.ncsc.gov.ie/pdfs/Exploitation_of_Barracuda_Devices___Update.pdf",
+        "https://www.cisa.gov/news-events/alerts/2023/08/29/cisa-releases-iocs-associated-malicious-barracuda-activity",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "c3951d7020686e404a3df875891e16efe51b7d571fcd80cf1f7bf081667887b9",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "Authoritative source content has not yet been retrieved."
+      ],
+      "verification_steps": []
+    },
+    "CVE-2023-28771": {
+      "business_risk": "Critical unauthenticated remote OS command injection in supported Zyxel ATP, USG FLEX, VPN, and ZyWALL/USG firewall firmware. An attacker who can send crafted packets to an affected device may execute some OS commands without credentials. CISA lists CVE-2023-28771 as known exploited; known ransomware use is Unknown. Compromise of a perimeter firewall can affect boundary control and remote access.",
+      "claim_evidence": [
+        {
+          "claim": "Zyxel identifies ATP, USG FLEX, VPN, and ZyWALL/USG firewall firmware within the vulnerability support period as affected by CVE-2023-28771.",
+          "kind": "affected_product",
+          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls"
+        },
+        {
+          "claim": "Affected versions are ATP, USG FLEX, and VPN ZLD V4.60 to V5.35, and ZyWALL/USG ZLD V4.60 to V4.73.",
+          "kind": "affected_version",
+          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls"
+        },
+        {
+          "claim": "Improper error-message handling could allow an unauthenticated attacker to execute some OS commands remotely by sending crafted packets to an affected device.",
+          "kind": "exposure",
+          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls"
+        },
+        {
+          "claim": "NVD records the same unauthenticated remote crafted-packet condition and a CVSS 3.1 base score of 9.8 with vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H.",
+          "kind": "exposure",
+          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2023-28771"
+        },
+        {
+          "claim": "Zyxel lists the patch for this CVE as ZLD V5.36 for ATP, USG FLEX, and VPN, and ZLD V4.73 Patch 1 for ZyWALL/USG.",
+          "kind": "fixed_version",
+          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls"
+        },
+        {
+          "claim": "Later Zyxel guidance still lists the same affected ranges for CVE-2023-28771 and lists later firmware, ZLD V5.36 Patch 2 or ZLD V4.73 Patch 2 depending on series, as the latest firmware in that notice.",
+          "kind": "fixed_version",
+          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxels-guidance-for-the-recent-attacks-on-the-zywall-devices"
+        },
+        {
+          "claim": "Zyxel urges users to install the released patches for optimal protection.",
+          "kind": "remediation",
+          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls"
+        },
+        {
+          "claim": "Zyxel's later guidance also advises disabling WAN HTTP/HTTPS management unless necessary, restricting remaining WAN management, and disabling UDP ports 500 and 4500 if IPSec VPN is not needed.",
+          "kind": "remediation",
+          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxels-guidance-for-the-recent-attacks-on-the-zywall-devices"
+        },
+        {
+          "claim": "The only inert check supported by the retrieved sources is to confirm the installed firmware is the patch release listed by Zyxel or a later vendor firmware; no separate verification procedure is published in the advisory.",
+          "kind": "verification",
+          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls"
+        }
+      ],
+      "exposure_conditions": [
+        "The device is running an affected Zyxel firmware release named in the vendor advisory.",
+        "An unauthenticated remote attacker can send crafted packets to the affected device.",
+        "No login or user interaction is required, according to the vendor description and the NVD CVSS vector AV:N/AC:L/PR:N/UI:N."
+      ],
+      "gaps": [],
+      "generated_at": "2026-12-04T09:40:52Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [
+        "Install the patch stated in the Zyxel advisory for this CVE: ZLD V5.36 for ATP, USG FLEX, and VPN series, and ZLD V4.73 Patch 1 for ZyWALL/USG.",
+        "Zyxel's later guidance recommends the then-current firmware, ZLD V5.36 Patch 2 for ATP, USG FLEX, and VPN and ZLD V4.73 Patch 2 for ZyWALL/USG, to address this CVE together with related firewall issues. Treat the advisory versions as the minimum fix stated for CVE-2023-28771.",
+        "Follow CISA's required action and apply updates per vendor instructions.",
+        "As a temporary precaution from Zyxel's multi-CVE guidance, not as a substitute for patching: disable WAN HTTP/HTTPS management unless required, restrict any remaining WAN management to trusted sources and locations, and disable UDP ports 500 and 4500 if IPSec VPN is not needed."
+      ],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/cve-2023-28771",
+        "https://www.immunitysec.com/vulnerabilities/cve-2023-28771/",
         "https://www.cvedetails.com/cve/CVE-2023-28771/",
-        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2023-066/",
         "https://socradar.io/free-tools/cve-radar/CVE-2023-28771",
-        "https://cvetodo.com/cve/CVE-2023-28771",
-        "https://secalerts.co/vulnerability/CVE-2023-28771",
-        "https://www.rapid7.com/db/vulnerabilities/zyxel-firewall-cve-2023-28771/",
+        "https://cipherssecurity.com/cve/CVE-2023-28771/",
+        "https://radar.offseq.com/threat/cve-2023-28771-cwe-78-improper-neutralization-of-s-949fc37d",
+        "https://www.rainforest.tech/en/cves/CVE-2023-28771",
+        "https://vulnerability.circl.lu/vuln/cve-2023-28771",
+        "https://cybersixt.com/cve/CVE-2023-28771",
+        "https://www.fortinet.com/blog/threat-research/ddos-botnets-target-zyxel-vulnerability-cve-2023-28771",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-28571",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2023-25671",
+        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls",
+        "https://www.zyxel.com/global/en/support/security-advisories/zyxels-guidance-for-the-recent-attacks-on-the-zywall-devices",
+        "https://www.zyxel.com/tw/zh/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls",
+        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-command-injection-and-buffer-overflow-vulnerabilities-of-cpe-fiber-onts-and-wifi-extenders",
+        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-multiple-vulnerabilities-in-firewalls-and-wlan-controllers",
         "https://www.cisa.gov/news-events/bulletins/sb23-121",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-317a",
         "https://www.cisa.gov/news-events/ics-advisories/icsa-23-103-06",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-7971",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-192-03"
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a"
       ],
       "schema_version": 2,
       "source_fingerprint": "a2c76d640afda04ec1c3979595f39f5d8fcc88c990733981ed9fa51832899a9f",
       "source_urls": [
         "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-remote-command-injection-vulnerability-of-firewalls",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-28771"
+        "https://www.zyxel.com/global/en/support/security-advisories/zyxels-guidance-for-the-recent-attacks-on-the-zywall-devices",
+        "https://nvd.nist.gov/vuln/detail/cve-2023-28771"
       ],
-      "status": "insufficient_evidence",
+      "status": "complete",
       "uncertainty": [
-        "NVD page content was not fully retrieved in this session so per-model CPE version ranges could not be independently confirmed from NVD",
-        "No vendor advisory or CISA source provided an inert, non-destructive procedure for confirming firmware version after patching",
-        "Vendor and CISA sources do not specify protocol, port, or packet details beyond 'crafted packets'",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+        "The original advisory groups USG FLEX as affected, while later Zyxel guidance marks USG FLEX50(W) and USG20(W)-VPN as not applicable to CVE-2023-28771. Model-level scope is not fully reconciled.",
+        "The advisory covers products within the vulnerability support period and does not enumerate out-of-support models.",
+        "Disabling UDP 500 and 4500 is stated in a guidance page covering CVE-2023-28771 together with CVE-2023-33009 and CVE-2023-33010, so it is not confirmed there as a complete exposure condition for this CVE alone.",
+        "The NVD detail page did not return full content in this session; the description and CVSS 9.8 score are taken from the NVD search snippet and match the vendor description.",
+        "Supplied CPE ranges, including an ATP100W end-excluding difference, were not independently confirmed from a loaded NVD page and should not override the vendor tables."
       ],
-      "verification_steps": []
+      "verification_steps": [
+        "Compare the firmware version reported by the device with the vendor advisory: ATP, USG FLEX, and VPN should be ZLD V5.36 or later, and ZyWALL/USG should be ZLD V4.73 Patch 1 or later.",
+        "Do not send crafted packets or otherwise exercise the vulnerable code path.",
+        "No authoritative source retrieved here documents a separate non-version test that the command-injection path is closed."
+      ]
     },
     "CVE-2023-29300": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -25614,90 +25477,49 @@
       "verification_steps": []
     },
     "CVE-2024-9680": {
-      "business_risk": "Critical use-after-free allowing code execution in the Firefox or Thunderbird content process; confirmed exploited in the wild, listed in CISA KEV, and associated with known ransomware campaign use.",
-      "claim_evidence": [
-        {
-          "claim": "This vulnerability affects Firefox and Firefox ESR.",
-          "kind": "affected_product",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/"
-        },
-        {
-          "claim": "This vulnerability affects Firefox < 131.0.2, Firefox ESR < 128.3.1, Firefox ESR < 115.16.1, Thunderbird < 131.0.1, Thunderbird < 128.3.1, and Thunderbird < 115.16.0.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9680"
-        },
-        {
-          "claim": "An attacker was able to achieve code execution in the content process by exploiting a use-after-free in Animation timelines. We have had reports of this vulnerability being exploited in the wild.",
-          "kind": "exposure",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/"
-        },
-        {
-          "claim": "Fixed in Firefox 131.0.2, Firefox ESR 115.16.1, and Firefox ESR 128.3.1.",
-          "kind": "fixed_version",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/"
-        },
-        {
-          "claim": "Confirm the running product version matches a Mozilla-published fixed release listed in MFSA 2024-51 or MFSA 2024-52.",
-          "kind": "verification",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/"
-        }
-      ],
-      "exposure_conditions": [
-        "Mozilla Firefox or Firefox ESR prior to the vendor fixed versions processing untrusted web content that exercises Animation timelines",
-        "Mozilla Thunderbird prior to the vendor fixed versions, in browser or browser-like contexts (Mozilla states these flaws generally cannot be exploited through email because scripting is disabled when reading mail)"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-03T14:34:38Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-04T09:37:42Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update Firefox to 131.0.2 or later as published by Mozilla",
-        "Update Firefox ESR to 128.3.1 or 115.16.1 as applicable to the ESR branch",
-        "Update Thunderbird to 131.0.1, 128.3.1, or 115.16 as applicable",
-        "Apply vendor or operating-system distributor packages that incorporate those Mozilla fixes, or discontinue use if mitigations are unavailable per CISA KEV required action"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-9680",
-        "https://access.redhat.com/security/cve/CVE-2024-9680",
-        "https://ubuntu.com/security/CVE-2024-9680",
-        "https://cve.report/CVE-2024-9680",
-        "https://avd.aquasec.com/nvd/2024/cve-2024-9680/",
-        "https://cve.enginsight.com/2024/9680/index.html",
-        "https://linux.oracle.com/cve/CVE-2024-9680.html",
-        "https://www.cvedetails.com/cve/CVE-2024-9680/",
-        "https://www.broadcom.com/support/security-center/protection-bulletin/cve-2024-9680-mozilla-firefox-remote-code-execution-vulnerability",
-        "https://www.wiz.io/vulnerability-database/cve/cve-2024-9680",
-        "https://socradar.io/free-tools/cve-radar/CVE-2024-9680",
-        "https://www.suse.com/security/cve/CVE-2024-9680.html",
-        "https://cve.circl.lu/vuln/CVE-2024-9680",
-        "https://rottenwifi.com/firefox-cve-2024-9680-explained-what-the-critical-zero-day-did-and-how-mozilla-fixed-it/",
-        "https://osv.dev/vulnerability/CVE-2024-9680",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-9680/change-record?changeRecordedOn=11/19/2024T12:29:12.233-0500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-9681/change-record?changeRecordedOn=11/06/2024T03:15:03.740-0500",
-        "https://nvd.nist.gov/vuln/detail/cve-2024-9780",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-9680",
-        "https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/",
-        "https://bugzilla.mozilla.org/1923344",
-        "https://bugzilla.mozilla.org/show_bug.cgi?id=1984552",
         "https://bugzilla.mozilla.org/show_bug.cgi?id=1984551",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-043-06"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=1984547",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=1984552",
+        "https://bugzilla.mozilla.org/1923344",
+        "https://bugzilla.mozilla.org/show_activity.cgi?id=1923344",
+        "https://planet.mozilla.org/projects/",
+        "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Experimental_features",
+        "https://bugzilla.mozilla.org/attachment.cgi?id=9392829",
+        "https://www.mozilla.org/en-US/security/advisories/mfsa2024-29/",
+        "https://firefox-admin-docs.mozilla.org/release-notes/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-9680",
+        "https://nvd.nist.gov/vuln/detail/cve-2024-9780",
+        "https://nvd.nist.gov/vuln/detail/cve-2024-8580",
+        "https://www.tenable.com/plugins/pipeline/issues/178151",
+        "https://www.ncsc.gov.ie/pdfs/2410220128_Security_Vulnerability_in_Firefox.pdf",
+        "https://www.helpnetsecurity.com/2024/10/10/cve-2024-9680/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2024-9680",
+        "https://cert.europa.eu/publications/security-advisories/2024-107",
+        "https://bugs.mageia.org/show_bug.cgi?id=33629",
+        "https://rottenwifi.com/firefox-cve-2024-9680-explained-what-the-critical-zero-day-did-and-how-mozilla-fixed-it/",
+        "https://www.broadcom.com/support/security-center/protection-bulletin/cve-2024-9680-mozilla-firefox-remote-code-execution-vulnerability",
+        "https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/",
+        "https://www.mozilla.org/en-US/security/advisories/mfsa2024-12/",
+        "https://mozilla.org/en-US/security/advisories/mfsa2024-48/"
       ],
       "schema_version": 2,
       "source_fingerprint": "205a38e47d0b61fd7ffbd83f0901e4b5820ac2a734b41fa58070c9c44ff38160",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-9680",
-        "https://www.mozilla.org/en-US/security/advisories/mfsa2024-51/"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Mozilla Thunderbird advisory lists the 115 branch fix as Thunderbird 115.16 while NVD description uses Thunderbird < 115.16.0",
-        "Linux distribution packages (Debian, Ubuntu, Red Hat, and others) may use different package version strings than upstream Mozilla releases"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "In Firefox or Firefox ESR, open Help then About Firefox and confirm the displayed version is 131.0.2 or later, or the applicable ESR fixed version 128.3.1 or 115.16.1",
-        "In Thunderbird, open Help then About Thunderbird and confirm the displayed version is 131.0.1, 128.3.1, or 115.16 as applicable"
-      ]
+      "verification_steps": []
     },
     "CVE-2025-0108": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -30427,80 +30249,122 @@
       "verification_steps": []
     },
     "CVE-2025-53770": {
-      "business_risk": "Critical unauthenticated remote code execution (CVSS 9.8) in on-premises SharePoint Server via deserialization of untrusted data; actively exploited in the wild, including by named threat actors and in known ransomware campaigns; added to CISA KEV with a one-day due date.",
+      "business_risk": "Critical unauthenticated remote code execution in on-premises Microsoft SharePoint Server. Microsoft states an exploit exists in the wild and scores the issue CVSS 9.8 (network, no privileges, no user interaction, high confidentiality, integrity, and availability impact). CISA lists it in the Known Exploited Vulnerabilities catalog with known ransomware campaign use. SharePoint Online in Microsoft 365 is not affected.",
       "claim_evidence": [
         {
-          "claim": "SharePoint Enterprise Server 2016 versions from 16.0.0 before 16.0.5513.1001; SharePoint Server 2019 from 16.0.0 before 16.0.10417.20037; SharePoint Server Subscription Edition from 16.0.0 before 16.0.18526.20508",
+          "claim": "Supported affected products addressed by vendor guidance are on-premises SharePoint Server 2016, SharePoint Server 2019, and SharePoint Server Subscription Edition.",
+          "kind": "affected_product",
+          "source_url": "https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770"
+        },
+        {
+          "claim": "The vulnerabilities apply to on-premises SharePoint Servers only; SharePoint Online in Microsoft 365 is not impacted.",
+          "kind": "exposure",
+          "source_url": "https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770"
+        },
+        {
+          "claim": "Deserialization of untrusted data in on-premises Microsoft SharePoint Server allows an unauthorized attacker to execute code over a network. Microsoft rates it CVSS 9.8 with AV:N, AC:L, PR:N, UI:N and reports an exploit in the wild.",
+          "kind": "exposure",
+          "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-53770"
+        },
+        {
+          "claim": "CNA product status lists SharePoint Enterprise Server 2016 affected from 16.0.0 before 16.0.5513.1001, SharePoint Server 2019 affected from 16.0.0 before 16.0.10417.20037, and SharePoint Server Subscription Edition affected from 16.0.0 before 16.0.18526.20508.",
           "kind": "affected_version",
           "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-53770"
         },
         {
-          "claim": "Deserialization of untrusted data allows an unauthorized attacker to execute code over a network on on-premises SharePoint Server; exploit exists in the wild and the issue is a patch bypass that can be chained with related CVEs; known ransomware use",
+          "claim": "Microsoft identifies KB5002768 for Subscription Edition, KB5002754 plus language pack KB5002753 for SharePoint Server 2019, and KB5002760 plus language pack KB5002759 for SharePoint Server 2016 as the security updates that fully protect supported versions affected by CVE-2025-53770.",
+          "kind": "fixed_version",
+          "source_url": "https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770"
+        },
+        {
+          "claim": "Customers should use supported on-premises versions, apply the linked security updates, deploy Defender for Endpoint or equivalent, enable AMSI with antivirus, and rotate SharePoint Server ASP.NET machine keys. If AMSI cannot be enabled, disconnect the server from the internet until the update is applied.",
+          "kind": "remediation",
+          "source_url": "https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770"
+        },
+        {
+          "claim": "CISA requires disconnecting public-facing end-of-life or end-of-service SharePoint Server, including SharePoint Server 2013 and earlier, and following CISA and vendor mitigations for supported versions. Known ransomware campaign use is listed.",
           "kind": "exposure",
           "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-53770"
+        },
+        {
+          "claim": "CISA recommends applying Microsoft security updates, configuring AMSI and antivirus, deploying EDR, disconnecting public-facing systems if AMSI cannot be enabled, and rotating ASP.NET machine keys and restarting IIS around patching.",
+          "kind": "remediation",
+          "source_url": "https://www.cisa.gov/news-events/alerts/2025/07/20/update-microsoft-releases-guidance-exploitation-sharepoint-vulnerabilities"
+        },
+        {
+          "claim": "Microsoft Defender Vulnerability Management can be filtered by the vulnerability identifiers to view exposed devices, remediation status, and evidence-of-exploitation tags.",
+          "kind": "verification",
+          "source_url": "https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770"
         }
       ],
       "exposure_conditions": [
-        "On-premises Microsoft SharePoint Server only (SharePoint Online / Microsoft 365 is not affected)",
-        "Unauthorized attacker over the network with no privileges or user interaction required",
-        "Internet-facing or public-facing instances are at highest risk",
-        "Can be chained with related SharePoint spoofing and authentication issues; patch bypass of earlier CVEs"
+        "On-premises Microsoft SharePoint Server only; SharePoint Online in Microsoft 365 is not impacted.",
+        "Network-reachable SharePoint Server where an unauthorized attacker can reach the server; Microsoft rates privileges required and user interaction as none.",
+        "Supported products below the CNA fixed boundaries: SharePoint Enterprise Server 2016 before 16.0.5513.1001, SharePoint Server 2019 before 16.0.10417.20037, and SharePoint Server Subscription Edition before 16.0.18526.20508, on x64-based systems.",
+        "Public-facing end-of-life or end-of-service SharePoint Server, including SharePoint Server 2013 and earlier, which CISA says to disconnect. Retrieved sources do not publish a fix for those versions.",
+        "Earlier July 2025 updates only partially addressed the issue; systems that have only those updates remain exposed until the CVE-specific updates are installed."
       ],
       "gaps": [],
-      "generated_at": "2026-10-03T14:31:38Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-04T09:35:43Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [
-        "Apply the Microsoft security updates for supported versions immediately: KB5002768 (Subscription Edition), KB5002754 plus language pack KB5002753 (2019), KB5002760 plus language pack KB5002759 (2016)",
-        "Enable and correctly configure AMSI integration with SharePoint (Full Mode where available) together with Microsoft Defender Antivirus or equivalent on all SharePoint servers",
-        "Rotate SharePoint Server ASP.NET machine keys after applying updates (or enabling AMSI) and restart IIS on all servers",
-        "Disconnect public-facing end-of-life/end-of-service SharePoint Server versions (2013 and earlier) from the internet",
-        "Deploy Microsoft Defender for Endpoint or equivalent EDR for post-exploitation detection and hunting"
+        "Use a supported on-premises edition: SharePoint Server 2016, SharePoint Server 2019, or SharePoint Server Subscription Edition.",
+        "Apply the Microsoft security updates identified for CVE-2025-53770 immediately: Subscription Edition KB5002768; SharePoint Server 2019 KB5002754 and language pack KB5002753; SharePoint Enterprise Server 2016 KB5002760 and language pack KB5002759. Microsoft states both 2016 and 2019 packages should be applied and that these updates fully protect supported versions.",
+        "Enable and correctly configure SharePoint Antimalware Scan Interface with an antivirus solution such as Microsoft Defender Antivirus. If AMSI cannot be enabled, disconnect the server from the internet until the security update is applied.",
+        "Deploy Microsoft Defender for Endpoint or an equivalent endpoint protection product.",
+        "After applying the security updates, rotate SharePoint Server ASP.NET machine keys and restart IIS using Microsoft's published key-management guidance. Do not treat key rotation alone as a substitute for the update.",
+        "Disconnect public-facing end-of-life SharePoint Server, including SharePoint Server 2013 and earlier, from the internet."
       ],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2025-53770",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-53766",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-53770",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-61770",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-53370",
         "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-53770",
         "https://msrc.microsoft.com/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770",
         "https://msrc.microsoft.com/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770-ja/",
         "https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2025-53766",
         "https://msrc.microsoft.com/csaf/advisories/2025/msrc_cve-2025-53766.json",
-        "https://msrc.microsoft.com/update-guide/ja-jp/vulnerability/CVE-2025-53766",
-        "https://msrc.microsoft.com/update-guide/ja-jp/vulnerability/CVE-2025-53730",
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-62570,Windows",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-55700,,Update",
         "https://msrc.microsoft.com/csaf/vex/2025/msrc_cve-2025-12970.json",
-        "https://www.cisa.gov/news-events/alerts/2025/07/20/cisa-adds-one-known-exploited-vulnerability-cve-2025-53770-toolshell-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-53770",
-        "https://www.cisa.gov/news-events/analysis-reports/ar25-218a",
-        "https://www.cisa.gov/sites/default/files/2025-08/CMA_SIGMA_251132_1_CVE_2025_53770_ToolShell_TLP_CLEAR.pdf",
-        "https://www.cisa.gov/sites/default/files/2025-08/CMA_SIGMA_251132_2_CVE_2025_53770_ToolShell_TLP_CLEAR.pdf",
-        "https://www.cisa.gov/sites/default/files/2025-08/CMA_SIGMA_251132_CVE_2025_53770_ToolShell_IOCs_TLP_CLEAR.pdf",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/alerts/2025/08/06/microsoft-releases-guidance-high-severity-vulnerability-cve-2025-53786-hybrid-exchange-deployments",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-40370?trk=article-ssr-frontend-pulse_little-text-block",
+        "https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770",
         "https://www.cve.org/CVERecord?id=CVE-2025-53770",
-        "https://nhimg.org/toolshell-sharepoint-exploitation-2025-stolen-aspnet-machine-keys"
+        "https://ismalicious.com/cve/CVE-2025-53770",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2025-53770/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-53770/",
+        "https://www.cvedetails.com/cve/CVE-2025-53770/",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2025-53770/",
+        "https://cve.report/CVE-2025-53770",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-53770",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-53770",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-61770",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-54970",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-55170",
+        "https://www.cisa.gov/news-events/alerts/2025/07/20/update-microsoft-releases-guidance-exploitation-sharepoint-vulnerabilities",
+        "https://www.cisa.gov/news-events/alerts/2025/07/20/cisa-adds-one-known-exploited-vulnerability-cve-2025-53770-toolshell-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-53770"
       ],
       "schema_version": 2,
       "source_fingerprint": "ad959b5c0737becfba5553feb51f3b0f7fa5f645170440b301b66cd05de4c8c6",
       "source_urls": [
+        "https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770",
         "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-53770",
+        "https://www.cve.org/CVERecord?id=CVE-2025-53770",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-53770",
-        "https://www.cve.org/CVERecord?id=CVE-2025-53770"
+        "https://www.cisa.gov/news-events/alerts/2025/07/20/update-microsoft-releases-guidance-exploitation-sharepoint-vulnerabilities"
       ],
       "status": "complete",
       "uncertainty": [
-        "NVD and MSRC Security Update Guide pages did not fully render (JavaScript required), so some details rely on CNA product status, Microsoft customer guidance, and CISA KEV/alert text",
-        "Exact UI or administrative steps to read SharePoint build numbers are not specified in the retrieved pages",
-        "Some CISA and Microsoft pages have been iteratively updated; later hunting or IOC details may exist beyond the retrieved snapshots"
+        "The NVD description and an excerpt of the Microsoft Security Update Guide still say a comprehensive update is being prepared. Later Microsoft customer guidance and the July 21, 2025 KB articles state that updates are available.",
+        "NVD CPE configuration entries retrieved for SharePoint Server 2016 and 2019 do not include a version end, while the CNA affected ranges and Microsoft KB articles do. Use the CNA less-than bounds and KB builds, not the bare CPE version strings.",
+        "A CISA alert paragraph describes CVE-2025-53770 as not actively exploited, while the CISA KEV catalog lists it as known exploited with known ransomware use and Microsoft reports exploitation detected. Treat it as known exploited.",
+        "Microsoft Defender exposure mapping mentions SharePoint Server 2010 and 2013, but retrieved sources do not publish a fixed build for those end-of-life releases.",
+        "Microsoft states SharePoint updates are cumulative, so later builds include earlier security fixes. This enrichment does not enumerate every later KB.",
+        "Microsoft documents a post-update page-resource loading issue on the KB pages. No workaround commands are included here."
       ],
       "verification_steps": [
-        "Confirm the installed SharePoint build meets or exceeds the first patched versions documented by Microsoft using the product version information and the Security Update Guide",
-        "Use Microsoft Defender Vulnerability Management to filter on CVE-2025-53770 (and related CVEs) and review exposed devices plus remediation status",
-        "Follow CISA and Microsoft guidance to review logs and indicators for signs of prior exploitation without performing active or destructive tests"
+        "In Microsoft Defender Vulnerability Management, open Software vulnerabilities and filter by CVE-2025-53770 to review exposed devices and remediation status. Do not send exploit traffic to the server.",
+        "From installed-update inventory, confirm Subscription Edition has KB5002768 at build 16.0.18526.20508 or a later cumulative update; SharePoint Server 2019 has KB5002754 and KB5002753 at build 16.0.10417.20037 or a later cumulative pair; SharePoint Server 2016 has KB5002760 and KB5002759 at build 16.0.5513.1001 or a later cumulative pair.",
+        "Confirm SharePoint Online tenants are out of scope and that any public-facing SharePoint Server 2013 or earlier instance has been disconnected rather than marked patched."
       ]
     },
     "CVE-2025-54068": {
@@ -33388,53 +33252,6 @@
       "status": "insufficient_evidence",
       "uncertainty": [
         "Authoritative sources have not yet been consulted."
-      ],
-      "verification_steps": []
-    },
-    "CVE-2026-111497": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-11-30T09:38:35Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2026-111497&ref=blog.invidelabs.com",
-        "https://www.immunitysec.com/vulnerabilities/cve-2026-111497/",
-        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:google:brotli:1.2.0:rc1:*:*:*:-:*:*&resultType=records",
-        "https://access.redhat.com/security/vulnerabilities/RHSB-2026-015",
-        "https://sploitus.com/exploit?id=9D6C1179-343F-5F43-9E3E-825A965D4E41",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-111497",
-        "https://www.tuskira.ai/advisories/cve-2026-111497",
-        "https://stackurity.ai/cve/CVE-2026-111497",
-        "https://github.com/paulmann/CVE-2026-111497/blob/main/CHANGELOG.md",
-        "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
-        "https://github.com/paulmann/CVE-2026-111497",
-        "https://github.com/EQSTLab/CVE-2026-111497/blob/main/README.md",
-        "https://github.com/paulmann/CVE-2026-111497/tags",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-111497",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:anthropic:bun:0.0.35:*:*:*:*:*:*:*",
-        "https://nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-89811",
-        "https://github.com/paulmann/CVE-2026-111497/blob/main/SECURITY.md",
-        "https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-321-03.json",
-        "https://github.com/paulmann/CVE-2026-111497/wiki",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-03",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-        "https://github.com/google/brotli/tags",
-        "https://nodejs.org/en/blog/release/v24.22.1"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "cc00fefc923364ab2fd47afe616c372c729eb4c18da24e210bf7559e61e5292a",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -36915,51 +36732,6 @@
       "status": "insufficient_evidence",
       "uncertainty": [
         "No web-search or page-browse results were obtained from NVD, CISA, or Adobe advisory sources in this turn, so affected versions, fixed versions, exposure, remediation, and verification cannot be asserted from returned URLs."
-      ],
-      "verification_steps": []
-    },
-    "CVE-2026-48356": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-10-29T01:16:00Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://www.adobe.com/trust/security/products/commerce/apsb26-73.html",
-        "https://cyber-threat.net/adobe-commerce-magento-cve-2026-48356-polyshell-exploited/",
-        "https://onesignaldesk.com/news/adobe-commerce-magento-cve-2026-48356-exploited-patch",
-        "https://cyberexperts.com/2026-10-28-magento-polyshell-kev/",
-        "https://blog.ostorlab.co/magento-adobe-commerce-polyshell-rce-cve-2026-48356.html",
-        "https://www.rescana.com/post/adobe-commerce-magento-cve-2026-48356-file-upload-rce-kev-october-2026",
-        "https://degreed.zendesk.com/hc/en-us/articles/31384565408284-Degreed-Not-Impacted-by-Adobe-Commerce-and-Magento-Vulnerability-CVE-2026-48356",
-        "https://www.secure.com/news/polyshell-magento-cve-2026-48356-kev",
-        "https://smartscope.blog/blog/magento-adobe-commerce-exploited-vulnerability-check-version-2026/",
-        "https://digital-magazin.de/adobe-commerce-upload-luecke-kev/",
-        "https://helpx.adobe.com/pl/security/products/media-encoder/apsb26-72.html",
-        "https://helpx.adobe.com/ru/security/products/substance3d_painter/apsb26-10.html",
-        "https://helpx.adobe.com/th_th/security/products/content-authenticity-sdk/apsb26-80.html",
-        "https://helpx.adobe.com/fr/security/products/connect/apsb26-150.html",
-        "https://helpx.adobe.com/ru/security/products/content-authenticity-sdk/apsb26-80.html",
-        "https://www.cve.org/CVERecord?id=CVE-2026-48356",
-        "https://senserva.com/cve/CVE-2026-48356.html",
-        "https://www.cisa.gov/news-events/alerts/2026/10/27/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=iOS&sort_by=field_date_added&items_per_page=20",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-20256"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "4a1a0e040b63abf3b0e1a9a466589a9a91366068cc4659ddd5481f737ad6d0cb",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "Authoritative sources have not yet been consulted."
       ],
       "verification_steps": []
     },
