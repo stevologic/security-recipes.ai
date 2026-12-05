@@ -241,65 +241,45 @@
       "verification_steps": []
     },
     "CVE-2016-20017": {
-      "business_risk": "Critical unauthenticated remote command injection on certain D-Link DSL-2750B devices that has been exploited in the wild and is listed in CISA KEV, enabling full device compromise.",
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
-      "exposure_conditions": [
-        "D-Link DSL-2750B devices reachable over the network without authentication",
-        "Command injection via the login.cgi cli parameter on affected firmware"
-      ],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-03T14:37:45Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:39:41Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Identify the device hardware revision using the vendor table in the D-Link support announcement.",
-        "For DSL-2750B hardware revision Dx (non-US D-Link branded) running firmware v1.04.xx or older, apply the listed EU v1.05 firmware.",
-        "If the hardware revision is listed as not affected, no firmware change is required.",
-        "If vendor mitigations cannot be applied, discontinue use of the product."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2016-20017",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-5417",
-        "https://nvd.nist.gov/vuln/detail/cve-2016-7417",
-        "https://nvd.nist.gov/vuln/detail/CVE-2016-1817",
-        "https://nvd.nist.gov/vuln/detail/cve-2017-20006",
-        "https://nvd.nist.gov/vuln/detail/cve-2024-20017",
-        "https://nvd.nist.gov/vuln/detail/cve-2016-10217",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-11617",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80717",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-11817",
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-20017",
         "https://www.cve.org/CVERecord?id=CVE-2016-20017",
-        "https://psirt.com/cve/CVE-2016-20017",
-        "https://www.vulncheck.com/advisories/dlink-dsl-command-injection",
-        "https://avd.aquasec.com/nvd/2016/cve-2016-20017/",
         "https://cve.yack.one/cve/CVE-2016-20017",
-        "https://cvefeed.io/vuln/detail/CVE-2016-20017",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2016-20017/",
         "https://www.cvedetails.com/cve/CVE-2016-20017/",
-        "https://stack.watch/vuln/CVE-2016-20017/",
-        "https://cvedatabase.com/cve/CVE-2016-20017",
-        "https://secalerts.co/vulnerability/CVE-2016-20017",
-        "https://www.cisa.gov/news-events/bulletins/sb16-200",
-        "https://www.cisa.gov/news-events/bulletins/sb17-016",
-        "https://www.cisa.gov/news-events/alerts/2016/07/05/symantec-and-norton-security-products-contain-critical-vulnerabilities",
-        "https://www.cisa.gov/news-events/bulletins/sb16-074"
+        "https://nvd.nist.gov/vuln/detail/cve-2016-20017",
+        "https://nvd.nist.gov/vuln/detail/cve-2016-7417",
+        "https://www.vulncheck.com/advisories/dlink-dsl-command-injection",
+        "https://turingpoint.de/en/cve/CVE-2016-20017/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2016-20017",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a",
+        "http://forums.dlink.com/index.php?topic=73806.0",
+        "https://files.dlink.com.au/DSL-2730B/REV_T/SetupGuides/How_to_update_the_firmware.pdf",
+        "https://www.mmnt.net/db/0/0/ftp.dlink.de/dsl/dsl-2750b/driver_software",
+        "https://www.mmnt.net/db/0/0/ftp.dlink.de/dsl/dsl-2750b/archive/driver_software",
+        "https://files.dlink.com.au/DSL-2750B/REV_B/Firmware/Release_Notes.txt",
+        "https://nvd.nist.gov/products/cpe/detail/8E6DE0BB-3C6E-4F3E-B237-7D87802CDB2F"
       ],
       "schema_version": 2,
       "source_fingerprint": "752643738cad4f94f886a0888cb0746ca74f1572e1390cbadff205e0d7400e19",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2016-20017",
-        "https://www.cve.org/CVERecord?id=CVE-2016-20017"
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-20017"
       ],
-      "status": "complete",
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The CVE description states devices before 1.05 while the vendor advisory states only hardware revision Dx with v1.04.xx and older is affected and that the original disclosure contained inaccuracies.",
-        "Full NVD page content could not be retrieved."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Inspect the product label on the underside of the device next to the serial number to determine the hardware revision.",
-        "Check the currently running firmware version through the device web configuration interface.",
-        "Compare the hardware revision and firmware version against the affected-products table in the vendor announcement."
-      ]
+      "verification_steps": []
     },
     "CVE-2016-7836": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -12112,75 +12092,45 @@
       ]
     },
     "CVE-2022-24816": {
-      "business_risk": "Critical unauthenticated remote code execution via Jiffle script compilation in JAI-EXT, listed on the CISA Known Exploited Vulnerabilities catalog. Downstream GeoServer installations that accept Jiffle via OGC requests or SLD editing are particularly exposed.",
-      "claim_evidence": [
-        {
-          "claim": "JAI-EXT Maven packages it.geosolutions.jaiext.jiffle:jt-jiffle and it.geosolutions.jaiext.jiffle:jt-jiffle-language; downstream GeoServer is affected",
-          "kind": "affected_product",
-          "source_url": "https://github.com/advisories/GHSA-v92f-jx6p-73rx"
-        },
-        {
-          "claim": "jai-ext versions prior to 1.1.22 are affected",
-          "kind": "affected_version",
-          "source_url": "https://github.com/advisories/GHSA-v92f-jx6p-73rx"
-        }
-      ],
-      "exposure_conditions": [
-        "Applications that use jt-jiffle and allow Jiffle scripts to be supplied via network requests",
-        "GeoServer deployments that embed Jiffle in the base WAR and accept crafted OGC requests or SLD edits that invoke Jiffle as a rendering transformation"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-03T14:44:16Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:46:21Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade JAI-EXT to the patched release 1.1.22",
-        "For GeoServer, upgrade to 2.20.4, 2.19.6, or 2.18.6, which incorporate JAI-EXT 1.1.22",
-        "If an immediate upgrade is not possible, disable Jiffle Java compilation by removing the janino jar from the application classpath as described by the vendor"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2022-24816",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24817",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24808",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24818",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24800",
-        "https://nvd.nist.gov/vuln/detail/cve-2023-24816",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24848",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24826",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24856",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-24803",
-        "https://github.com/advisories/GHSA-v92f-jx6p-73rx",
-        "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-24816.yaml",
-        "https://github.com/Threekiii/Awesome-POC/blob/master/%E4%B8%AD%E9%97%B4%E4%BB%B6%E6%BC%8F%E6%B4%9E/GeoServer%20JAI-EXT%20%E5%AF%BC%E8%87%B4%E8%BF%9C%E7%A8%8B%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5%E6%BC%8F%E6%B4%9E%20CVE-2022-24816%20CVE-2023-35042.md",
-        "https://github.com/grafana/grafana/security/advisories/GHSA-82gq-xfg3-5j7v",
-        "https://github.com/advisories/GHSA-8v7h-cpc2-r8jp",
-        "https://github.com/advisories/GHSA-c2jg-hw38-jrqq",
-        "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-24856.yaml",
-        "https://github.com/advisories/GHSA-mw2c-vx6j-mg76",
-        "https://github.com/advisories/GHSA-269q-hmxg-m83q",
-        "https://github.com/redis/redis/security/advisories/GHSA-p8x2-9v9q-c838",
-        "https://secure.dshield.org/vuln.html?cve=2022-24816",
         "https://www.cve.org/CVERecord?id=CVE-2022-24816",
-        "https://www.cisa.gov/news-events/bulletins/sb22-108",
-        "https://github.com/geoserver/geoserver/security"
+        "https://cve.yack.one/cve/CVE-2022-24816",
+        "https://github.com/advisories/GHSA-v92f-jx6p-73rx",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2022-24816/",
+        "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-24816.yaml",
+        "https://github.com/advisories/GHSA-mw2c-vx6j-mg76",
+        "https://github.com/CVEProject/cvelistV5/blob/main/cves/2022/24xxx/CVE-2022-24888.json",
+        "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-24856.yaml",
+        "https://secure.dshield.org/vuln.html?cve=2022-24816",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-24816/",
+        "https://github.com/bnb-chain/bsc/releases/tag/v1.1.22",
+        "https://gist.github.com/choco-bot/6754fcb9dc714abe75fc667294eb558e",
+        "https://github.com/oven-sh/bun/releases/tag/bun-v1.1.22",
+        "https://geoserver.org/vulnerability/2026/11/23/cve-update.html",
+        "https://geoserver.org/download",
+        "https://geoserver.org/announcements/2024/03/04/geoserver-2-25-RC-released.html",
+        "https://geoserver.org/release/maintain/",
+        "https://geoserver.org/announcements/vulnerability/2022/01/24/geoserver-2-20-2-released.html",
+        "https://cvepremium.circl.lu/recent/all.atom?vulnerability=cve-2022-24816"
       ],
       "schema_version": 2,
       "source_fingerprint": "c0998d1beda1fad5d2e621784875f8d5b42c34015b032096bc8c2aa2132049eb",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-24816",
-        "https://github.com/advisories/GHSA-v92f-jx6p-73rx",
-        "https://www.cve.org/CVERecord?id=CVE-2022-24816"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The original CNA advisory description text states that version 1.2.22 will contain the patch, while advisory metadata, CISA KEV notes, NVD CPE data, the 1.1.22 release tag, and the GeoServer vendor blog all identify 1.1.22 as the patched JAI-EXT version",
-        "Consulted sources do not fully enumerate every downstream product that may embed JAI-EXT besides GeoServer"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the deployed JAI-EXT version is 1.1.22 or later using vendor release information",
-        "For GeoServer, confirm the installed version is 2.20.4, 2.19.6, 2.18.6, or a later release identified in the April 2022 vendor advisory"
-      ]
+      "verification_steps": []
     },
     "CVE-2022-24990": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -12612,61 +12562,101 @@
       "verification_steps": []
     },
     "CVE-2022-27518": {
-      "business_risk": "Critical unauthenticated remote arbitrary code execution (CVSS 3.1 9.8) on Citrix ADC and Gateway that can allow an attacker to execute code as administrator. The vulnerability is listed in CISA's Known Exploited Vulnerabilities catalog with in-the-wild exploitation reported.",
-      "claim_evidence": [],
+      "business_risk": "CVE-2022-27518 is a critical (CVSS 9.8) unauthenticated remote arbitrary code execution issue in customer-managed Citrix ADC and Citrix Gateway when the appliance is configured as a SAML service provider or SAML identity provider. Citrix and CISA reported exploitation in the wild, and CISA lists it as a known exploited vulnerability with required action to apply vendor updates. Compromise of an ADC or Gateway can give an attacker control of an appliance that terminates or brokers access to protected applications. Citrix-managed cloud services and Citrix-managed Adaptive Authentication are sta…",
+      "claim_evidence": [
+        {
+          "claim": "Affected supported versions are Citrix ADC and Citrix Gateway 13.0 before 13.0-58.32, 12.1 before 12.1-65.25, Citrix ADC 12.1-FIPS before 12.1-55.291, and Citrix ADC 12.1-NDcPP before 12.1-55.291.",
+          "kind": "affected_version",
+          "source_url": "https://www.citrix.com/blogs/2022/12/13/critical-security-update-now-available-for-citrix-adc-citrix-gateway/"
+        },
+        {
+          "claim": "NVD CPE configurations list ADC and Gateway firmware 12.1 up to but excluding 12.1-65.25, 13.0 up to but excluding 13.0-58.32, and ADC FIPS and NDcPP 12.1 up to but excluding 12.1-55.291.",
+          "kind": "affected_version",
+          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2022-27518"
+        },
+        {
+          "claim": "Citrix reported a small number of targeted attacks in the wild, stated that non-SAML configurations such as traditional load balancing are not affected, and stated that the SDX platform itself is not affected while VPX instances on SDX are.",
+          "kind": "exposure",
+          "source_url": "https://www.citrix.com/blogs/2022/12/13/critical-security-update-now-available-for-citrix-adc-citrix-gateway/"
+        },
+        {
+          "claim": "CISA stated that CVE-2022-27518 in Citrix ADC and Citrix Gateway has been exploited in the wild and that an attacker could take control of an affected system.",
+          "kind": "exposure",
+          "source_url": "https://www.cisa.gov/news-events/alerts/2022/12/13/citrix-releases-security-updates-citrix-adc-citrix-gateway"
+        },
+        {
+          "claim": "Citrix urges affected customers to install the updated builds immediately, states that no workaround exists beyond disabling SAML authentication or upgrading, and states that Web Application Firewall signatures cannot fix the issue.",
+          "kind": "remediation",
+          "source_url": "https://www.citrix.com/blogs/2022/12/13/critical-security-update-now-available-for-citrix-adc-citrix-gateway/"
+        },
+        {
+          "claim": "NVD records this CVE in the CISA Known Exploited Vulnerabilities catalog, added 2022-12-13 with due date 2023-01-03, and the required action is to apply updates per vendor instructions.",
+          "kind": "remediation",
+          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-27518"
+        }
+      ],
       "exposure_conditions": [
-        "Customer-managed Citrix ADC or Citrix Gateway appliance (Citrix-managed cloud services are not affected)",
-        "Firmware on an affected release train",
-        "Appliance configured as a SAML service provider (SP) or SAML identity provider (IdP)"
+        "Customer-managed Citrix ADC or Citrix Gateway on an affected build; Citrix-managed cloud services and Citrix-managed Adaptive Authentication are out of scope.",
+        "The appliance must be configured as a SAML SP or a SAML IdP. Configurations that do not use SAML authentication, including traditional load balancing without that SAML configuration, are not affected.",
+        "Affected supported builds are Citrix ADC and Citrix Gateway 13.0 before 13.0-58.32, Citrix ADC and Citrix Gateway 12.1 before 12.1-65.25, Citrix ADC 12.1-FIPS before 12.1-55.291, and Citrix ADC 12.1-NDcPP before 12.1-55.291. Version 13.1 is unaffected.",
+        "Remote exploitation requires network reachability to the affected appliance. The vendor and CISA reported that unmitigated appliances were exploited in the wild.",
+        "On an SDX platform, the underlying SDX platform is not affected, but VPX instances running affected builds are. Citrix ADM and Citrix SD-WAN are not affected."
       ],
       "gaps": [],
-      "generated_at": "2026-10-02T16:23:53Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:32:46Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [
-        "Upgrade to a vendor-fixed build of the same release train (or to an unaffected 13.1 release) as soon as possible",
-        "There are no workarounds other than disabling SAML authentication or upgrading"
+        "Install the fixed build for the affected release train as soon as possible: Citrix ADC and Citrix Gateway 13.0-58.32 and later releases of 13.0; Citrix ADC and Citrix Gateway 12.1-65.25 and later releases of 12.1; Citrix ADC 12.1-FIPS 12.1-55.291 and later releases of 12.1-FIPS; Citrix ADC 12.1-NDcPP 12.1-55.291 and later releases of 12.1-NDcPP. Upgrading to unaffected 13.1 is an alternative stated by Citrix.",
+        "Do not rely on a Web Application Firewall signature. Citrix states that no workaround exists other than disabling SAML authentication or upgrading. Disabling SAML only removes the stated precondition and is not a substitute for upgrading when SAML is required.",
+        "Versions prior to 12.1 are end of life in the vendor bulletin; move those appliances to a supported fixed release rather than remaining on an unsupported build.",
+        "For VPX instances on SDX, upgrade the VPX instances. Citrix-managed cloud services and Adaptive Authentication need no action for this issue.",
+        "Because exploitation of unmitigated appliances was reported, treat a previously exposed affected appliance as potentially compromised. Patching does not by itself demonstrate that compromise did not occur; Citrix directs customers to the NSA detection advisory and states that Citrix does not provide forensic analysis."
       ],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-27518",
+        "https://nvd.nist.gov/vuln/detail/cve-2022-27518",
+        "https://www.cisa.gov/news-events/alerts/2022/12/13/citrix-releases-security-updates-citrix-adc-citrix-gateway",
         "https://nvd.nist.gov/vuln/detail/CVE-2022-27518/change-record?changeRecordedOn=12/14/2022T10:20:07.853-0500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-27518",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-27518",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-27418",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-23518",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-22718",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-21718",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-26318",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-49918",
-        "https://support.citrix.com/article/CTX460016/citrix-application-delivery-management-security-bulletin-for-cve202227511-and-cve202227512",
-        "https://support.citrix.com/article/CTX463706/citrix-gateway-and-citrix-adc-security-bulletin-for-cve202227510-cve202227513-and-cve202227516",
-        "https://support.citrix.com/article/CTX457048",
-        "https://support.citrix.com/article/CTX463706",
-        "https://support.citrix.com/external/article/CTX370550/citrix-sdwan-security-bulletin-for-cve20.html",
-        "https://support.citrix.com/article/CTX457836",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:o:citrix:application_delivery_controller_firmware:12.1-62.27:*:*:*:*:*:*:*&resultType=records",
+        "https://support.citrix.com/external/article/CTX463706/citrix-gateway-and-citrix-adc-security-b.html",
+        "https://support.citrix.com/external/article/CTX330728/citrix-application-delivery-controller-a.html",
+        "https://support.citrix.com/article/CTX319135/citrix-application-delivery-controller-citrix-gateway-and-citrix-sdwan-wanop-edition-appliance-security-update",
+        "https://support.citrix.com/article/CTX584986/netscaler-adc-and-netscaler-gateway-security-bulletin-for-cve20236548-and-cve20236549",
+        "https://support.citrix.com/external/article/CTX457048/citrix-adc-and-citrix-gateway-security-b.html",
         "https://support.citrix.com/article/CTX463706/citrix-gateway-and-citrix-adc-security-bulletin-for-cve202227510-cve202227513-and-cve202227516/nhttps:/support.citrix.com/article/CTX472830/citrix-adc-http-request-smuggling-reference-guide",
-        "https://support.citrix.com/external/article/CTX691192/worldwide-support-services-delivery-guid.html",
-        "https://support.citrix.com/external/article/CTX377814/citrix-storefront-security-bulletin-for.html",
-        "https://support.citrix.com/external/article/CTX131239/supported-hypervisors-for-citrix-virtual.html",
-        "https://www.ncsc.gov.ie/pdfs/Citrix_Gateway_and_ADC_131222.pdf",
         "https://go.microsoft.com/fwlink/?linkid=2262090",
-        "https://cve.report/CVE-2022-27518.pdf",
-        "https://threatprotect.qualys.com/2022/12/15/citrix-application-delivery-controller-adc-and-citrix-gateway-arbitrary-code-execution-vulnerability-cve-2022-27518/"
+        "https://www.cve.org/CVERecord?id=CVE-2022-27518",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-27518/",
+        "https://www.citrix.com/blogs/2022/12/13/critical-security-update-now-available-for-citrix-adc-citrix-gateway/?ref=thestack.technology",
+        "https://www.citrix.com/blogs/2022/12/13/critical-security-update-now-available-for-citrix-adc-citrix-gateway/",
+        "https://support.citrix.com/s/article/CTX460016-citrix-application-delivery-management-security-bulletin-for-cve202227511-and-cve202227512?language=en_US",
+        "https://support.citrix.com/article/CTX697191/citrix-netscaler-adc-and-citrix-netscaler-gateway-security-bulletin-for-cve-2026-107406",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-27518",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
+        "https://www.jpcert.or.jp/english/at/2022/at220033.html"
       ],
       "schema_version": 2,
       "source_fingerprint": "b033a20640c1293a9c8681a1dd99b3519e9c8541188bf5544d9ccae0fbe0db09",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-27518"
+        "https://www.citrix.com/blogs/2022/12/13/critical-security-update-now-available-for-citrix-adc-citrix-gateway/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-27518",
+        "https://nvd.nist.gov/vuln/detail/cve-2022-27518",
+        "https://www.cisa.gov/news-events/alerts/2022/12/13/citrix-releases-security-updates-citrix-adc-citrix-gateway"
       ],
       "status": "complete",
       "uncertainty": [
-        "Full NVD HTML detail page was not retrievable (JavaScript-rendered); version and CPE ranges are consistent with the NVD change record, vendor blog, and CISA KEV entry",
-        "Subsequent firmware builds after the minimum fixed versions may exist; always use current vendor download guidance"
+        "The canonical support.citrix.com/article/CTX474995 page did not return body text; the same bulletin was retrieved at the external article URL and the version, precondition, and fix statements match the vendor blog.",
+        "The NVD detail page did not return body text on browse. CPE ranges in search snippets match the vendor fixed floors, but the live NVD page was not re-rendered.",
+        "The December 2022 blog also pointed customers to then-current builds, including 13.0-88.16 and the then-latest 12.1 release. Those are not additional minimum fix floors; later builds on a fixed train remain fixed, but the newest currently recommended download was not re-checked.",
+        "The bulletin does not explicitly list pre-12.1 builds as affected; it only says those versions are end of life and should be upgraded to a supported release.",
+        "CISA KEV names this an authentication bypass, while the CNA and vendor description is unauthenticated remote arbitrary code execution (CWE-664). Both labels appear in authoritative sources."
       ],
       "verification_steps": [
-        "Confirm the installed firmware version meets or exceeds the vendor-stated fixed builds for the applicable train (including FIPS and NDcPP variants)",
-        "Review appliance configuration for SAML SP or IdP settings using the method documented in the Citrix security bulletin and blog"
+        "Compare the installed customer-managed ADC or Gateway build with the fixed floors in the vendor bulletin and Citrix blog. A build at or above 13.0-58.32 on the 13.0 train, 12.1-65.25 on the 12.1 train, 12.1-55.291 on 12.1-FIPS, or 12.1-55.291 on 12.1-NDcPP, or an unaffected 13.1 build, meets the stated fix.",
+        "Determine whether the appliance is configured as a SAML SP or SAML IdP by reviewing the configuration indicators published in CTX474995 and the Citrix blog, including the vendor-stated ns.conf configuration entries. If neither SAML role is configured, the stated precondition is not met.",
+        "Confirm the deployment is customer-managed rather than a Citrix-managed cloud or Adaptive Authentication service.",
+        "Do not verify by sending exploit traffic or production probes. Version and configuration review against the vendor bulletin is the supported inert check."
       ]
     },
     "CVE-2022-27593": {
@@ -12936,175 +12926,92 @@
       "verification_steps": []
     },
     "CVE-2022-30525": {
-      "business_risk": "Critical unauthenticated remote OS command injection (CVSS 9.8) on Zyxel firewalls that is listed in the CISA Known Exploited Vulnerabilities catalog, enabling attackers to execute OS commands on affected devices.",
-      "claim_evidence": [
-        {
-          "claim": "Zyxel USG FLEX 100(W), 200, 500, 700; USG FLEX 50(W)/USG20(W)-VPN; ATP series; VPN series",
-          "kind": "affected_product",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls"
-        },
-        {
-          "claim": "USG FLEX 100(W), 200, 500, 700: ZLD V5.00 through ZLD V5.21 Patch 1; USG FLEX 50(W)/USG20(W)-VPN and ATP series: ZLD V5.10 through ZLD V5.21 Patch 1; VPN series: ZLD V4.60 through ZLD V5.21 Patch 1",
-          "kind": "affected_version",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls"
-        },
-        {
-          "claim": "A command injection vulnerability in the CGI program of some firewall versions could allow an attacker to modify specific files and then execute some OS commands on a vulnerable device",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-30525"
-        },
-        {
-          "claim": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-30525"
-        },
-        {
-          "claim": "ZLD V5.30",
-          "kind": "fixed_version",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls"
-        },
-        {
-          "claim": "Zyxel has released patches for an OS command injection vulnerability and urges users to install them; patch availability is ZLD V5.30",
-          "kind": "remediation",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls"
-        },
-        {
-          "claim": "Identified the vulnerable products that are within their vulnerability support period and released patches as shown in the table of affected models, firmware versions, and patch availability",
-          "kind": "verification",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls"
-        }
-      ],
-      "exposure_conditions": [
-        "Device is running one of the vendor-listed affected firmware versions on USG FLEX, ATP, or VPN series models",
-        "The CGI program is reachable over the network (CVSS 3.1 attack vector Network with privileges required None)"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-03T14:42:25Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:45:04Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade affected models to firmware ZLD V5.30 as listed in the vendor security advisory"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-30525",
         "https://nvd.nist.gov/vuln/detail/cve-2022-30525",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-30524",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-20225",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2022-32525",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-31025",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-50725",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-36025",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-26925",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-50525",
         "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls",
+        "https://arstechnica.com/information-technology/2022/05/zyxel-silently-patches-command-injection-vulnerability-with-9-8-severity-rating/",
+        "https://www.cve.org/CVERecord?id=CVE-2022-30525",
+        "https://avd.aquasec.com/nvd/2022/cve-2022-30525/",
+        "https://cve.report/CVE-2022-30525.pdf",
+        "https://cvefeed.io/vuln/detail/CVE-2022-30525",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-30525/",
+        "https://www.rapid7.com/blog/post/ra-cve-2022-30525-analysis/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2022-30525",
         "https://community.zyxel.com/en/discussion/13414/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls",
         "https://www.zyxel.com/tw/zh/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls",
-        "https://community.zyxel.com/en/discussion/15250/zerobot-usg-flex-100-w-cve-2022-30525-something-for-update-sooner-than-later",
-        "https://community.zyxel.com/en/discussion/13559/new-firmware-usg-flex",
-        "https://community.zyxel.com/tw/discussion/13421/cve-2022-30525-%E9%87%9D%E5%B0%8D%E9%98%B2%E7%81%AB%E7%89%86%E7%B3%BB%E7%B5%B1%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5%E6%BC%8F%E6%B4%9E-command-injection",
-        "https://community.zyxel.com/en/discussion/13439/zyxel-has-released-a-new-firmware-zld-v5-30-to-patch-the-latest-vulnerability-cve-2022-30525zyxel-ha",
         "https://community.zyxel.com/tw/profile/discussions/Emax_Tony",
-        "https://www.zyxel.com/tw/zh/support/security-advisories/zyxel-security-advisory-for-local-privilege-escalation-and",
-        "https://www.zyxel.com/service-provider/apac/en/security-advisories/zyxel-command-injection-and-buffer-overflow-vulnerabilities-cpe-fiber-onts-and-wifi-extenders",
-        "https://www.cve.org/CVERecord?id=CVE-2022-30525",
-        "https://www.rapid7.com/blog/post/2022/05/12/cve-2022-30525-fixed-zyxel-firewall-unauthenticated-remote-command-injection/",
-        "https://us-cert.cisa.gov/ncas/bulletins/sb22-171",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26925"
+        "https://community.zyxel.com/en/discussion/13414/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls/p2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-30525",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-29583",
+        "https://www.cisa.gov/news-events/bulletins/sb22-276",
+        "https://www.cisa.gov/news-events/alerts/2023/09/18/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26925",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-133-01"
       ],
       "schema_version": 2,
       "source_fingerprint": "c6f3045ace9f7499284ef312b64b3d9231770dd7bbd6029497f1381a7d525182",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-30525",
-        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Vendor advisory and NVD description do not detail whether the CGI endpoint is exposed on WAN interfaces by default",
-        "Full NVD CPE configuration details were not retrievable from the NVD page"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Compare the device firmware version shown in the management interface against the affected versions and patch availability table in the vendor advisory to confirm ZLD V5.30 is installed"
-      ]
+      "verification_steps": []
     },
     "CVE-2022-3075": {
-      "business_risk": "Critical CVSS 3.1 score of 9.6 sandbox-escape issue in Google Chrome Mojo that is listed in CISA KEV as known exploited. A remote attacker who already compromised the renderer can potentially escape the sandbox via crafted HTML, with high impact to confidentiality, integrity, and availability across Chromium-based browsers.",
-      "claim_evidence": [
-        {
-          "claim": "Google Chrome prior to 105.0.5195.102",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2022-3075"
-        },
-        {
-          "claim": "Insufficient data validation in Mojo allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-3075"
-        },
-        {
-          "claim": "Google Chrome users on Windows, Mac and Linux are advised to install the latest security updates immediately and enable the automatic update function",
-          "kind": "verification",
-          "source_url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2022-045/"
-        }
-      ],
-      "exposure_conditions": [
-        "Google Chrome versions prior to 105.0.5195.102 on Windows, Mac, and Linux",
-        "Requires prior compromise of the renderer process",
-        "Exploitation via a crafted HTML page (user interaction required)",
-        "Chromium-based browsers that ingest the affected Mojo component, including Microsoft Edge"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-03T14:39:26Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:41:49Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update Google Chrome on Windows, Mac, and Linux to the stable-channel release 105.0.5195.102 or later.",
-        "Apply vendor updates for other Chromium-based browsers per their instructions.",
-        "Enable the browser automatic-update function so subsequent security releases are applied promptly."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-3075",
+        "https://nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-3075@https:/chromereleases.googleblog.com/2022/09/stable-channel-update-for-desktop.html@https:/msrc.microsoft.com/update-guide/vulnerability/CVE-2022-3075@https:/%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0.%D0%BD%D0%BF%D0%BF%D0%BA%D1%82.%D1%80%D1%84/bin/view/%D0%9E%D0%A1%D0%BD%D0%BE%D0%B2%D0%B0/%D0%9E%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F/2.6/@https:/wiki.astralinux.ru/astra-linux-se17-bulletin-2022-1110SE17@https:/wiki.astralinux.ru/astra-linux-se47-bulletin-2022-1121SE47@https:/wiki.astralinux.ru/astra-linux-se16-bulletin-20221220SE16@https:/strelets.net/patchi-i-obnovleniya-bezopasnosti",
         "https://nvd.nist.gov/vuln/detail/CVE-2022-3075",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-3075",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-30708",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-3072",
-        "https://nvd.nist.gov/vuln/detail/cve-2017-3075",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-20775",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-30075",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-30275",
-        "https://nvd.nist.gov/vuln/detail/CVE-2009-3075",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:google:linux_and_chrome_os:-:*:*:*:*:*:*:*",
+        "https://chromereleases.googleblog.com/search/label/Stable%20updates?updated-max=2022-09-03T12:58:00-07:00&max-results=5&start=666&by-date=false",
         "https://chromereleases.googleblog.com/2022/09/long-term-support-candidate-channel-for.html",
-        "https://chromereleases.googleblog.com/search/label/LTS?updated-max=2023-01-05T08:15:00-08:00&max-results=20&start=97&by-date=false",
+        "https://chromereleases.googleblog.com/search/label/LTS?updated-max=2022-12-09T11:10:00-08:00&max-results=20&start=98&by-date=false",
+        "https://chromereleases.googleblog.com/search/label/Chrome%20OS?updated-max=2022-09-16T08:20:00-07:00&max-results=20&start=71&by-date=false",
         "https://chromereleases.googleblog.com/search/label/Beta%20updates?max-results=100",
-        "https://chromereleases.googleblog.com/2022/08/",
-        "https://chromereleases.googleblog.com/2022/04/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2022-3075/",
         "https://www.cve.org/CVERecord?id=CVE-2022-3075",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-3075",
-        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2022-045/",
-        "https://www.cvedetails.com/cve/CVE-2022-3075/",
-        "https://cvefeed.io/vuln/detail/CVE-2022-3075",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-3075/",
         "https://cve.report/CVE-2022-3075",
-        "https://cvetodo.com/cve/CVE-2022-3075",
-        "https://socradar.io/free-tools/cve-radar/CVE-2022-3075",
-        "https://www.cisa.gov/news-events/bulletins/sb22-276"
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
+        "https://www.cisa.gov/resources-tools/resources/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://thedroidguy.com/update-edge-security-fix-1295390",
+        "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
+        "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-3075",
+        "https://msrc.microsoft.com/update-guide/ja-jp/advisory/CVE-2022-3075",
+        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-May",
+        "https://security.snyk.io/vuln/SNYK-ECHOLATEST-CHROMIUM-20334141"
       ],
       "schema_version": 2,
       "source_fingerprint": "7fb9043840f1f32f07094f107fca6156db58ff2ac501cfba68d2c4e03ab1c3fe",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-3075",
-        "https://www.cve.org/CVERecord?id=CVE-2022-3075",
-        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2022-045/",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-3075"
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-3075"
       ],
-      "status": "complete",
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page did not return full rendered content in this session; description, CPE, and scoring were corroborated from the CNA record, Chrome release notes, and CISA KEV.",
-        "Google Chrome vendor notes announce the fixed build but do not spell out exact UI steps for displaying the version string."
+        "Authoritative sources not yet retrieved."
       ],
-      "verification_steps": [
-        "Confirm the installed Google Chrome version is 105.0.5195.102 or later using the browser version-information display.",
-        "For Microsoft Edge, open the three-dot menu, choose Help and feedback, then About Microsoft Edge, and confirm the Chromium base version is 105.0.5195.102 or later."
-      ]
+      "verification_steps": []
     },
     "CVE-2022-3236": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -13482,48 +13389,43 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-03T14:41:03Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:43:07Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://www.cve.org/CVERecord?id=CVE-2022-37055",
+        "https://cve.yack.one/cve/CVE-2022-37055",
+        "https://cubepath.com/security/cve/CVE-2022-37055",
+        "https://cve.report/CVE-2022-37055",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-37055/",
+        "https://www.cloudanix.com/vulndb/cve/CVE-2022-37055",
+        "https://cyberveille.esante.gouv.fr/alertes/d-link-cve-2022-37055-2025-12-09",
+        "https://safeguard.sh/resources/blog/d-link-eol-router-command-injection-buffer-overflow",
+        "https://cvetodo.com/cve/CVE-2022-37055",
+        "https://secalerts.co/vulnerability/CVE-2022-37055",
         "https://nvd.nist.gov/vuln/detail/cve-2022-37055",
         "https://nvd.nist.gov/vuln/detail/cve-2022-3705",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-37051@https:/redos.red-soft.ru/support/secure/@https:/gitlab.freedesktop.org/poppler/poppler/-/commit/4631115647c1e4f0482ffe0491c2f38d2231337b@https:/gitlab.freedesktop.org/poppler/poppler/-/issues/1276@https:/%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0.%D0%BD%D0%BF%D0%BF%D0%BA%D1%82.%D1%80%D1%84/bin/view/%D0%9E%D0%A1%D0%BD%D0%BE%D0%B2%D0%B0/%D0%9E%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F/2.9/@https:/wiki.astralinux.ru/astra-linux-se17-bulletin-2024-0212SE17@https:/wiki.astralinux.ru/astra-linux-se47-bulletin-2024-1031SE47",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-37050?ref=cve.news",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-37052",
+        "https://nvd.nist.gov/vuln/detail/cve-2022-37056",
+        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-37052",
         "https://nvd.nist.gov/vuln/detail/CVE-2022-37035",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-37032",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-37155",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-0355",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-36955",
-        "https://www.cisa.gov/news-events/bulletins/sb22-234",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/bulletins/sb22-251",
-        "https://www.cisa.gov/news-events/bulletins/sb22-157",
-        "https://www.cisa.gov/news-events/bulletins/sb22-244",
-        "https://www.cisa.gov/news-events/bulletins/sb23-093",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-348-10",
-        "https://www.cisa.gov/news-events/bulletins/sb22-262",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-22-342-03",
-        "https://www.cisa.gov/news-events/bulletins/sb22-269",
-        "https://www.manualslib.com/products/D-Link-Go-Rt-Ac750-3744432.html",
-        "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10308",
-        "https://www.dlink.com/-/media/Consumer_Products/GO/GO%20RT%20AC750/Manual/GO_RT_AC750_B1_Manual_v2_00_EU.pdf",
-        "https://sechub.in/view/2707687"
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10482",
+        "https://www.cyber-defence.io/tools/cve/CVE-2022-37055",
+        "https://asec.ahnlab.com/en/79362/",
+        "https://turingpoint.de/en/cve/CVE-2022-37055/",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-22852",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10391",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10374",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=sap10364",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-215a"
       ],
       "schema_version": 2,
       "source_fingerprint": "57a68cf139f5a9db2005ff91aa392e31288cbc3f25d8ba2e5c750d3a0e99ec0f",
-      "source_urls": [
-        "https://www.cisa.gov/news-events/bulletins/sb22-251"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page content (description, CVSS vector, full CPE list) could not be retrieved",
-        "No concrete fixed firmware version is published by the vendor",
-        "Technical exposure details beyond buffer overflow via cgibin/hnap_main and KEV listing are limited",
-        "Advisory is scoped to Non-US product"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -14059,47 +13961,41 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-03T14:36:16Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:37:36Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2022-4135",
         "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-4135",
-        "https://ubuntu.com/security/CVE-2022-4135",
-        "https://www.cvedetails.com/cve/CVE-2022-4135/",
-        "https://www.suse.com/security/cve/CVE-2022-4135.html",
-        "https://cvefeed.io/vuln/detail/CVE-2022-4135",
-        "https://cve.report/CVE-2022-4135.pdf",
-        "https://security-tracker.debian.org/tracker/CVE-2022-4135",
-        "https://cvetodo.com/cve/CVE-2022-4135",
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-4135",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-41352?utm_cta=website-webinars-office-hours-feature%253Fwtime",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-41352/change-record?changeRecordedOn=10/09/2023T20:15:10.357-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-41326",
-        "https://chromereleases.googleblog.com/2023/02/long-term-support-channel-update-for_23.html",
-        "https://chromereleases.googleblog.com/search/label/Beta%20updates?max-results=100",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-4195",
         "https://chromereleases.googleblog.com/2022/04/",
-        "https://chromereleases.googleblog.com/search/label/Stable%20updates%2BDesktop%20Update?updated-max=2021-11-15T00:59:00-08:00&max-results=20&start=196&by-date=false",
-        "https://chromereleases.googleblog.com/2022/08/",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-073-02",
-        "https://www.cisa.gov/news-events/bulletins/sb22-276",
-        "https://www.cisa.gov/news-events/bulletins/sb22-290",
-        "https://www.cisa.gov/news-events/bulletins/sb23-045"
+        "https://chromereleases.googleblog.com/search/label/Chrome%20for%20Android?max-results=56",
+        "https://chromereleases.googleblog.com/2022/07/",
+        "https://chromereleases.googleblog.com/search/label/Desktop%20Update?updated-max=2025-04-04T11:43:00-07:00&max-results=20&start=55&by-date=false",
+        "https://chromereleases.googleblog.com/search/label/Stable%20updates%2BDesktop%20Update?updated-max=2022-09-02T14:41:00-07:00&max-results=20&start=229&by-date=false",
+        "https://www.cve.org/CVERecord?id=CVE-2022-4135",
+        "https://togithub.com/advisories/GHSA-995f-9x5r-2rcj",
+        "https://www.suse.com/security/cve/CVE-2022-4135.html",
+        "https://www.cvedetails.com/cve/CVE-2022-4135/",
+        "https://cve.report/CVE-2022-4135.pdf",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-4135/",
+        "https://cubepath.com/security/cve/CVE-2022-4135",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=QNAP&field_date_added_wrapper=all&sort_by=field_date_added&items_per_page=20",
+        "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update",
+        "https://www.ox.security/ox-radar/cve/CVE-2022-4135/",
+        "https://security-tracker.debian.org/tracker/CVE-2022-4135",
+        "http://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-4135",
+        "https://www.cisa.gov/news-events/bulletins/sb26-131"
       ],
       "schema_version": 2,
       "source_fingerprint": "e0127435cc3f35966c168ed369afb0b0b24d1ccc6e4c9b1485d3ed4f4b609445",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2022-4135"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "No consulted source provides an explicit inert verification procedure for confirming the installed version",
-        "Google release notes address the desktop stable channel only; other Chrome platforms are not detailed in these sources",
-        "Microsoft MSRC page content was not retrievable",
-        "Full NVD page body was not returned by browse; version and CPE details are taken from search result excerpts",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -19562,92 +19458,42 @@
       "verification_steps": []
     },
     "CVE-2024-11667": {
-      "business_risk": "CISA KEV entry with known ransomware campaign use for a path-traversal issue in Zyxel firewall web management that can allow unauthenticated file download or upload, enabling device compromise.",
-      "claim_evidence": [
-        {
-          "claim": "Zyxel ATP series firmware, USG FLEX series firmware, USG FLEX 50(W) series firmware, and USG20(W)-VPN series firmware",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-11667"
-        },
-        {
-          "claim": "ATP and USG FLEX series firmware versions V5.00 through V5.38; USG FLEX 50(W) and USG20(W)-VPN series firmware versions V5.10 through V5.38",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-11667"
-        },
-        {
-          "claim": "Directory traversal in the web management interface could allow an attacker to download or upload files via a crafted URL",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-11667"
-        },
-        {
-          "claim": "Immediately update the device to the latest firmware version; change admin passwords; if updates cannot be applied immediately, temporarily disable remote access until patched",
-          "kind": "remediation",
-          "source_url": "https://www.zyxel.com/us/en-us/support/security-advisories/zyxel-security-advisory-protecting-against-recent-firewall-threats-11-27-2024"
-        },
-        {
-          "claim": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-11667"
-        }
-      ],
-      "exposure_conditions": [
-        "Web management interface of affected ZLD firmware is reachable by an attacker",
-        "Remote access to the device is enabled"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T14:58:13Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:35:36Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update firmware to version 5.39 or later",
-        "Change administrator passwords",
-        "If an immediate update is not possible, temporarily disable remote access until the firmware is patched",
-        "Apply mitigations per vendor instructions or discontinue use if mitigations are unavailable"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-11667",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-11667?_sp=4e64ea5f-deaf-4b7a-a8a8-4ec95483f201",
+        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-protecting-against-recent-firewall-threats-11-27-2024",
+        "https://www.cve.org/CVERecord?id=CVE-2024-11667",
+        "https://www.securityweek.com/cisa-warns-of-zyxel-firewall-vulnerability-exploited-in-attacks/",
+        "https://secalerts.co/vulnerability/CVE-2024-11667",
+        "https://www.cvedetails.com/cve/CVE-2024-11667/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2024-11667/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2024-11667",
+        "https://cubepath.com/security/cve/CVE-2024-11667",
+        "https://vulnerability.circl.lu/vuln/CVE-2024-11667",
         "https://nvd.nist.gov/vuln/detail/CVE-2024-11667/change-record?changeRecordedOn=12/05/2024T13:41:12.147-0500",
-        "https://web.nvd.nist.gov/vuln/detail/CVE-2024-11666",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-11667",
-        "https://nvd.nist.gov/vuln/detail/cve-2024-46767",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-41667",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2025-1167",
-        "https://www.zyxel.com/us/en-us/support/security-advisories/zyxel-security-advisory-protecting-against-recent-firewall-threats-11-27-2024",
-        "https://www.zyxel.com/tw/zh/support/security-advisories/zyxel-security-advisory-protecting-against-recent-firewall-threats-11-27-2024",
-        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-null-pointer-dereference-and-command-injection-vulnerabilities-in-certain-4g-lte-5g-nr-cpe-dsl-ethernet-cpe-fiber-onts-security-routers-and-wireless-extenders-02-24-2026",
-        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-post-authentication-command-injection-vulnerabilities-in-certain-dsl-ethernet-cpe-fiber-ont-and-wifi-extender-devices-03-11-2025",
-        "https://www.zyxel.com/fi/fi/newsroom/press-releases",
-        "https://community.zyxel.com/ru/profile/discussions/Zyxel_Melen",
-        "https://community.zyxel.com/en/categories/security-advisories/p1",
-        "https://community.zyxel.com/en/discussion/comment/71051",
-        "https://www.zyxel.com/us/en-us/support/download",
-        "https://www.zyxel.com/us/en-us/newsroom/press-releases/zyxel-partners-with-streakwave-to-expand-access-to-outdoor-wireless-solutions",
+        "https://web.nvd.nist.gov/vuln/detail/CVE-2024-11634",
+        "https://cipherssecurity.com/cve/CVE-2024-11667/",
+        "https://support.zyxel.eu/hc/nl/articles/22932878512402--SA-Beveiligingsadvies-Zyxel-beveiligingsadvies-bescherming-tegen-recente-firewall-bedreigingen",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-11667",
         "https://www.cisa.gov/news-events/alerts/2024/12/03/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-24-016-01?ref=cybernewscentre.com",
-        "https://www.cisa.gov/news-events/bulletins/sb26-159",
-        "https://www.cisa.gov/news-events/bulletins/sb24-331",
-        "https://www.cve.org/CVERecord?id=CVE-2024-11667"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "f689cae75600096e7713a6909670ebcb997c69d734fb3b1b72e066c49b7fd1ab",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-11667",
-        "https://www.cve.org/CVERecord?id=CVE-2024-11667",
-        "https://www.zyxel.com/us/en-us/support/security-advisories/zyxel-security-advisory-protecting-against-recent-firewall-threats-11-27-2024",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-11667"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD/CISA-ADP CPE ranges differ slightly from the CNA description for some products such as USG FLEX 50W",
-        "Vendor advisory identifies 5.39 (released 3 September 2024) and later as addressing the issue; later patches may exist for other defects",
-        "Consulted sources do not document a detailed inert procedure for checking firmware version beyond vendor documentation",
-        "Full NVD HTML could not be retrieved; product details taken from search snippets, CVE.org, and vendor advisory"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the running firmware is version 5.39 or later as identified in the vendor advisory"
-      ]
+      "verification_steps": []
     },
     "CVE-2024-11680": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -24254,75 +24100,48 @@
       "verification_steps": []
     },
     "CVE-2024-55591": {
-      "business_risk": "Critical unauthenticated authentication bypass on FortiOS and FortiProxy that can grant super-admin privileges, enabling full device control, rogue admin or VPN user creation, and policy changes. CISA lists it as known exploited, including ransomware campaigns.",
-      "claim_evidence": [
-        {
-          "claim": "NVD lists FortiOS 7.0.0 up to excluding 7.0.17, FortiProxy 7.0.0 up to excluding 7.0.20, and FortiProxy 7.2.0 up to excluding 7.2.13.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2024-55591"
-        }
-      ],
-      "exposure_conditions": [
-        "FortiOS 7.0.0 through 7.0.16, FortiProxy 7.0.0 through 7.0.19, or FortiProxy 7.2.0 through 7.2.12",
-        "HTTP/HTTPS administrative interface reachable by an untrusted remote party",
-        "Node.js websocket module reachable via crafted requests",
-        "Security Fabric (CSF) enabled, which the vendor also associates with crafted CSF proxy requests"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T14:56:38Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-05T09:34:36Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade FortiOS 7.0.0 through 7.0.16 to FortiOS 7.0.17 or later using the vendor-recommended upgrade path.",
-        "Upgrade FortiProxy 7.2.0 through 7.2.12 to FortiProxy 7.2.13 or later.",
-        "Upgrade FortiProxy 7.0.0 through 7.0.19 to FortiProxy 7.0.20 or later.",
-        "Until upgraded, disable the HTTP/HTTPS administrative interface, or restrict which addresses can reach that interface with local-in policies as described by the vendor.",
-        "If the CSF-related path is in use, disable Security Fabric until patched.",
-        "After patching, hunt for compromise using the vendor-published log indicators and unexpected admin or local-user creation."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2024-55591",
-        "https://cve.report/CVE-2024-55591",
-        "https://www.cvedetails.com/cve/CVE-2024-55591/",
-        "https://avd.aquasec.com/nvd/2024/cve-2024-55591/",
-        "https://sploitus.com/cve/CVE-2024-55591",
+        "https://www.immunitysec.com/vulnerabilities/cve-2024-55591/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2024-55591/",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2024-55591/",
+        "https://www.tenable.com/plugins/nessus/324976",
         "https://secalerts.co/vulnerability/CVE-2024-55591",
-        "https://socradar.io/free-tools/cve-radar/CVE-2024-55591",
-        "https://www.cyber-defence.io/tools/cve/CVE-2024-55591",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2024-55591",
-        "https://github.com/advisories/GHSA-v4mr-pqhx-vpm2",
-        "https://inthewild.io/vuln/CVE-2024-55591",
-        "https://csirt.cy/images/upload/CVEs_pdf_2025/CVE-2024-55591.pdf",
-        "https://cvefeed.io/vuln/detail/CVE-2024-55591",
-        "https://app.opencve.io/cve/CVE-2024-55591",
-        "https://vulnerability.circl.lu/vuln/CVE-2024-55591",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-53191",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-56591",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2024-56591",
+        "https://www.triskelelabs.com/blog/cve-2024-55591-authentication-bypass-in-fortios-and-fortiproxy?hs_amp=true",
+        "https://cipherssecurity.com/cve/CVE-2024-55591/",
+        "https://dbugs.ptsecurity.com/vulnerability/PT-2025-1051",
+        "https://www.csoonline.com/article/3802722/fortinet-confirms-zero-day-flaw-used-in-attacks-against-its-firewalls.html",
         "https://fortiguard.fortinet.com/encyclopedia/ips/57082",
         "https://fortiguard.fortinet.com/psirt?page=2&date=&severity=5,4&product=FortiOS,FortiOS-6K7K,FortiSandbox&component=&version=",
-        "https://fortiguard.fortinet.com/psirt/FG-IR-24-178",
-        "https://fortiguard.fortinet.com/encyclopedia/ips/58233",
-        "https://fortiguard.fortinet.com/encyclopedia/endpoint-vuln/82664",
-        "https://www.triskelelabs.com/resources/cve-2024-55591-authentication-bypass-in-fortios-and-fortiproxy"
+        "https://fortiguard.fortinet.com/psirt?page=3&date=&severity=3,2&product=FortiDDoS-F,FortiTokenMobileWP,SSL_VPN,FortiSIEM,FortiExplorer+Windows,FortiWeb,FortiCloud,FortiSDNConnector,FSSO+Windows+CA,FortiSwitchManager,AscenLink,FortiExtender,FortiClientLinux,FortiOS&component=GUI&discovered=&attack_type=&version=",
+        "https://fortiguard.fortinet.com/psirt?page=18&date=&severity=&product=FortiOS-6K7K,FortiClientWindows,FortiMail,FortiAnalyzer,IPS%20Engine,FortiManager,FortiSIEM,FortiAnalyzer-BigData,FortiOS,FortiIsolator,FortiEDR,FortiWLM,FortiGuest&component=&discovered=&attack_type=&version=",
+        "https://fortiguard.fortinet.com/psirt?page=4&date=&severity=3,4&product=FortiClientAndroid,FortiClientWindows,FortiNDR,FortiWAN-Manager,FortiManager,FortiTokenAndroid,FortiWLM,FortiTokenIOS&component=&version=",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2024-56591",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=Fortinet&field_date_added_wrapper=year&field_cve=&sort_by=field_date_added&items_per_page=20&url=&f%255B0%255D=vendor_project%253A813",
+        "https://www.cisa.gov/news-events/bulletins/sb25-021",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/news-events/alerts/2025/04/11/fortinet-releases-advisory-new-post-exploitation-technique-known-vulnerabilities",
+        "https://www.cisa.gov/news-events/alerts/2025/01/14/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=Fortinet&field_date_added_wrapper=year&field_cve=&sort_by=field_date_added&items_per_page=20&url="
       ],
       "schema_version": 2,
       "source_fingerprint": "8bab9d9e09b6fedc72f1cdb6739795e9164bef289ea4445be6f6c687d1d418b3",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2024-55591"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page did not return full content through browse; affected and fixed ranges were taken from the Fortinet PSIRT advisory and NVD search excerpts.",
-        "The vendor advisory FG-IR-24-535 also references CVE-2025-24472 on the same page; this enrichment is limited to CVE-2024-55591 facts stated for FortiOS and FortiProxy.",
-        "Safe verification is limited to version confirmation and log review; no exploit, probe, or configuration-test procedure is provided."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Using the product's supported version-display method, confirm FortiOS 7.0 is 7.0.17 or later, FortiProxy 7.0 is 7.0.20 or later, or FortiProxy 7.2 is 7.2.13 or later.",
-        "Review system event logs for vendor-described jsconsole login success with a super_admin profile and unexpected system.admin additions.",
-        "Treat the IP values shown in those example logs as attacker-supplied parameters, not as source addresses to block."
-      ]
+      "verification_steps": []
     },
     "CVE-2024-55956": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
