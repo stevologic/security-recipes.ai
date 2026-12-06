@@ -3,7 +3,7 @@ title: MCP STDIO Launch Boundary
 linkTitle: MCP STDIO Launch Boundary
 weight: 8
 date: 2026-05-04
-lastmod: 2026-10-14
+lastmod: 2026-12-06
 sidebar:
   exclude: true
 description: >
@@ -21,23 +21,26 @@ boundary gives that moment the same policy discipline as remote MCP
 authorization.
 {{< /callout >}}
 
-Rechecked source anchors on October 14, 2026 against the public MCP
-specification
-[2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28),
-the
-[`stdio` transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio),
-[`server/discover`](https://modelcontextprotocol.io/specification/2026-07-28/server/discover),
-and the current
-[security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices).
-MCP `latest` still redirects to 2026-07-28. The protocol is still
-**stateless**. Servers **MUST** implement `server/discover`. Dual-era
-STDIO clients **SHOULD** send `server/discover` first and **MUST NOT**
-fall back to `initialize` after a `DiscoverResult` or
-`UnsupportedProtocolVersionError`. MCP security best practices warn that
-a local proxy that spawns STDIO children can turn a stolen proxy token
-into host RCE; that path does not apply to direct stdio. This editorial
-pass does not claim human review of the pack. `kill_session` here is a
-host-session kill switch, not `Mcp-Session-Id`.
+Rechecked source anchors on December 6, 2026 against
+[MCP Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security)
+and the
+[OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html).
+MCP `latest` still redirects to
+[2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28).
+Stdio is not a sandbox: the client and a local server share one trust
+domain. Configuration-level filesystem allowlists are cooperative
+boundaries for honest servers; nothing in the protocol stops a malicious
+or compromised process from reading whatever the OS account can reach.
+Enforcement requires a container, OS process sandbox, or VM where the
+allowed directory is the only filesystem that exists. A bare `chroot` is
+not a process sandbox. A production-looking
+`security-recipes-local-stdio` run that presents a cooperative
+allowlist, MCP Roots, declared roots, or a chroot as isolation is
+denied. Unspecified isolation evidence stays on the prior allow path.
+This editorial pass does not claim human review of the pack. `lastmod`
+and the source-pack `last_reviewed` date record this source-backed
+recheck. `kill_session` here is a host-session kill switch, not
+`Mcp-Session-Id`.
 
 ## The product bet
 
@@ -94,6 +97,20 @@ python3 scripts/evaluate_mcp_stdio_launch_decision.py \
   --expect-decision allow_pinned_sandboxed_stdio_launch
 ```
 
+A cooperative filesystem allowlist presented as isolation is denied:
+
+```bash
+python3 scripts/evaluate_mcp_stdio_launch_decision.py \
+  --launch-id security-recipes-local-stdio \
+  --command python \
+  --arg mcp_server.py \
+  --sandboxed \
+  --network-egress allowlist \
+  --env-key RECIPES_MCP_TRANSPORT \
+  --filesystem-isolation cooperative_allowlist \
+  --expect-decision deny_cooperative_filesystem_boundary
+```
+
 ## Launch decisions
 
 | Decision | Meaning |
@@ -105,6 +122,7 @@ python3 scripts/evaluate_mcp_stdio_launch_decision.py \
 | `deny_untrusted_package_launch` | The launch uses package-runner bootstrap, floating versions, unverified publisher state, or missing digest/signature evidence. |
 | `deny_shell_or_network_bootstrap` | The launch uses shell wrappers, command chaining, broad network bootstrap, private-network reachability, or command drift. |
 | `deny_unrestricted_proxy_spawn` | A local proxy would spawn a STDIO child without extra authorization, sandboxing, or stdio usage logging. Direct stdio is out of scope for this path. |
+| `deny_cooperative_filesystem_boundary` | The launch presents a cooperative filesystem allowlist, MCP Roots, declared roots, or a bare chroot as isolation. Stdio is not a sandbox. |
 | `kill_session_on_secret_or_privilege_request` | The launch attempts to pass secrets, inherited credentials, root privileges, private keys, tokens, or prohibited data to the subprocess. |
 
 ## What the evaluator checks
@@ -115,10 +133,11 @@ python3 scripts/evaluate_mcp_stdio_launch_decision.py \
 | Package provenance | Package runners such as `npx`, `uvx`, `pipx`, or `bunx` need digest, signature, and verified publisher evidence before they can move to a safer profile. |
 | Environment | Secret-like keys such as tokens, API keys, passwords, SSH agent sockets, and private-key material kill the session unless explicitly allowed. |
 | Network | Wildcard, unrestricted, private-network, or metadata-endpoint reachability is denied for local launches. |
-| Filesystem | Declared roots and modes become the policy surface for endpoint or sandbox enforcement. |
+| Filesystem | Declared roots and modes are policy for honest servers. A cooperative allowlist, MCP Roots, declared roots, or a bare chroot presented as isolation is denied. Unspecified isolation stays on the prior allow path. Enforcement is a container, OS process sandbox, or VM where the allowed directory is the only filesystem. |
 | Approval | Browser automation, source-control write, registry publish, credential access, broad network, and subprocess-spawn capabilities require typed approval. |
 | Dual-era discover probe | Dual-era STDIO clients must declare a `server/discover` probe. Falling back to `initialize` after a modern `DiscoverResult` or `UnsupportedProtocolVersionError` is held. Modern-only clients do not need the probe. |
 | Proxy spawn | A local proxy that spawns STDIO children needs extra authorization, sandbox or container isolation, and stdio usage logging. Direct stdio skips this path. |
+| Cooperative filesystem isolation | `sandboxed=true` plus a cooperative allowlist, MCP Roots, declared roots, or chroot is not isolation. Those values deny. A container, OS process sandbox, or VM stays on the allow path when the other boundaries match. |
 
 ## Current sample boundaries
 
@@ -148,6 +167,15 @@ This feature follows current primary guidance:
 - [`server/discover`](https://modelcontextprotocol.io/specification/2026-07-28/server/discover)
   is mandatory for servers. On stdio there is no HTTP status code to
   drive fallback, so the probe is the dual-era compatibility path.
+- [MCP Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security)
+  states that stdio is not a sandbox, that client and server share one
+  trust domain, and that configuration-level filesystem allowlists are
+  cooperative boundaries. Enforcement is a container, OS process
+  sandbox, or VM where the allowed directory is the only filesystem.
+- [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html)
+  requires a process sandbox for local MCP servers. A bare `chroot` is
+  not a process sandbox. Stdio avoids a listening endpoint; it does not
+  restrict filesystem, network, or credential access.
 - [MCP Security Best Practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)
   covers local MCP server compromise, malicious startup commands,
   sandboxing, consent, filesystem control, network control, and stdio
@@ -182,12 +210,14 @@ This feature follows current primary guidance:
    client, endpoint policy agent, or platform control plane.
 3. Before spawning a STDIO server, call the evaluator with the actual
    command, args, environment keys, network posture, sandbox state,
-   client era, discover-probe evidence, launch architecture, and
-   approval record.
+   filesystem isolation evidence, client era, discover-probe evidence,
+   launch architecture, and approval record.
 4. Spawn only on `allow_pinned_sandboxed_stdio_launch`.
 5. Treat `hold_for_owner_review`, `hold_for_discover_probe`, `deny_*`,
    and `kill_*` as enforceable outcomes with audit records. Direct stdio
-   does not inherit the proxy-spawn deny path.
+   does not inherit the proxy-spawn deny path. A cooperative filesystem
+   allowlist, MCP Roots, declared roots, or chroot presented as
+   isolation is `deny_cooperative_filesystem_boundary`.
 
 ## CI contract
 

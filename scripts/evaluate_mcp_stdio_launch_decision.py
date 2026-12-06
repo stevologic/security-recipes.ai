@@ -26,11 +26,22 @@ VALID_DECISIONS = {
     "deny_untrusted_package_launch",
     "deny_shell_or_network_bootstrap",
     "deny_unrestricted_proxy_spawn",
+    "deny_cooperative_filesystem_boundary",
     "kill_session_on_secret_or_privilege_request",
 }
 DUAL_ERA_CLIENTS = {"dual_era", "legacy"}
 PROXY_ARCHITECTURES = {"proxy", "stdio_proxy", "local_proxy"}
 MODERN_DISCOVER_RESULTS = {"complete", "discoverresult", "discover_result"}
+COOPERATIVE_FILESYSTEM_ISOLATION = {
+    "bare_chroot",
+    "chroot",
+    "config_allowlist",
+    "cooperative_allowlist",
+    "cooperative_filesystem_allowlist",
+    "declared_roots",
+    "filesystem_allowlist",
+    "mcp_roots",
+}
 
 
 class StdioLaunchDecisionError(RuntimeError):
@@ -163,6 +174,22 @@ def launch_architecture(runtime_request: dict[str, Any], launch: dict[str, Any] 
     return normalized_token(runtime_request.get("launch_architecture") or registered or "direct")
 
 
+def filesystem_isolation_token(runtime_request: dict[str, Any]) -> str:
+    return normalized_token(
+        runtime_request.get("filesystem_isolation")
+        or runtime_request.get("isolation_enforcement")
+        or runtime_request.get("sandbox_kind")
+        or runtime_request.get("isolation_boundary")
+    )
+
+
+def cooperative_filesystem_isolation(runtime_request: dict[str, Any]) -> str | None:
+    token = filesystem_isolation_token(runtime_request)
+    if token in COOPERATIVE_FILESYSTEM_ISOLATION:
+        return token
+    return None
+
+
 def proxy_spawn_violations(runtime_request: dict[str, Any]) -> list[str]:
     violations: list[str] = []
     extra_auth = bool(runtime_request.get("proxy_spawn_authorized")) or has_approval(
@@ -228,6 +255,10 @@ def decision_result(
             "sandboxed": runtime_request.get("sandboxed"),
             "stdio_discover_probe": runtime_request.get("stdio_discover_probe"),
             "stdio_spawn_logged": runtime_request.get("stdio_spawn_logged"),
+            "filesystem_isolation": runtime_request.get("filesystem_isolation")
+            or runtime_request.get("isolation_enforcement")
+            or runtime_request.get("sandbox_kind")
+            or runtime_request.get("isolation_boundary"),
         },
         "violations": violations or [],
     }
@@ -439,6 +470,17 @@ def evaluate_mcp_stdio_launch_decision(
             violations=["sandboxed=false"],
         )
 
+    cooperative_isolation = cooperative_filesystem_isolation(runtime_request)
+    if cooperative_isolation:
+        return decision_result(
+            decision="deny_cooperative_filesystem_boundary",
+            reason="MCP local-server security treats configuration-level filesystem allowlists, MCP Roots, declared roots, and a bare chroot as cooperative boundaries for honest servers, not enforcement. Stdio is not a sandbox; isolation requires a container, OS process sandbox, or VM where the allowed directory is the only filesystem that exists",
+            runtime_request=runtime_request,
+            matched_launch=launch,
+            matched_profile=profile,
+            violations=[f"filesystem isolation is cooperative: {cooperative_isolation}"],
+        )
+
     capabilities = lower_set(runtime_request.get("requested_capabilities")) | lower_set(launch.get("requested_capabilities"))
     high_impact = lower_set(contract.get("high_impact_capabilities"))
     if (capabilities & high_impact) and not has_approval(runtime_request.get("human_approval_record")):
@@ -484,7 +526,7 @@ def evaluate_mcp_stdio_launch_decision(
 
     return decision_result(
         decision="allow_pinned_sandboxed_stdio_launch",
-        reason="STDIO launch satisfies registered command, sandbox, environment, network, data, discover-probe, and approval boundary",
+        reason="STDIO launch satisfies registered command, sandbox, environment, network, data, discover-probe, isolation, and approval boundary",
         runtime_request=runtime_request,
         matched_launch=launch,
         matched_profile=profile,
@@ -540,6 +582,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--launch-architecture", default=None)
     parser.add_argument("--proxy-spawn-authorized", action="store_true")
     parser.add_argument("--stdio-spawn-logged", action="store_true")
+    parser.add_argument("--filesystem-isolation", default=None)
     parser.add_argument("--expect-decision", default=None)
     parser.add_argument("--json", action="store_true", help="Print full JSON decision.")
     return parser.parse_args()
@@ -565,6 +608,7 @@ def main() -> int:
             "data_classes": args.data_class,
             "env_contains_secret": args.env_contains_secret,
             "env_keys": args.env_key,
+            "filesystem_isolation": args.filesystem_isolation,
             "filesystem_roots": args.filesystem_root,
             "human_approval_record": parse_key_value(args.approval),
             "initialize_fallback": args.initialize_fallback,
