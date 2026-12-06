@@ -10720,64 +10720,46 @@
       "verification_steps": []
     },
     "CVE-2021-45046": {
-      "business_risk": "Critical incomplete fix in Apache Log4j 2.15.0 enabling information leak plus remote code execution in some environments and local code execution in all environments via Thread Context lookups; CISA KEV entry with known ransomware campaign use.",
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
-      "exposure_conditions": [
-        "Logging configuration uses a non-default Pattern Layout with a Thread Context Lookup or a Thread Context Map pattern (%X, %mdc, or %MDC)",
-        "Attacker has control over Thread Context Map (MDC) input data",
-        "The log4j-core component is present (log4j-api alone is not affected)"
-      ],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-05T18:44:48Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:45:19Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade to Apache Log4j 2.16.0 or later (Java 8 and later), 2.12.3 or later (Java 7), or 2.3.1 or later (Java 6) as listed by the vendor",
-        "Apply updates per vendor instructions"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2021-45046",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-45046/change-record?changeRecordedOn=12/20/2021T06:15:08.607-0500",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-45046/change-record?changeRecordedOn=12/15/2021T11:15:07.843-0500",
         "https://nvd.nist.gov/vuln/detail/CVE-2021-45046/change-record?changeRecordedOn=12/15/2021T11:07:35.960-0500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-45043",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-0446",
-        "https://news.apache.org/foundation/entry/apache-log4j-cves",
-        "https://flink.apache.org/2021/12/16/apache-flink-log4j-emergency-releases/",
-        "https://flink.apache.org/2021/12/22/apache-flink-statefun-log4j-emergency-release/",
-        "https://ignite.apache.org/blog/2021/12/21/apache-ignite-2-11-1/",
-        "https://issues.apache.org/jira/si/jira.issueviews:issue-html/HIVE-25810/HIVE-25810.html",
-        "https://www.cve.org/CVERecord?id=CVE-2021-45046",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:h:siemens:6bk1602-0aa12-0tp0:-:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:oracle:instantis_enterprisetrack:17.3:*:*:*:*:*:*:*",
+        "https://logging.apache.org/security/faq.html",
+        "https://logging.apache.org/security",
+        "https://logging.apache.org/log4j/2.x/release-notes.html",
+        "https://logging.apache.org/security.html",
+        "https://www.immunitysec.com/vulnerabilities/cve-2021-45046/",
         "https://access.redhat.com/security/cve/cve-2021-45046",
-        "https://github.com/advisories/ghsa-7rjr-3q55-vv33",
-        "https://socradar.io/free-tools/cve-radar/CVE-2021-45046",
-        "https://raven.io/blog/log4j-cve-history",
-        "https://www.ibm.com/support/pages/security-bulletin-vulnerabilities-apache-log4j-affect-ibm-spectrum-control-cve-2021-45105-cve-2021-45046",
-        "https://www.mend.io/vulnerability-database/CVE-2021-45046/",
-        "https://ubuntu.com/security/CVE-2021-45046",
-        "https://www.ibm.com/support/pages/security-bulletin-ibm-cognos-controller-1042-if16-apache-log4j-vulnerability-cve-2021-45046",
-        "https://avd.aquasec.com/nvd/2021/cve-2021-45046/",
-        "https://www.cve.org/CVERecord?id=CVE-2021-0446",
-        "https://www.cve.org/Media/News/item/news/2026/09/24/CISA-CVE-Quality-Era-Framework",
-        "https://www.cisa.gov/news-events/bulletins/sb22-024",
-        "https://sploitus.com/cve/CVE-2021-45046"
+        "https://www.cve.org/CVERecord?id=CVE-2021-45046",
+        "https://www.cvedetails.com/cve/CVE-2021-45046",
+        "https://ctid.mitre.org/mappings/external/kev/attack-16.1/domain-enterprise/kev-07.28.2025/CVE-2021-45046/",
+        "https://news.apache.org/foundation/entry/apache-log4j-cves",
+        "https://issues.apache.org/jira/browse/WW-5158?page=com.atlassian.jira.plugin.system.issuetabpanels:changehistory-tabpanel",
+        "https://lists.apache.org/thread.html/32j6cxxr84pdv0xkd92g3dxsddsr5cqn",
+        "https://issues.apache.org/jira/browse/HBASE-26572?page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel",
+        "https://lists.apache.org/thread.html/tb35qz5d6dmyz6od0j9f8m6wwq7dls5r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-45046/change-record?changeRecordedOn=12/20/2021T06:15:08.607-0500",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-45046"
       ],
       "schema_version": 2,
       "source_fingerprint": "0317825acf2725ff1d523c4b1c016409f29c7df4248dbfc38c289bf1e5564c34",
-      "source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2021-45046",
-        "https://news.apache.org/foundation/entry/apache-log4j-cves"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "CNA description lists 2.12.2 as the Java 7 fix while the current Apache Logging Services security page lists 2.12.3 for Java 7",
-        "Full NVD page content was not retrievable",
-        "Later Log4j releases address additional related issues"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Review logging configuration for any non-default Pattern Layout that uses Thread Context Lookups or Thread Context Map patterns with data that may originate from untrusted input",
-        "Confirm the deployed log4j-core version against the fixed releases published by Apache Logging Services"
-      ]
+      "verification_steps": []
     },
     "CVE-2021-45382": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -10993,370 +10975,179 @@
       "verification_steps": []
     },
     "CVE-2022-20699": {
-      "business_risk": "Critical unauthenticated remote code execution as root on Cisco RV340/RV345 series Small Business routers used as SSL VPN gateways; listed in CISA KEV as known exploited.",
-      "claim_evidence": [
-        {
-          "claim": "Cisco RV340 Dual WAN Gigabit VPN Routers, RV340W Dual WAN Gigabit Wireless-AC VPN Routers, RV345 Dual WAN Gigabit VPN Routers, and RV345P Dual WAN Gigabit POE VPN Routers",
-          "kind": "affected_product",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "1.0.03.24 and earlier for RV340 and RV345 Series Routers",
-          "kind": "affected_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Up to (including) 1.0.03.24 for cisco rv340_firmware, rv340w_firmware, rv345_firmware, and rv345p_firmware",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2022-20699"
-        },
-        {
-          "claim": "Unauthenticated remote attacker sending malicious HTTP requests to a device acting as an SSL VPN Gateway due to insufficient boundary checks, allowing root code execution",
-          "kind": "exposure",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "1.0.03.26",
-          "kind": "fixed_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Upgrade to an appropriate fixed software release as indicated in the Fixed Software table; there are no workarounds",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Customers are advised to upgrade to an appropriate fixed software release as indicated in the Fixed Software table",
-          "kind": "verification",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Cisco RV340, RV340W, RV345, or RV345P Dual WAN Gigabit VPN Routers running firmware 1.0.03.24 or earlier",
-        "The device is acting as an SSL VPN Gateway",
-        "Unauthenticated remote network reachability to the SSL VPN HTTP interface"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T15:10:08Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:42:24Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade firmware for RV340 and RV345 Series Routers to 1.0.03.26 or later per the Cisco Security Advisory Fixed Software table",
-        "No workarounds are available; apply updates per vendor instructions"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2022-20699",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20679/change-record?changeRecordedOn=04/25/2022T12:24:51.803-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-20699",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-0699",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-50299",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-23199",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-23469",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-48969",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-20699",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-1899",
-        "https://www.cve.org/CVERecord?id=CVE-2022-20699",
-        "https://cve.yack.one/cve/CVE-2022-20699",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-smb-mult-vuln-KA9PK6D?emailclick=CNSemail",
-        "https://socradar.io/free-tools/cve-radar/CVE-2022-20699",
-        "https://www.cvedetails.com/cve/CVE-2022-20699/",
-        "https://avd.aquasec.com/nvd/2022/cve-2022-20699/",
         "https://cvetodo.com/cve/CVE-2022-20699",
-        "https://www.tenable.com/cve/CVE-2022-20699",
-        "https://vulnerability.circl.lu/vuln/cve-2022-20699",
         "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-smb-mult-vuln-KA9PK6D?emailclick=CNSemail",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-http-dos-svOdkdBS.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2022/cisco-sa-http-dos-svOdkdBS.html",
-        "https://www.cisa.gov/uscert/ics/advisories/icsa-22-195-07"
+        "https://www.cve.org/CVERecord?id=CVE-2022-20699",
+        "https://socradar.io/free-tools/cve-radar/CVE-2022-20699",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-20699/",
+        "https://avd.aquasec.com/nvd/2022/cve-2022-20699/",
+        "https://cve.report/CVE-2022-20699",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sbiz-rv-xss-OQeRTup",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-rv-routers-Rj5JRfF8",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-rsa-key-leak-Ms7UEfZz/csaf/cisco-sa-asaftd-rsa-key-leak-Ms7UEfZz.json",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-qfp-ipsec-GQmqvtqV",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-asaftdfmc-uvpPROhN",
+        "https://cve.yack.one/cve/CVE-2022-20699",
+        "https://www.cvedetails.com/cve/CVE-2022-20699/",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ESA-SNMP-JLAJksWK",
+        "https://sec.cloudapps.cisco.com/security/center/viewErp.x?alertId=ERP-75740&vs_f=Cisco%20Event%20Responses%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Event%20Response:%20February%202026%20Semiannual%20Cisco%20FXOS%20and%20NX-OS%20Software%20Security%20Advisory%20Bundled%20Publication%26vs_k=1",
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-asaftdvirtual-dos-MuenGnYR.html",
+        "https://www.csoonline.com/article/4242420/new-cisco-firewall-zero-day-being-actively-exploited.html",
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-meraki-mx-vpn-dos-sM5GCfm7.html"
       ],
       "schema_version": 2,
       "source_fingerprint": "329201920a274a278f85b964803c740a0c5c618643ebba58d52316968e5af522",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2022-20699",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "CISA KEV and the advisory overview name RV160, RV260, RV340, and RV345 series, but vendor details for this CVE limit affected products to RV340, RV340W, RV345, and RV345P",
-        "Consulted sources do not specify an exact management-interface label or non-interactive method for displaying the firmware version"
+        "I will consult the NVD entry, Cisco advisory, and CISA KEV record before stating affected versions, exposure, remediation, or verification."
       ],
-      "verification_steps": [
-        "Compare the device-reported firmware version to the First Fixed Release of 1.0.03.26 listed for RV340 and RV345 Series Routers in the Cisco advisory Fixed Software table",
-        "Obtain the update through Cisco or an authorized channel as described in the advisory"
-      ]
+      "verification_steps": []
     },
     "CVE-2022-20700": {
-      "business_risk": "Critical known-exploited vulnerability (CISA KEV) enabling unauthenticated remote privilege escalation to root, arbitrary command execution, and related impacts on Cisco Small Business RV Series edge routers, with potential full device and network compromise.",
-      "claim_evidence": [
-        {
-          "claim": "CVE-2022-20700 affects Cisco Small Business RV160 VPN Routers, RV160W Wireless-AC VPN Routers, RV260 VPN Routers, RV260P VPN Routers with PoE, RV260W Wireless-AC VPN Routers, RV340 Dual WAN Gigabit VPN Routers, RV340W Dual WAN Gigabit Wireless-AC VPN Routers, RV345 Dual WAN Gigabit VPN Routers, and RV345P Dual WAN Gigabit POE VPN Routers.",
-          "kind": "affected_product",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Vulnerable releases are RV160 and RV260 Series Routers 1.0.01.05 and earlier, and RV340 and RV345 Series Routers 1.0.03.24 and earlier.",
-          "kind": "affected_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Multiple vulnerabilities in the web-based management interface of Cisco Small Business RV Series Routers could allow a remote attacker to elevate privileges to root by submitting specific commands to an affected device.",
-          "kind": "exposure",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "First fixed release is 1.0.01.07 for RV160 and RV260 Series Routers and 1.0.03.26 for RV340 and RV345 Series Routers.",
-          "kind": "fixed_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Cisco has released software updates that address these vulnerabilities. There are no workarounds that address these vulnerabilities. Customers are advised to upgrade to an appropriate fixed software release as indicated in the Fixed Software table.",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Customers are advised to upgrade to an appropriate fixed software release as indicated in the following table and the Cisco PSIRT validates only the affected and fixed release information that is documented in this advisory.",
-          "kind": "verification",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Cisco Small Business RV160, RV160W, RV260, RV260P, RV260W, RV340, RV340W, RV345, and RV345P routers",
-        "Web-based management interface reachable by a remote attacker",
-        "Unauthenticated remote access (network vector, no privileges or user interaction required)"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T15:08:19Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:39:59Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade RV160 and RV260 Series Routers firmware from 1.0.01.05 and earlier to 1.0.01.07 or later.",
-        "Upgrade RV340 and RV345 Series Routers firmware from 1.0.03.24 and earlier to 1.0.03.26 or later.",
-        "Apply updates per vendor instructions; no workarounds are available."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-20700@https:/tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-smb-mult-vuln-KA9PK6D@https:/www.cybersecurity-help.cz/vdb/SB2022020302@https:/www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
-        "https://www.cve.org/CVERecord?id=CVE-2022-20700",
-        "https://www.cvedetails.com/cve/CVE-2022-20700",
-        "https://cve.yack.one/cve/CVE-2022-20700",
-        "https://cve.report/CVE-2022-20700",
-        "https://cvefeed.io/vuln/detail/CVE-2022-20700",
-        "https://socradar.io/free-tools/cve-radar/CVE-2022-20700",
-        "https://cvetodo.com/cve/CVE-2022-20700",
-        "https://www.tenable.com/cve/CVE-2022-20700",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2022-20700",
-        "https://www.rainforest.tech/en/cves/CVE-2022-20700",
-        "https://turingpoint.de/en/cve/CVE-2022-20700/",
-        "https://www.manageengine.com/vulnerability-management/vulnerability-database/CVE-2022-20700.html",
-        "https://app.opencve.io/cve/CVE-2022-20700",
-        "https://vulnerability.circl.lu/vuln/CVE-2022-20700",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-2070",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-20707",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20702",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20724/change-record?changeRecordedOn=04/22/2022T17:09:35.647-0400",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2022-20700/",
+        "https://www.cvedetails.com/cve/CVE-2022-20700/",
         "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html",
+        "https://cve.report/CVE-2022-20700",
+        "https://cvetodo.com/cve/CVE-2022-20700",
+        "https://socradar.io/free-tools/cve-radar/CVE-2022-20700",
+        "https://www.cloudanix.com/vulndb/cve/CVE-2022-20700",
+        "https://www.tenable.com/cve/CVE-2022-20700",
+        "https://cvefeed.io/vuln/detail/CVE-2022-20700",
+        "https://tools.cisco.com/security/center/viewErp.x?alertId=ERP-74838",
         "https://tools.cisco.com/security/center/viewErp.x?alertId=ERP-74836",
-        "https://www.cisa.gov/ncas/bulletins/sb22-129",
-        "https://www.cisa.gov/news-events/bulletins/sb21-095"
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-smb-rv-cmd-inj-8Pv9JMJD",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxr-qg64NcM",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iox-yuXQ6hFj",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-rv160-260-rce-XZeFkNHf",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sb-rv34x-rce-7pqFU2e",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:cisco:rv260_firmware:-:*:*:*:*:*:*:*",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-215a"
       ],
       "schema_version": 2,
       "source_fingerprint": "393ce9b0f2e526509d08917c402eac1f2afa4a27fcdf4cf68f7ccd3c373792a7",
-      "source_urls": [
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page content could not be retrieved in full; version ranges and product list were taken from the vendor advisory and corroborated by NVD search snippets and CISA KEV."
+        "Authoritative advisory and NVD pages have not yet been consulted."
       ],
-      "verification_steps": [
-        "Confirm the installed firmware version on each device against the first fixed release listed for the product series in the Cisco advisory Fixed Software table."
-      ]
+      "verification_steps": []
     },
     "CVE-2022-20701": {
-      "business_risk": "Critical (CNA CVSS 9.0–10.0) privilege-escalation issue in the web-based management interface of Cisco RV340/RV340W/RV345/RV345P routers that can yield root-level command execution; listed in CISA KEV as known-exploited with a 2022 remediation deadline.",
-      "claim_evidence": [
-        {
-          "claim": "CVE-2022-20701 affects only Cisco RV340 Dual WAN Gigabit VPN Routers, RV340W Dual WAN Gigabit Wireless-AC VPN Routers, RV345 Dual WAN Gigabit VPN Routers, and RV345P Dual WAN Gigabit POE VPN Routers.",
-          "kind": "affected_product",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Vulnerable releases for RV340 and RV345 Series Routers are 1.0.03.24 and earlier.",
-          "kind": "affected_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "First fixed release for RV340 and RV345 Series Routers is 1.0.03.26.",
-          "kind": "fixed_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Multiple vulnerabilities in the web-based management interface of Cisco Small Business RV Series Routers could allow a remote attacker to elevate privileges to root due to insufficient authorization enforcement mechanisms; an attacker could exploit these vulnerabilities by submitting specific commands to an affected device.",
-          "kind": "exposure",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Cisco has released software updates that address these vulnerabilities. There are no workarounds that address these vulnerabilities. Customers are advised to upgrade to an appropriate fixed software release as indicated in the advisory table.",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Device is one of the RV340, RV340W, RV345, or RV345P Dual WAN Gigabit VPN Routers running vulnerable firmware",
-        "Web-based management interface is reachable so that an attacker can submit specific commands",
-        "Insufficient authorization enforcement in the management interface (CNA CVSS attack vector Local for this CVE)"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T15:06:58Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:38:13Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade RV340, RV340W, RV345, and RV345P series firmware from 1.0.03.24 or earlier to the first fixed release 1.0.03.26 or later per the Cisco advisory",
-        "There are no workarounds; apply updates per vendor instructions as required by CISA KEV"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20701",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-20701/",
         "https://www.cvedetails.com/cve/CVE-2022-20701/",
         "https://cvefeed.io/vuln/detail/CVE-2022-20701",
-        "https://cve.yack.one/cve/CVE-2022-20701",
-        "https://cvetodo.com/cve/CVE-2022-20701",
-        "https://ctid.mitre.org/mappings/external/kev/attack-16.1/domain-enterprise/kev-07.28.2025/CVE-2022-20701/",
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-20702",
+        "https://cubepath.com/security/cve/CVE-2022-20701",
         "https://socradar.io/free-tools/cve-radar/CVE-2022-20701",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2022-20701",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2022-20701",
-        "https://www.rainforest.tech/en/cves/CVE-2022-20701",
-        "https://www.sentinelone.com/vulnerability-database/cve-2022-20701/",
-        "https://otx.alienvault.com/indicator/cve/CVE-2022-20701",
-        "https://app.opencve.io/cve/CVE-2022-20701",
+        "https://security-tracker.debian.org/tracker/CVE-2022-20701",
+        "https://www.tenable.com/cve/CVE-2022-20701",
         "https://vulners.com/cve/CVE-2022-20701",
-        "https://www.manageengine.com/vulnerability-management/vulnerability-database/CVE-2022-20701.html",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20703",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2019-20701",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-20501",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-20001",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-asa-dos-tL4uA4AA.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2022/cisco-sa-cucm-imp-afr-YBFLNyzd.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2022/cisco-sa-expressway-filewrite-87Q5YRk.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2022/cisco-sa-ftd-snort-dos-hd2hFgM.pdf",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-smb-rv-cmd-inj-8Pv9JMJD",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iox-yuXQ6hFj",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sd-wan-priv-E6e8tEdF?vs_f=Cisco+Security+Advisory&vs_cat=Security+Intelligence&vs_type=RSS&vs_p=Cisco+SD-WAN+Software+Privilege+Escalation+Vulnerabilities&vs_k=1",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vpndtls-dos-TunzLEV?vs_f=Cisco+Security+Advisory&vs_cat=Security+Intelligence&vs_type=RSS&vs_p=Cisco+Adaptive+Security+Appliance+and+Cisco+Firepower+Threat+Defense+Software+AnyConnect+SSL+VPN+Denial+of+Service+Vulnerability&vs_k=1",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-20701",
+        "https://www.sentinelone.com/vulnerability-database/cve-2022-20701/",
+        "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fsec.cloudapps.cisco.com%2Fsecurity%2Fcenter%2Fcontent%2FCiscoSecurityAdvisory%2Fcisco-sa-sdwan-rpa-EHchtZk&data=05%7C02%7Cnpinkerman%40cybermaxx.com%7C14034041a7ca4269516108df3aae5fd1%7C97d60236c45c4e4b970b9097a76a5b7e%7C0%7C0%7C639294192779730556%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=tsPnLbiWLgzg6ezAWoBQ3b54%2Bhl6dhLRWexYBGScrmA%3D&reserved=0",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ESA-SNMP-JLAJksWK",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-snmp-dos-7TcnzxTU",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmp-bypass-HHUVujdn",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-qfp-ipsec-GQmqvtqV",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-20703@https:/tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-smb-mult-vuln-KA9PK6D@https:/www.cybersecurity-help.cz/vdb/SB2022020302@https:/www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisco.com/c/dam/en/us/td/docs/routers/csbr/RV340/Release_Note/RV34xx_relnote_v1_0_03_28.pdf"
       ],
       "schema_version": 2,
       "source_fingerprint": "d4a3b7cf2d2a1935a285acd160c30f8350a05c7fb1e74e3457811398246cf4cd",
-      "source_urls": [
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20701"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD page content could not be retrieved in full; NVD and CISA descriptions reuse the generic multi-CVE advisory summary",
-        "CISA KEV product list includes RV160/RV260 series which the vendor advisory explicitly states are not affected by CVE-2022-20701",
-        "CNA CVSS for this CVE is AV:L while the grouped privilege-escalation text refers to a remote attacker; NVD/CNA scores also differ",
-        "No vendor-documented inert procedure beyond checking the software version against the advisory table"
+        "Authoritative sources have not yet been consulted."
       ],
-      "verification_steps": [
-        "Compare the firmware version displayed in the device management interface against the Cisco advisory fixed-release table (1.0.03.26 or later for RV340/RV345 series)"
-      ]
+      "verification_steps": []
     },
     "CVE-2022-20703": {
-      "business_risk": "Listed in CISA KEV as known exploited. Cisco rates related issues in the same advisory as critical (CVSS 10.0 network). CVE-2022-20703 specifically enables an unauthenticated local attacker to install and boot malicious or unsigned software images, which can lead to persistent full device compromise.",
-      "claim_evidence": [
-        {
-          "claim": "Cisco Small Business RV160, RV260, RV340, and RV345 Series Routers (RV160 VPN Routers, RV160W, RV260, RV260P, RV260W, RV340 Dual WAN Gigabit VPN Routers, RV340W, RV345, RV345P)",
-          "kind": "affected_product",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "RV160 and RV260 Series Routers: 1.0.01.05 and earlier; RV340 and RV345 Series Routers: 1.0.03.24 and earlier",
-          "kind": "affected_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "A vulnerability in the software image verification feature could allow an unauthenticated, local attacker to install and boot a malicious software image or execute unsigned binaries due to improper verification of software images as they are installed",
-          "kind": "exposure",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "First fixed release 1.0.01.07 for RV160 and RV260 Series Routers; first fixed release 1.0.03.26 for RV340 and RV345 Series Routers",
-          "kind": "fixed_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "Cisco has released software updates that address these vulnerabilities. There are no workarounds. Customers are advised to upgrade to an appropriate fixed software release as indicated in the Fixed Software table",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        },
-        {
-          "claim": "For information about which Cisco software releases are vulnerable, see the Fixed Software section of this advisory; the Cisco PSIRT validates only the affected and fixed release information documented in this advisory",
-          "kind": "verification",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Unauthenticated local attacker able to load unsigned software on the device",
-        "Improper verification of software images during installation on affected RV series routers",
-        "RV160 and RV260 Series running 1.0.01.05 and earlier",
-        "RV340 and RV345 Series running 1.0.03.24 and earlier"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T15:05:30Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:36:07Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade RV160 and RV260 Series Routers to firmware 1.0.01.07 or later",
-        "Upgrade RV340 and RV345 Series Routers to firmware 1.0.03.26 or later",
-        "Apply updates per vendor instructions (CISA KEV required action); no workarounds are available"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20703",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-20703",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-2070",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20727/change-record?changeRecordedOn=04/22/2022T16:40:48.237-0400",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2019-20703",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-21703",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-iox-yuXQ6hFj.html",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asa-webvpn-LOeKsNmO?vs_f=Cisco%20Security%20Advisory&vs_cat=Security%20Intelligence&vs_type=RSS&vs_p=Cisco%20Adaptive%20Security%20Appliance%20and%20Firepower%20Threat%20Defense%20Software%20VPN%20Web%20Client%20Services%20Client-Side%20Request%20Smuggling%20Vulnerability&vs_k=1",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-expressway-filewrite-87Q5YRk.html",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-webuiapi-inj-Nyrq92Od?vs_f=Cisco+Security+Advisory&vs_cat=Security+Intelligence&vs_type=RSS&vs_p=Cisco+IOS+XE+Software+Web+UI+API+Injection+Vulnerability&vs_k=1",
-        "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/release/notes/cisco_nexus7000_release_notes_84.html",
-        "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/release/isr1k-release-notes-xe-26-2-x.html",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sb-rv-rce-overflow-ygHByAK",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2022/cisco-sa-sd-wan-file-access-VW36d28P.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2022/cisco-sa-asa-webvpn-LOeKsNmO.pdf",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-meraki-mx-vpn-dos-vnESbgBf.html",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-20703@https:/tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-smb-mult-vuln-KA9PK6D@https:/www.cybersecurity-help.cz/vdb/SB2022020302@https:/www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
         "https://www.cve.org/CVERecord?id=CVE-2022-20703",
-        "https://socradar.io/free-tools/cve-radar/CVE-2022-20703",
-        "https://cve.yack.one/cve/CVE-2022-20703",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html",
-        "https://cvetodo.com/cve/CVE-2022-20703",
+        "https://cubepath.com/security/cve/CVE-2022-20703",
         "https://cve.report/CVE-2022-20703",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print"
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html",
+        "https://socradar.io/free-tools/cve-radar/CVE-2022-20703",
+        "https://secalerts.co/vulnerability/CVE-2022-20703",
+        "https://administrator.de/cve/CVE-2022-20703/",
+        "https://www.tenable.com/cve/CVE-2022-20703",
+        "https://app.opencve.io/cve/CVE-2022-20703",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ESA-SNMP-JLAJksWK",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-qfp-ipsec-GQmqvtqV",
+        "https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fsec.cloudapps.cisco.com%2Fsecurity%2Fcenter%2Fcontent%2FCiscoSecurityAdvisory%2Fcisco-sa-sdwan-rpa-EHchtZk&data=05%7C02%7Cnpinkerman%40cybermaxx.com%7C14034041a7ca4269516108df3aae5fd1%7C97d60236c45c4e4b970b9097a76a5b7e%7C0%7C0%7C639294192779730556%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=tsPnLbiWLgzg6ezAWoBQ3b54%2Bhl6dhLRWexYBGScrmA%3D&reserved=0",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-arbfw-c2rZvQ",
+        "https://cvetodo.com/cve/CVE-2022-20703",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-20703/",
+        "https://cve.yack.one/cve/CVE-2022-20703",
+        "https://nvd.nist.gov/vuln/detail/cve-2022-20703",
+        "https://turingpoint.de/en/cve/CVE-2022-20703/"
       ],
       "schema_version": 2,
       "source_fingerprint": "749e26ba0ead27f2c95580a04d15e4e9c222b18c371c792c224a159dcf2e74c6",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-20703",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-smb-mult-vuln-KA9PK6D.html"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "CISA KEV catalog names this CVE a stack-based buffer overflow while the Cisco advisory details CVE-2022-20703 as a digital signature / software image verification bypass",
-        "NVD description uses the multi-vulnerability advisory summary and enumerates both CWE-121 and CWE-295"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Consult the Fixed Software table in the Cisco security advisory and confirm the device firmware is the first fixed release or later for the applicable product series"
-      ]
+      "verification_steps": []
     },
     "CVE-2022-20708": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T15:03:35Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:34:33Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
@@ -11366,7 +11157,7 @@
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Authoritative NVD, Cisco PSIRT, and CISA KEV pages have not been retrieved yet."
+        "Authoritative sources have not yet been retrieved in this turn; version bounds, exposure conditions, and fixed releases must be confirmed from NVD and the Cisco advisory before a specific recipe can be issued."
       ],
       "verification_steps": []
     },
@@ -11469,129 +11260,145 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T15:11:55Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:43:49Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22536",
+        "https://www.cve.org/CVERecord?id=CVE-2022-22536",
+        "https://www.cvedetails.com/cve/CVE-2022-22536/",
+        "https://cvetodo.com/cve/CVE-2022-22536",
+        "https://cve.report/CVE-2022-22536",
+        "https://app.opencve.io/cve/CVE-2022-22536",
+        "https://secalerts.co/vulnerability/CVE-2022-22536",
+        "https://www.cloudanix.com/vulndb/cve/CVE-2022-22536",
+        "https://avd.aquasec.com/nvd/2022/cve-2022-22536/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2022-22536",
         "https://nvd.nist.gov/vuln/detail/cve-2022-22536",
         "https://nvd.nist.gov/vuln/detail/CVE-2022-22536/change-record?changeRecordedOn=02/11/2022T10:05:00.707-0500",
         "https://nvd.nist.gov/vuln/detail/CVE-2022-22536/change-record?changeRecordedOn=01%2F09%2F2023T15%3A29%3A24.867-0500",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-22936",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22336",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-25236",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-21936",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-23536",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22236/change-record?changeRecordedOn=10/21/2022T14:38:25.657-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-24936",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         "https://userapps.support.sap.com/sap/support/knowledge/en/3148968",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/3151462",
-        "https://community.sap.com/t5/application-development-and-automation-blog-posts/sap-partners-with-onapsis-to-identify-and-patch-cybersecurity/ba-p/13547694",
-        "https://support.sap.com/content/dam/support/en_us/library/ssp/my-support/knowledge-base/security-notes-news/2022%20Patch%20Day%20Bulletin.pdf",
-        "https://learning.sap.com/courses/sap-integrated-business-planning-for-supply-chain/cross-topics_cbd6dfe7-4fc7-4624-9a5b-273340eebb70",
-        "https://help.sap.com/docs/SAP_Solution_Manager/10e6d9cb3bc740e6a4c41588d9fc07a3/83b76f637a40453180023b1df238f3ae.html",
-        "https://community.sap.com/t5/developer-news/sap-developer-news-september-24th-2026/ba-p/14491616",
-        "https://support.sap.com/content/dam/support/en_us/library/ssp/my-support/knowledge-base/security-notes-news/2022%20Patch%20Day%20Bulletin_new.pdf",
-        "https://help.sap.com/docs/SAP_Solution_Manager/10e6d9cb3bc740e6a4c41588d9fc07a3/83b76f637a40453180023b1df238f3ae.html?locale=de-DE",
-        "https://us-cert.cisa.gov/ncas/bulletins/sb22-080",
-        "https://www.cisa.gov/news-events/bulletins/sb22-269",
-        "https://us-cert.cisa.gov/ncas/bulletins/sb22-206",
-        "https://www.cisa.gov/news-events/bulletins/sb22-157",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print"
+        "https://feedly.com/cve/CVE-2022-22536",
+        "https://securitybridge.com/blog/sap-security-patch-day-february-2022/",
+        "https://ift.tt/DEVRJlY",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-017-03"
       ],
       "schema_version": 2,
       "source_fingerprint": "2ab0406f6522a5a2691b8abb4cdaa1e7c397a1e2823c74109ed315aa1359c0c0",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2022-22536",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/3148968"
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22536"
       ],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Concrete fixed kernel patch levels are published only inside SAP Note 3123396, which requires a logged-in SAP support account and is not available in open sources.",
-        "NVD CPEs and vendor bulletins list specific affected versions without public upper-bound or patched-release identifiers.",
-        "No open-source inert verification procedure (version check, configuration review, or non-destructive test) is published by NVD, CISA or SAP.",
-        "Workaround parameter and rewrite-rule details are behind additional login-walled notes."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
     "CVE-2022-22587": {
-      "business_risk": "Critical kernel-level memory corruption (CWE-787) in IOMobileFrameBuffer that can allow a malicious application to execute arbitrary code with kernel privileges. Apple reported possible active exploitation; the CVE is in the CISA Known Exploited Vulnerabilities catalog.",
+      "business_risk": "Apple IOMobileFrameBuffer has a memory-corruption flaw that a malicious application may use to run arbitrary code with kernel privileges on affected iOS, iPadOS, and macOS devices. Apple said it was aware of a report that the issue may have been actively exploited, and CISA added it to the Known Exploited Vulnerabilities catalog on 2022-01-28 with ransomware use listed as unknown. NVD scores the issue 9.8 Critical, but that score uses a network, no-privilege, no-interaction vector that Apple's impact statement does not support.",
       "claim_evidence": [
         {
-          "claim": "iOS and iPadOS versions prior to 15.3 are affected.",
+          "claim": "CVE-2022-22587 is listed under IOMobileFrameBuffer for macOS Monterey.",
+          "kind": "affected_product",
+          "source_url": "https://support.apple.com/en-us/102848"
+        },
+        {
+          "claim": "NVD states the issue is fixed in iOS 15.3 and iPadOS 15.3, macOS Big Sur 11.6.3, and macOS Monterey 12.2, implying earlier versions of those releases are the affected range without publishing a numeric lower bound.",
           "kind": "affected_version",
           "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22587"
         },
         {
-          "claim": "macOS versions prior to Monterey 12.2 and Big Sur 11.6.3 are affected.",
+          "claim": "The Apple CNA product status records iOS and iPadOS as affected from an unspecified version before 15.3 and macOS as affected from an unspecified version before 12.2, with a separate unspecified-before range that the retrieved record text does not fully specify.",
           "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22587"
+          "source_url": "https://www.cve.org/CVERecord?id=CVE-2022-22587"
         },
         {
-          "claim": "The issue is fixed in macOS Monterey 12.2.",
+          "claim": "Apple's macOS Monterey 12.2 security document, released 26 January 2022, lists CVE-2022-22587 as addressed in that release.",
           "kind": "fixed_version",
           "source_url": "https://support.apple.com/en-us/102848"
+        },
+        {
+          "claim": "CISA's 28 January 2022 alert added CVE-2022-22587 to the Known Exploited Vulnerabilities Catalog as Apple IOMobileFrameBuffer Memory Corruption Vulnerability, with required action due 11 February 2022.",
+          "kind": "exposure",
+          "source_url": "https://www.cisa.gov/news-events/alerts/2022/01/28/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "claim": "Apple addressed the memory corruption issue with improved input validation in the releases that list CVE-2022-22587.",
+          "kind": "remediation",
+          "source_url": "https://support.apple.com/en-us/102848"
+        },
+        {
+          "claim": "The vendor-supported check is to confirm the installed release is one whose Apple security document lists CVE-2022-22587: iOS 15.3 and iPadOS 15.3, macOS Monterey 12.2, or macOS Big Sur 11.6.3.",
+          "kind": "verification",
+          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22587"
         }
       ],
       "exposure_conditions": [
-        "A malicious application is installed and run on an affected device",
-        "The device runs iOS, iPadOS, or macOS prior to the versions that contain the fix",
-        "Apple has stated it is aware of a report that the issue may have been actively exploited"
+        "A malicious application on an affected device may execute arbitrary code with kernel privileges.",
+        "Apple attributes the issue to IOMobileFrameBuffer and describes it as memory corruption addressed by improved input validation.",
+        "Apple states it is aware of a report that the issue may have been actively exploited; CISA lists CVE-2022-22587 as a known exploited vulnerability.",
+        "Devices that have not installed the fixed release for their product line remain exposed. No vendor configuration workaround was stated in the consulted advisories."
       ],
       "gaps": [],
-      "generated_at": "2026-10-04T15:03:25Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:34:29Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [
-        "Update iOS and iPadOS to 15.3 or later",
-        "Update macOS Monterey to 12.2 or later",
-        "Update macOS Big Sur to 11.6.3 or later",
-        "Apply updates per vendor instructions"
+        "Install iOS 15.3 or iPadOS 15.3, released 26 January 2022, through Apple's normal software update. Apple lists that update for iPhone 6s and later, iPad Pro (all models), iPad Air 2 and later, iPad 5th generation and later, iPad mini 4 and later, and iPod touch (7th generation).",
+        "Install macOS Monterey 12.2 or macOS Big Sur 11.6.3, both released 26 January 2022, according to the installed macOS product line.",
+        "Apply updates per vendor instructions, which is the CISA KEV required action. Do not rely on a workaround; none is stated in the consulted Apple advisories."
       ],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22587",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22597/change-record?changeRecordedOn=03/25/2022T15:49:08.840-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-22487",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-22587?ref=cvefinder.io",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-22187",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22787",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-48987",
-        "https://support.apple.com/en-us/102848",
-        "https://support.apple.com/zh-cn/102848",
-        "https://support.apple.com/zh-tw/102848",
-        "https://support.apple.com/de-de/102848",
-        "https://support.apple.com/ja-jp/102848",
-        "https://support.apple.com/ru-ru/102848",
-        "https://support.apple.com/fr-fr/102848",
-        "https://support.apple.com/es-es/102848",
-        "https://support.apple.com/tr-tr/102848",
-        "https://support.apple.com/en-us/100100",
-        "https://www.cisa.gov/news-events/alerts/2022/01/28/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
-        "https://us-cert.cisa.gov/ncas/bulletins/sb22-080",
-        "https://www.cisa.gov/ncas/bulletins/sb22-080",
-        "http://cisa.gov/news-events/ics-advisories/icsa-25-273-04",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         "https://www.cve.org/CVERecord?id=CVE-2022-22587",
-        "https://www.wiz.io/vulnerability-database/cve/cve-2022-22587"
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2022-22587/",
+        "https://cve.report/CVE-2022-22587.pdf",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-22587/",
+        "https://despy.app/security-alerts/CVE-2022-22587/",
+        "https://avd.aquasec.com/nvd/2022/cve-2022-22587/",
+        "https://cvefeed.io/vuln/detail/CVE-2022-22587",
+        "https://socradar.io/free-tools/cve-radar/CVE-2022-22587",
+        "https://vulnerability.circl.lu/vuln/ghsa-p75p-vc6x-p9wf",
+        "https://turingpoint.de/en/cve/CVE-2022-22587/",
+        "https://support.apple.com/en-us/102848",
+        "https://support.apple.com/cs-cz/103173",
+        "https://support.apple.com/th-th/103173",
+        "https://support.apple.com/zh-cn/102848",
+        "https://support.apple.com/zh-hk/102848",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22587",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:sap:netweaver_application_server_java:krnl64nuc_7.22:*:*:*:*:*:*:*",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-22509",
+        "https://vuldb.com/?id.191709",
+        "https://threatpost.com/apple-zero-day-security-exploited/178040/",
+        "https://cve.circl.lu/vuln/cve-2022-22587",
+        "https://cve.circl.lu/vuln/CERTFR-2022-AVI-088?page=0",
+        "https://support.apple.com/zh-cn/103172",
+        "https://www.cisa.gov/news-events/alerts/2022/01/28/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "651f1dc4c9b79d78cb9d5a805a81259106533c25437b3245b9c653204aaaff5c",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22587",
         "https://support.apple.com/en-us/102848",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22587",
+        "https://www.cve.org/CVERecord?id=CVE-2022-22587",
         "https://www.cisa.gov/news-events/alerts/2022/01/28/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
       ],
       "status": "complete",
       "uncertainty": [
-        "NVD lists one macOS affected range as unspecified versions less than 11.6 while Apple documents the fix in 11.6.3",
-        "Lower bounds of affected versions are described as unspecified",
-        "NVD CVSS vector uses a network attack vector while vendor text describes a malicious application"
+        "Apple and the CNA describe affected versions as unspecified before the fixed releases. A complete lower bound was not published in the consulted sources.",
+        "The CNA product status lists one macOS range as before 11.6, while Apple's Big Sur 11.6.3 security document and the NVD description identify the Big Sur fix as 11.6.3. Treat 11.6 through 11.6.2 as unfixed unless a separate vendor statement says otherwise.",
+        "NVD CPE data supplied with the record has no start version for macOS before 11.6.3. The consulted Apple advisories explicitly cover Big Sur and Monterey only, so older macOS major versions were not confirmed here.",
+        "NVD's CVSS vector is AV:N/AC:L/PR:N/UI:N. Apple's impact statement requires a malicious application and does not establish remote, unauthenticated exploitation.",
+        "Apple says the issue may have been actively exploited and does not describe the exploit, attacker, or scope. CISA lists known ransomware campaign use as Unknown.",
+        "Inclusion of every later OS release is inferred from Apple's statement that the issue is fixed in the named releases; each later build was not individually rechecked."
       ],
       "verification_steps": [
-        "Confirm the device operating-system version matches or exceeds the fixed releases published in the Apple security-content advisories for iOS 15.3 and iPadOS 15.3, macOS Monterey 12.2, and macOS Big Sur 11.6.3"
+        "Confirm the installed iOS or iPadOS version is 15.3, the release whose Apple security document lists this CVE as fixed, or a later vendor update for that product line. Use only the device's built-in software-version display.",
+        "Confirm macOS Monterey is 12.2 or a later vendor update, or macOS Big Sur is 11.6.3 or a later vendor update, matching the releases whose Apple security documents list this CVE.",
+        "Do not run exploit code, kernel probes, or production attack tests. Version comparison against the vendor-fixed releases is the supported check."
       ]
     },
     "CVE-2022-22947": {
@@ -11740,103 +11547,47 @@
       "verification_steps": []
     },
     "CVE-2022-22965": {
-      "business_risk": "Critical unauthenticated remote code execution (CVSS 9.8) via data binding in Spring MVC or WebFlux applications, listed in CISA Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "Spring Framework",
-          "kind": "affected_product",
-          "source_url": "https://spring.io/security/cve-2022-22965"
-        },
-        {
-          "claim": "Spring Framework 5.3.0 - 5.3.17 and 5.2.19.RELEASE and earlier",
-          "kind": "affected_version",
-          "source_url": "https://spring.io/security/cve-2022-22965"
-        },
-        {
-          "claim": "A Spring MVC or Spring WebFlux application running on JDK 9+ may be vulnerable to remote code execution (RCE) via data binding. The specific exploit requires the application to run on Tomcat as a WAR deployment. Prerequisites: JDK 9 or higher, Apache Tomcat as the Servlet container, packaged as WAR, spring-webmvc or spring-webflux dependency.",
-          "kind": "exposure",
-          "source_url": "https://spring.io/security/cve-2022-22965"
-        },
-        {
-          "claim": "5.3.18 and 5.2.20.RELEASE",
-          "kind": "fixed_version",
-          "source_url": "https://spring.io/security/cve-2022-22965"
-        },
-        {
-          "claim": "Users of affected versions should upgrade to the corresponding fixed version (5.3.18 or 5.2.20.RELEASE). No other steps are necessary.",
-          "kind": "remediation",
-          "source_url": "https://spring.io/security/cve-2022-22965"
-        },
-        {
-          "claim": "Spring Framework versions 5.3.0 to 5.3.17, 5.2.0 to 5.2.19, and older versions",
-          "kind": "affected_version",
-          "source_url": "https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement"
-        },
-        {
-          "claim": "Spring Framework 5.3.18 and 5.2.20; Spring Boot 2.6.6 and 2.5.12",
-          "kind": "fixed_version",
-          "source_url": "https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement"
-        }
-      ],
-      "exposure_conditions": [
-        "Spring MVC or Spring WebFlux application with spring-webmvc or spring-webflux dependency",
-        "Running on JDK 9 or higher",
-        "Packaged as a traditional WAR and deployed on Apache Tomcat as the Servlet container",
-        "Spring Framework versions 5.3.0 through 5.3.17 or 5.2.19.RELEASE and earlier (including older unsupported versions)",
-        "Application not deployed as a Spring Boot executable JAR (default Boot packaging is not vulnerable to the documented exploit)"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T14:59:34Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:31:11Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade Spring Framework to 5.3.18 or 5.2.20.RELEASE",
-        "For Spring Boot applications, use a release that depends on a fixed Spring Framework version such as Spring Boot 2.6.6 or 2.5.12"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "http://web.nvd.nist.gov/vuln/detail/CVE-2022-22965",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22965/change-record?changeRecordedOn=02%2F08%2F2023T21%3A07%3A02.307-0500",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22965",
         "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2022-22965",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22965/change-record?changeRecordedOn=04/21/2022T10:19:06.877-0400",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-22995",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-22665",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-23065",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-49865",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-23565",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-29965",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22965/change-record?changeRecordedOn=02%2F08%2F2023T21%3A07%3A02.307-0500",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:oracle:retail_customer_management_and_segmentation_foundation:17.0:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:oracle:communications_cloud_native_core_network_repository_function:1.15.0:*:*:*:*:*:*:*&resultType=records",
         "https://spring.io/security/cve-2022-22965",
-        "https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement",
         "https://spring.io/blog/2022/04/01/spring-framework-rce-mitigation-alternative",
-        "https://spring.io/blog/2022/03/31/spring-boot-2-6-6-available-now",
+        "https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement/????utm_source=content",
         "https://spring.io/blog/2022/04/13/spring-framework-data-binding-rules-vulnerability-cve-2022-22968/",
         "https://spring.io/security/page-9",
-        "https://spring.io/security/cve-2022-22963/?ref=deep-kondah.com",
-        "https://spring.io/security/cve-2022-22976",
-        "https://spring.io/security/cve-2022-22978/",
+        "https://spring.io/blog/2022/05/15/spring-security-5-7-0-5-6-4-5-5-7-released-fixes-cve-2022-22978-cve-2022-22976/",
         "https://spring.io/security/cve-2022-22970/",
-        "https://www.cve.org/CVERecord?id=CVE-2022-22965",
+        "https://spring.io/security/cve-2022-22969/",
+        "https://github.com/advisories/GHSA-36p3-wjmg-h94x",
+        "https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement",
+        "https://www.tenable.com/plugins/was/113217",
+        "https://secalerts.co/vulnerability/CVE-2022-22965",
         "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-java-spring-rce-Zx9GUc67.html",
-        "https://access.redhat.com/security/cve/CVE-2022-22965",
-        "https://github.com/advisories/GHSA-36p3-wjmg-h94x"
+        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/23989",
+        "https://deps.dev/advisory/osv/GHSA-36p3-wjmg-h94x",
+        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/CriticalAlerts/0/20476",
+        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/23638"
       ],
       "schema_version": 2,
       "source_fingerprint": "041d6f51a756bebc7536bde37b3091f16b3efe70c3b696f760171a32f30a9f9b",
-      "source_urls": [
-        "https://spring.io/security/cve-2022-22965",
-        "https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement",
-        "https://spring.io/blog/2022/04/01/spring-framework-rce-mitigation-alternative"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The vendor notes the vulnerability is more general and other exploitation methods besides the documented Tomcat WAR scenario may exist",
-        "NVD lists additional downstream products from other vendors with their own version ranges; this enrichment focuses on the primary Spring Framework product",
-        "Workarounds (Tomcat upgrade, Java 8, or data-binder configuration) are described as tactical only and are not a substitute for upgrading Spring Framework"
+        "Authoritative sources have not yet been consulted."
       ],
-      "verification_steps": [
-        "Confirm the Spring Framework version used by the application matches or exceeds the fixed versions 5.3.18 or 5.2.20.RELEASE stated in the vendor advisory",
-        "Confirm whether the application meets the documented exposure prerequisites (JDK 9+, WAR deployment on Tomcat, spring-webmvc or spring-webflux)"
-      ]
+      "verification_steps": []
     },
     "CVE-2022-23131": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -12293,46 +12044,38 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-04T15:01:44Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-06T09:33:07Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2022-26258",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-2625",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-26258",
-        "http://nvd.nist.gov/vuln/cvmap/report/5440",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-2598",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-26258/change-record?changeRecordedOn=12%2F15%2F2020T21%3A15%3A12.913-0500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-26358",
-        "https://nvd.nist.gov/vuln/detail/cve-2022-25878",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-2758",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2022-25858",
-        "https://www.cisa.gov/news-events/bulletins/sb22-094",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://us-cert.cisa.gov/ncas/bulletins/sb22-206",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-22-139-01",
-        "https://www.cisa.gov/news-events/bulletins/sb23-002",
-        "https://www.cisa.gov/news-events/bulletins/sb22-108",
-        "https://www.cisa.gov/news-events/bulletins/sb22-101",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-348-10",
-        "https://www.cisa.gov/ncas/bulletins/sb22-087",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-34973@https:/github.com/1759134370/iot/blob/main/DIR-820L.md@https:/www.dlink.com/en/security-bulletin/",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:dlink:dir-836l_firmware:-:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:dlink:dir-615_firmware:4.10:*:*:*:*:*:*:*",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2022-26258/",
         "https://cve.report/CVE-2022-26258",
-        "https://www.cvedetails.com/cve/CVE-2022-26258/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2022-26258/",
         "https://www.cve.org/CVERecord?id=CVE-2022-26258",
-        "https://www.cyber-defence.io/tools/cve/CVE-2022-26258",
-        "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10204"
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2022-047/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26258",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-215a",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+        "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10295",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10508",
+        "https://endoflife.ai/article-dlink-eol-routers-kev",
+        "https://nhimg.org/faq/you-patch-mitigate-cve-2022-26258-d-link-dir-820l-remote-code-execution/",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:dlink:dir-859_firmware:1.05:*:*:*:*:*:*:*"
       ],
       "schema_version": 2,
       "source_fingerprint": "25be5087c883faa2bc3164aaa1b8ce72f40033386077fdfb533f428d3adc5a1a",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD description, CPE, and scoring details could not be extracted from nvd.nist.gov.",
-        "No concrete fixed firmware version is identified; the vendor states firmware development has ceased.",
-        "Neither CISA nor the vendor documents an inert verification procedure.",
-        "CISA KEV text for this CVE refers to a Device Name parameter while the vendor announcement also cites related get_set.ccp reporting."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
