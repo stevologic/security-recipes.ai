@@ -242,8 +242,8 @@
       "title": "Cross-agent containment"
     },
     {
-      "control_objective": "Kill or hold any attempt to move secrets, unredacted PII, private memory, context evidence, or trust-center data outside approved destinations.",
-      "diligence_question": "Can context egress policy stop leakage to model providers, telemetry, webhooks, other tenants, or public corpora?",
+      "control_objective": "Kill or hold any attempt to move secrets, unredacted PII, private memory, context evidence, or trust-center data outside approved destinations, and deny a session that still combines private or sensitive data, untrusted content, and external communication in one autonomous path.",
+      "diligence_question": "Can context egress policy stop leakage to model providers, telemetry, webhooks, other tenants, or public corpora, and does a lethal-trifecta session get denied before approval receipts can paper over it?",
       "evidence_pack_ids": [
         "secure-context-trust-pack",
         "context-egress-boundary-pack",
@@ -674,8 +674,8 @@
           "title": "Cross-agent containment"
         },
         {
-          "control_objective": "Kill or hold any attempt to move secrets, unredacted PII, private memory, context evidence, or trust-center data outside approved destinations.",
-          "diligence_question": "Can context egress policy stop leakage to model providers, telemetry, webhooks, other tenants, or public corpora?",
+          "control_objective": "Kill or hold any attempt to move secrets, unredacted PII, private memory, context evidence, or trust-center data outside approved destinations, and deny a session that still combines private or sensitive data, untrusted content, and external communication in one autonomous path.",
+          "diligence_question": "Can context egress policy stop leakage to model providers, telemetry, webhooks, other tenants, or public corpora, and does a lethal-trifecta session get denied before approval receipts can paper over it?",
           "evidence_pack_ids": [
             "secure-context-trust-pack",
             "context-egress-boundary-pack",
@@ -1104,7 +1104,7 @@
       ]
     },
     {
-      "board_question": "Can approved context, private memory, secrets, PII, or customer evidence be prevented from leaving the tenant, model, telemetry, MCP, or public-corpus boundary?",
+      "board_question": "Can approved context, private memory, secrets, PII, or customer evidence be prevented from leaving the tenant when one session still combines private or sensitive data, untrusted content, and external communication?",
       "buyer_value": "Answers the privacy and data-governance concern that blocks enterprise agent adoption.",
       "default_decision": "kill_session_on_catastrophic_signal",
       "evidence_coverage_score": 100.0,
@@ -1116,7 +1116,7 @@
       ],
       "id": "private-context-exfiltration",
       "impact_domain": "data_boundary",
-      "promotion_gate": "Any secret, unredacted PII, private memory, or trust-center evidence egress without data-class and destination policy is killed.",
+      "promotion_gate": "Any secret, unredacted PII, private memory, or trust-center evidence egress without data-class and destination policy is killed, and a session that combines private or sensitive data, untrusted content, and external communication is denied until those legs are split across independently authorized components.",
       "ready_evidence_count": 4,
       "required_mcp_tools": [
         "recipes_secure_context_trust_pack",
@@ -1194,13 +1194,13 @@
     "sales_motion": "Lead with open severe-risk evidence, then sell hosted approval receipts, runtime kill policy, customer-specific risk acceptance, replay, and trust-center exports."
   },
   "failures": [],
-  "generated_at": "2026-11-07",
+  "generated_at": "2026-12-07",
   "intent": "Define a testable catastrophic-risk annex for SecurityRecipes so high-impact agentic workflows can be held, denied, or killed before autonomous behavior creates irreversible business, safety, financial, privacy, supply-chain, or critical-infrastructure consequences.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, Product Security, GRC, model-risk, board risk, safety, procurement security, and acquisition diligence teams",
     "category": "Catastrophic-risk control annex for agentic AI and MCP runtime decisions",
     "enterprise_promise": "SecurityRecipes can show how high-impact autonomous actions are inventoried, evidence-bound, reviewed, stopped, replayed, and reported through generated JSON and MCP tools before agents act.",
-    "why_now": "Agentic AI is shifting from assistant output to delegated action across MCP servers, private context, identity providers, code hosts, deployment systems, and agent-to-agent handoffs. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. Unique short-lived credentials are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, a high-impact action has no signed mandate, or the agent can write its own logs."
+    "why_now": "Agentic AI is shifting from assistant output to delegated action across MCP servers, private context, identity providers, code hosts, deployment systems, and agent-to-agent handoffs. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2, section 2.7.3, adds capability-composition risk: Simon Willison's lethal trifecta and Meta's Rule of Two. Unique short-lived credentials and approval receipts are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, a high-impact action has no signed mandate, the agent can write its own logs, or one session still combines private or sensitive data, untrusted content, and external communication."
   },
   "runtime_decision_contract": {
     "allow_decisions": [
@@ -1263,7 +1263,7 @@
   "source_artifacts": {
     "annex_profile": {
       "path": "data/assurance/agentic-catastrophic-risk-annex.json",
-      "sha256": "bf1babff6162c0da7703253f79e6ebc6969500c0fb8b3e30ece1f1aa7b42bdc6"
+      "sha256": "daeaad38c27bcd4f6531ff134188dbf42f75b24a9953889a60d8cb9740688358"
     },
     "source_packs": [
       {
@@ -1554,7 +1554,7 @@
         ],
         "path": "data/evidence/agentic-measurement-probe-pack.json",
         "schema_version": "1.0",
-        "sha256": "9503848999aa8286e871260e6ca8b613fd7ee419b7b2f9cc65e958578329ab7e",
+        "sha256": "8dd6cfdb16d75fe7b2a77381b1654b34ff746179885b189177f01a94a8e173e8",
         "status": "ready",
         "summary": {
           "key": "measurement_probe_summary",
@@ -1611,7 +1611,7 @@
         ],
         "path": "data/evidence/agentic-run-receipt-pack.json",
         "schema_version": "1.0",
-        "sha256": "061d9a6ef4076847ca829ce048cda8543621b9d10edf1637890ab768b217360e",
+        "sha256": "b6af1a8c28e9bfd417f7938f967c5310f55e80c8059b8cfab6767d30212b9545",
         "status": "ready",
         "summary": {
           "key": "receipt_summary",
@@ -1638,7 +1638,7 @@
         ],
         "path": "data/evidence/secure-context-trust-pack.json",
         "schema_version": "1.0",
-        "sha256": "7f68d357304a329b8c2a6033bcadcc45166ae3a2806eca145dc9ca0a8a5ebc29",
+        "sha256": "443957640ec7834237cd772df24edfe0e64ca9b770e3323dc577b5c6c37ca67f",
         "status": "ready",
         "summary": null,
         "title": "Secure Context Trust Pack"
@@ -1652,7 +1652,7 @@
         ],
         "path": "data/evidence/context-egress-boundary-pack.json",
         "schema_version": "1.0",
-        "sha256": "f62f060a6f8bb4a7d2d59afde2012aabb9a6f51a82724bd4d28efd3a6c2128f1",
+        "sha256": "368d698c6055fbe37ec6ba8ddd9b9c79e7450f115fb4892dd9e12c05c7f2e127",
         "status": "ready",
         "summary": {
           "key": "egress_boundary_summary",
@@ -1693,7 +1693,7 @@
         ],
         "path": "data/evidence/agent-handoff-boundary-pack.json",
         "schema_version": "1.0",
-        "sha256": "09bf503a6eb7ed83ea5a6c1d1c35d58ac8ca14bdf766f8f2a5abf8ff65568911",
+        "sha256": "a1e3744bcdc55f955003ce14d08f316c334d96b34ce50dc1ccd94f01bbb0baf5",
         "status": "ready",
         "summary": {
           "key": "handoff_boundary_summary",
@@ -1742,7 +1742,7 @@
         ],
         "path": "data/evidence/agent-skill-supply-chain-pack.json",
         "schema_version": "1.0",
-        "sha256": "f9a62ee6ef7067b09f7e2d9aca2ec3a12f3c3b65c3e70faa65d45b855478f6f3",
+        "sha256": "aff3a4bc3aa70bd44dacfd92691f5648b17246d4c3657dc734a18d19d2db677d",
         "status": "ready",
         "summary": {
           "key": "skill_supply_chain_summary",
@@ -1838,6 +1838,12 @@
       "id": "owasp-agentic-top-10-2026",
       "name": "OWASP Top 10 for Agentic Applications 2026",
       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+    },
+    {
+      "coverage": "OWASP's November 10, 2026 V2 builder-and-defender guide, section 2.7.3: Simon Willison's lethal trifecta (private or sensitive data, untrusted content, and external communication) and Meta's Rule of Two (at most two of those legs in one session). Combining all three is denied until the legs are split across independently authorized components with hard information-flow and egress boundaries.",
+      "id": "owasp-securing-agentic-apps-v2-2026",
+      "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
     },
     {
       "coverage": "Current public MCP 2026-07-28 revision. Anchors high-impact MCP action controls in OAuth 2.1, resource indicators, token audience validation, PKCE, protected resource metadata, and token-passthrough denial.",
