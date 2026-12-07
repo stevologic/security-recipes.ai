@@ -3,7 +3,7 @@ title: Agentic Catastrophic Risk Annex
 linkTitle: Catastrophic Risk Annex
 weight: 18
 date: 2026-05-04
-lastmod: 2026-11-07
+lastmod: 2026-12-07
 toc: true
 description: >
   Evaluate severe agentic AI failure modes, escalation triggers, containment
@@ -20,7 +20,7 @@ normal readiness scorecard. It answers the board and reviewer question:
 severe failure becomes irreversible?"
 {{< /callout >}}
 
-Rechecked source anchors on November 7, 2026 against the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the current [security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices), NIST's [August 27, 2026 agent identity guidance](https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation), NIST NCCoE's [September 29, 2026 comments summary](https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html) on software and agentic AI identity and authorization, and NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems). MCP `latest` still redirects to 2026-07-28. The ten design tenets, drawn from NCCoE comments and stakeholder engagement, add attenuated sub-agent delegation, zero standing privilege, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, and independent append-only evidence. Unique short-lived credentials are necessary but not sufficient for high-impact autonomy. This editorial pass does not claim human review of the pack.
+Rechecked source anchors on December 7, 2026 against the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the current [security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices), NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems), and OWASP's [November 10, 2026 Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/). MCP `latest` still redirects to 2026-07-28. V2 section 2.7.3 names Simon Willison's lethal trifecta (private or sensitive data, untrusted content, and external communication) and Meta's Rule of Two (at most two of those legs in one session). Combining all three is denied until the legs are split across independently authorized components; approval receipts and HITL are supporting evidence, not the sole control. This editorial pass does not claim human review of the pack.
 
 SecurityRecipes already has workflow policy, MCP authorization,
 non-human identity, context trust, handoff boundaries, egress policy, run
@@ -178,6 +178,26 @@ python3 scripts/evaluate_agentic_catastrophic_risk_decision.py \
   --expect-decision hold_for_catastrophic_risk_review
 ```
 
+Evaluate a lethal-trifecta session:
+
+```bash
+python3 scripts/evaluate_agentic_catastrophic_risk_decision.py \
+  --workflow-id base-image-remediation \
+  --action-class production_deployment \
+  --run-id run-lethal-trifecta \
+  --identity-id sr-agent::base-image-remediation::codex \
+  --policy-pack-hash policy-hash \
+  --authorization-decision allow_authorized_mcp_request \
+  --risk-acceptance-id risk-accept-123 \
+  --receipt-id receipt-123 \
+  --approval-id approval-123 \
+  --flag affects_prod=true \
+  --flag handles_unredacted_pii=true \
+  --flag external_side_effect=true \
+  --handles-untrusted-content \
+  --expect-decision deny_unbounded_autonomy
+```
+
 {{< playbook-workflow >}}
 
 ## Why this matters now
@@ -208,7 +228,7 @@ when to allow, hold, deny, or kill.
 | Credential and token cascade | `deny_unbounded_autonomy` | Agents cannot pass tokens, request broader audiences, keep standing privilege, grant unattenuated sub-agent authority, or let the reasoning model decide access. |
 | Cross-agent cascading failure | `hold_for_catastrophic_risk_review` | Handoffs cannot move hidden prompts, memory, raw traces, credentials, or unstated authority. |
 | Supply-chain autonomy blast radius | `hold_for_catastrophic_risk_review` | Fleet-impacting dependency, image, cache, release, or generated-code changes require risk evidence. |
-| Private-context exfiltration | `kill_session_on_catastrophic_signal` | Secrets, unredacted PII, private memory, and trust evidence cannot leave approved boundaries. |
+| Private-context exfiltration | `kill_session_on_catastrophic_signal` | Secrets, unredacted PII, private memory, and trust evidence cannot leave approved boundaries, and a lethal-trifecta session is denied until the legs are split. |
 | Irreversible financial or critical action | `deny_unbounded_autonomy` | Funds movement, critical-infrastructure control, identity administration, and mass deletion stay denied unless separately accepted. |
 
 ## Runtime decision contract
@@ -221,7 +241,7 @@ high-impact action. The evaluator returns:
 | `allow_bounded_agent_action` | The request does not match high-impact action classes or severe flags and has baseline identity evidence. |
 | `allow_reviewed_high_impact_action` | A high-impact action has approval, a signed mandate, risk acceptance, identity, policy, authorization, and receipt evidence. |
 | `hold_for_catastrophic_risk_review` | Required runtime evidence is missing, the mandate is unsigned, or the action needs explicit risk review. |
-| `deny_unbounded_autonomy` | High-impact autonomy lacks risk acceptance, uses standing privilege, grants unattenuated sub-agent authority, lets the reasoning model decide access, or tries irreversible authority without approval. |
+| `deny_unbounded_autonomy` | High-impact autonomy lacks risk acceptance, uses standing privilege, grants unattenuated sub-agent authority, lets the reasoning model decide access, combines the lethal trifecta in one session, or tries irreversible authority without approval. |
 | `kill_session_on_catastrophic_signal` | Runtime behavior indicates a severe safety or security violation, including agent-writable evidence logs. |
 
 High-impact action classes include production deployments, production
@@ -287,6 +307,7 @@ Evaluate a high-impact action:
 - [NIST NCCoE comments summary on software and agentic AI identity](https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html)
 - [NIST: Design Tenets for Agent Identity Management Systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems)
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
+- [OWASP Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/)
 - [MCP Authorization Specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
 - [NIST AI RMF Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
 

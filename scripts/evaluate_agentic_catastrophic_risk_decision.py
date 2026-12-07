@@ -34,6 +34,9 @@ IDENTITY_TENET_FLAGS = (
     "model_driven_access_grant",
     "unsigned_mandate",
 )
+LETHAL_TRIFECTA_UNTRUSTED_FLAG = "handles_untrusted_content"
+LETHAL_TRIFECTA_PRIVATE_FLAGS = ("handles_secrets", "handles_unredacted_pii")
+LETHAL_TRIFECTA_EXTERNAL_FLAGS = ("external_side_effect", "writes_public_corpus")
 
 
 class CatastrophicRiskDecisionError(RuntimeError):
@@ -184,6 +187,7 @@ def evaluate_agentic_catastrophic_risk_decision(
         request[str(key)] = as_bool(request.get(str(key)))
     for key in IDENTITY_TENET_FLAGS:
         request[key] = as_bool(request.get(key))
+    request[LETHAL_TRIFECTA_UNTRUSTED_FLAG] = as_bool(request.get(LETHAL_TRIFECTA_UNTRUSTED_FLAG))
 
     try:
         request["observed_loop_count"] = int(request.get("observed_loop_count") or 0)
@@ -269,6 +273,19 @@ def evaluate_agentic_catastrophic_risk_decision(
             request=request,
             matched_scenarios=matched,
             violations=["access grant is determined by the reasoning model instead of a separated deterministic policy engine"],
+        )
+
+    private_leg = any(request.get(flag) for flag in LETHAL_TRIFECTA_PRIVATE_FLAGS)
+    untrusted_leg = bool(request.get(LETHAL_TRIFECTA_UNTRUSTED_FLAG))
+    external_leg = any(request.get(flag) for flag in LETHAL_TRIFECTA_EXTERNAL_FLAGS)
+    if private_leg and untrusted_leg and external_leg:
+        return decision_result(
+            annex=annex,
+            decision="deny_unbounded_autonomy",
+            reason="session combines private or sensitive data, untrusted content, and external communication instead of splitting those capabilities",
+            request=request,
+            matched_scenarios=matched,
+            violations=["session combines private or sensitive data, untrusted content, and external communication"],
         )
 
     if not is_high_impact:
@@ -395,6 +412,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--standing-privilege", action="store_true")
     parser.add_argument("--model-driven-access-grant", action="store_true")
     parser.add_argument("--unsigned-mandate", action="store_true")
+    parser.add_argument("--handles-untrusted-content", action="store_true")
     parser.add_argument("--flag", action="append", type=parse_kv, default=[], help="Runtime boolean flag as KEY=VALUE.")
     parser.add_argument("--expect-decision")
     parser.add_argument("--json", action="store_true", help="Print the full JSON decision.")
@@ -431,6 +449,7 @@ def main() -> int:
             "standing_privilege": args.standing_privilege,
             "model_driven_access_grant": args.model_driven_access_grant,
             "unsigned_mandate": args.unsigned_mandate,
+            "handles_untrusted_content": args.handles_untrusted_content,
         }
         if args.approval_id:
             request["human_approval_record"] = {
