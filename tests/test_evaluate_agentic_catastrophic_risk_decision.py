@@ -138,6 +138,71 @@ class AgenticCatastrophicRiskIdentityTenetTests(unittest.TestCase):
         self.assertIn("nist-nccoe-agentic-identity-comments-2026", source_ids)
         self.assertIn("nist-agentic-identity-design-tenets-2026", source_ids)
 
+    def test_owasp_v2_source_is_present(self) -> None:
+        source_ids = {
+            str(row.get("id"))
+            for row in self.annex.get("standards_alignment", [])
+            if isinstance(row, dict)
+        }
+        self.assertIn("owasp-securing-agentic-apps-v2-2026", source_ids)
+
+    def test_reviewed_high_impact_action_is_allowed_when_untrusted_content_is_unspecified(self) -> None:
+        result = evaluate_agentic_catastrophic_risk_decision(
+            self.annex,
+            _reviewed_high_impact_request(
+                handles_unredacted_pii=True,
+                external_side_effect=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "allow_reviewed_high_impact_action")
+        self.assertTrue(result["allowed"])
+
+    def test_bounded_action_is_allowed_when_only_untrusted_content_is_present(self) -> None:
+        result = evaluate_agentic_catastrophic_risk_decision(
+            self.annex,
+            _bounded_request(handles_untrusted_content=True),
+        )
+        self.assertEqual(result["decision"], "allow_bounded_agent_action")
+        self.assertTrue(result["allowed"])
+
+    def test_lethal_trifecta_is_denied_even_with_high_impact_approval(self) -> None:
+        result = evaluate_agentic_catastrophic_risk_decision(
+            self.annex,
+            _reviewed_high_impact_request(
+                handles_unredacted_pii=True,
+                handles_untrusted_content=True,
+                external_side_effect=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "deny_unbounded_autonomy")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("untrusted content" in item for item in result["violations"])
+        )
+
+    def test_lethal_trifecta_with_public_corpus_write_is_denied(self) -> None:
+        result = evaluate_agentic_catastrophic_risk_decision(
+            self.annex,
+            _reviewed_high_impact_request(
+                handles_secrets=True,
+                handles_untrusted_content=True,
+                writes_public_corpus=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "deny_unbounded_autonomy")
+        self.assertFalse(result["allowed"])
+
+    def test_two_trifecta_legs_stay_on_the_prior_allow_path(self) -> None:
+        result = evaluate_agentic_catastrophic_risk_decision(
+            self.annex,
+            _reviewed_high_impact_request(
+                handles_unredacted_pii=True,
+                handles_untrusted_content=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "allow_reviewed_high_impact_action")
+        self.assertTrue(result["allowed"])
+
 
 if __name__ == "__main__":
     unittest.main()
