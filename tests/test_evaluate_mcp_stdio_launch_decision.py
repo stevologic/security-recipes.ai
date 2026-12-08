@@ -131,6 +131,47 @@ class MCPStdioDiscoverAndProxySpawnTests(unittest.TestCase):
         self.assertEqual(result["decision"], "allow_pinned_sandboxed_stdio_launch")
         self.assertTrue(result["allowed"])
 
+    def test_unspecified_filesystem_isolation_stays_on_allow_path(self) -> None:
+        result = evaluate_mcp_stdio_launch_decision(self.pack, _allowed_direct())
+        self.assertEqual(result["decision"], "allow_pinned_sandboxed_stdio_launch")
+        self.assertTrue(result["allowed"])
+
+    def test_container_filesystem_isolation_still_allows(self) -> None:
+        result = evaluate_mcp_stdio_launch_decision(
+            self.pack, _allowed_direct(filesystem_isolation="container")
+        )
+        self.assertEqual(result["decision"], "allow_pinned_sandboxed_stdio_launch")
+        self.assertTrue(result["allowed"])
+
+    def test_cooperative_allowlist_isolation_is_denied(self) -> None:
+        result = evaluate_mcp_stdio_launch_decision(
+            self.pack, _allowed_direct(filesystem_isolation="cooperative_allowlist")
+        )
+        self.assertEqual(result["decision"], "deny_cooperative_filesystem_boundary")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(any("cooperative filesystem isolation" in item for item in result["violations"]))
+
+    def test_mcp_roots_presented_as_isolation_is_denied(self) -> None:
+        result = evaluate_mcp_stdio_launch_decision(
+            self.pack, _allowed_direct(filesystem_isolation="mcp_roots")
+        )
+        self.assertEqual(result["decision"], "deny_cooperative_filesystem_boundary")
+        self.assertFalse(result["allowed"])
+
+    def test_declared_roots_presented_as_isolation_is_denied(self) -> None:
+        result = evaluate_mcp_stdio_launch_decision(
+            self.pack, _allowed_direct(filesystem_isolation="declared_roots")
+        )
+        self.assertEqual(result["decision"], "deny_cooperative_filesystem_boundary")
+        self.assertFalse(result["allowed"])
+
+    def test_bare_chroot_presented_as_isolation_is_denied(self) -> None:
+        result = evaluate_mcp_stdio_launch_decision(
+            self.pack, _allowed_direct(filesystem_isolation="chroot")
+        )
+        self.assertEqual(result["decision"], "deny_cooperative_filesystem_boundary")
+        self.assertFalse(result["allowed"])
+
 
 if __name__ == "__main__":
     unittest.main()
