@@ -5488,49 +5488,40 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-06T16:23:52Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:48:56Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16017",
-        "https://access.redhat.com/security/cve/cve-2020-16017",
         "https://www.cve.org/CVERecord?id=CVE-2020-16017",
-        "https://www.suse.com/security/cve/CVE-2020-16017.html",
         "https://www.cvedetails.com/cve/CVE-2020-16017/",
-        "https://ubuntu.com/security/CVE-2020-16017",
-        "https://avd.aquasec.com/nvd/2020/cve-2020-16017/",
         "https://cve.yack.one/cve/CVE-2020-16017",
+        "https://www.suse.com/security/cve/CVE-2020-16017.html",
+        "https://avd.aquasec.com/nvd/2020/cve-2020-16017/",
+        "https://www.rapid7.com/db/vulnerabilities/google-chrome-cve-2020-16017/",
+        "https://cubepath.com/security/cve/CVE-2020-16017",
         "https://cve.report/CVE-2020-16017",
-        "https://security.archlinux.org/CVE-2020-16017",
+        "https://cipherssecurity.com/cve/CVE-2020-16017/",
         "https://socradar.io/free-tools/cve-radar/CVE-2020-16017",
-        "https://www.manageengine.com/vulnerability-management/vulnerability-database/CVE-2020-16017.html",
-        "https://cve.circl.lu/cve/CVE-2020-16017",
-        "https://turingpoint.de/en/cve/CVE-2020-16017/",
-        "https://osv.dev/vulnerability/CVE-2020-16017",
+        "https://chromereleases.googleblog.com/search/label/Stable%20updates?updated-max=2020-11-11T18:00:00-08:00&max-results=2&start=400&by-date=false",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-16017",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-16007",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-16008",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-1607/change-record?changeRecordedOn=01/24/2020T14:00:57.053-0500",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-16087",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-16117",
-        "https://chromereleases.googleblog.com/search/label/Stable%20updates%2BDesktop%20Update?updated-max=2020-11-17T13:35:00-08:00&max-results=20&start=230&by-date=false",
-        "https://chromereleases.googleblog.com/2020/11/stable-channel-update-for-desktop_17.html",
-        "https://chromereleases.googleblog.com/search/label/Beta%20updates?max-results=100",
-        "https://chromereleases.googleblog.com/search/label/Stable%20updates%2BDesktop%20Update?updated-max=2020-08-10T11:51:00-07:00&max-results=20&start=241&by-date=false",
-        "https://www.cisa.gov/ncas/bulletins/sb20-020"
+        "https://nvd.nist.gov/vuln/detail/cve-2020-1617",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-1617/change-record?changeRecordedOn=04/13/2020T13:43:38.793-0400",
+        "https://cvefeed.io/vuln/detail/CVE-2020-16017",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-16017/",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-264-05",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories"
       ],
       "schema_version": 2,
       "source_fingerprint": "8bd6f55c0a85a969f5a9ccbe678099b18d3f19f5356e8b1cf2b3a9a8d2dcc354",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16017",
-        "https://www.cve.org/CVERecord?id=CVE-2020-16017"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page body could not be retrieved (likely JavaScript rendering).",
-        "Consulted sources do not document a specific inert verification procedure such as a UI path or version-display method.",
-        "CWE and CVSS values are not taken from a fully loaded NVD or CNA page in this session.",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -5922,78 +5913,39 @@
       "verification_steps": []
     },
     "CVE-2020-2509": {
-      "business_risk": "Critical (CVSS 3.1 score 9.8) command injection in QNAP QTS and QuTS hero that enables unauthenticated remote execution of arbitrary commands on NAS devices; included in the CISA Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "Affects QTS and QuTS hero on all QNAP NAS",
-          "kind": "affected_product",
-          "source_url": "https://www.qnap.com/en-us/security-advisory/qsa-21-05"
-        },
-        {
-          "claim": "QTS unspecified versions before 4.5.2.1566 Build 20210202, 4.5.1.1495 Build 20201123, 4.3.6.1620 Build 20210322, 4.3.4.1632 Build 20210324, 4.3.3.1624 Build 20210416 and 4.2.6 Build 20210327; QuTS hero unspecified versions before h4.5.1.1491 build 20201119",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2020-2509"
-        },
-        {
-          "claim": "Fixed in QTS 4.5.2.1566 Build 20210202 and later, QTS 4.5.1.1495 Build 20201123 and later, QTS 4.3.6.1620 Build 20210322 and later, QTS 4.3.4.1632 Build 20210324 and later, QTS 4.3.3.1624 Build 20210416 and later, QTS 4.2.6 Build 20210327 and later, and QuTS hero h4.5.1.1491 build 20201119 and later",
-          "kind": "fixed_version",
-          "source_url": "https://www.qnap.com/en-us/security-advisory/qsa-21-05"
-        },
-        {
-          "claim": "To secure the device update to the latest version; log on as administrator, go to Control Panel > System > Firmware Update, and under Live Update click Check for Update",
-          "kind": "remediation",
-          "source_url": "https://www.qnap.com/en-us/security-advisory/qsa-21-05"
-        }
-      ],
-      "exposure_conditions": [
-        "QNAP NAS devices running affected QTS or QuTS hero firmware",
-        "Network-accessible command injection allowing remote code execution without privileges or user interaction"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-06T16:18:31Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:45:00Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update QTS or QuTS hero to a listed fixed version or later per the vendor advisory.",
-        "Log on to QTS or QuTS hero as administrator, go to Control Panel > System > Firmware Update, and under Live Update click Check for Update."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://www.qnap.com/ja-jp/security-advisory/qsa-21-05",
         "https://nvd.nist.gov/vuln/detail/cve-2020-2509",
         "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-2509",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-25097",
-        "https://nvd.nist.gov/vuln/detail/cve-2005-2509",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-25009",
-        "https://www.qnap.com/en-us/security-advisory/qsa-21-05",
-        "https://www.cisa.gov/news-events/bulletins/sb20-258",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-20-353-01",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-348-10",
-        "https://www.cisa.gov/news-events/bulletins/sb20-335",
-        "https://www.cve.org/CVERecord?id=CVE-2020-2509",
-        "https://cvefeed.io/vuln/detail/CVE-2020-2509",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-2509/",
+        "https://www.tenable.com/cve/CVE-2020-2509",
         "https://socradar.io/free-tools/cve-radar/CVE-2020-2509",
-        "https://turingpoint.de/en/cve/CVE-2020-2509/",
-        "https://cve.circl.lu/vuln/CVE-2020-2509",
-        "https://www.tenable.com/plugins/ot/502506",
-        "https://pentest-tools.com/vulnerabilities-exploits/qnap-qts-command-injection-vulnerability-qsa-21-05_5646",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-2509"
+        "https://www.cve.org/CVERecord?id=CVE-2020-2509",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-2509/",
+        "https://www.rapid7.com/blog/post/2022/08/04/qnap-poisoned-xml-command-injection-silently-patched/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=QNAP&field_date_added_wrapper=all&sort_by=field_date_added&items_per_page=20",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-209a",
+        "https://www.cisa.gov/news-events/alerts/2020/10/08/qnap-releases-security-updates-qnap-helpdesk",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-355-02",
+        "https://www.cisa.gov/news-events/bulletins/sb26-005"
       ],
       "schema_version": 2,
       "source_fingerprint": "abd8668dcdee0231f7be5df2b537092c6e138c82da3169e8a20cd6e9e06386d3",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-2509",
-        "https://www.qnap.com/en-us/security-advisory/qsa-21-05",
-        "https://www.cve.org/CVERecord?id=CVE-2020-2509"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The precise application or input that triggers the command injection is described only as a compromised application.",
-        "NVD enumerates many historical QTS builds as affected; applicability depends on the installed firmware branch."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Log on to QTS or QuTS hero as administrator and use Control Panel > System > Firmware Update to view the current version and build.",
-        "Confirm the installed firmware is at or later than the fixed builds documented in the QNAP advisory."
-      ]
+      "verification_steps": []
     },
     "CVE-2020-25213": {
       "business_risk": "Critical unauthenticated remote code execution in a popular WordPress plugin, listed in CISA KEV after in-the-wild exploitation, enabling arbitrary PHP upload and execution and full site compromise.",
@@ -6105,45 +6057,40 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-06T16:22:03Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:47:45Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2020-25506",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-25506",
-        "https://cve.yack.one/cve/CVE-2020-25506",
-        "https://cve.report/CVE-2020-25506",
+        "https://www.cve.org/CVERecord?id=CVE-2020-25506",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10183",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-25506/",
+        "https://cve.report/CVE-2020-25506.pdf",
         "https://www.sentinelone.com/vulnerability-database/cve-2020-25506/",
-        "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/master/cves/2020/CVE-2020-25506.yaml",
-        "https://cvefeed.io/vuln/detail/CVE-2020-25506",
         "https://secalerts.co/vulnerability/CVE-2020-25506",
-        "https://cvepremium.circl.lu/known-exploited-vulnerabilities-catalog/1567108d-a94c-4545-8b2a-f20779290b05",
-        "https://cvepremium.circl.lu/known-exploited-vulnerabilities-catalog/aa3652eb-c8d3-48b2-8cc5-883075b91233",
-        "https://www.cvedetails.com/cve/CVE-2020-25506/",
-        "https://www.cvedetails.com/cve/cve-2020-25506",
+        "https://cve.circl.lu/known-exploited-vulnerabilities-catalog/aa3652eb-c8d3-48b2-8cc5-883075b91233",
+        "https://cubepath.com/security/cve/CVE-2020-25506",
+        "https://cvefeed.io/vuln/detail/CVE-2020-25506",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-25506",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:opensuse:munge:0.5.16:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-25600",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-25206",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=sap10383",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10058",
+        "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10064",
+        "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10204",
         "https://cvetodo.com/cve/CVE-2020-25506",
-        "https://www.tenable.com/cve/CVE-2020-25506",
-        "https://socradar.io/free-tools/cve-radar/CVE-2020-25506",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-2550",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-25506",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-25506",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-2506",
-        "https://www.cisa.gov/news-events/bulletins/sb20-125",
-        "https://www.cisa.gov/news-events/bulletins/sb24-127",
-        "https://www.cisa.gov/ncas/bulletins/sb21-228",
-        "https://sploitus.com/exploit?id=PACKETSTORM:229136",
-        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10482"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/resources-tools/training/ss206-preventing-dns-infrastructure-tampering"
       ],
       "schema_version": 2,
       "source_fingerprint": "fb22552435d8102c02fdf40b519a0ba801f65e6f80c5cccff377ddf6d5124357",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Vendor advisory content and whether a concrete fixed firmware version exists have not yet been retrieved from the D-Link SAP10183 page",
-        "NVD CPE currently lists only firmware 2.06b01 on DNS-320 AX without a versionEndExcluding or fixed version",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -7459,157 +7406,91 @@
       ]
     },
     "CVE-2021-1497": {
-      "business_risk": "Critical unauthenticated remote command injection as root on Cisco HyperFlex HX Installer Virtual Machine (CVSS 9.8). Listed in CISA KEV with known in-the-wild exploitation attempts, enabling full device compromise.",
-      "claim_evidence": [
-        {
-          "claim": "Cisco HyperFlex HX Installer Virtual Machine (Cisco HyperFlex HX Software)",
-          "kind": "affected_product",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html"
-        },
-        {
-          "claim": "Cisco HyperFlex HX releases earlier than 4.0, 4.0 (before 4.0(2e)), and 4.5 (before 4.5(2a))",
-          "kind": "affected_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html"
-        },
-        {
-          "claim": "Unauthenticated remote attacker can perform command injection by sending a crafted request to the web-based management interface and execute arbitrary commands as the root user.",
-          "kind": "exposure",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html"
-        },
-        {
-          "claim": "First fixed releases are 4.0(2e) (for 4.0 and earlier-than-4.0 trains) and 4.5(2a) (for 4.5 train)",
-          "kind": "fixed_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html"
-        },
-        {
-          "claim": "Cisco has released software updates; customers should upgrade to an appropriate fixed software release. There are no workarounds.",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html"
-        },
-        {
-          "claim": "Compare the installed Cisco HyperFlex HX release against the First Fixed Release column in the advisory Fixed Software table.",
-          "kind": "verification",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html"
-        },
-        {
-          "claim": "Cisco HyperFlex HX Data Platform versions up to (excluding) 4.0(2e) and from 4.5 up to (excluding) 4.5(2a)",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-1497"
-        }
-      ],
-      "exposure_conditions": [
-        "Web-based management interface of Cisco HyperFlex HX Installer Virtual Machine is reachable by an unauthenticated remote attacker.",
-        "Attacker sends a crafted request to the web-based management interface due to insufficient validation of user-supplied input."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-06T16:16:28Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:43:44Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade Cisco HyperFlex HX software to a first fixed release listed in the vendor advisory (4.0(2e) for the 4.0 train, 4.5(2a) for the 4.5 train, or migrate releases earlier than 4.0 to 4.0(2e)).",
-        "There are no workarounds."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2021-1497",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-1497",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-1497/change-record?changeRecordedOn=07%2F25%2F2024T13%3A32%3A35.283-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-1497",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-1497",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-1497",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2021-47597",
-        "https://nvd.nist.gov/vuln/detail/CVE-2010-1497",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-14907",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-1497",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2021/cisco-sa-hyperflex-rce-TjjNrkpR.html",
-        "https://www.cisco.com/c/en/us/td/docs/routers/access/1100/release/isr1k-release-notes-xe-26-2-x.html",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-confd-priv-esc-LsGtCRx4.html",
-        "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/release/notes/cisco_nexus7000_release_notes_84.html",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sni-data-exfil-mFgzXqLN",
-        "https://www.cisco.com/c/en/us/support/field-notices/index.html",
         "https://www-cisco-com.translate.goog/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
         "https://www.cve.org/CVERecord?id=CVE-2021-1497",
-        "https://cvetodo.com/cve/CVE-2021-1497",
-        "https://cvefeed.io/vuln/detail/CVE-2021-1497",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-1497",
+        "https://www.immunitysec.com/vulnerabilities/cve-2021-1497/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2021-1497/",
         "https://socradar.io/free-tools/cve-radar/CVE-2021-1497",
-        "https://www.cisa.gov/ncas/bulletins/sb21-130",
-        "https://www.cisa.gov/uscert/ncas/alerts/aa22-279a"
+        "https://cubepath.com/security/cve/CVE-2021-1497",
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2021-1497",
+        "https://turingpoint.de/en/cve/CVE-2021-1497/",
+        "https://www.cyber-defence.io/tools/cve/CVE-2021-1497",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-1497/change-record?changeRecordedOn=07%2F25%2F2024T13%3A32%3A35.283-0400",
+        "https://nvd.nist.gov/vuln/detail/cve-2001-1497",
+        "https://nvd.nist.gov/vuln/detail/cve-2022-1497",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-1497",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hyperflex-upload-KtCK8Ugz?vs_f=Cisco+Security+Advisory&vs_cat=Security+Intelligence&vs_type=RSS&vs_p=Cisco+HyperFlex+HX+Data+Platform+File+Upload+Vulnerability&vs_k=1",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20181003-hyperflex-secret",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ucs-vkvmorv-CnKrV7HK",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-n9k-s1-rce-EH8dEtr",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phone-dos-FPyjLV7A",
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html",
+        "https://www.manageengine.com/vulnerability-management/vulnerability-database/vul-144436.html",
+        "https://www.cisco.com/c/ja_jp/support/docs/csa/2021/cisco-sa-hyperflex-rce-TjjNrkpR.html",
+        "https://www.infosecmatter.com/nessus-plugin-library/?id=149454",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-279a"
       ],
       "schema_version": 2,
       "source_fingerprint": "35057dac19d4bf681c2cbeca2e5c7245b31258fc58bca3a26a738378b2cbb942",
-      "source_urls": [
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-1497"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page could not be fully retrieved by browse, though search snippets and Cisco CNA/vendor advisory are consistent on affected trains and fixed releases.",
-        "The vendor advisory covers CVE-2021-1497 together with CVE-2021-1498; details specific to CVE-2021-1497 identify the Installer Virtual Machine and root execution."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Identify the installed Cisco HyperFlex HX software release.",
-        "Compare the installed release to the First Fixed Release values in the Fixed Software table of Cisco advisory cisco-sa-hyperflex-rce-TjjNrkpR."
-      ]
+      "verification_steps": []
     },
     "CVE-2021-1498": {
-      "business_risk": "Unauthenticated remote command injection on the Cisco HyperFlex HX Data Platform web-based management interface can allow arbitrary command execution as the tomcat8 user. The vulnerability is in CISA KEV (added 2021-11-03) with known attempted exploitation in the wild and a required action to apply vendor updates.",
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
-      "exposure_conditions": [
-        "The web-based management interface of Cisco HyperFlex HX Data Platform is reachable by an unauthenticated remote attacker",
-        "The device is running a vulnerable Cisco HyperFlex HX Software release (earlier than 4.0, 4.0 before 4.0(2e), or 4.5 before 4.5(2a))"
-      ],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-06T16:14:27Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:41:37Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade Cisco HyperFlex HX Software to a first fixed release listed by the vendor: migrate releases earlier than 4.0 to 4.0(2e); upgrade 4.0 to 4.0(2e); upgrade 4.5 to 4.5(2a)",
-        "There are no workarounds; apply updates per vendor instructions as required by CISA KEV"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2021-1498",
-        "https://nvd.nist.gov/vuln/detail/CVE-2001-1498",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-1498?ref=cve.news",
-        "https://nvd.nist.gov/vuln/detail/CVE-2011-1498",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-0898/change-record?changeRecordedOn=12/22/2021T10:55:33.017-0500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-1498",
-        "https://nvd.nist.gov/vuln/detail/cve-2006-1498",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-1498",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-1498",
-        "https://nvd.nist.gov/vuln/detail/CVE-2002-1498",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hyperflex-rce-TjjNrkpR",
+        "https://www.cisco.com/c/en/us/support/hyperconverged-systems/hyperflex-hx-data-platform-software/products-security-advisories-list.html",
+        "https://www.cisco.com/c/en/us/td/docs/hyperconverged_systems/HyperFlex_HX_DataPlatformSoftware/HyperFlex-Release-Notes/hx-release-4-0/Cisco_HXDataPlatform_RN_4_0.html",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hyperflex-upload-KtCK8Ugz?vs_f=Cisco+Security+Advisory&vs_cat=Security+Intelligence&vs_type=RSS&vs_p=Cisco+HyperFlex+HX+Data+Platform+File+Upload+Vulnerability&vs_k=1",
+        "https://www.cisco.com/c/en/us/support/hyperconverged-systems/hyperflex-hx-series/products-security-advisories-list.html",
+        "https://www.cisco.com/c/ja_jp/support/hyperconverged-systems/hyperflex-hx-data-platform-software/products-security-advisories-list.html",
         "https://www.cisco.com/c/ja_jp/support/docs/csa/2021/cisco-sa-hyperflex-rce-TjjNrkpR.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2021/cisco-sa-memc-dos-fncTyYKG.html",
-        "https://www.cisco.com/c/en/us/support/field-notices/index.html",
-        "https://community.cisco.com/t5/services-discussions/csaf-and-cve-record-list-different-affected-versions-for-same/td-p/5580129",
-        "https://community.cisco.com/t5/wireless/bd-p/discussions-wireless/page/1513",
-        "https://community.cisco.com/t5/network-security/bd-p/discussions-network-security/page/1741",
-        "https://community.cisco.com/t5/wireless/bd-p/discussions-wireless/label-name/Catalyst%20Wireless%20Controllers/page/115",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2021/cisco-sa-asa-cmdinj-TKyQfDcU.html",
-        "https://community.cisco.com/t5/wireless/bd-p/discussions-wireless/page/314",
-        "https://www.cisa.gov/news-events/bulletins/sb21-347",
-        "https://www.cisa.gov/news-events/bulletins/sb18-344",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-129-02",
-        "https://us-cert.cisa.gov/ncas/bulletins/sb21-270"
+        "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/sw/SA/sw-advisory-hyperflex-release-5-0-2b.html",
+        "https://bst.cisco.com/quickview/bug/CSCvm02920",
+        "https://www.cisco.com/c/ja_jp/support/hyperconverged-systems/hyperflex-hx-series/products-security-advisories-list.html",
+        "https://www.cisco.com/c/ja_jp/support/docs/csa/2020/cisco-sa-HYP-WSV-yT3j5hSB.pdf",
+        "https://cve.yack.one/cve/CVE-2021-1498",
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hyperflex-rce-TjjNrkpR.html",
+        "https://www.immunitysec.com/vulnerabilities/cve-2021-1498/",
+        "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/master/cves/2021/CVE-2021-1498.yaml",
+        "https://www.cvedetails.com/cve/cve-2021-1498",
+        "https://nvd.nist.gov/vuln/detail/cve-2021-1498",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:embedthis:goahead:2.1.8:*:*:*:*:*:*:*&resultType=records",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-1498?ref=cve.news",
+        "https://osv.dev/vulnerability/CVE-2021-1498",
+        "https://turingpoint.de/en/cve/CVE-2021-1498/",
+        "https://www.cvedetails.com/cve/CVE-2021-1498/"
       ],
       "schema_version": 2,
       "source_fingerprint": "e826d8c43c889e2f454d1cb2c34328a06854a6363663da70a69a73caaddb2f52",
-      "source_urls": [
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hyperflex-rce-TjjNrkpR",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-1498"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page for CVE-2021-1498 could not be retrieved in this session, so NVD CPE configurations and any NVD-specific scoring were not independently confirmed",
-        "The CISA KEV narrative mixes installer virtual machine wording with Data Platform / tomcat8 details from the related advisory",
-        "The Cisco advisory assigns CVSS 7.3 specifically to CVE-2021-1498 while the overall advisory score is 9.8"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Identify the installed Cisco HyperFlex HX Software release and compare it to the vendor Fixed Software table (first fixed: 4.0(2e) for 4.0, 4.5(2a) for 4.5)",
-        "Confirm vendor updates have been applied consistent with the CISA KEV required action"
-      ]
+      "verification_steps": []
     },
     "CVE-2021-1870": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -8487,74 +8368,53 @@
       "verification_steps": []
     },
     "CVE-2021-26855": {
-      "business_risk": "Critical unauthenticated remote code execution in on-premises Microsoft Exchange Server, actively exploited in the wild as part of the ProxyLogon chain (including known ransomware use), allowing mailbox access, arbitrary file writes, SYSTEM-level code execution, and persistent network compromise.",
-      "claim_evidence": [
-        {
-          "claim": "Microsoft Exchange Server 2019 Cumulative Update 7 versions from 15.02.0 before 15.02.0721.013",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-26855"
-        },
-        {
-          "claim": "Apply updates per vendor instructions; install the March 2021 security updates immediately on affected on-premises servers",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-26855"
-        }
-      ],
-      "exposure_conditions": [
-        "On-premises Microsoft Exchange Server 2013, 2016, or 2019 that accepts untrusted connections on TCP port 443 (HTTPS), especially internet-facing servers exposing Outlook on the web or the Exchange Control Panel.",
-        "Unauthenticated SSRF against the Exchange Control Panel (ECP) that allows an attacker to send arbitrary HTTP requests and authenticate as the Exchange server."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-06T16:20:21Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:45:22Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install the March 2021 out-of-band security updates (KB5000871 and related packages for older cumulative updates) or a later Exchange Server cumulative update that includes those fixes, prioritizing internet-facing servers.",
-        "Apply Microsoft-documented interim network mitigations (restrict untrusted access to port 443) only until patches can be installed; they are not a complete substitute.",
-        "Investigate for prior compromise using Microsoft and CISA guidance in parallel with or immediately after patching."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-26855",
+        "https://nvd.nist.gov/vuln/detail/cve-2021-26857",
         "https://nvd.nist.gov/vuln/detail/cve-2024-26855",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2021-22555",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-27255",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-30655",
         "https://nvd.nist.gov/vuln/detail/CVE-2021-27855/change-record?changeRecordedOn=12/21/2021T08:05:58.560-0500",
         "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2021-28955",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-36955",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-29155",
         "https://nvd.nist.gov/vuln/detail/CVE-2021-28055",
         "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-26855",
-        "https://msrc.microsoft.com/update-guide/zh-cn/vulnerability/CVE-2021-26855",
         "https://msrc.microsoft.com/update-guide/fr-FR/vulnerability/CVE-2021-26855",
+        "https://msrc.microsoft.com/update-guide/zh-cn/vulnerability/CVE-2021-26855",
         "https://msrc.microsoft.com/update-guide/de-de/vulnerability/CVE-2021-26855",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-26854",
-        "https://msrc.microsoft.com/update-guide/ko-kr/vulnerability/CVE-2021-26857",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2021-26857",
-        "https://msrc.microsoft.com/update-guide/fr-FR/vulnerability/CVE-2021-26854",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2021-27055",
-        "https://www.cve.org/CVERecord?id=CVE-2021-26855",
-        "https://www.messageware.com/microsoft-reissues-september-2026-exchange-server-updates/",
-        "https://cipherssecurity.com/cve/CVE-2021-26855/",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-26855"
+        "https://support.microsoft.com/en-us/servicing/exchange/server/update/2026/5128895",
+        "https://techcommunity.microsoft.com/blog/exchange/released-november-2026-exchange-server-security-updates/4570368",
+        "https://www.microsoft.com/en-us/msrc/blog/2021/03/guidance-for-responders-investigating-and-remediating-on-premises-exchange-server-vulnerabilities",
+        "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2026-145693",
+        "https://msrc.microsoft.com/update-guide/vulnerability/cve-2021-26855",
+        "https://support.microsoft.com/en-us/topic/exchange-mitigation-and-flighting-services-fail-because-of-an-unknown-issuer-error-e2d8ccf3-209f-4056-845e-07d3e4a28646",
+        "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates",
+        "https://techcommunity.microsoft.com/blog/exchange/released-december-2025-exchange-server-security-updates/4474949?topicRepliesSort=postTimeDesc&autoScroll=true",
+        "https://www.cisa.gov/news-events/news/remediating-microsoft-exchange-vulnerabilities",
+        "https://www.cisa.gov/news-events/directives/ed-21-02-mitigate-microsoft-exchange-premises-product-vulnerabilities-closed",
+        "https://web.archive.org/web/20230127142444/https://www.cisa.gov/ed2102",
+        "https://web.archive.org/web/20210309235213/https://us-cert.cisa.gov/remediating-microsoft-exchange-vulnerabilities",
+        "https://primary.jwwb.nl/plugin-documents/bff5d4d78243bceb24227efe923a4146f902511f.pdf"
       ],
       "schema_version": 2,
       "source_fingerprint": "51ee5851dffc4812e976dbe02b2f4c673247ca60ac75e70fecd7d4859d8bf285",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-26855",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-26855"
+        "https://www.microsoft.com/en-us/msrc/blog/2021/03/guidance-for-responders-investigating-and-remediating-on-premises-exchange-server-vulnerabilities",
+        "https://www.cisa.gov/news-events/directives/ed-21-02-mitigate-microsoft-exchange-premises-product-vulnerabilities-closed"
       ],
-      "status": "complete",
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Later cumulative updates and security updates after March 2021 also contain the fixes; organizations should consult current Microsoft documentation for the newest supported builds.",
-        "Exchange Server 2010 received only a related defense-in-depth update and is not the primary affected product for this CVE.",
-        "Exchange Online / Microsoft 365 is not affected."
+        "The returned MSRC page text lists affected cumulative updates and states that security updates address the issue, but the extracted page did not include a complete, machine-readable fixed-build table for every product. Fixed builds below are limited to versions confirmed from the NVD affected-range data already supplied and from Microsoft release notes that were opened.",
+        "NVD search did not return a clean page extract for CVE-2021-26855 itself; product and fixed-build claims rely on the Microsoft advisory and Microsoft release notes.",
+        "Exchange 2010, 2013, 2016, and 2019 are all named by Microsoft as needing the March 2021 security update, but this enrichment does not invent builds that were not present in returned sources.",
+        "Interim URL-rewrite mitigations and the Exchange On-premises Mitigation Tool are described by CISA and Microsoft as temporary and not a long-term replacement for updates."
       ],
-      "verification_steps": [
-        "Compare the installed Exchange Server version, cumulative update, and security-update packages against the products and download packages listed in Microsoft KB5000871 and the Exchange Team March 2021 security-update blog.",
-        "Confirm that untrusted external access to port 443 has been restricted if interim mitigations were used."
-      ]
+      "verification_steps": []
     },
     "CVE-2021-27101": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -8911,79 +8771,47 @@
       "verification_steps": []
     },
     "CVE-2021-30116": {
-      "business_risk": "Critical credential-disclosure vulnerability in on-premise Kaseya VSA that was exploited in the wild in the July 2021 REvil ransomware supply-chain attack. CISA lists it in the Known Exploited Vulnerabilities catalog with known ransomware campaign use. An attacker can obtain agent credentials and a session identifier usable for further compromise of the VSA server and managed clients.",
-      "claim_evidence": [
-        {
-          "claim": "Kaseya VSA before 9.5.7",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-30116"
-        },
-        {
-          "claim": "By default on-premise Kaseya VSA offers an unauthenticated download page that leaks agent credentials usable to obtain a sessionId cookie",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-30116"
-        },
-        {
-          "claim": "9.5.7",
-          "kind": "fixed_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-30116"
-        }
-      ],
-      "exposure_conditions": [
-        "On-premise Kaseya VSA deployments that expose the default unauthenticated client download page",
-        "Network-reachable VSA servers from which Windows agent installation packages can be obtained without authentication"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-06T16:12:25Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:39:03Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply updates per vendor instructions as required by CISA for this known-exploited vulnerability.",
-        "Upgrade on-premise Kaseya VSA following Kaseya release notes and on-premises hardening/startup guidance to a 9.5.7-series release."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2021-30116",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2021-30116",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-30117",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-30164",
-        "https://nvd.nist.gov/vuln/detail/cve-2012-3016",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-3016",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-3016",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-31916",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-20316",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2021-32616",
-        "https://www.cve.org/CVERecord?id=CVE-2021-30116",
         "https://cve.report/CVE-2021-30116",
-        "https://avd.aquasec.com/nvd/2021/cve-2021-30116/",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2021-30116",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2021-30116/",
         "https://cve.yack.one/cve/CVE-2021-30116",
-        "https://cvefeed.io/vuln/detail/CVE-2021-30116",
-        "https://socradar.io/free-tools/cve-radar/CVE-2021-30116",
-        "https://app.opencve.io/cve/CVE-2021-30116",
-        "https://sara-open.sirp.io/kev/CVE-2021-30116",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-21-173-03",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-24-074-07",
-        "https://www.cisa.gov/news-events/bulletins/sb24-099",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-134-15",
+        "https://helpdesk.kaseya.com/hc/en-gb/articles/4404758240145-Kaseya-VSA-Planned-Patch-Updates",
+        "https://helpdesk.kaseya.com/hc/en-gb/articles/4403440684689-Important-Notice-August-4th-2021",
+        "https://helpdesk.kaseya.com/hc/en-gb/articles/4403709150993-On-Premises-VSA-Startup-Readiness-Guide-July-7th-2021",
+        "https://helpdesk.kaseya.com/hc/en-gb/articles/4403584098961-Incident-Overview-Technical-Details",
+        "https://helpdesk.kaseya.com/hc/en-gb/articles/51971775996561-9-5-27a-Interim-Release-17th-October-2026",
+        "https://www.cve.org/CVERecord?id=CVE-2021-30116",
+        "https://www.cloudanix.com/vulndb/cve/CVE-2021-30116",
+        "https://ismalicious.com/cve/CVE-2021-30116",
+        "https://cve.report/CVE-2021-30116.pdf",
+        "https://www.cisa.gov/news-events/news/kaseya-ransomware-attack-guidance-affected-msps-and-their-customers",
+        "https://www.cisa.gov/news-events/alerts/2021/07/12/kaseya-provides-security-updates-vsa-premises-software-vulnerabilities",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
         "https://helpdesk.kaseya.com/hc/en-gb/articles/4408237610385-9-5-7g-9-5-7-3516-Maintenance-Release-13-November-2021",
-        "https://helpdesk.kaseya.com/hc/en-gb/articles/4404758240145-Kaseya-VSA-Planned-Patch-Updates"
+        "https://helpdesk.kaseya.com/hc/en-gb/articles/4406285853457--9-5-7e-9-5-7-3198-Maintenance-Release-28-August-2021",
+        "https://helpdesk.kaseya.com/hc/en-gb/articles/4404877450513-9-5-7d-9-5-7-3096-Maintenance-Release-6-August-2021",
+        "https://www.kaseya.com/legal/vulnerability-disclosure-policy/",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-21-173-03"
       ],
       "schema_version": 2,
       "source_fingerprint": "73906d73205c9aed984e49ae458a8be4e33adfbe430773de849ca103bdda0fa4",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-30116",
-        "https://www.cve.org/CVERecord?id=CVE-2021-30116"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page content could not be fully retrieved via direct browse.",
-        "The original Kaseya vendor advisory URL now displays later incident-response updates rather than the initial July 2021 notice.",
-        "NVD/CNA describe the issue as affecting versions before 9.5.7 while some CPE records and secondary analyses cite 9.5.7a for the server component and a separate agent version bound."
+        "pending authoritative source review"
       ],
-      "verification_steps": [
-        "Review the installed VSA version and patch level displayed in the product administration interface.",
-        "Compare the reported version against Kaseya VSA release notes to confirm it is 9.5.7 or a later patched release."
-      ]
+      "verification_steps": []
     },
     "CVE-2021-30633": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -9031,18 +8859,43 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-06T16:12:32Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:40:12Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
-      "retrieved_source_urls": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-31166",
+        "https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2021-31166",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-3116",
+        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2021-31166",
+        "https://msrc.microsoft.com/update-guide/fr-fr/vulnerability/CVE-2021-31166",
+        "https://msrc.microsoft.com/update-guide/en-US/security-guidance/advisory/CVE-2021-31171",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-31168",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2021-31175",
+        "https://msrc.microsoft.com/csaf/advisories/2025/msrc_cve-2025-53766.json",
+        "https://betanews.com/article/microsoft-releases-kb5003173-cumulative-update-for-windows-10-20h2-and-2004/",
+        "https://www.neowin.net/news/exploit-released-for-windows-10-http-protocol-flaw-that-was-fixed-by-update-kb5003173/",
+        "https://cvetodo.com/cve/CVE-2021-31166",
+        "https://app.opencve.io/cve/CVE-2021-31166",
+        "https://www.tenable.com/plugins/nessus/149398",
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-ZHA0GONGZ1-CVE-2021-31166",
+        "https://cipherssecurity.com/cve/CVE-2021-31166/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2021-31166/",
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/major-http-vulnerability-in-windows-could-lead-to-wormable-exploit/",
+        "https://cve.report/CVE-2021-31166",
+        "https://www.zerodayinitiative.com/blog/2021/5/17/cve-2021-31166-a-wormable-code-execution-bug-in-httpsys",
+        "https://www.cloudanix.com/vulndb/cve/CVE-2021-31166",
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-0VERCL0K-CVE-2021-31166",
+        "https://support.microsoft.com/en-us/servicing/os/windows-10/2021/04/april-28-2021-kb5001391-os-builds-19041-964-and-19042-964-preview",
+        "https://support.microsoft.com/en-us/servicing/os/windows-10/2021/05/may-11-2021-kb5003173-os-builds-19041-985-19042-985-and-19043-985"
+      ],
       "schema_version": 2,
       "source_fingerprint": "090815c01059d176014a2bbff86d1c70c4c41871a4463275299e1d5922b00ded",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Authoritative NVD, CNA, and vendor advisory pages have not been fetched yet."
+        "Need authoritative sources before enrichment."
       ],
       "verification_steps": []
     },
@@ -9421,84 +9274,113 @@
       ]
     },
     "CVE-2021-35211": {
-      "business_risk": "Critical remote code execution on Windows hosts running Serv-U that can yield privileged access to the machine. The issue was exploited as a 0-day in limited targeted attacks, is listed in the CISA KEV catalog, and has known ransomware campaign use.",
+      "business_risk": "CVE-2021-35211 is a critical remote code execution issue in Windows SolarWinds Serv-U. When Serv-U SSH is enabled, a remote attacker can run arbitrary code with privileges on the hosting machine and then install programs or view, change, or delete data. Microsoft reported limited, targeted exploitation, and CISA lists it as a known exploited vulnerability with known ransomware campaign use. Internet-reachable Serv-U SSH is the highest-priority exposure.",
       "claim_evidence": [
         {
-          "claim": "Only SolarWinds Serv-U Managed File Transfer and Serv-U Secure FTP for Windows are affected; other SolarWinds and N-able products are not.",
+          "claim": "Only SolarWinds Serv-U Managed File Transfer and Serv-U Secure FTP for Windows are affected; the Serv-U Gateway is a component of those products, and other SolarWinds and N-able products are not affected.",
           "kind": "affected_product",
           "source_url": "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211"
         },
         {
-          "claim": "Serv-U 15.2.3 HF1 and all prior Serv-U versions are affected.",
+          "claim": "Serv-U 15.2.3 HF1 and all prior Serv-U versions are affected, and the issue affects versions prior to Serv-U 15.2.3 HF2.",
           "kind": "affected_version",
           "source_url": "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211"
         },
         {
-          "claim": "Serv-U 15.2.3 HF2 is the fixed software release.",
+          "claim": "NVD describes SolarWinds Serv-U Managed File Transfer and Serv-U Secure FTP for Windows before 15.2.3 HF2 as affected.",
+          "kind": "affected_version",
+          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-35211"
+        },
+        {
+          "claim": "If SSH is not enabled in the Serv-U environment, SolarWinds states that the vulnerability does not exist.",
+          "kind": "exposure",
+          "source_url": "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211"
+        },
+        {
+          "claim": "The vulnerability is in Serv-U SSH, and if that SSH service is exposed to the internet, successful exploitation can remotely run arbitrary code with privileges.",
+          "kind": "exposure",
+          "source_url": "https://www.microsoft.com/en-us/security/blog/2021/07/13/microsoft-discovers-threat-actor-targeting-solarwinds-serv-u-software-with-0-day-exploit/"
+        },
+        {
+          "claim": "The fixed software release named by SolarWinds is Serv-U 15.2.3 HF2.",
           "kind": "fixed_version",
           "source_url": "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211"
         },
         {
-          "claim": "The vulnerability does not exist if SSH is not enabled; confirm the running version against the vendor fixed release 15.2.3 HF2.",
+          "claim": "SolarWinds directs customers to apply Serv-U 15.2.3 HF2 through the stated upgrade path from the Customer Portal.",
+          "kind": "remediation",
+          "source_url": "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211"
+        },
+        {
+          "claim": "CISA requires applying updates per vendor instructions for this known exploited Serv-U vulnerability, which has known ransomware campaign use.",
+          "kind": "remediation",
+          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-35211"
+        },
+        {
+          "claim": "The advisory identifies Serv-U 15.2.3 HF2 as the fixed release to install, but it does not document a version-check path, build identifier, or checksum.",
           "kind": "verification",
           "source_url": "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211"
         }
       ],
       "exposure_conditions": [
-        "SSH is enabled on Serv-U Managed File Transfer or Serv-U Secure FTP",
-        "The product is running on Windows (Linux instances crash on attempted exploitation and are not subject to RCE)",
-        "The SSH service is network-accessible"
+        "Windows installations of SolarWinds Serv-U Managed File Transfer and Serv-U Secure FTP, including the Serv-U Gateway component of those products, at Serv-U 15.2.3 HF1 and all prior versions.",
+        "SSH is enabled. SolarWinds states that if SSH is not enabled, the vulnerability does not exist.",
+        "Serv-U SSH is reachable by an attacker. Microsoft states the flaw is in Serv-U SSH and that internet exposure of that SSH service allows remote arbitrary code execution with privileges."
       ],
       "gaps": [],
-      "generated_at": "2026-10-06T16:10:23Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:36:57Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [
-        "Install Serv-U 15.2.3 HF2 immediately, following the vendor upgrade path that matches the currently installed version (HF1 applies HF2 directly; 15.2.3 applies HF1 then HF2; earlier versions upgrade to 15.2.3 then apply both hotfixes).",
-        "If not on active maintenance, contact SolarWinds customer support for the update."
+        "Install the vendor fixed release Serv-U 15.2.3 HF2 from the SolarWinds Customer Portal.",
+        "Use the advisory upgrade path: Serv-U 15.2.3 HF1 applies Serv-U 15.2.3 HF2; Serv-U 15.2.3 applies Serv-U 15.2.3 HF1 and then Serv-U 15.2.3 HF2; versions before 15.2.3 upgrade to Serv-U 15.2.3, then apply HF1, then apply HF2.",
+        "Apply the vendor update on affected Windows Serv-U systems. CISA's required action is to apply updates per vendor instructions."
       ],
       "retrieved_source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2021-35211",
-        "https://avd.aquasec.com/nvd/2021/cve-2021-35211/",
-        "https://cve.report/CVE-2021-35211",
-        "https://www.cvedetails.com/cve/CVE-2021-35211/",
-        "https://cvetodo.com/cve/CVE-2021-35211",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2021-35211",
-        "https://socradar.io/free-tools/cve-radar/CVE-2021-35211",
-        "https://www.wiz.io/vulnerability-database/cve/cve-2021-35211",
-        "https://sploitus.com/cve/CVE-2021-35211",
-        "https://www.cyber-defence.io/tools/cve/CVE-2021-35211",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2021-35211",
-        "https://www.sentinelone.com/vulnerability-database/cve-2021-35211/",
-        "https://turingpoint.de/en/cve/CVE-2021-35211/",
-        "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211",
-        "https://www.tenable.com/cve/CVE-2021-35211",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-35211",
         "https://nvd.nist.gov/vuln/detail/cve-2021-35211",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-20211",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-35211",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-35211",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2021-35611",
-        "https://www.solarwinds.com/blog/tag/security-advisory",
+        "https://nvd.nist.gov/vuln/cvmap/report/3721",
+        "https://nvd.nist.gov/products/cpe/detail/1298621?namingFormat=2.3&orderBy=CPEURI&keyword=cpe%3A2.3%3Aa%3Asolarwinds%3Aserv-u%3A*%3A*%3A*%3A*%3A*%3A*%3A*%3A*&status=FINAL%2CDEPRECATED",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:solarwinds:serv-u_file_server:10.1.0.0:*:*:*:*:*:*:*",
+        "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211",
+        "https://avd.aquasec.com/nvd/2021/cve-2021-35211/",
+        "https://www.theregister.com/security/2021/07/12/solarwinds-issues-software-update-one-it-wrote-for-a-change-to-patch-hole-exploited-in-the-wild/305625",
+        "https://cvetodo.com/cve/CVE-2021-35211",
+        "https://web.archive.org/web/20220517100111/https://www.bleepingcomputer.com/news/security/solarwinds-patches-critical-serv-u-vulnerability-exploited-in-the-wild/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2021-35211/",
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2021-35211",
         "https://www.solarwinds.com/blog/patch-available-for-serv-u-memory-escape-vulnerability",
+        "https://www.solarwinds.com/blog/tag/security-advisory",
         "https://thwack.solarwinds.com/discussion/149137/patch-available-for-serv-u-memory-escape-vulnerability",
-        "https://www.cisa.gov/news-events/alerts/2021/07/13/solarwinds-releases-advisory-serv-u-vulnerability"
+        "https://support.solarwinds.com/SuccessCenter/s/article/Serv-U-Hotfixes",
+        "https://www.microsoft.com/en-us/security/blog/2021/07/13/microsoft-discovers-threat-actor-targeting-solarwinds-serv-u-software-with-0-day-exploit/",
+        "https://www.microsoft.com/en-us/security/blog/2021/09/02/a-deep-dive-into-the-solarwinds-serv-u-ssh-vulnerability/",
+        "https://arstechnica.com/gadgets/2021/07/microsoft-discovers-critical-solarwinds-zero-day-under-active-attack/",
+        "https://www.cisa.gov/news-events/alerts/2021/07/13/solarwinds-releases-advisory-serv-u-vulnerability",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-35211",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "241f59483d742a6f093db9bd4b9e2a899d5a9a0b2947c2a8a74a88db96f2fea8",
       "source_urls": [
         "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211",
-        "https://www.cisa.gov/news-events/alerts/2021/07/13/solarwinds-releases-advisory-serv-u-vulnerability",
-        "https://www.cve.org/CVERecord?id=CVE-2021-35211"
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-35211",
+        "https://www.microsoft.com/en-us/security/blog/2021/07/13/microsoft-discovers-threat-actor-targeting-solarwinds-serv-u-software-with-0-day-exploit/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-35211",
+        "https://www.cisa.gov/news-events/alerts/2021/07/13/solarwinds-releases-advisory-serv-u-vulnerability"
       ],
       "status": "complete",
       "uncertainty": [
-        "Full NVD page content could not be retrieved due to rendering; version and CPE details are taken from the CNA/vendor advisory, CVE record description, and CISA KEV entry.",
-        "No vendor-published inert procedure (beyond version confirmation and SSH enablement status) is provided for verifying the hotfix after installation."
+        "The NVD CNA version table reports affected Serv-U as less than 15.2.3 HF1, which conflicts with the SolarWinds advisory and the NVD description. The advisory states 15.2.3 HF1 and all prior versions are affected and that 15.2.3 HF2 is the fix. Do not treat 15.2.3 HF1 as fixed.",
+        "No returned source documents a product-specific procedure for confirming that HF2 is installed.",
+        "No returned source documents the control or value used to disable SSH; only the exposure condition is stated.",
+        "SolarWinds states Linux Serv-U is not vulnerable to remote code execution for this issue because the process crashes if exploitation is attempted. This record does not establish a Linux fix.",
+        "NVD scores the issue 10.0 with attack complexity low, while the CNA score is 9.0 with attack complexity high. That scoring difference does not change the vendor fix."
       ],
       "verification_steps": [
-        "Confirm the installed Serv-U version is 15.2.3 HF2 or later as stated in the vendor advisory.",
-        "Confirm whether SSH is enabled; the vendor states the vulnerability does not exist if SSH is not enabled."
+        "Match the installed Serv-U release to the advisory fixed release Serv-U 15.2.3 HF2. No returned source documents a console path, file version, or checksum for that check.",
+        "Record whether SSH is enabled, because SolarWinds states the vulnerability does not exist when SSH is not enabled. Do not send exploit traffic or run service probes."
       ]
     },
     "CVE-2021-35394": {
@@ -9595,93 +9477,45 @@
       "verification_steps": []
     },
     "CVE-2021-35464": {
-      "business_risk": "Critical unauthenticated remote code execution (CVSS 3.1 9.8) in ForgeRock Access Management (AM) and OpenAM that is listed in the CISA Known Exploited Vulnerabilities catalog with known ransomware campaign use.",
-      "claim_evidence": [
-        {
-          "claim": "ForgeRock Access Management and OpenAM",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-35464"
-        },
-        {
-          "claim": "Access Management versions up to but excluding 6.5.4; OpenAM versions from 9.0.0 up to but excluding 14.6.3",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-35464"
-        },
-        {
-          "claim": "Unauthenticated remote code execution via a crafted jato.pageSession parameter on /ccversion/* requests caused by Java deserialization in JATO",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-35464"
-        },
-        {
-          "claim": "Access Management 6.5.4 (and later) and OpenAM 14.6.3 (and later)",
-          "kind": "fixed_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-35464"
-        },
-        {
-          "claim": "Apply updates per vendor instructions; prioritize an update to Access Management version 7 or apply the workaround",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/news-events/alerts/2021/07/12/critical-forgerock-access-management-vulnerability"
-        }
-      ],
-      "exposure_conditions": [
-        "Unauthenticated network access to ForgeRock Access Management or OpenAM",
-        "Use of Sun ONE Application Framework (JATO) typically found with Java 8 or earlier",
-        "Reachable /ccversion/* endpoints that accept the jato.pageSession parameter"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-05T18:58:46Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-08T09:34:58Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply updates per vendor instructions",
-        "Upgrade Access Management to a fixed release such as 6.5.4 or 7.0 or later, or OpenAM to 14.6.3 or later",
-        "If immediate upgrade is not possible, apply the vendor workaround or prevent internet access to affected servers as temporary measures",
-        "Investigate previously exposed servers for signs of compromise"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2021-35464",
         "https://www.cve.org/CVERecord?id=CVE-2021-35464",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2021-35464/",
         "https://avd.aquasec.com/nvd/2021/cve-2021-35464/",
         "https://cve.yack.one/cve/CVE-2021-35464",
+        "https://www.immunitysec.com/vulnerabilities/cve-2021-35464/",
         "https://cve.report/CVE-2021-35464",
-        "https://www.cvedetails.com/cve/CVE-2021-35464/",
-        "https://inventivehq.com/tools/security/cve-lookup/cve-2021-35464",
-        "https://sploitus.com/cve/CVE-2021-35464",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2021-35464",
         "https://cvedatabase.com/cve/CVE-2021-35464",
-        "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-35464.yaml",
-        "https://ismalicious.com/cve/CVE-2021-35464",
-        "https://www.cyber-defence.io/tools/cve/CVE-2021-35464",
-        "https://app.opencve.io/cve/CVE-2021-35464",
-        "https://socradar.io/free-tools/cve-radar/CVE-2021-35464",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-35465",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2021-41864",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-35064",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-45464",
-        "https://backstage.forgerock.com/docs/ds/7.2/log-reference/index.html",
-        "https://backstage.forgerock.com/docs/sdks/latest/release-notes/index.html",
-        "https://backstage.forgerock.com/docs/am/7.4/_attachments/apidocs/org/forgerock/openam/auth/node/api/ExternalRequestContext.html",
-        "https://community.forgerock.com/t/latest-security-advisories/1512",
-        "https://www.cisa.gov/news-events/alerts/2021/07/12/critical-forgerock-access-management-vulnerability"
+        "https://exploit-radar.com/en/cve/CVE-2021-35464/",
+        "https://www.cvedatabase.com/cve/CVE-2021-35464",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/ics-advisories",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
+        "https://backstage.pingidentity.com/knowledge/advisories/article/a47894244",
+        "https://backstage.pingidentity.com/knowledge/advisories/article/a90639318",
+        "https://www.cyber.gov.au/sites/default/files/2023-02/Advisory%202021-004%20Active%20exploitation%20of%20ForgeRock%20Access%20Management%20OpenAM%20servers.pdf",
+        "https://backstage.pingidentity.com/knowledge/advisories/article/a55763454",
+        "https://www.cisa.gov/news-events/alerts/2021/07/12/critical-forgerock-access-management-vulnerability",
+        "https://www.cisa.gov/uscert/ics/advisories/icsa-21-091-01"
       ],
       "schema_version": 2,
       "source_fingerprint": "f01cd3c9e8982614c2f53213afdf15ab8a3d694ca241a5a38d645dc2e4febd21",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-35464",
-        "https://www.cisa.gov/news-events/alerts/2021/07/12/critical-forgerock-access-management-vulnerability",
-        "https://www.cve.org/CVERecord?id=CVE-2021-35464"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Full vendor workaround and patch-install steps are behind authenticated ForgeRock/Ping Backstage access",
-        "NVD description refers to AM server before 7.0 while NVD CPE analysis uses Access Management before 6.5.4 and OpenAM before 14.6.3",
-        "CISA lists specific 6.x AM versions and recommends version 7"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed Access Management or OpenAM version falls outside the NVD-published affected ranges",
-        "Review historical HTTP access logs for requests to /ccversion paths containing jato.pageSession without generating new test traffic"
-      ]
+      "verification_steps": []
     },
     "CVE-2021-35587": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
