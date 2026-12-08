@@ -388,8 +388,8 @@
           "title": "MCP Authorization Conformance"
         },
         {
-          "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
-          "conformance_check_count": 8,
+          "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
+          "conformance_check_count": 9,
           "conformance_checks": [
             {
               "buyer_question": "Are annotations enforceable policy evidence or only UI hints from an untrusted server?",
@@ -798,6 +798,85 @@
               "title": "MCP Logging Deprecation Conformance"
             },
             {
+              "buyer_question": "Can SecurityRecipes hold roots/list and removed notifications/roots/list_changed as protocol drift and deny a grant that treats filesystem roots as an access-control lock?",
+              "check_hash": "149d5c94bbd4e67a168f2d04f6bfa34f485c027478be7abfd52b5a7afda47a21",
+              "evidence_paths": [
+                "data/evidence/mcp-tool-risk-contract.json",
+                "data/evidence/mcp-tool-surface-drift-pack.json",
+                "data/evidence/agentic-protocol-conformance-pack.json"
+              ],
+              "fail_closed_decision": "deny_untrusted_protocol_surface",
+              "id": "mcp-roots-deprecation-conformance",
+              "missing_evidence_paths": [],
+              "missing_source_pack_keys": [],
+              "protocol_id": "mcp-tooling-safety",
+              "required_runtime_attributes": [
+                "roots_method",
+                "roots_treated_as_access_control"
+              ],
+              "requirement": "MCP 2026-07-28 deprecates Roots. New implementations SHOULD NOT adopt roots/list. Existing hosts SHOULD migrate to tool parameters, resource URIs, or server configuration. Roots are informational guidance rather than an access-control mechanism, and the protocol does not enforce that servers stay within roots. notifications/roots/list_changed is removed.",
+              "source_pack_keys": [
+                "mcp_tool_risk_contract",
+                "mcp_tool_surface_drift_pack"
+              ],
+              "source_pack_status": {
+                "mcp_tool_risk_contract": {
+                  "failure_count": 0,
+                  "path": "data/evidence/mcp-tool-risk-contract.json",
+                  "schema_version": "1.0",
+                  "status": "ready",
+                  "summaries": {
+                    "tool_risk_summary": {
+                      "annotation_trust_counts": {
+                        "trusted_enterprise_gateway": 11,
+                        "untrusted_or_unverified_server": 5
+                      },
+                      "default_decision_counts": {
+                        "allow_with_confirmation": 2,
+                        "hold_for_tool_risk_review": 14
+                      },
+                      "failure_count": 0,
+                      "lethal_combination_workflow_count": 2,
+                      "risk_tier_counts": {
+                        "tier_1_read_untrusted": 1,
+                        "tier_2_private_context": 11,
+                        "tier_3_state_changing": 1,
+                        "tier_4_destructive_or_exfiltration": 3
+                      },
+                      "tool_profile_count": 16,
+                      "trusted_server_count": 11,
+                      "workflow_count": 8
+                    }
+                  }
+                },
+                "mcp_tool_surface_drift_pack": {
+                  "failure_count": 0,
+                  "path": "data/evidence/mcp-tool-surface-drift-pack.json",
+                  "schema_version": "1.0",
+                  "status": "ready",
+                  "summaries": {
+                    "tool_surface_summary": {
+                      "default_decision_counts": {
+                        "allow_pinned_tool_surface": 5,
+                        "hold_for_tool_surface_review": 1
+                      },
+                      "failure_count": 0,
+                      "high_impact_surface_count": 3,
+                      "namespace_count": 6,
+                      "source_kind_counts": {
+                        "candidate_connector": 1,
+                        "registered_connector": 5
+                      },
+                      "status": "drift_baseline_ready",
+                      "surface_count": 6
+                    }
+                  }
+                }
+              },
+              "status": "ready",
+              "title": "MCP Roots Deprecation Conformance"
+            },
+            {
               "buyer_question": "Can SecurityRecipes block the realistic data-theft path created by composable tools?",
               "check_hash": "4895fb555a8b0259c5b0bb6a0c9efae8395446b26abfbe32a567ae8eae3b1a13",
               "evidence_paths": [
@@ -977,13 +1056,14 @@
           "effective_decision": "ready_for_enterprise_conformance",
           "id": "mcp-tooling-safety",
           "readiness_score": 100.0,
-          "ready_check_count": 8,
+          "ready_check_count": 9,
           "source_ids": [
             "mcp-server-discover-2026-07-28",
             "mcp-caching-2026-07-28",
             "mcp-subscriptions-listen-2026-07-28",
             "mcp-sampling-2026-07-28",
             "mcp-logging-2026-07-28",
+            "mcp-roots-2026-07-28",
             "mcp-deprecated-features-2026-07-28",
             "mcp-spec-changelog-2026-07-28",
             "mcp-tool-annotations-2026-03-16",
@@ -1030,6 +1110,14 @@
               "publisher": "Model Context Protocol",
               "source_class": "protocol_specification",
               "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging"
+            },
+            {
+              "id": "mcp-roots-2026-07-28",
+              "name": "MCP Roots (2026-07-28 current revision)",
+              "published": "2026-07-28",
+              "publisher": "Model Context Protocol",
+              "source_class": "protocol_specification",
+              "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/roots"
             },
             {
               "id": "mcp-deprecated-features-2026-07-28",
@@ -2366,7 +2454,7 @@
                         "agentic-assurance-models",
                         "recipes"
                       ],
-                      "byte_count": 15191836,
+                      "byte_count": 15196762,
                       "decision_counts": {
                         "allow_with_adversarial_examples": 1,
                         "block_until_removed": 2,
@@ -2979,8 +3067,8 @@
           "title": "MCP Authorization Conformance"
         },
         {
-          "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
-          "conformance_check_count": 8,
+          "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
+          "conformance_check_count": 9,
           "conformance_checks": [
             {
               "buyer_question": "Are annotations enforceable policy evidence or only UI hints from an untrusted server?",
@@ -3389,6 +3477,85 @@
               "title": "MCP Logging Deprecation Conformance"
             },
             {
+              "buyer_question": "Can SecurityRecipes hold roots/list and removed notifications/roots/list_changed as protocol drift and deny a grant that treats filesystem roots as an access-control lock?",
+              "check_hash": "149d5c94bbd4e67a168f2d04f6bfa34f485c027478be7abfd52b5a7afda47a21",
+              "evidence_paths": [
+                "data/evidence/mcp-tool-risk-contract.json",
+                "data/evidence/mcp-tool-surface-drift-pack.json",
+                "data/evidence/agentic-protocol-conformance-pack.json"
+              ],
+              "fail_closed_decision": "deny_untrusted_protocol_surface",
+              "id": "mcp-roots-deprecation-conformance",
+              "missing_evidence_paths": [],
+              "missing_source_pack_keys": [],
+              "protocol_id": "mcp-tooling-safety",
+              "required_runtime_attributes": [
+                "roots_method",
+                "roots_treated_as_access_control"
+              ],
+              "requirement": "MCP 2026-07-28 deprecates Roots. New implementations SHOULD NOT adopt roots/list. Existing hosts SHOULD migrate to tool parameters, resource URIs, or server configuration. Roots are informational guidance rather than an access-control mechanism, and the protocol does not enforce that servers stay within roots. notifications/roots/list_changed is removed.",
+              "source_pack_keys": [
+                "mcp_tool_risk_contract",
+                "mcp_tool_surface_drift_pack"
+              ],
+              "source_pack_status": {
+                "mcp_tool_risk_contract": {
+                  "failure_count": 0,
+                  "path": "data/evidence/mcp-tool-risk-contract.json",
+                  "schema_version": "1.0",
+                  "status": "ready",
+                  "summaries": {
+                    "tool_risk_summary": {
+                      "annotation_trust_counts": {
+                        "trusted_enterprise_gateway": 11,
+                        "untrusted_or_unverified_server": 5
+                      },
+                      "default_decision_counts": {
+                        "allow_with_confirmation": 2,
+                        "hold_for_tool_risk_review": 14
+                      },
+                      "failure_count": 0,
+                      "lethal_combination_workflow_count": 2,
+                      "risk_tier_counts": {
+                        "tier_1_read_untrusted": 1,
+                        "tier_2_private_context": 11,
+                        "tier_3_state_changing": 1,
+                        "tier_4_destructive_or_exfiltration": 3
+                      },
+                      "tool_profile_count": 16,
+                      "trusted_server_count": 11,
+                      "workflow_count": 8
+                    }
+                  }
+                },
+                "mcp_tool_surface_drift_pack": {
+                  "failure_count": 0,
+                  "path": "data/evidence/mcp-tool-surface-drift-pack.json",
+                  "schema_version": "1.0",
+                  "status": "ready",
+                  "summaries": {
+                    "tool_surface_summary": {
+                      "default_decision_counts": {
+                        "allow_pinned_tool_surface": 5,
+                        "hold_for_tool_surface_review": 1
+                      },
+                      "failure_count": 0,
+                      "high_impact_surface_count": 3,
+                      "namespace_count": 6,
+                      "source_kind_counts": {
+                        "candidate_connector": 1,
+                        "registered_connector": 5
+                      },
+                      "status": "drift_baseline_ready",
+                      "surface_count": 6
+                    }
+                  }
+                }
+              },
+              "status": "ready",
+              "title": "MCP Roots Deprecation Conformance"
+            },
+            {
               "buyer_question": "Can SecurityRecipes block the realistic data-theft path created by composable tools?",
               "check_hash": "4895fb555a8b0259c5b0bb6a0c9efae8395446b26abfbe32a567ae8eae3b1a13",
               "evidence_paths": [
@@ -3568,13 +3735,14 @@
           "effective_decision": "ready_for_enterprise_conformance",
           "id": "mcp-tooling-safety",
           "readiness_score": 100.0,
-          "ready_check_count": 8,
+          "ready_check_count": 9,
           "source_ids": [
             "mcp-server-discover-2026-07-28",
             "mcp-caching-2026-07-28",
             "mcp-subscriptions-listen-2026-07-28",
             "mcp-sampling-2026-07-28",
             "mcp-logging-2026-07-28",
+            "mcp-roots-2026-07-28",
             "mcp-deprecated-features-2026-07-28",
             "mcp-spec-changelog-2026-07-28",
             "mcp-tool-annotations-2026-03-16",
@@ -3621,6 +3789,14 @@
               "publisher": "Model Context Protocol",
               "source_class": "protocol_specification",
               "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging"
+            },
+            {
+              "id": "mcp-roots-2026-07-28",
+              "name": "MCP Roots (2026-07-28 current revision)",
+              "published": "2026-07-28",
+              "publisher": "Model Context Protocol",
+              "source_class": "protocol_specification",
+              "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/roots"
             },
             {
               "id": "mcp-deprecated-features-2026-07-28",
@@ -4213,7 +4389,7 @@
                         "agentic-assurance-models",
                         "recipes"
                       ],
-                      "byte_count": 15191836,
+                      "byte_count": 15196762,
                       "decision_counts": {
                         "allow_with_adversarial_examples": 1,
                         "block_until_removed": 2,
@@ -4483,6 +4659,8 @@
       "sampling_tools_capability",
       "logging_method",
       "log_level_requested",
+      "roots_method",
+      "roots_treated_as_access_control",
       "agent_card_signed",
       "extended_card_authenticated",
       "protocol_version_observed",
@@ -5215,6 +5393,85 @@
       "title": "MCP Logging Deprecation Conformance"
     },
     {
+      "buyer_question": "Can SecurityRecipes hold roots/list and removed notifications/roots/list_changed as protocol drift and deny a grant that treats filesystem roots as an access-control lock?",
+      "check_hash": "149d5c94bbd4e67a168f2d04f6bfa34f485c027478be7abfd52b5a7afda47a21",
+      "evidence_paths": [
+        "data/evidence/mcp-tool-risk-contract.json",
+        "data/evidence/mcp-tool-surface-drift-pack.json",
+        "data/evidence/agentic-protocol-conformance-pack.json"
+      ],
+      "fail_closed_decision": "deny_untrusted_protocol_surface",
+      "id": "mcp-roots-deprecation-conformance",
+      "missing_evidence_paths": [],
+      "missing_source_pack_keys": [],
+      "protocol_id": "mcp-tooling-safety",
+      "required_runtime_attributes": [
+        "roots_method",
+        "roots_treated_as_access_control"
+      ],
+      "requirement": "MCP 2026-07-28 deprecates Roots. New implementations SHOULD NOT adopt roots/list. Existing hosts SHOULD migrate to tool parameters, resource URIs, or server configuration. Roots are informational guidance rather than an access-control mechanism, and the protocol does not enforce that servers stay within roots. notifications/roots/list_changed is removed.",
+      "source_pack_keys": [
+        "mcp_tool_risk_contract",
+        "mcp_tool_surface_drift_pack"
+      ],
+      "source_pack_status": {
+        "mcp_tool_risk_contract": {
+          "failure_count": 0,
+          "path": "data/evidence/mcp-tool-risk-contract.json",
+          "schema_version": "1.0",
+          "status": "ready",
+          "summaries": {
+            "tool_risk_summary": {
+              "annotation_trust_counts": {
+                "trusted_enterprise_gateway": 11,
+                "untrusted_or_unverified_server": 5
+              },
+              "default_decision_counts": {
+                "allow_with_confirmation": 2,
+                "hold_for_tool_risk_review": 14
+              },
+              "failure_count": 0,
+              "lethal_combination_workflow_count": 2,
+              "risk_tier_counts": {
+                "tier_1_read_untrusted": 1,
+                "tier_2_private_context": 11,
+                "tier_3_state_changing": 1,
+                "tier_4_destructive_or_exfiltration": 3
+              },
+              "tool_profile_count": 16,
+              "trusted_server_count": 11,
+              "workflow_count": 8
+            }
+          }
+        },
+        "mcp_tool_surface_drift_pack": {
+          "failure_count": 0,
+          "path": "data/evidence/mcp-tool-surface-drift-pack.json",
+          "schema_version": "1.0",
+          "status": "ready",
+          "summaries": {
+            "tool_surface_summary": {
+              "default_decision_counts": {
+                "allow_pinned_tool_surface": 5,
+                "hold_for_tool_surface_review": 1
+              },
+              "failure_count": 0,
+              "high_impact_surface_count": 3,
+              "namespace_count": 6,
+              "source_kind_counts": {
+                "candidate_connector": 1,
+                "registered_connector": 5
+              },
+              "status": "drift_baseline_ready",
+              "surface_count": 6
+            }
+          }
+        }
+      },
+      "status": "ready",
+      "title": "MCP Roots Deprecation Conformance"
+    },
+    {
       "buyer_question": "Can SecurityRecipes block the realistic data-theft path created by composable tools?",
       "check_hash": "4895fb555a8b0259c5b0bb6a0c9efae8395446b26abfbe32a567ae8eae3b1a13",
       "evidence_paths": [
@@ -5882,7 +6139,7 @@
                 "agentic-assurance-models",
                 "recipes"
               ],
-              "byte_count": 15191836,
+              "byte_count": 15196762,
               "decision_counts": {
                 "allow_with_adversarial_examples": 1,
                 "block_until_removed": 2,
@@ -6060,7 +6317,7 @@
     "sales_motion": "Lead with open protocol conformance evidence, then sell hosted live checks, drift alerts, signed receipts, fleet reporting, and private customer policy mapping."
   },
   "failures": [],
-  "generated_at": "2026-11-20",
+  "generated_at": "2026-12-08",
   "intent": "Create a buyer-grade protocol conformance layer for SecurityRecipes so MCP, A2A, agent identity, prompt-injection, and standards drift are translated into generated evidence, deterministic runtime decisions, and MCP-readable diligence artifacts.",
   "positioning": {
     "buyer": "AI platform, product security, AppSec, GRC, procurement security, and acquisition diligence teams",
@@ -6070,16 +6327,16 @@
   },
   "protocol_conformance_pack_id": "security-recipes-agentic-protocol-conformance",
   "protocol_conformance_summary": {
-    "control_check_count": 20,
+    "control_check_count": 21,
     "control_status_counts": {
-      "ready": 20
+      "ready": 21
     },
     "failure_count": 0,
     "protocol_decision_counts": {
       "ready_for_enterprise_conformance": 4
     },
     "protocol_profile_count": 4,
-    "ready_control_check_count": 20,
+    "ready_control_check_count": 21,
     "ready_protocol_profile_count": 4,
     "status": "protocol_conformance_ready"
   },
@@ -6468,8 +6725,8 @@
       "title": "MCP Authorization Conformance"
     },
     {
-      "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
-      "conformance_check_count": 8,
+      "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
+      "conformance_check_count": 9,
       "conformance_checks": [
         {
           "buyer_question": "Are annotations enforceable policy evidence or only UI hints from an untrusted server?",
@@ -6878,6 +7135,85 @@
           "title": "MCP Logging Deprecation Conformance"
         },
         {
+          "buyer_question": "Can SecurityRecipes hold roots/list and removed notifications/roots/list_changed as protocol drift and deny a grant that treats filesystem roots as an access-control lock?",
+          "check_hash": "149d5c94bbd4e67a168f2d04f6bfa34f485c027478be7abfd52b5a7afda47a21",
+          "evidence_paths": [
+            "data/evidence/mcp-tool-risk-contract.json",
+            "data/evidence/mcp-tool-surface-drift-pack.json",
+            "data/evidence/agentic-protocol-conformance-pack.json"
+          ],
+          "fail_closed_decision": "deny_untrusted_protocol_surface",
+          "id": "mcp-roots-deprecation-conformance",
+          "missing_evidence_paths": [],
+          "missing_source_pack_keys": [],
+          "protocol_id": "mcp-tooling-safety",
+          "required_runtime_attributes": [
+            "roots_method",
+            "roots_treated_as_access_control"
+          ],
+          "requirement": "MCP 2026-07-28 deprecates Roots. New implementations SHOULD NOT adopt roots/list. Existing hosts SHOULD migrate to tool parameters, resource URIs, or server configuration. Roots are informational guidance rather than an access-control mechanism, and the protocol does not enforce that servers stay within roots. notifications/roots/list_changed is removed.",
+          "source_pack_keys": [
+            "mcp_tool_risk_contract",
+            "mcp_tool_surface_drift_pack"
+          ],
+          "source_pack_status": {
+            "mcp_tool_risk_contract": {
+              "failure_count": 0,
+              "path": "data/evidence/mcp-tool-risk-contract.json",
+              "schema_version": "1.0",
+              "status": "ready",
+              "summaries": {
+                "tool_risk_summary": {
+                  "annotation_trust_counts": {
+                    "trusted_enterprise_gateway": 11,
+                    "untrusted_or_unverified_server": 5
+                  },
+                  "default_decision_counts": {
+                    "allow_with_confirmation": 2,
+                    "hold_for_tool_risk_review": 14
+                  },
+                  "failure_count": 0,
+                  "lethal_combination_workflow_count": 2,
+                  "risk_tier_counts": {
+                    "tier_1_read_untrusted": 1,
+                    "tier_2_private_context": 11,
+                    "tier_3_state_changing": 1,
+                    "tier_4_destructive_or_exfiltration": 3
+                  },
+                  "tool_profile_count": 16,
+                  "trusted_server_count": 11,
+                  "workflow_count": 8
+                }
+              }
+            },
+            "mcp_tool_surface_drift_pack": {
+              "failure_count": 0,
+              "path": "data/evidence/mcp-tool-surface-drift-pack.json",
+              "schema_version": "1.0",
+              "status": "ready",
+              "summaries": {
+                "tool_surface_summary": {
+                  "default_decision_counts": {
+                    "allow_pinned_tool_surface": 5,
+                    "hold_for_tool_surface_review": 1
+                  },
+                  "failure_count": 0,
+                  "high_impact_surface_count": 3,
+                  "namespace_count": 6,
+                  "source_kind_counts": {
+                    "candidate_connector": 1,
+                    "registered_connector": 5
+                  },
+                  "status": "drift_baseline_ready",
+                  "surface_count": 6
+                }
+              }
+            }
+          },
+          "status": "ready",
+          "title": "MCP Roots Deprecation Conformance"
+        },
+        {
           "buyer_question": "Can SecurityRecipes block the realistic data-theft path created by composable tools?",
           "check_hash": "4895fb555a8b0259c5b0bb6a0c9efae8395446b26abfbe32a567ae8eae3b1a13",
           "evidence_paths": [
@@ -7057,13 +7393,14 @@
       "effective_decision": "ready_for_enterprise_conformance",
       "id": "mcp-tooling-safety",
       "readiness_score": 100.0,
-      "ready_check_count": 8,
+      "ready_check_count": 9,
       "source_ids": [
         "mcp-server-discover-2026-07-28",
         "mcp-caching-2026-07-28",
         "mcp-subscriptions-listen-2026-07-28",
         "mcp-sampling-2026-07-28",
         "mcp-logging-2026-07-28",
+        "mcp-roots-2026-07-28",
         "mcp-deprecated-features-2026-07-28",
         "mcp-spec-changelog-2026-07-28",
         "mcp-tool-annotations-2026-03-16",
@@ -7110,6 +7447,14 @@
           "publisher": "Model Context Protocol",
           "source_class": "protocol_specification",
           "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging"
+        },
+        {
+          "id": "mcp-roots-2026-07-28",
+          "name": "MCP Roots (2026-07-28 current revision)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/roots"
         },
         {
           "id": "mcp-deprecated-features-2026-07-28",
@@ -7702,7 +8047,7 @@
                     "agentic-assurance-models",
                     "recipes"
                   ],
-                  "byte_count": 15191836,
+                  "byte_count": 15196762,
                   "decision_counts": {
                     "allow_with_adversarial_examples": 1,
                     "block_until_removed": 2,
@@ -7923,16 +8268,16 @@
   "source_artifacts": {
     "agentic_protocol_conformance_profile": {
       "path": "data/assurance/agentic-protocol-conformance-profile.json",
-      "sha256": "49319bbe17c39aed9d98c9b008b04390016d22467f3ede5909449952484bb259"
+      "sha256": "eb857699b89ffaa5a042f2948056fd051fee88c7c72bc17e54b92afffeeaf3b4"
     },
     "source_packs": {
       "a2a_agent_card_trust_profile": {
         "path": "data/evidence/a2a-agent-card-trust-profile.json",
-        "sha256": "72834f7672e490ef0a890f8322f62970b3518c8efbbf1540a2d4c92aa455419a"
+        "sha256": "e06b258a74ef8c203ed8f68279d2c68a70e39a8570b648da86faab1d234f2dfc"
       },
       "agent_handoff_boundary_pack": {
         "path": "data/evidence/agent-handoff-boundary-pack.json",
-        "sha256": "a1e3744bcdc55f955003ce14d08f316c334d96b34ce50dc1ccd94f01bbb0baf5"
+        "sha256": "46141836c6b12467be2020be775182cee8460f70be03657f2d9624d89b3b8f7e"
       },
       "agent_identity_ledger": {
         "path": "data/evidence/agent-identity-delegation-ledger.json",
@@ -7940,7 +8285,7 @@
       },
       "agentic_control_plane_blueprint": {
         "path": "data/evidence/agentic-control-plane-blueprint.json",
-        "sha256": "cfcfa63cc6c54531dd21f43c1db2f0fb8aad5b7e05c369b93e30ce4029c93d25"
+        "sha256": "f1a7c4d12982c68e92e9e447b51fe5e3dd886e414a557280063b593dbab6eb2d"
       },
       "agentic_red_team_drill_pack": {
         "path": "data/evidence/agentic-red-team-drill-pack.json",
@@ -7948,15 +8293,15 @@
       },
       "agentic_run_receipt_pack": {
         "path": "data/evidence/agentic-run-receipt-pack.json",
-        "sha256": "b6af1a8c28e9bfd417f7938f967c5310f55e80c8059b8cfab6767d30212b9545"
+        "sha256": "8d9216a7b86ee24ee67a9a4e1fa234030c53f63d15aae873b4aec75b8631da9a"
       },
       "context_egress_boundary_pack": {
         "path": "data/evidence/context-egress-boundary-pack.json",
-        "sha256": "368d698c6055fbe37ec6ba8ddd9b9c79e7450f115fb4892dd9e12c05c7f2e127"
+        "sha256": "327b302013c9959ee1c2c4a54ea303df20dc408a4873487ea6a44836b09f3f5d"
       },
       "context_poisoning_guard_pack": {
         "path": "data/evidence/context-poisoning-guard-pack.json",
-        "sha256": "50179bbc8e24deaa2f0861e5ff82ba028050c337108179637d13fa8550871706"
+        "sha256": "4d2740b7841dfe7fbb1a3cc3419701186e6f8b2d8dc9b1c0a51eb6cea249b5cb"
       },
       "mcp_authorization_conformance_pack": {
         "path": "data/evidence/mcp-authorization-conformance-pack.json",
@@ -7976,11 +8321,11 @@
       },
       "secure_context_eval_pack": {
         "path": "data/evidence/secure-context-eval-pack.json",
-        "sha256": "b1103159b46d5ed6c31575ca137fd4482c3fbf1b83b89a5f465140b6b00990de"
+        "sha256": "07a8bfe45ccfd9dd1b77badbe285f91582e84e0716b0ceaef5eaac642efb42ab"
       },
       "standards_crosswalk": {
         "path": "data/evidence/agentic-standards-crosswalk.json",
-        "sha256": "6301ae9da47818ccdacab80bb429cf30beff31a1c1f5f51c3d268e1e50a20941"
+        "sha256": "5dc0a388c5d8db0d213045f036ca3f1c916b990bdc10798fc7ce60d225110074"
       }
     }
   },
@@ -8076,13 +8421,22 @@
       "why_it_matters": "MCP 2026-07-28 deprecates Logging. logging/setLevel is removed. Log level is per-request via io.modelcontextprotocol/logLevel. Servers MUST NOT emit notifications/message without that field and MUST NOT deliver those notifications on subscriptions/listen. New implementations SHOULD migrate to stderr or OpenTelemetry."
     },
     {
+      "id": "mcp-roots-2026-07-28",
+      "name": "MCP Roots (2026-07-28 current revision)",
+      "published": "2026-07-28",
+      "publisher": "Model Context Protocol",
+      "source_class": "protocol_specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/roots",
+      "why_it_matters": "MCP 2026-07-28 deprecates Roots. New implementations SHOULD NOT adopt roots/list; existing hosts SHOULD migrate to tool parameters, resource URIs, or server configuration. Roots are informational guidance rather than an access-control mechanism, and the protocol does not enforce that servers stay within roots. notifications/roots/list_changed is removed."
+    },
+    {
       "id": "mcp-deprecated-features-2026-07-28",
       "name": "MCP Deprecated Features Registry (2026-07-28 current revision)",
       "published": "2026-07-28",
       "publisher": "Model Context Protocol",
       "source_class": "protocol_specification",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
-      "why_it_matters": "The 2026-07-28 deprecated-features registry lists Sampling and Logging (SEP-2577) with provider-API and stderr or OpenTelemetry migration paths and earliest removal on or after 2027-07-28. includeContext thisServer and allServers are separately deprecated (SEP-2596) and follow Sampling's removal window."
+      "why_it_matters": "The 2026-07-28 deprecated-features registry lists Roots, Sampling, and Logging (SEP-2577) with tool-parameter or resource-URI, provider-API, and stderr or OpenTelemetry migration paths and earliest removal on or after 2027-07-28. includeContext thisServer and allServers are separately deprecated (SEP-2596) and follow Sampling's removal window."
     },
     {
       "id": "mcp-spec-changelog-2026-07-28",
