@@ -13,7 +13,7 @@ import tempfile
 import threading
 import time
 import unittest
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 from copy import deepcopy
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -2478,16 +2478,26 @@ class SyncCveCatalogTests(unittest.TestCase):
             "content_markdown": "Reviewed body.",
         }
 
-        with self.assertRaisesRegex(ValueError, "does not match catalog severity"):
-            catalog.apply_markdown_inventory(
-                dict(record),
-                [catalog.ExistingRecipe(**base, severity="critical", kev=False)],
-            )
-        with self.assertRaisesRegex(ValueError, "does not match catalog KEV"):
-            catalog.apply_markdown_inventory(
-                dict(record),
-                [catalog.ExistingRecipe(**base, severity="high", kev=True)],
-            )
+        severity_recipe = catalog.ExistingRecipe(**base, severity="critical", kev=False)
+        severity_mismatched = catalog.apply_markdown_inventory(dict(record), [severity_recipe])
+        self.assertEqual(severity_mismatched["severity"], record["severity"])
+        self.assertEqual(severity_mismatched["kev"], record["kev"])
+        severity_entries = catalog.markdown_metadata_drift_entries(
+            severity_mismatched, [severity_recipe]
+        )
+        self.assertEqual(
+            [(entry["field"], entry["markdown"], entry["catalog"]) for entry in severity_entries],
+            [("severity", "critical", record["severity"])],
+        )
+        kev_recipe = catalog.ExistingRecipe(**base, severity="high", kev=True)
+        kev_mismatched = catalog.apply_markdown_inventory(dict(record), [kev_recipe])
+        self.assertEqual(kev_mismatched["severity"], record["severity"])
+        self.assertEqual(kev_mismatched["kev"], record["kev"])
+        kev_entries = catalog.markdown_metadata_drift_entries(kev_mismatched, [kev_recipe])
+        self.assertEqual(
+            [(entry["field"], entry["markdown"], entry["catalog"]) for entry in kev_entries],
+            [("kev", True, False)],
+        )
 
     def test_repository_stable_markdown_declares_fact_parity_fields(self) -> None:
         inventory = catalog.markdown_inventory(
@@ -4045,6 +4055,1787 @@ class SyncCveCatalogTests(unittest.TestCase):
         self.assertEqual(len(merged_rows), 1)
         self.assertEqual(merged_rows[0]["summary"], "updated catch-up must replace")
         self.assertEqual(merged_rows[0]["last_modified"], "2026-10-20T12:00:00Z")
+
+
+def _nvd_cve(
+    cve_id: str,
+    *,
+    severity: str = "high",
+    score: float | None = None,
+    last_modified: str = "2026-07-01T00:00:00.000Z",
+    published: str = "2024-05-06T12:00:00.000Z",
+) -> dict[str, Any]:
+    scores = {"low": 2.0, "medium": 5.0, "high": 8.6, "critical": 9.3}
+    record = nvd_record(
+        cve_id,
+        published=published,
+        observations=[
+            cvss_observation(
+                "3.1",
+                scores[severity] if score is None else score,
+                severity=severity.upper(),
+            )
+        ],
+    )
+    record["lastModified"] = last_modified
+    return record
+
+
+def _kev_item(cve_id: str) -> dict[str, Any]:
+    return {
+        "cveID": cve_id,
+        "dateAdded": "2024-01-01",
+        "dueDate": "2024-01-15",
+        "vendorProject": "Example",
+        "product": "Example",
+        "vulnerabilityName": f"{cve_id} synthetic",
+    }
+
+
+def _stable_markdown(
+    cve: str,
+    *,
+    severity: str | None = "high",
+    kev: str | None = "false",
+    maturity: str = "stable",
+    extra: str = "",
+) -> str:
+    lines = [
+        "---",
+        f'title: "{cve} reviewed"',
+        f'cve: "{cve}"',
+        f'maturity: "{maturity}"',
+    ]
+    if extra:
+        lines.append(extra.rstrip("\n"))
+    else:
+        if severity is not None:
+            lines.append(f"severity: {severity}")
+        if kev is not None:
+            lines.append(f"kev: {kev}")
+    lines.extend(["---", "", "Reviewed body.", ""])
+    return "\n".join(lines)
+
+
+# Catalog shape at base d4009eae (static/api/cve-catalog). Adding any other
+# top-level manifest key, or a new field on shard records, must fail these pins.
+_BASE_MANIFEST_TOP_LEVEL_KEYS = frozenset(
+    {
+        "ai_enrichment_models",
+        "archetypes_asset",
+        "browser_index",
+        "by_publication_year",
+        "by_severity",
+        "catalog_updated_at",
+        "complete_index",
+        "markdown_duplicate_ids",
+        "runtime_summary",
+        "schema_version",
+        "scope",
+        "search_index",
+        "shard_manifest",
+        "shard_set_sha256",
+        "sources",
+        "totals",
+    }
+)
+_BASE_SHARD_RECORD_KEYS = frozenset(
+    {
+        "affected_data",
+        "affected_data_count",
+        "affected_data_stored",
+        "affected_data_truncated",
+        "archetype",
+        "archetypes",
+        "cve",
+        "cvss_version",
+        "cwes",
+        "ecosystem",
+        "kev",
+        "kev_details",
+        "last_modified",
+        "markdown",
+        "metric_source",
+        "metric_type",
+        "metrics",
+        "nvd_url",
+        "product_match_count",
+        "products",
+        "products_stored",
+        "products_truncated",
+        "published",
+        "quality",
+        "recipe_kind",
+        "references",
+        "score",
+        "severity",
+        "source_identifier",
+        "status",
+        "summary",
+        "title",
+        "vector",
+    }
+)
+_NVD_CATCHUP_SKIP_WARNING = (
+    "::warning::NVD API lastMod catch-up is not retrievable "
+    "(IncompleteRead(20 bytes read, 1024 more expected)); "
+    "the catalog keeps the annual-feed watermark instead of aborting the refresh."
+)
+
+
+def _tree_hash(root: Path) -> str:
+    digest = hashlib.sha256()
+    if not root.exists():
+        return digest.hexdigest()
+    for path in sorted(item for item in root.rglob("*") if item.is_file() and not item.is_symlink()):
+        digest.update(path.relative_to(root).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def _shard_records(output_dir: Path) -> list[dict[str, Any]]:
+    manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+    records: list[dict[str, Any]] = []
+    for entry in manifest["shard_manifest"]:
+        raw = gzip.decompress((output_dir / entry["path"]).read_bytes())
+        records.extend(json.loads(line) for line in raw.splitlines() if line.strip())
+    return records
+
+
+def _rewrite_first_shard_record(output_dir: Path, mutate: Any) -> None:
+    manifest_path = output_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    entry = manifest["shard_manifest"][0]
+    shard_path = output_dir / entry["path"]
+    records = [
+        json.loads(line) for line in gzip.decompress(shard_path.read_bytes()).splitlines() if line.strip()
+    ]
+    mutate(records[0])
+    uncompressed = b"".join(catalog.json_bytes(record) for record in records)
+    payload = catalog.deterministic_gzip(uncompressed)
+    shard_path.write_bytes(payload)
+    entry["sha256"] = catalog.hash_bytes(payload)
+    entry["bytes"] = len(payload)
+    entry["uncompressed_bytes"] = len(uncompressed)
+    shard_set_payload = catalog.json_bytes(
+        [{"path": item["path"], "sha256": item["sha256"]} for item in manifest["shard_manifest"]]
+    )
+    manifest["shard_set_sha256"] = catalog.hash_bytes(shard_set_payload)
+    manifest_path.write_bytes(catalog.json_bytes(manifest, pretty=True))
+
+
+# Real NVD API row for CVE-2026-64849 (public read 2026-12-09T15:05:44Z):
+# lastModified 2026-12-08T17:49:47.600, CVSS 3.1 8.6 HIGH, Secondary
+# security-advisories@github.com. This is NOT the 632 MB annual feed.
+_CVE_2026_64849_API = _nvd_cve(
+    "CVE-2026-64849",
+    severity="high",
+    score=8.6,
+    last_modified="2026-12-08T17:49:47.600",
+    published="2026-08-17T22:17:23.580",
+)
+_CVE_2026_64849_API["sourceIdentifier"] = "security-advisories@github.com"
+
+
+def _synthetic_stale_feed_row() -> dict[str, Any]:
+    """SYNTHETIC annual-feed stand-in (not nvdcve-2.0-2026.json.gz).
+
+    Copies the real API row and overlays the published shard metric (9.3
+    CRITICAL) plus lastModified 2026-11-20T14:36:49.327.
+    """
+    stale = deepcopy(_CVE_2026_64849_API)
+    stale["lastModified"] = "2026-11-20T14:36:49.327"
+    stale["metrics"] = {
+        "cvssMetricV31": [
+            {
+                "source": "security-advisories@github.com",
+                "type": "Secondary",
+                "cvssData": {
+                    "version": "3.1",
+                    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                    "baseScore": 9.3,
+                    "baseSeverity": "CRITICAL",
+                },
+            }
+        ]
+    }
+    return stale
+
+
+def _drift_warning_count(stdout: str) -> int:
+    return sum(1 for line in stdout.splitlines() if line.startswith("::warning::Markdown metadata drift"))
+
+
+def _parse_stdout_report(stdout: str) -> dict[str, Any]:
+    start = None
+    for match in re.finditer(r"(?m)^{", stdout):
+        start = match.start()
+    if start is None:
+        raise AssertionError("stdout did not contain a top-level JSON object")
+    return json.loads(stdout[start:])
+
+
+def recipes_path_from_content(content_dir: Path, cve: str) -> str:
+    return catalog.markdown_inventory(content_dir)[cve][0].path
+
+
+class MarkdownMetadataDriftTests(unittest.TestCase):
+    def _write_recipe(
+        self,
+        content_dir: Path,
+        cve: str,
+        *,
+        severity: str | None = "high",
+        kev: str | None = "false",
+        maturity: str = "stable",
+        extra: str = "",
+        filename: str | None = None,
+    ) -> Path:
+        content_dir.mkdir(parents=True, exist_ok=True)
+        path = content_dir / (filename or f"{cve.lower()}.md")
+        path.write_text(
+            _stable_markdown(cve, severity=severity, kev=kev, maturity=maturity, extra=extra),
+            encoding="utf-8",
+        )
+        return path
+
+    def _assert_entry_schema(self, entry: dict[str, Any]) -> None:
+        self.assertEqual(set(entry), {"cve", "path", "field", "markdown", "catalog"})
+        self.assertRegex(entry["cve"], r"^CVE-\d{4}-\d+$")
+        self.assertEqual(entry["cve"], entry["cve"].upper())
+        self.assertIn(entry["field"], {"severity", "kev"})
+        if entry["field"] == "severity":
+            self.assertIsInstance(entry["markdown"], str)
+            self.assertIsInstance(entry["catalog"], str)
+            self.assertEqual(entry["markdown"], entry["markdown"].casefold())
+            self.assertEqual(entry["catalog"], entry["catalog"].casefold())
+        else:
+            self.assertIsInstance(entry["markdown"], bool)
+            self.assertIsInstance(entry["catalog"], bool)
+
+    def _assert_base_catalog_key_sets(self, output_dir: Path) -> None:
+        manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(manifest), _BASE_MANIFEST_TOP_LEVEL_KEYS)
+        shard = json.loads(
+            gzip.decompress(
+                (output_dir / manifest["shard_manifest"][0]["path"]).read_bytes()
+            ).splitlines()[0]
+        )
+        self.assertEqual(set(shard), _BASE_SHARD_RECORD_KEYS)
+
+    def _assert_record_keeps_catalog(
+        self,
+        record: dict[str, Any],
+        recipes: list[catalog.ExistingRecipe],
+        *,
+        severity: str,
+        kev: bool,
+    ) -> list[dict[str, Any]]:
+        self.assertEqual(record["severity"], severity)
+        self.assertEqual(record["kev"], kev)
+        self.assertEqual(record["recipe_kind"], "markdown-override")
+        self.assertEqual(record["quality"], "curated")
+        self.assertNotIn("ai_enrichment", record)
+        self.assertEqual(
+            record["markdown"][0],
+            catalog.serialize_markdown_recipe(recipes[0]),
+        )
+        self.assertNotIn("severity", record["markdown"][0])
+        self.assertNotIn("kev", record["markdown"][0])
+        return catalog.sort_markdown_metadata_drift(
+            catalog.markdown_metadata_drift_entries(record, recipes)
+        )
+
+    def _normalize_caller(
+        self,
+        *,
+        caller: str,
+        md_severity: str,
+        record_severity: str,
+        md_kev: bool,
+        record_kev: bool,
+        cve: str = "CVE-2024-1111",
+    ) -> tuple[dict[str, Any], list[dict[str, Any]], str]:
+        last_modified = (
+            "2026-12-08T17:49:47.600" if caller == "c2" else "2026-11-20T14:36:49.327"
+        )
+        nvd = _nvd_cve(cve, severity=record_severity, last_modified=last_modified)
+        kev_map = {cve: _kev_item(cve)} if record_kev else {}
+        with tempfile.TemporaryDirectory(prefix="test-drift-md-", dir=catalog.ROOT) as tmp:
+            content_dir = Path(tmp)
+            recipe_path = self._write_recipe(
+                content_dir,
+                cve,
+                severity=f'"{md_severity}"',
+                kev="true" if md_kev else "false",
+            )
+            before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+            inventory = catalog.markdown_inventory(content_dir)
+            record = normalize(nvd, kev_map=kev_map, existing=inventory)
+            after = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+            self.assertEqual(before, after)
+            self.assertIsNotNone(record)
+            assert record is not None
+            recipes = inventory[cve]
+            entries = self._assert_record_keeps_catalog(
+                record, recipes, severity=record_severity, kev=record_kev
+            )
+            return record, entries, recipes[0].path
+
+    def _assert_field_entries(
+        self,
+        entries: list[dict[str, Any]],
+        expected: list[tuple[str, Any, Any]],
+        *,
+        cve: str,
+        path: str,
+    ) -> None:
+        self.assertEqual(
+            [(entry["field"], entry["markdown"], entry["catalog"]) for entry in entries],
+            expected,
+        )
+        for entry in entries:
+            self._assert_entry_schema(entry)
+            self.assertEqual(entry["cve"], cve)
+            self.assertEqual(entry["path"], path)
+
+    def _rebuild_with_recipe(
+        self,
+        *,
+        record_severity: str,
+        record_kev: Any = False,
+        md_severity: str = "high",
+        md_kev: str = "false",
+        maturity: str = "stable",
+        cve: str = "CVE-2024-1111",
+        mutate_record: Any = None,
+        recipe_extra: str = "",
+    ) -> tuple[dict[str, Any], dict[str, Any], str, str]:
+        nvd = _nvd_cve(cve, severity=record_severity)
+        kev_map = {cve: _kev_item(cve)} if record_kev is True else {}
+        record = normalize(nvd, kev_map=kev_map)
+        self.assertIsNotNone(record)
+        assert record is not None
+        if mutate_record is not None:
+            mutate_record(record)
+        with tempfile.TemporaryDirectory(prefix="test-drift-c3-", dir=catalog.ROOT) as tmp:
+            base = Path(tmp)
+            output_dir, content_dir, _manifest = write_catalog_fixture(base, [record])
+            if record_kev is not True and record_kev is not False:
+                _rewrite_first_shard_record(
+                    output_dir, lambda item: item.__setitem__("kev", record_kev)
+                )
+            recipe_path = self._write_recipe(
+                content_dir,
+                cve,
+                severity=None if recipe_extra else f'"{md_severity}"',
+                kev=None if recipe_extra else md_kev,
+                maturity=maturity,
+                extra=recipe_extra,
+            )
+            before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+            original_build_outputs = catalog.build_outputs
+
+            def build_outputs_bool_kev(records: Any, **kwargs: Any) -> Any:
+                # build_outputs does int(record["kev"]); keep the shard's raw
+                # kev for drift collection, then coerce for the count path.
+                coerced = []
+                for rec in records:
+                    rec = dict(rec)
+                    rec["kev"] = rec.get("kev") is True
+                    coerced.append(rec)
+                return original_build_outputs(coerced, **kwargs)
+
+            build_ctx = (
+                patch.object(catalog, "build_outputs", build_outputs_bool_kev)
+                if record_kev is not True and record_kev is not False
+                else nullcontext()
+            )
+            with redirect_stdout(io.StringIO()) as stdout, build_ctx:
+                result = catalog.rebuild_markdown_inventory(output_dir, content_dir)
+            after = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+            self.assertEqual(before, after)
+            published = _shard_records(output_dir)[0]
+            return result, published, recipes_path_from_content(content_dir, cve), stdout.getvalue()
+
+    def _run_main(
+        self,
+        *,
+        content_dir: Path,
+        output_dir: Path,
+        cache_dir: Path,
+        feed_cves: list[dict[str, Any]],
+        catchup_cves: list[dict[str, Any]] | None,
+        kev_items: list[dict[str, Any]],
+        run_report: Path | None = None,
+        feed_last_modified: str = "2026-12-08T03:00:36-05:00",
+        start_date: str = "2016-12-09",
+        end_date: str = "2026-12-09",
+        feed_year: int = 2026,
+        catchup_http_error: BaseException | None = None,
+    ) -> tuple[int | None, str, BaseException | None]:
+        feed_payload = {"vulnerabilities": [{"cve": row} for row in feed_cves]}
+        kev_data = {
+            "catalogVersion": "2026.12.08",
+            "dateReleased": "2026-12-08T00:00:00Z",
+            "vulnerabilities": kev_items,
+        }
+        argv = [
+            "--start-date",
+            start_date,
+            "--end-date",
+            end_date,
+            "--feed-start-year",
+            str(feed_year),
+            "--feed-end-year",
+            str(feed_year),
+            "--content-dir",
+            str(content_dir),
+            "--output-dir",
+            str(output_dir),
+            "--cache-dir",
+            str(cache_dir),
+            "--enrichment-cache",
+            str(cache_dir / "ec.json"),
+            "--enrichment-carryover",
+            str(cache_dir / "ecarry.json"),
+            "--generated-recipe-manifest",
+            str(cache_dir / "gen.json"),
+            "--disable-ai-enrichment",
+            "--archetypes",
+            str(catalog.DEFAULT_ARCHETYPES),
+        ]
+        if run_report is not None:
+            argv.extend(["--run-report", str(run_report)])
+
+        def fake_cache_feed(year: int, cache_dir_arg: Path, offline: bool = False) -> tuple[Path, dict[str, str]]:
+            del year, cache_dir_arg, offline
+            return Path("/nonexistent-synthetic-nvd-feed"), {"lastModifiedDate": feed_last_modified}
+
+        def fake_load_feed(path: Path) -> dict[str, Any]:
+            del path
+            return feed_payload
+
+        def fake_cache_kev(cache_dir_arg: Path, offline: bool = False) -> tuple[dict[str, Any], bytes]:
+            del cache_dir_arg, offline
+            return kev_data, json.dumps(kev_data).encode("utf-8")
+
+        def fake_catchup(feed_sources: list[dict[str, Any]], **kwargs: Any) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+            del feed_sources, kwargs
+            records = {row["id"]: row for row in (catchup_cves or [])}
+            return records, {
+                "url": catalog.NVD_API_URL,
+                "last_mod_start": "2026-12-08T08:00:36Z",
+                "last_mod_end": "2026-12-09T15:00:00Z",
+                "records": len(records),
+            }
+
+        def raising_fetch_bytes(url: str, **kwargs: Any) -> bytes:
+            del url, kwargs
+            assert catchup_http_error is not None
+            raise catchup_http_error
+
+        stdout = io.StringIO()
+        caught: BaseException | None = None
+        rc: int | None = None
+        catchup_patch = (
+            patch.object(catalog, "fetch_bytes", raising_fetch_bytes)
+            if catchup_http_error is not None
+            else patch.object(catalog, "fetch_nvd_api_catchup", fake_catchup)
+        )
+        with (
+            redirect_stdout(stdout),
+            patch.object(catalog, "cache_feed", fake_cache_feed),
+            patch.object(catalog, "load_feed", fake_load_feed),
+            patch.object(catalog, "cache_kev", fake_cache_kev),
+            catchup_patch,
+        ):
+            try:
+                rc = catalog.main(argv)
+            except Exception as exc:
+                caught = exc
+        return rc, stdout.getvalue(), caught
+
+    def _e_replay_tree(self, tmp: Path, md_severity: str, extra_cves: list[str] | None = None) -> tuple[Path, Path, Path, Path, str]:
+        content_dir = tmp / "content"
+        content_dir.mkdir()
+        source = (
+            catalog.ROOT / "content" / "recipes" / "cve" / "cve-2026-64849-mlflow-webhook-ssrf.md"
+        ).read_text(encoding="utf-8")
+        rewritten = re.sub(
+            r'^severity: ".*"$',
+            f'severity: "{md_severity}"',
+            source,
+            flags=re.M,
+        )
+        recipe_path = content_dir / "cve-2026-64849-mlflow-webhook-ssrf.md"
+        recipe_path.write_text(rewritten, encoding="utf-8")
+        for extra in extra_cves or []:
+            self._write_recipe(content_dir, extra, severity='"high"', kev="false")
+        output_dir = tmp / "out"
+        cache_dir = tmp / "cache"
+        cache_dir.mkdir()
+        report_path = tmp / "report.json"
+        before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+        return content_dir, output_dir, cache_dir, report_path, before
+
+    def test_drift_c1_sup(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c1",
+            md_severity="high",
+            record_severity="critical",
+            md_kev=False,
+            record_kev=False,
+        )
+        self._assert_field_entries(
+            entries, [("severity", "high", "critical")], cve="CVE-2024-1111", path=path
+        )
+
+    def test_drift_c1_sdn(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c1",
+            md_severity="critical",
+            record_severity="high",
+            md_kev=False,
+            record_kev=False,
+        )
+        self._assert_field_entries(
+            entries, [("severity", "critical", "high")], cve="CVE-2024-1111", path=path
+        )
+
+    def test_drift_c1_k10(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c1",
+            md_severity="high",
+            record_severity="high",
+            md_kev=True,
+            record_kev=False,
+        )
+        self._assert_field_entries(
+            entries, [("kev", True, False)], cve="CVE-2024-1111", path=path
+        )
+
+    def test_drift_c1_k01(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c1",
+            md_severity="high",
+            record_severity="high",
+            md_kev=False,
+            record_kev=True,
+        )
+        self._assert_field_entries(
+            entries, [("kev", False, True)], cve="CVE-2024-1111", path=path
+        )
+
+    def test_drift_c1_both(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c1",
+            md_severity="high",
+            record_severity="critical",
+            md_kev=True,
+            record_kev=False,
+        )
+        self._assert_field_entries(
+            entries,
+            [("kev", True, False), ("severity", "high", "critical")],
+            cve="CVE-2024-1111",
+            path=path,
+        )
+        self.assertEqual(len({entry["cve"] for entry in entries}), 1)
+
+    def test_drift_c2_sup(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c2",
+            md_severity="high",
+            record_severity="critical",
+            md_kev=False,
+            record_kev=False,
+        )
+        self._assert_field_entries(
+            entries, [("severity", "high", "critical")], cve="CVE-2024-1111", path=path
+        )
+
+    def test_drift_c2_sdn(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c2",
+            md_severity="critical",
+            record_severity="high",
+            md_kev=False,
+            record_kev=False,
+        )
+        self._assert_field_entries(
+            entries, [("severity", "critical", "high")], cve="CVE-2024-1111", path=path
+        )
+
+    def test_drift_c2_k10(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c2",
+            md_severity="high",
+            record_severity="high",
+            md_kev=True,
+            record_kev=False,
+        )
+        self._assert_field_entries(
+            entries, [("kev", True, False)], cve="CVE-2024-1111", path=path
+        )
+
+    def test_drift_c2_k01(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c2",
+            md_severity="high",
+            record_severity="high",
+            md_kev=False,
+            record_kev=True,
+        )
+        self._assert_field_entries(
+            entries, [("kev", False, True)], cve="CVE-2024-1111", path=path
+        )
+
+    def test_drift_c2_both(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c2",
+            md_severity="high",
+            record_severity="critical",
+            md_kev=True,
+            record_kev=False,
+        )
+        self._assert_field_entries(
+            entries,
+            [("kev", True, False), ("severity", "high", "critical")],
+            cve="CVE-2024-1111",
+            path=path,
+        )
+
+    def _assert_c3_row(
+        self,
+        *,
+        md_severity: str,
+        record_severity: str,
+        md_kev: str,
+        record_kev: bool,
+        expected: list[tuple[str, Any, Any]],
+    ) -> None:
+        result, published, path, _stdout = self._rebuild_with_recipe(
+            record_severity=record_severity,
+            record_kev=record_kev,
+            md_severity=md_severity,
+            md_kev=md_kev,
+        )
+        self.assertEqual(published["severity"], record_severity)
+        self.assertEqual(published["kev"], record_kev)
+        entries = result["markdown_metadata_drift"]
+        self._assert_field_entries(entries, expected, cve="CVE-2024-1111", path=path)
+
+    def test_drift_c3_sup(self) -> None:
+        self._assert_c3_row(
+            md_severity="high",
+            record_severity="critical",
+            md_kev="false",
+            record_kev=False,
+            expected=[("severity", "high", "critical")],
+        )
+
+    def test_drift_c3_sdn(self) -> None:
+        self._assert_c3_row(
+            md_severity="critical",
+            record_severity="high",
+            md_kev="false",
+            record_kev=False,
+            expected=[("severity", "critical", "high")],
+        )
+
+    def test_drift_c3_k10(self) -> None:
+        self._assert_c3_row(
+            md_severity="high",
+            record_severity="high",
+            md_kev="true",
+            record_kev=False,
+            expected=[("kev", True, False)],
+        )
+
+    def test_drift_c3_k01(self) -> None:
+        self._assert_c3_row(
+            md_severity="high",
+            record_severity="high",
+            md_kev="false",
+            record_kev=True,
+            expected=[("kev", False, True)],
+        )
+
+    def test_drift_c3_both(self) -> None:
+        self._assert_c3_row(
+            md_severity="high",
+            record_severity="critical",
+            md_kev="true",
+            record_kev=False,
+            expected=[("kev", True, False), ("severity", "high", "critical")],
+        )
+
+    def test_drift_c3_kev_type_coercion(self) -> None:
+        for raw in ("true", None):
+            with self.subTest(shard_kev=raw):
+                result, published, path, _stdout = self._rebuild_with_recipe(
+                    record_severity="high",
+                    record_kev=raw,
+                    md_severity="high",
+                    md_kev="true",
+                )
+                self.assertEqual(published["kev"], False)
+                self._assert_field_entries(
+                    result["markdown_metadata_drift"],
+                    [("kev", True, False)],
+                    cve="CVE-2024-1111",
+                    path=path,
+                )
+
+    def test_drift_stale_only_superseded_not_reported(self) -> None:
+        cve = "CVE-2026-64849"
+        with tempfile.TemporaryDirectory(prefix="test-stale-only-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir, output_dir, cache_dir, report_path, before = self._e_replay_tree(
+                tmpdir, "high"
+            )
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_synthetic_stale_feed_row()],
+                catchup_cves=[deepcopy(_CVE_2026_64849_API)],
+                kev_items=[_kev_item(cve)],
+                run_report=report_path,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            self.assertEqual(hashlib.sha256((content_dir / "cve-2026-64849-mlflow-webhook-ssrf.md").read_bytes()).hexdigest(), before)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["markdown_metadata_drift"], [])
+            self.assertEqual(_drift_warning_count(stdout), 0)
+            published = next(item for item in _shard_records(output_dir) if item["cve"] == cve)
+            self.assertEqual(published["severity"], "high")
+            self.assertEqual(published["score"], 8.6)
+            self.assertEqual(published["last_modified"], "2026-12-08T17:49:47.600")
+
+    def test_drift_draft_not_counted(self) -> None:
+        cve = "CVE-2024-1111"
+        record = normalize(_nvd_cve(cve, severity="critical"))
+        self.assertIsNotNone(record)
+        assert record is not None
+        record["ai_enrichment"] = {"status": "complete", "model": "test"}
+        with tempfile.TemporaryDirectory(prefix="test-draft-drift-", dir=catalog.ROOT) as tmp:
+            content_dir = Path(tmp)
+            recipe_path = self._write_recipe(
+                content_dir,
+                cve,
+                severity='"low"',
+                kev="false",
+                maturity="development",
+            )
+            before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+            inventory = catalog.markdown_inventory(content_dir)
+            applied = catalog.apply_markdown_inventory(dict(record), inventory[cve])
+            after = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+            self.assertEqual(before, after)
+            self.assertEqual(applied["severity"], "critical")
+            self.assertEqual(applied["recipe_kind"], "markdown-draft")
+            self.assertEqual(applied["quality"], "metadata-backed")
+            self.assertEqual(applied["ai_enrichment"], record["ai_enrichment"])
+            self.assertEqual(
+                catalog.markdown_metadata_drift_entries(applied, inventory[cve]),
+                [],
+            )
+
+    def test_drift_none_byte_identical_out_dir(self) -> None:
+        cve = "CVE-2024-1111"
+        record = normalize(_nvd_cve(cve, severity="critical"))
+        self.assertIsNotNone(record)
+        assert record is not None
+        with tempfile.TemporaryDirectory(prefix="test-drift-none-", dir=catalog.ROOT) as tmp:
+            base = Path(tmp)
+            output_dir, content_dir, _manifest = write_catalog_fixture(base, [record])
+            recipe_path = self._write_recipe(
+                content_dir, cve, severity='"Critical"', kev="false"
+            )
+            before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+            with redirect_stdout(io.StringIO()):
+                result = catalog.rebuild_markdown_inventory(output_dir, content_dir)
+            self.assertEqual(result["markdown_metadata_drift"], [])
+            self._assert_base_catalog_key_sets(output_dir)
+            self.assertEqual(hashlib.sha256(recipe_path.read_bytes()).hexdigest(), before)
+
+    def test_drift_multi_recipe_one_path(self) -> None:
+        cve = "CVE-2024-1111"
+        with tempfile.TemporaryDirectory(prefix="test-multi-recipe-", dir=catalog.ROOT) as tmp:
+            content_dir = Path(tmp)
+            agree = self._write_recipe(
+                content_dir, cve, severity='"high"', kev="false", filename="agree.md"
+            )
+            drift = self._write_recipe(
+                content_dir, cve, severity='"critical"', kev="false", filename="drift.md"
+            )
+            before = {
+                agree: hashlib.sha256(agree.read_bytes()).hexdigest(),
+                drift: hashlib.sha256(drift.read_bytes()).hexdigest(),
+            }
+            inventory = catalog.markdown_inventory(content_dir)
+            record = normalize(_nvd_cve(cve, severity="high"), existing=inventory)
+            self.assertIsNotNone(record)
+            assert record is not None
+            self.assertEqual(record["severity"], "high")
+            for path, digest in before.items():
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
+            entries = catalog.sort_markdown_metadata_drift(
+                catalog.markdown_metadata_drift_entries(record, inventory[cve])
+            )
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0]["field"], "severity")
+            self.assertEqual(entries[0]["markdown"], "critical")
+            self.assertEqual(entries[0]["catalog"], "high")
+            self.assertTrue(entries[0]["path"].endswith("drift.md"))
+
+    def _cap_cves(self, count: int) -> list[str]:
+        return [f"CVE-2024-{2000 + index}" for index in range(1, count + 1)]
+
+    def _write_drifting_recipes(self, content_dir: Path, cves: list[str]) -> dict[str, str]:
+        hashes: dict[str, str] = {}
+        for cve in cves:
+            path = self._write_recipe(content_dir, cve, severity='"high"', kev="false")
+            hashes[cve] = hashlib.sha256(path.read_bytes()).hexdigest()
+        return hashes
+
+    def test_cap_n(self) -> None:
+        cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP)
+        feed = [_nvd_cve(cve, severity="critical", last_modified="2026-11-20T14:36:49.327") for cve in cves]
+        with tempfile.TemporaryDirectory(prefix="test-cap-n-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            hashes = self._write_drifting_recipes(content_dir, cves)
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=feed,
+                catchup_cves=[],
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            drifted = {entry["cve"] for entry in report["markdown_metadata_drift"]}
+            self.assertEqual(drifted, set(cves))
+            self.assertTrue(output_dir.joinpath("manifest.json").is_file())
+            self.assertEqual(_drift_warning_count(stdout), catalog.MARKDOWN_DRIFT_CAP)
+            for cve, digest in hashes.items():
+                self.assertEqual(
+                    hashlib.sha256((content_dir / f"{cve.lower()}.md").read_bytes()).hexdigest(),
+                    digest,
+                )
+
+            catchup = [
+                _nvd_cve(cve, severity="critical", last_modified="2026-12-08T17:49:47.600")
+                for cve in cves
+            ]
+            matching_feed = [
+                _nvd_cve(cve, severity="high", last_modified="2026-11-20T14:36:49.327") for cve in cves
+            ]
+            output_c2 = tmpdir / "out-c2"
+            cache_c2 = tmpdir / "cache-c2"
+            cache_c2.mkdir()
+            report_c2 = tmpdir / "report-c2.json"
+            rc2, stdout2, caught2 = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_c2,
+                cache_dir=cache_c2,
+                feed_cves=matching_feed,
+                catchup_cves=catchup,
+                kev_items=[],
+                run_report=report_c2,
+                feed_year=2024,
+            )
+            self.assertIsNone(caught2)
+            self.assertEqual(rc2, 0)
+            report2 = json.loads(report_c2.read_text(encoding="utf-8"))
+            self.assertEqual({entry["cve"] for entry in report2["markdown_metadata_drift"]}, set(cves))
+            self.assertEqual(_drift_warning_count(stdout2), catalog.MARKDOWN_DRIFT_CAP)
+
+            records = [normalize(_nvd_cve(cve, severity="critical")) for cve in cves]
+            self.assertTrue(all(item is not None for item in records))
+            c3_base = tmpdir / "c3"
+            c3_base.mkdir()
+            output_c3, content_c3, _ = write_catalog_fixture(c3_base, [item for item in records if item is not None])
+            self._write_drifting_recipes(content_c3, cves)
+            with redirect_stdout(io.StringIO()) as c3_stdout:
+                result = catalog.rebuild_markdown_inventory(output_c3, content_c3)
+            self.assertEqual({entry["cve"] for entry in result["markdown_metadata_drift"]}, set(cves))
+            self.assertEqual(_drift_warning_count(c3_stdout.getvalue()), catalog.MARKDOWN_DRIFT_CAP)
+
+    def test_cap_n1(self) -> None:
+        cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP + 1)
+        feed = [_nvd_cve(cve, severity="critical") for cve in cves]
+        with tempfile.TemporaryDirectory(prefix="test-cap-n1-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_drifting_recipes(content_dir, cves)
+            output_dir = tmpdir / "out"
+            output_dir.mkdir()
+            (output_dir / "sentinel.txt").write_text("pre-run", encoding="utf-8")
+            before = _tree_hash(output_dir)
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=feed,
+                catchup_cves=[],
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsNone(rc)
+            self.assertIsInstance(caught, ValueError)
+            assert isinstance(caught, ValueError)
+            self.assertEqual(
+                str(caught),
+                "markdown metadata drift on 6 distinct CVEs exceeds MARKDOWN_DRIFT_CAP 5: "
+                "CVE-2024-2001, CVE-2024-2002, CVE-2024-2003, CVE-2024-2004, CVE-2024-2005, "
+                "CVE-2024-2006",
+            )
+            self.assertFalse(report_path.exists())
+            self.assertEqual(_drift_warning_count(stdout), 0)
+            self.assertEqual(_tree_hash(output_dir), before)
+
+    def test_cap_n1_truncates_ids_after_ten(self) -> None:
+        cves = self._cap_cves(11)
+        entries = [
+            {
+                "cve": cve,
+                "path": f"{cve.lower()}.md",
+                "field": "severity",
+                "markdown": "high",
+                "catalog": "critical",
+            }
+            for cve in cves
+        ]
+        with self.assertRaises(ValueError) as ctx:
+            catalog.enforce_markdown_drift_cap(entries)
+        expected = (
+            "markdown metadata drift on 11 distinct CVEs exceeds MARKDOWN_DRIFT_CAP "
+            f"{catalog.MARKDOWN_DRIFT_CAP}: {', '.join(cves[:10])}, ... (+1 more)"
+        )
+        self.assertEqual(str(ctx.exception), expected)
+
+        records = [normalize(_nvd_cve(cve, severity="critical")) for cve in cves]
+        with tempfile.TemporaryDirectory(prefix="test-cap-trunc-", dir=catalog.ROOT) as tmp:
+            output_dir, content_dir, _ = write_catalog_fixture(
+                Path(tmp), [item for item in records if item is not None]
+            )
+            before = _tree_hash(output_dir)
+            self._write_drifting_recipes(content_dir, cves)
+            with self.assertRaises(ValueError) as rebuild_ctx:
+                with redirect_stdout(io.StringIO()) as stdout:
+                    catalog.rebuild_markdown_inventory(output_dir, content_dir)
+            self.assertEqual(str(rebuild_ctx.exception), expected)
+            self.assertEqual(_drift_warning_count(stdout.getvalue()), 0)
+            self.assertEqual(_tree_hash(output_dir), before)
+
+    def test_cap_field(self) -> None:
+        cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP)
+        feed = [_nvd_cve(cve, severity="critical") for cve in cves]
+        with tempfile.TemporaryDirectory(prefix="test-cap-field-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            for cve in cves:
+                self._write_recipe(content_dir, cve, severity='"high"', kev="true")
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            rc, _stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=feed,
+                catchup_cves=[],
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(report["markdown_metadata_drift"]), catalog.MARKDOWN_DRIFT_CAP * 2)
+            self.assertEqual(
+                len({entry["cve"] for entry in report["markdown_metadata_drift"]}),
+                catalog.MARKDOWN_DRIFT_CAP,
+            )
+
+    def test_cap_dedup(self) -> None:
+        cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP)
+        feed = [
+            _nvd_cve(cve, severity="critical", last_modified="2026-11-20T14:36:49.327") for cve in cves
+        ]
+        catchup = [
+            _nvd_cve(cve, severity="medium", last_modified="2026-12-08T17:49:47.600") for cve in cves
+        ]
+        with tempfile.TemporaryDirectory(prefix="test-cap-dedup-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_drifting_recipes(content_dir, cves)
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            rc, _stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=feed,
+                catchup_cves=catchup,
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual({entry["cve"] for entry in report["markdown_metadata_drift"]}, set(cves))
+            self.assertEqual(len({entry["cve"] for entry in report["markdown_metadata_drift"]}), 5)
+
+    def test_cap_final(self) -> None:
+        cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP + 1)
+        superseded = cves[0]
+        feed = [
+            _nvd_cve(cve, severity="critical", last_modified="2026-11-20T14:36:49.327") for cve in cves
+        ]
+        catchup = [
+            _nvd_cve(superseded, severity="high", last_modified="2026-12-08T17:49:47.600")
+        ]
+        with tempfile.TemporaryDirectory(prefix="test-cap-final-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_drifting_recipes(content_dir, cves)
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            rc, _stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=feed,
+                catchup_cves=catchup,
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            drifted = {entry["cve"] for entry in report["markdown_metadata_drift"]}
+            self.assertEqual(len(drifted), catalog.MARKDOWN_DRIFT_CAP)
+            self.assertNotIn(superseded, drifted)
+
+    def test_cap_c3(self) -> None:
+        cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP + 1)
+        records = [normalize(_nvd_cve(cve, severity="critical")) for cve in cves]
+        with tempfile.TemporaryDirectory(prefix="test-cap-c3-", dir=catalog.ROOT) as tmp:
+            output_dir, content_dir, _ = write_catalog_fixture(
+                Path(tmp), [item for item in records if item is not None]
+            )
+            before = _tree_hash(output_dir)
+            self._write_drifting_recipes(content_dir, cves)
+            with self.assertRaises(ValueError) as ctx:
+                with redirect_stdout(io.StringIO()) as stdout:
+                    catalog.rebuild_markdown_inventory(output_dir, content_dir)
+            self.assertIsInstance(ctx.exception, ValueError)
+            self.assertEqual(
+                str(ctx.exception),
+                "markdown metadata drift on 6 distinct CVEs exceeds MARKDOWN_DRIFT_CAP 5: "
+                "CVE-2024-2001, CVE-2024-2002, CVE-2024-2003, CVE-2024-2004, CVE-2024-2005, "
+                "CVE-2024-2006",
+            )
+            self.assertEqual(_drift_warning_count(stdout.getvalue()), 0)
+            self.assertEqual(_tree_hash(output_dir), before)
+
+    def test_cap_invalid(self) -> None:
+        cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP)
+        feed = [_nvd_cve(cve, severity="critical") for cve in cves]
+        with tempfile.TemporaryDirectory(prefix="test-cap-invalid-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_drifting_recipes(content_dir, cves)
+            invalid = content_dir / "invalid.md"
+            invalid.write_text(
+                _stable_markdown("CVE-2024-2999", extra='severity: "none"\nkev: false'),
+                encoding="utf-8",
+            )
+            output_dir = tmpdir / "out"
+            output_dir.mkdir()
+            (output_dir / "sentinel.txt").write_text("pre-run", encoding="utf-8")
+            before = _tree_hash(output_dir)
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            _rc, _stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=feed,
+                catchup_cves=[],
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsInstance(caught, ValueError)
+            assert isinstance(caught, ValueError)
+            self.assertIn("frontmatter severity must be low, medium, high, or critical", str(caught))
+            self.assertFalse(report_path.exists())
+            self.assertEqual(_tree_hash(output_dir), before)
+
+    def test_cap_nodraft(self) -> None:
+        cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP + 1)
+        feed = [_nvd_cve(cve, severity="critical") for cve in cves]
+        with tempfile.TemporaryDirectory(prefix="test-cap-nodraft-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            for cve in cves:
+                self._write_recipe(
+                    content_dir, cve, severity='"low"', kev="false", maturity="development"
+                )
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=feed,
+                catchup_cves=[],
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["markdown_metadata_drift"], [])
+            self.assertEqual(_drift_warning_count(stdout), 0)
+
+    def test_cap_zero(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-cap-zero-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_recipe(content_dir, "CVE-2024-2001", severity='"high"', kev="false")
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            with patch.object(catalog, "MARKDOWN_DRIFT_CAP", 0):
+                _rc, stdout, caught = self._run_main(
+                    content_dir=content_dir,
+                    output_dir=output_dir,
+                    cache_dir=cache_dir,
+                    feed_cves=[_nvd_cve("CVE-2024-2001", severity="critical")],
+                    catchup_cves=[],
+                    kev_items=[],
+                    run_report=report_path,
+                    feed_year=2024,
+                )
+            self.assertIsInstance(caught, ValueError)
+            assert isinstance(caught, ValueError)
+            self.assertEqual(
+                str(caught),
+                "markdown metadata drift on 1 distinct CVEs exceeds MARKDOWN_DRIFT_CAP 0: CVE-2024-2001",
+            )
+            self.assertFalse(report_path.exists())
+            self.assertEqual(_drift_warning_count(stdout), 0)
+
+    def test_report_schema(self) -> None:
+        _record, entries, path = self._normalize_caller(
+            caller="c1",
+            md_severity="high",
+            record_severity="critical",
+            md_kev=False,
+            record_kev=False,
+        )
+        self.assertEqual(len(entries), 1)
+        self._assert_entry_schema(entries[0])
+        self.assertEqual(
+            entries[0],
+            {
+                "cve": "CVE-2024-1111",
+                "path": path,
+                "field": "severity",
+                "markdown": "high",
+                "catalog": "critical",
+            },
+        )
+
+    def test_report_order(self) -> None:
+        cves = ["CVE-2024-3002", "CVE-2024-3001"]
+        with tempfile.TemporaryDirectory(prefix="test-rpt-order-", dir=catalog.ROOT) as tmp:
+            content_dir = Path(tmp)
+            for cve in cves:
+                self._write_recipe(content_dir, cve, severity='"high"', kev="true")
+            inventory = catalog.markdown_inventory(content_dir)
+            records = []
+            for cve in cves:
+                record = normalize(_nvd_cve(cve, severity="critical"), existing=inventory)
+                self.assertIsNotNone(record)
+                assert record is not None
+                records.append(record)
+            payloads = []
+            for _ in range(2):
+                entries = catalog.sort_markdown_metadata_drift(
+                    [
+                        entry
+                        for record in records
+                        for entry in catalog.markdown_metadata_drift_entries(
+                            record, inventory[record["cve"]]
+                        )
+                    ]
+                )
+                payloads.append(json.dumps(entries, sort_keys=True))
+            self.assertEqual(payloads[0], payloads[1])
+            first = json.loads(payloads[0])
+            keys = [(entry["cve"], entry["path"], entry["field"]) for entry in first]
+            self.assertEqual(keys, sorted(keys))
+            self.assertEqual(
+                [entry["field"] for entry in first if entry["cve"] == "CVE-2024-3001"],
+                ["kev", "severity"],
+            )
+
+    def test_report_empty(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-rpt-empty-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_recipe(content_dir, "CVE-2024-2001", severity='"high"', kev="false")
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_nvd_cve("CVE-2024-2001", severity="high")],
+                catchup_cves=[],
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertIn("markdown_metadata_drift", report)
+            self.assertEqual(report["markdown_metadata_drift"], [])
+            printed = _parse_stdout_report(stdout)
+            self.assertEqual(printed["markdown_metadata_drift"], [])
+
+    def test_report_where(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-rpt-where-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_recipe(content_dir, "CVE-2024-2001", severity='"high"', kev="false")
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_nvd_cve("CVE-2024-2001", severity="critical")],
+                catchup_cves=[],
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertIn("markdown_metadata_drift", report)
+            self.assertEqual(len(report["markdown_metadata_drift"]), 1)
+            printed = _parse_stdout_report(stdout)
+            self.assertEqual(printed["markdown_metadata_drift"], report["markdown_metadata_drift"])
+
+    def test_report_warn(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-rpt-warn-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            path = self._write_recipe(
+                content_dir, "CVE-2024-2001", severity='"high"', kev="true"
+            )
+            rel = path.relative_to(catalog.ROOT).as_posix()
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_nvd_cve("CVE-2024-2001", severity="critical")],
+                catchup_cves=[],
+                kev_items=[],
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            warnings = [
+                line for line in stdout.splitlines() if line.startswith("::warning::Markdown metadata drift")
+            ]
+            self.assertEqual(len(warnings), 1)
+            self.assertEqual(
+                warnings[0],
+                "::warning::Markdown metadata drift on CVE-2024-2001: "
+                f"kev markdown=true catalog=false ({rel}); "
+                f"severity markdown=high catalog=critical ({rel}); "
+                "catalog value published",
+            )
+
+    def test_report_c3(self) -> None:
+        result, _published, path, stdout = self._rebuild_with_recipe(
+            record_severity="critical",
+            record_kev=False,
+            md_severity="high",
+            md_kev="false",
+        )
+        self.assertIn("markdown_metadata_drift", result)
+        self.assertEqual(
+            result["markdown_metadata_drift"],
+            [
+                {
+                    "cve": "CVE-2024-1111",
+                    "path": path,
+                    "field": "severity",
+                    "markdown": "high",
+                    "catalog": "critical",
+                }
+            ],
+        )
+        self.assertIn("::warning::Markdown metadata drift on CVE-2024-1111:", stdout)
+
+    def test_report_manifest_unchanged(self) -> None:
+        cve = "CVE-2024-2001"
+        with tempfile.TemporaryDirectory(prefix="test-rpt-manifest-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_recipe(content_dir, cve, severity='"high"', kev="false")
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            rc, _stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_nvd_cve(cve, severity="critical")],
+                catchup_cves=[],
+                kev_items=[],
+                feed_year=2024,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            self._assert_base_catalog_key_sets(output_dir)
+
+    def test_np03_apply_markdown_inventory_has_no_drift_raise(self) -> None:
+        tree = ast.parse(Path(catalog.__file__).read_text(encoding="utf-8"))
+        func = next(
+            node
+            for node in tree.body
+            if isinstance(node, ast.FunctionDef) and node.name == "apply_markdown_inventory"
+        )
+        raises = [node for node in ast.walk(func) if isinstance(node, ast.Raise)]
+        self.assertEqual(raises, [])
+
+    def test_invalid_severity_none_info_severe(self) -> None:
+        for value in ("none", "info", "severe"):
+            with self.subTest(value=value):
+                with tempfile.TemporaryDirectory(prefix="test-iv-s1-", dir=catalog.ROOT) as tmp:
+                    content_dir = Path(tmp)
+                    path = self._write_recipe(
+                        content_dir, "CVE-2024-1111", extra=f'severity: "{value}"\nkev: false'
+                    )
+                    with self.assertRaises(ValueError) as ctx:
+                        catalog.markdown_inventory(content_dir)
+                    self.assertEqual(
+                        str(ctx.exception),
+                        f"frontmatter severity must be low, medium, high, or critical: {path}",
+                    )
+
+    def test_invalid_severity_bare_key(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-iv-s2-", dir=catalog.ROOT) as tmp:
+            content_dir = Path(tmp)
+            path = content_dir / "bare.md"
+            path.write_text(
+                "---\n"
+                'title: "Bare severity"\n'
+                'cve: "CVE-2024-1111"\n'
+                'maturity: "stable"\n'
+                "severity:\n"
+                "kev: false\n"
+                "---\n\n"
+                "Reviewed body.\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError) as ctx:
+                catalog.markdown_inventory(content_dir)
+            self.assertEqual(
+                str(ctx.exception),
+                f"frontmatter severity must be low, medium, high, or critical: {path}",
+            )
+
+    def test_invalid_severity_inline_comment(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-iv-s3-", dir=catalog.ROOT) as tmp:
+            content_dir = Path(tmp)
+            path = content_dir / "comment.md"
+            path.write_text(
+                "---\n"
+                'title: "Commented severity"\n'
+                'cve: "CVE-2024-1111"\n'
+                'maturity: "stable"\n'
+                'severity: "medium" # c\n'
+                "kev: false\n"
+                "---\n\n"
+                "Reviewed body.\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError) as ctx:
+                catalog.markdown_inventory(content_dir)
+            self.assertEqual(
+                str(ctx.exception),
+                f"frontmatter severity must be low, medium, high, or critical: {path}",
+            )
+
+    def test_severity_casefold_accepted(self) -> None:
+        for raw in ('"Critical"', "CRITICAL", '"  high  "', "low", "high"):
+            with self.subTest(raw=raw):
+                expected = raw.strip('"').strip().casefold()
+                with tempfile.TemporaryDirectory(prefix="test-iv-s4-", dir=catalog.ROOT) as tmp:
+                    content_dir = Path(tmp)
+                    recipe_path = self._write_recipe(
+                        content_dir, "CVE-2024-1111", extra=f"severity: {raw}\nkev: false"
+                    )
+                    before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
+                    inventory = catalog.markdown_inventory(content_dir)
+                    recipe = inventory["CVE-2024-1111"][0]
+                    self.assertEqual(recipe.severity, expected)
+                    record = {
+                        "cve": "CVE-2024-1111",
+                        "severity": expected,
+                        "kev": False,
+                    }
+                    applied = catalog.apply_markdown_inventory(record, inventory["CVE-2024-1111"])
+                    self.assertEqual(applied["severity"], expected)
+                    self.assertEqual(
+                        catalog.markdown_metadata_drift_entries(
+                            applied, inventory["CVE-2024-1111"]
+                        ),
+                        [],
+                    )
+                    mixed = dict(applied)
+                    mixed["severity"] = expected.upper()
+                    self.assertEqual(
+                        catalog.markdown_metadata_drift_entries(
+                            mixed, inventory["CVE-2024-1111"]
+                        ),
+                        [],
+                    )
+                    self.assertEqual(hashlib.sha256(recipe_path.read_bytes()).hexdigest(), before)
+
+    def test_empty_severity_skipped(self) -> None:
+        for extra in ("kev: false\n", 'severity: ""\nkev: false\n'):
+            with self.subTest(extra=repr(extra)):
+                with tempfile.TemporaryDirectory(prefix="test-iv-s5-", dir=catalog.ROOT) as tmp:
+                    content_dir = Path(tmp)
+                    self._write_recipe(content_dir, "CVE-2024-1111", extra=extra)
+                    inventory = catalog.markdown_inventory(content_dir)
+                    recipe = inventory["CVE-2024-1111"][0]
+                    self.assertEqual(recipe.severity, "")
+                    record = normalize(_nvd_cve("CVE-2024-1111", severity="critical"), existing=inventory)
+                    self.assertIsNotNone(record)
+                    assert record is not None
+                    self.assertEqual(
+                        catalog.markdown_metadata_drift_entries(record, inventory["CVE-2024-1111"]),
+                        [],
+                    )
+
+    def test_invalid_kev_values(self) -> None:
+        cases = ('"yes"', "yes", "null", "~", "1")
+        for value in cases:
+            with self.subTest(value=value):
+                with tempfile.TemporaryDirectory(prefix="test-iv-k1-", dir=catalog.ROOT) as tmp:
+                    content_dir = Path(tmp)
+                    path = self._write_recipe(
+                        content_dir, "CVE-2024-1111", extra='severity: "high"\n' f"kev: {value}"
+                    )
+                    with self.assertRaises(ValueError) as ctx:
+                        catalog.markdown_inventory(content_dir)
+                    self.assertEqual(
+                        str(ctx.exception),
+                        f"frontmatter kev must be true or false: {path}",
+                    )
+        with tempfile.TemporaryDirectory(prefix="test-iv-k1-bare-", dir=catalog.ROOT) as tmp:
+            content_dir = Path(tmp)
+            path = content_dir / "bare-kev.md"
+            path.write_text(
+                "---\n"
+                'title: "Bare kev"\n'
+                'cve: "CVE-2024-1111"\n'
+                'maturity: "stable"\n'
+                'severity: "high"\n'
+                "kev:\n"
+                'title_extra: "swallowed"\n'
+                "---\n\n"
+                "Reviewed body.\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError) as ctx:
+                catalog.markdown_inventory(content_dir)
+            self.assertEqual(
+                str(ctx.exception),
+                f"frontmatter kev must be true or false: {path}",
+            )
+
+    def test_kev_true_false_accepted(self) -> None:
+        for raw, expected in (("true", True), ("True", True), ("TRUE", True), ('"true"', True), ("false", False)):
+            with self.subTest(raw=raw):
+                with tempfile.TemporaryDirectory(prefix="test-iv-k2-", dir=catalog.ROOT) as tmp:
+                    content_dir = Path(tmp)
+                    self._write_recipe(
+                        content_dir, "CVE-2024-1111", extra='severity: "high"\n' f"kev: {raw}"
+                    )
+                    recipe = catalog.markdown_inventory(content_dir)["CVE-2024-1111"][0]
+                    self.assertEqual(recipe.kev, expected)
+
+    def test_empty_kev_skipped(self) -> None:
+        for extra in ('severity: "high"\n', 'severity: "high"\nkev: ""\n'):
+            with self.subTest(extra=repr(extra)):
+                with tempfile.TemporaryDirectory(prefix="test-iv-k3-", dir=catalog.ROOT) as tmp:
+                    content_dir = Path(tmp)
+                    self._write_recipe(content_dir, "CVE-2024-1111", extra=extra)
+                    recipe = catalog.markdown_inventory(content_dir)["CVE-2024-1111"][0]
+                    self.assertIsNone(recipe.kev)
+                    record = normalize(_nvd_cve("CVE-2024-1111", severity="high"), existing=catalog.markdown_inventory(content_dir))
+                    self.assertIsNotNone(record)
+                    assert record is not None
+                    self.assertEqual(
+                        catalog.markdown_metadata_drift_entries(
+                            record, catalog.markdown_inventory(content_dir)["CVE-2024-1111"]
+                        ),
+                        [],
+                    )
+
+    def test_invalid_wins_over_drift(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-iv-ord-", dir=catalog.ROOT) as tmp:
+            tmpdir = Path(tmp)
+            content_dir = tmpdir / "content"
+            self._write_recipe(content_dir, "CVE-2024-2001", severity='"high"', kev="false")
+            invalid = content_dir / "zz-invalid.md"
+            invalid.write_text(
+                _stable_markdown("CVE-2024-2002", extra='severity: "none"\nkev: false'),
+                encoding="utf-8",
+            )
+            output_dir = tmpdir / "out"
+            cache_dir = tmpdir / "cache"
+            cache_dir.mkdir()
+            report_path = tmpdir / "report.json"
+            _rc, _stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[
+                    _nvd_cve("CVE-2024-2001", severity="critical"),
+                    _nvd_cve("CVE-2024-2002", severity="high"),
+                ],
+                catchup_cves=[],
+                kev_items=[],
+                run_report=report_path,
+                feed_year=2024,
+            )
+            self.assertIsInstance(caught, ValueError)
+            assert isinstance(caught, ValueError)
+            self.assertIn("frontmatter severity must be low, medium, high, or critical", str(caught))
+            self.assertFalse(report_path.exists())
+
+    def test_record_severity_outside_rank_trusted(self) -> None:
+        recipe = catalog.ExistingRecipe(
+            cve="CVE-2024-1111",
+            path="content/recipes/cve/cve-2024-1111-reviewed.md",
+            maturity="stable",
+            title="Reviewed",
+            content_markdown="Reviewed body.",
+            severity="high",
+            kev=False,
+        )
+        record = {"cve": "CVE-2024-1111", "severity": "none", "kev": False}
+        applied = catalog.apply_markdown_inventory(dict(record), [recipe])
+        self.assertEqual(applied["severity"], "none")
+        entries = catalog.markdown_metadata_drift_entries(applied, [recipe])
+        self.assertEqual(
+            [(entry["field"], entry["markdown"], entry["catalog"]) for entry in entries],
+            [("severity", "high", "none")],
+        )
+
+    def test_e01_replay(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-e01-", dir=catalog.ROOT) as tmp:
+            content_dir, output_dir, cache_dir, report_path, before = self._e_replay_tree(
+                Path(tmp), "high"
+            )
+            rc, _stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_synthetic_stale_feed_row()],
+                catchup_cves=[deepcopy(_CVE_2026_64849_API)],
+                kev_items=[_kev_item("CVE-2026-64849")],
+                run_report=report_path,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            self.assertEqual(
+                hashlib.sha256((content_dir / "cve-2026-64849-mlflow-webhook-ssrf.md").read_bytes()).hexdigest(),
+                before,
+            )
+
+    def test_e02_replay(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-e02-", dir=catalog.ROOT) as tmp:
+            content_dir, output_dir, cache_dir, report_path, _before = self._e_replay_tree(
+                Path(tmp), "high"
+            )
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_synthetic_stale_feed_row()],
+                catchup_cves=[deepcopy(_CVE_2026_64849_API)],
+                kev_items=[_kev_item("CVE-2026-64849")],
+                run_report=report_path,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["markdown_metadata_drift"], [])
+            self.assertEqual(_drift_warning_count(stdout), 0)
+            published = next(item for item in _shard_records(output_dir) if item["cve"] == "CVE-2026-64849")
+            self.assertEqual(published["severity"], "high")
+            self.assertEqual(published["score"], 8.6)
+            self.assertEqual(published["last_modified"], "2026-12-08T17:49:47.600")
+
+    def test_e03_replay(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-e03-", dir=catalog.ROOT) as tmp:
+            content_dir, output_dir, cache_dir, report_path, _before = self._e_replay_tree(
+                Path(tmp), "critical"
+            )
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_synthetic_stale_feed_row()],
+                catchup_cves=[deepcopy(_CVE_2026_64849_API)],
+                kev_items=[_kev_item("CVE-2026-64849")],
+                run_report=report_path,
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(report["markdown_metadata_drift"]), 1)
+            entry = report["markdown_metadata_drift"][0]
+            self.assertEqual(entry["cve"], "CVE-2026-64849")
+            self.assertEqual(entry["field"], "severity")
+            self.assertEqual(entry["markdown"], "critical")
+            self.assertEqual(entry["catalog"], "high")
+            published = next(item for item in _shard_records(output_dir) if item["cve"] == "CVE-2026-64849")
+            self.assertEqual(published["severity"], "high")
+            self.assertEqual(_drift_warning_count(stdout), 1)
+
+    def test_e04_replay(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="test-e04-", dir=catalog.ROOT) as tmp:
+            content_dir, output_dir, cache_dir, report_path, _before = self._e_replay_tree(
+                Path(tmp), "high"
+            )
+            rc, stdout, caught = self._run_main(
+                content_dir=content_dir,
+                output_dir=output_dir,
+                cache_dir=cache_dir,
+                feed_cves=[_synthetic_stale_feed_row()],
+                catchup_cves=None,
+                kev_items=[_kev_item("CVE-2026-64849")],
+                run_report=report_path,
+                catchup_http_error=catalog.IncompleteRead(b"partial lastMod page", 1024),
+            )
+            self.assertIsNone(caught)
+            self.assertEqual(rc, 0)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(report["markdown_metadata_drift"]), 1)
+            entry = report["markdown_metadata_drift"][0]
+            self.assertEqual(entry["field"], "severity")
+            self.assertEqual(entry["markdown"], "high")
+            self.assertEqual(entry["catalog"], "critical")
+            published = next(item for item in _shard_records(output_dir) if item["cve"] == "CVE-2026-64849")
+            self.assertEqual(published["severity"], "critical")
+            self.assertEqual(published["score"], 9.3)
+            self.assertIn(_NVD_CATCHUP_SKIP_WARNING, stdout)
+            self.assertEqual(_drift_warning_count(stdout), 1)
+            manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["catalog_updated_at"], "2026-12-08T08:00:36Z")
+
+    def test_e05_replay(self) -> None:
+        extra_pass = [f"CVE-2024-{8000 + index}" for index in range(1, 6)]
+        extra_fail = extra_pass + ["CVE-2024-8006"]
+        stale = _synthetic_stale_feed_row()
+        for extras, should_fail in ((extra_pass, False), (extra_fail, True)):
+            with self.subTest(extra=len(extras), should_fail=should_fail):
+                with tempfile.TemporaryDirectory(prefix="test-e05-", dir=catalog.ROOT) as tmp:
+                    content_dir, output_dir, cache_dir, report_path, _before = self._e_replay_tree(
+                        Path(tmp), "high", extra_cves=extras
+                    )
+                    extra_rows = [
+                        _nvd_cve(
+                            cve,
+                            severity="critical",
+                            last_modified="2026-11-20T14:36:49.327",
+                            published="2024-05-06T12:00:00.000Z",
+                        )
+                        for cve in extras
+                    ]
+                    rc, stdout, caught = self._run_main(
+                        content_dir=content_dir,
+                        output_dir=output_dir,
+                        cache_dir=cache_dir,
+                        feed_cves=[stale, *extra_rows],
+                        catchup_cves=[deepcopy(_CVE_2026_64849_API)],
+                        kev_items=[_kev_item("CVE-2026-64849")],
+                        run_report=report_path,
+                    )
+                    if should_fail:
+                        self.assertIsInstance(caught, ValueError)
+                        assert isinstance(caught, ValueError)
+                        self.assertEqual(
+                            str(caught),
+                            "markdown metadata drift on 6 distinct CVEs exceeds MARKDOWN_DRIFT_CAP 5: "
+                            "CVE-2024-8001, CVE-2024-8002, CVE-2024-8003, CVE-2024-8004, "
+                            "CVE-2024-8005, CVE-2024-8006",
+                        )
+                        self.assertFalse(report_path.exists())
+                        self.assertEqual(_drift_warning_count(stdout), 0)
+                    else:
+                        self.assertIsNone(caught)
+                        self.assertEqual(rc, 0)
+                        report = json.loads(report_path.read_text(encoding="utf-8"))
+                        self.assertEqual(
+                            {entry["cve"] for entry in report["markdown_metadata_drift"]},
+                            set(extras),
+                        )
 
 
 if __name__ == "__main__":

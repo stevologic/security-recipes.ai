@@ -334,6 +334,7 @@ MAX_FRONTMATTER_DESCRIPTION_CHARS = 500
 MAX_FRONTMATTER_AUTHOR_CHARS = 120
 MAX_FRONTMATTER_MODEL_CHARS = 120
 MAX_FRONTMATTER_AI_ENRICHMENT_REVIEW_STATUS_CHARS = 64
+MARKDOWN_DRIFT_CAP = 5
 AI_ENRICHMENT_REVIEW_STATUS_HUMAN_DRAFT = "human-reviewed-development-draft"
 AI_ENRICHMENT_REVIEW_STATUS_APPROVED = "approved-for-ai-authority"
 AI_ENRICHMENT_REVIEW_STATUSES = frozenset(
@@ -2723,24 +2724,111 @@ def serialize_markdown_recipe(recipe: ExistingRecipe) -> dict[str, str]:
     return result
 
 
+def markdown_metadata_drift_entries(
+    record: dict[str, Any], recipes: Iterable[ExistingRecipe]
+) -> list[dict[str, Any]]:
+    """Compare stable Markdown severity/KEV against a FINAL catalog record.
+
+    The catalog record wins: this function never mutates ``record`` and never
+    raises. Invalid frontmatter is rejected earlier by ``markdown_inventory``.
+    Record KEV uses identity ``is True`` so a string ``"true"`` or ``null``
+    coerces to False.
+    """
+    entries: list[dict[str, Any]] = []
+    cve = str(record.get("cve") or "").upper()
+    catalog_severity = str(record.get("severity") or "").strip().casefold()
+    catalog_kev = record.get("kev") is True
+    for recipe in recipes:
+        if recipe.maturity != "stable":
+            continue
+        if recipe.severity and recipe.severity != catalog_severity:
+            entries.append(
+                {
+                    "cve": cve,
+                    "path": recipe.path,
+                    "field": "severity",
+                    "markdown": recipe.severity,
+                    "catalog": catalog_severity,
+                }
+            )
+        if recipe.kev is not None and recipe.kev != catalog_kev:
+            entries.append(
+                {
+                    "cve": cve,
+                    "path": recipe.path,
+                    "field": "kev",
+                    "markdown": recipe.kev,
+                    "catalog": catalog_kev,
+                }
+            )
+    return entries
+
+
+def sort_markdown_metadata_drift(entries: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    return sorted(entries, key=lambda entry: (entry["cve"], entry["path"], entry["field"]))
+
+
+def distinct_markdown_drift_cves(entries: Iterable[dict[str, Any]]) -> list[str]:
+    return sorted({str(entry["cve"]) for entry in entries})
+
+
+def format_markdown_drift_cap_error(cves: list[str], cap: int) -> str:
+    shown = cves[:10]
+    ids = ", ".join(shown)
+    extra = len(cves) - 10
+    if extra > 0:
+        ids += f", ... (+{extra} more)"
+    return (
+        f"markdown metadata drift on {len(cves)} distinct CVEs exceeds "
+        f"MARKDOWN_DRIFT_CAP {cap}: {ids}"
+    )
+
+
+def enforce_markdown_drift_cap(entries: list[dict[str, Any]]) -> None:
+    """Fail closed when distinct final-record drifting CVEs exceed the cap.
+
+    Reads ``MARKDOWN_DRIFT_CAP`` at call time so tests can monkeypatch it.
+    """
+    cap = MARKDOWN_DRIFT_CAP
+    cves = distinct_markdown_drift_cves(entries)
+    if len(cves) > cap:
+        raise ValueError(format_markdown_drift_cap_error(cves, cap))
+
+
+def _format_drift_scalar(value: object) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
+
+
+def format_markdown_drift_warning(cve: str, entries: list[dict[str, Any]]) -> str:
+    parts = [
+        (
+            f"{entry['field']} markdown={_format_drift_scalar(entry['markdown'])} "
+            f"catalog={_format_drift_scalar(entry['catalog'])} ({entry['path']})"
+        )
+        for entry in entries
+    ]
+    joined = "; ".join(parts)
+    return (
+        f"::warning::Markdown metadata drift on {cve}: {joined}; "
+        "catalog value published"
+    )
+
+
+def emit_markdown_drift_warnings(entries: list[dict[str, Any]]) -> None:
+    grouped: OrderedDict[str, list[dict[str, Any]]] = OrderedDict()
+    for entry in entries:
+        grouped.setdefault(str(entry["cve"]), []).append(entry)
+    for cve, group in grouped.items():
+        print(format_markdown_drift_warning(cve, group), flush=True)
+
+
 def apply_markdown_inventory(
     record: dict[str, Any], recipes: list[ExistingRecipe]
 ) -> dict[str, Any]:
     """Attach current Markdown metadata without changing normalized source facts."""
     stable_recipes = [recipe for recipe in recipes if recipe.maturity == "stable"]
-    for recipe in stable_recipes:
-        source_severity = str(record.get("severity") or "").strip().casefold()
-        if recipe.severity and recipe.severity != source_severity:
-            raise ValueError(
-                f"{recipe.cve} stable Markdown severity {recipe.severity!r} does not "
-                f"match catalog severity {source_severity!r}: {recipe.path}"
-            )
-        source_kev = record.get("kev") is True
-        if recipe.kev is not None and recipe.kev != source_kev:
-            raise ValueError(
-                f"{recipe.cve} stable Markdown KEV value {recipe.kev!r} does not "
-                f"match catalog KEV value {source_kev!r}: {recipe.path}"
-            )
     if stable_recipes:
         record.pop("ai_enrichment", None)
     record["recipe_kind"] = (
@@ -3740,6 +3828,7 @@ def rebuild_markdown_inventory(
         if enrichment_cache_path is not None
         else {}
     )
+    markdown_drift: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
     previous_shard = ""
     chunk: list[dict[str, Any]] = []
@@ -3794,8 +3883,10 @@ def rebuild_markdown_inventory(
                     raise ValueError(f"CVE catalog shard contains an invalid identity: {cve!r}")
                 previous_cve = cve
                 seen_ids.add(cve)
-                apply_markdown_inventory(record, inventory.get(cve, []))
+                recipes = inventory.get(cve, [])
+                apply_markdown_inventory(record, recipes)
                 record = apply_valid_cached_enrichment(record, enrichment_entries)
+                markdown_drift.extend(markdown_metadata_drift_entries(record, recipes))
                 chunk.append(record)
                 if len(chunk) >= chunk_limit:
                     _flush_markdown_refresh_chunk(chunk, spool_root, spool_paths)
@@ -3821,6 +3912,9 @@ def rebuild_markdown_inventory(
         )
     if refreshed_manifest["totals"]["catalog_records"] != expected_total:
         raise ValueError("Markdown refresh changed the CVE catalog record total")
+    sorted_drift = sort_markdown_metadata_drift(markdown_drift)
+    enforce_markdown_drift_cap(sorted_drift)
+    emit_markdown_drift_warnings(sorted_drift)
     write_summary = write_outputs(output_dir, outputs, dry_run=dry_run)
     return {
         "catalog_records": expected_total,
@@ -3833,6 +3927,7 @@ def rebuild_markdown_inventory(
         "changed": write_summary["changed"],
         "writes": write_summary,
         "dry_run": dry_run,
+        "markdown_metadata_drift": sorted_drift,
     }
 
 
@@ -4515,6 +4610,7 @@ def main(argv: list[str] | None = None) -> int:
             carryover_cve_ids=carryover_cve_ids,
         )
         effective_existing = {cve: list(recipes) for cve, recipes in existing.items()}
+        markdown_drift: list[dict[str, Any]] = []
 
         def recipe_records() -> Iterator[dict[str, Any]]:
             enriched_records = enrichment_cache.apply(output_records(), client=openai_client)
@@ -4538,6 +4634,15 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     effective_existing[recipe.cve] = [recipe]
                     apply_markdown_inventory(record, [recipe])
+                # Drift is scored on the FINAL published record against the
+                # original stable recipes. Superseded feed rows never reach
+                # here (merged_record_spools emits one row per CVE). A draft
+                # replacement cannot hide or add drift.
+                markdown_drift.extend(
+                    markdown_metadata_drift_entries(
+                        record, existing.get(str(record.get("cve") or ""), [])
+                    )
+                )
                 yield record
 
         outputs, manifest = build_outputs(
@@ -4552,6 +4657,9 @@ def main(argv: list[str] | None = None) -> int:
             presorted=True,
             nvd_api_catchup=api_catchup,
         )
+        sorted_drift = sort_markdown_metadata_drift(markdown_drift)
+        enforce_markdown_drift_cap(sorted_drift)
+        emit_markdown_drift_warnings(sorted_drift)
         generated_recipe_summary = generated_recipes.reconcile()
     write_summary = write_outputs(output_dir, outputs, dry_run=args.dry_run)
     enrichment_cache_changed = enrichment_cache.write(dry_run=args.dry_run)
@@ -4607,6 +4715,7 @@ def main(argv: list[str] | None = None) -> int:
             "manifest": str(generated_recipe_manifest_path),
         },
         "dry_run": args.dry_run,
+        "markdown_metadata_drift": sorted_drift,
     }
     if args.run_report is not None:
         report_path = resolve_path(args.run_report)
