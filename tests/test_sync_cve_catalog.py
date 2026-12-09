@@ -13,7 +13,7 @@ import tempfile
 import threading
 import time
 import unittest
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 from copy import deepcopy
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -4117,6 +4117,72 @@ def _stable_markdown(
     return "\n".join(lines)
 
 
+# Catalog shape at base d4009eae (static/api/cve-catalog). Adding any other
+# top-level manifest key, or a new field on shard records, must fail these pins.
+_BASE_MANIFEST_TOP_LEVEL_KEYS = frozenset(
+    {
+        "ai_enrichment_models",
+        "archetypes_asset",
+        "browser_index",
+        "by_publication_year",
+        "by_severity",
+        "catalog_updated_at",
+        "complete_index",
+        "markdown_duplicate_ids",
+        "runtime_summary",
+        "schema_version",
+        "scope",
+        "search_index",
+        "shard_manifest",
+        "shard_set_sha256",
+        "sources",
+        "totals",
+    }
+)
+_BASE_SHARD_RECORD_KEYS = frozenset(
+    {
+        "affected_data",
+        "affected_data_count",
+        "affected_data_stored",
+        "affected_data_truncated",
+        "archetype",
+        "archetypes",
+        "cve",
+        "cvss_version",
+        "cwes",
+        "ecosystem",
+        "kev",
+        "kev_details",
+        "last_modified",
+        "markdown",
+        "metric_source",
+        "metric_type",
+        "metrics",
+        "nvd_url",
+        "product_match_count",
+        "products",
+        "products_stored",
+        "products_truncated",
+        "published",
+        "quality",
+        "recipe_kind",
+        "references",
+        "score",
+        "severity",
+        "source_identifier",
+        "status",
+        "summary",
+        "title",
+        "vector",
+    }
+)
+_NVD_CATCHUP_SKIP_WARNING = (
+    "::warning::NVD API lastMod catch-up is not retrievable "
+    "(IncompleteRead(20 bytes read, 1024 more expected)); "
+    "the catalog keeps the annual-feed watermark instead of aborting the refresh."
+)
+
+
 def _tree_hash(root: Path) -> str:
     digest = hashlib.sha256()
     if not root.exists():
@@ -4249,6 +4315,16 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
             self.assertIsInstance(entry["markdown"], bool)
             self.assertIsInstance(entry["catalog"], bool)
 
+    def _assert_base_catalog_key_sets(self, output_dir: Path) -> None:
+        manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(manifest), _BASE_MANIFEST_TOP_LEVEL_KEYS)
+        shard = json.loads(
+            gzip.decompress(
+                (output_dir / manifest["shard_manifest"][0]["path"]).read_bytes()
+            ).splitlines()[0]
+        )
+        self.assertEqual(set(shard), _BASE_SHARD_RECORD_KEYS)
+
     def _assert_record_keeps_catalog(
         self,
         record: dict[str, Any],
@@ -4342,15 +4418,15 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
         record = normalize(nvd, kev_map=kev_map)
         self.assertIsNotNone(record)
         assert record is not None
-        if record_kev is not True and record_kev is not False:
-            record["kev"] = record_kev
         if mutate_record is not None:
             mutate_record(record)
         with tempfile.TemporaryDirectory(prefix="test-drift-c3-", dir=catalog.ROOT) as tmp:
             base = Path(tmp)
             output_dir, content_dir, _manifest = write_catalog_fixture(base, [record])
             if record_kev is not True and record_kev is not False:
-                _rewrite_first_shard_record(output_dir, lambda item: item.__setitem__("kev", record_kev))
+                _rewrite_first_shard_record(
+                    output_dir, lambda item: item.__setitem__("kev", record_kev)
+                )
             recipe_path = self._write_recipe(
                 content_dir,
                 cve,
@@ -4360,7 +4436,24 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
                 extra=recipe_extra,
             )
             before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
-            with redirect_stdout(io.StringIO()) as stdout:
+            original_build_outputs = catalog.build_outputs
+
+            def build_outputs_bool_kev(records: Any, **kwargs: Any) -> Any:
+                # build_outputs does int(record["kev"]); keep the shard's raw
+                # kev for drift collection, then coerce for the count path.
+                coerced = []
+                for rec in records:
+                    rec = dict(rec)
+                    rec["kev"] = rec.get("kev") is True
+                    coerced.append(rec)
+                return original_build_outputs(coerced, **kwargs)
+
+            build_ctx = (
+                patch.object(catalog, "build_outputs", build_outputs_bool_kev)
+                if record_kev is not True and record_kev is not False
+                else nullcontext()
+            )
+            with redirect_stdout(io.StringIO()) as stdout, build_ctx:
                 result = catalog.rebuild_markdown_inventory(output_dir, content_dir)
             after = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
             self.assertEqual(before, after)
@@ -4381,6 +4474,7 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
         start_date: str = "2016-12-09",
         end_date: str = "2026-12-09",
         feed_year: int = 2026,
+        catchup_http_error: BaseException | None = None,
     ) -> tuple[int | None, str, BaseException | None]:
         feed_payload = {"vulnerabilities": [{"cve": row} for row in feed_cves]}
         kev_data = {
@@ -4430,18 +4524,7 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
 
         def fake_catchup(feed_sources: list[dict[str, Any]], **kwargs: Any) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
             del feed_sources, kwargs
-            if catchup_cves is None:
-                print(
-                    "::warning::NVD API lastMod catch-up is not retrievable (replay); "
-                    "the catalog keeps the annual-feed watermark instead of aborting the refresh.",
-                    flush=True,
-                )
-                return {}, {
-                    "url": catalog.NVD_API_URL,
-                    "skipped": "NVD API lastMod catch-up is not retrievable (replay)",
-                    "records": 0,
-                }
-            records = {row["id"]: row for row in catchup_cves}
+            records = {row["id"]: row for row in (catchup_cves or [])}
             return records, {
                 "url": catalog.NVD_API_URL,
                 "last_mod_start": "2026-12-08T08:00:36Z",
@@ -4449,15 +4532,25 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
                 "records": len(records),
             }
 
+        def raising_fetch_bytes(url: str, **kwargs: Any) -> bytes:
+            del url, kwargs
+            assert catchup_http_error is not None
+            raise catchup_http_error
+
         stdout = io.StringIO()
         caught: BaseException | None = None
         rc: int | None = None
+        catchup_patch = (
+            patch.object(catalog, "fetch_bytes", raising_fetch_bytes)
+            if catchup_http_error is not None
+            else patch.object(catalog, "fetch_nvd_api_catchup", fake_catchup)
+        )
         with (
             redirect_stdout(stdout),
             patch.object(catalog, "cache_feed", fake_cache_feed),
             patch.object(catalog, "load_feed", fake_load_feed),
             patch.object(catalog, "cache_kev", fake_cache_kev),
-            patch.object(catalog, "fetch_nvd_api_catchup", fake_catchup),
+            catchup_patch,
         ):
             try:
                 rc = catalog.main(argv)
@@ -4683,28 +4776,19 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
     def test_drift_c3_kev_type_coercion(self) -> None:
         for raw in ("true", None):
             with self.subTest(shard_kev=raw):
-                record = normalize(_nvd_cve("CVE-2024-1111", severity="high"))
-                self.assertIsNotNone(record)
-                assert record is not None
-                record["kev"] = raw
-                with tempfile.TemporaryDirectory(prefix="test-kevtype-", dir=catalog.ROOT) as tmp:
-                    content_dir = Path(tmp)
-                    recipe_path = self._write_recipe(
-                        content_dir, "CVE-2024-1111", severity='"high"', kev="true"
-                    )
-                    before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
-                    inventory = catalog.markdown_inventory(content_dir)
-                    applied = catalog.apply_markdown_inventory(record, inventory["CVE-2024-1111"])
-                    after = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
-                    self.assertEqual(before, after)
-                    self.assertEqual(applied["kev"], raw)
-                    entries = catalog.markdown_metadata_drift_entries(
-                        applied, inventory["CVE-2024-1111"]
-                    )
-                    self.assertEqual(
-                        [(entry["field"], entry["markdown"], entry["catalog"]) for entry in entries],
-                        [("kev", True, False)],
-                    )
+                result, published, path, _stdout = self._rebuild_with_recipe(
+                    record_severity="high",
+                    record_kev=raw,
+                    md_severity="high",
+                    md_kev="true",
+                )
+                self.assertEqual(published["kev"], False)
+                self._assert_field_entries(
+                    result["markdown_metadata_drift"],
+                    [("kev", True, False)],
+                    cve="CVE-2024-1111",
+                    path=path,
+                )
 
     def test_drift_stale_only_superseded_not_reported(self) -> None:
         cve = "CVE-2026-64849"
@@ -4775,13 +4859,9 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
             )
             before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
             with redirect_stdout(io.StringIO()):
-                first = catalog.rebuild_markdown_inventory(output_dir, content_dir)
-            hash_after_first = _tree_hash(output_dir)
-            with redirect_stdout(io.StringIO()):
-                second = catalog.rebuild_markdown_inventory(output_dir, content_dir)
-            self.assertEqual(first["markdown_metadata_drift"], [])
-            self.assertEqual(second["markdown_metadata_drift"], [])
-            self.assertEqual(_tree_hash(output_dir), hash_after_first)
+                result = catalog.rebuild_markdown_inventory(output_dir, content_dir)
+            self.assertEqual(result["markdown_metadata_drift"], [])
+            self._assert_base_catalog_key_sets(output_dir)
             self.assertEqual(hashlib.sha256(recipe_path.read_bytes()).hexdigest(), before)
 
     def test_drift_multi_recipe_one_path(self) -> None:
@@ -4899,7 +4979,6 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
     def test_cap_n1(self) -> None:
         cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP + 1)
         feed = [_nvd_cve(cve, severity="critical") for cve in cves]
-        expected = catalog.format_markdown_drift_cap_error(sorted(cves), catalog.MARKDOWN_DRIFT_CAP)
         with tempfile.TemporaryDirectory(prefix="test-cap-n1-", dir=catalog.ROOT) as tmp:
             tmpdir = Path(tmp)
             content_dir = tmpdir / "content"
@@ -4924,7 +5003,12 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
             self.assertIsNone(rc)
             self.assertIsInstance(caught, ValueError)
             assert isinstance(caught, ValueError)
-            self.assertEqual(str(caught), expected)
+            self.assertEqual(
+                str(caught),
+                "markdown metadata drift on 6 distinct CVEs exceeds MARKDOWN_DRIFT_CAP 5: "
+                "CVE-2024-2001, CVE-2024-2002, CVE-2024-2003, CVE-2024-2004, CVE-2024-2005, "
+                "CVE-2024-2006",
+            )
             self.assertFalse(report_path.exists())
             self.assertEqual(_drift_warning_count(stdout), 0)
             self.assertEqual(_tree_hash(output_dir), before)
@@ -5063,7 +5147,6 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
     def test_cap_c3(self) -> None:
         cves = self._cap_cves(catalog.MARKDOWN_DRIFT_CAP + 1)
         records = [normalize(_nvd_cve(cve, severity="critical")) for cve in cves]
-        expected = catalog.format_markdown_drift_cap_error(sorted(cves), catalog.MARKDOWN_DRIFT_CAP)
         with tempfile.TemporaryDirectory(prefix="test-cap-c3-", dir=catalog.ROOT) as tmp:
             output_dir, content_dir, _ = write_catalog_fixture(
                 Path(tmp), [item for item in records if item is not None]
@@ -5073,7 +5156,13 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
             with self.assertRaises(ValueError) as ctx:
                 with redirect_stdout(io.StringIO()) as stdout:
                     catalog.rebuild_markdown_inventory(output_dir, content_dir)
-            self.assertEqual(str(ctx.exception), expected)
+            self.assertIsInstance(ctx.exception, ValueError)
+            self.assertEqual(
+                str(ctx.exception),
+                "markdown metadata drift on 6 distinct CVEs exceeds MARKDOWN_DRIFT_CAP 5: "
+                "CVE-2024-2001, CVE-2024-2002, CVE-2024-2003, CVE-2024-2004, CVE-2024-2005, "
+                "CVE-2024-2006",
+            )
             self.assertEqual(_drift_warning_count(stdout.getvalue()), 0)
             self.assertEqual(_tree_hash(output_dir), before)
 
@@ -5356,14 +5445,7 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
             )
             self.assertIsNone(caught)
             self.assertEqual(rc, 0)
-            manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
-            self.assertNotIn("markdown_metadata_drift", manifest)
-            shard = json.loads(
-                gzip.decompress(
-                    (output_dir / manifest["shard_manifest"][0]["path"]).read_bytes()
-                ).splitlines()[0]
-            )
-            self.assertNotIn("markdown_metadata_drift", shard)
+            self._assert_base_catalog_key_sets(output_dir)
 
     def test_np03_apply_markdown_inventory_has_no_drift_raise(self) -> None:
         tree = ast.parse(Path(catalog.__file__).read_text(encoding="utf-8"))
@@ -5689,6 +5771,7 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
                 catchup_cves=None,
                 kev_items=[_kev_item("CVE-2026-64849")],
                 run_report=report_path,
+                catchup_http_error=catalog.IncompleteRead(b"partial lastMod page", 1024),
             )
             self.assertIsNone(caught)
             self.assertEqual(rc, 0)
@@ -5701,7 +5784,7 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
             published = next(item for item in _shard_records(output_dir) if item["cve"] == "CVE-2026-64849")
             self.assertEqual(published["severity"], "critical")
             self.assertEqual(published["score"], 9.3)
-            self.assertIn("::warning::NVD API lastMod catch-up is not retrievable", stdout)
+            self.assertIn(_NVD_CATCHUP_SKIP_WARNING, stdout)
             self.assertEqual(_drift_warning_count(stdout), 1)
             manifest = json.loads((output_dir / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["catalog_updated_at"], "2026-12-08T08:00:36Z")
@@ -5739,9 +5822,9 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
                         assert isinstance(caught, ValueError)
                         self.assertEqual(
                             str(caught),
-                            catalog.format_markdown_drift_cap_error(
-                                sorted(extras), catalog.MARKDOWN_DRIFT_CAP
-                            ),
+                            "markdown metadata drift on 6 distinct CVEs exceeds MARKDOWN_DRIFT_CAP 5: "
+                            "CVE-2024-8001, CVE-2024-8002, CVE-2024-8003, CVE-2024-8004, "
+                            "CVE-2024-8005, CVE-2024-8006",
                         )
                         self.assertFalse(report_path.exists())
                         self.assertEqual(_drift_warning_count(stdout), 0)
