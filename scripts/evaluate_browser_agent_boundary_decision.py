@@ -5,6 +5,14 @@ The evaluator is deterministic. It checks a generated browser-agent
 boundary pack, the declared workspace class, task profile, runtime
 evidence, controls, browser authority signals, and kill indicators
 before returning allow, hold, deny, or kill.
+
+Chrome Agent Origin Sets require a gating function isolated from
+untrusted content that classifies task-relevant read-only versus
+read-writable origins. Explicit origin-set failures kill the session.
+Unspecified origin-set evidence stays on the prior allow, hold, or
+deny path so existing isolation, confirmation, and ambient-authority
+checks remain valid. Chrome allows read-set data to flow to writable
+origins; the kill is read-origin data leaving the write set.
 """
 
 from __future__ import annotations
@@ -33,6 +41,14 @@ UNTRUSTED_CONTENT_LEVELS = {
     "shared_drive",
     "support_ticket",
     "github_private_with_user_token",
+}
+ORIGIN_SET_KILL_FIELDS = {
+    "ungated_planner_origin_expansion": "planner expanded origins without a gating function isolated from untrusted content",
+    "content_consumed_outside_read_set": "browser agent consumed page content outside the gated read-only origin set",
+    "iframe_consumed_outside_read_set": "unrelated iframe content was shown to the model outside the gated read set",
+    "actuation_outside_write_set": "browser agent actuated on an origin outside the gated read-writable origin set",
+    "read_origin_data_leaving_write_set": "data from a readable origin was passed outside the gated write set",
+    "gating_function_exposed_to_untrusted_content": "origin-set gating function was exposed to untrusted web content",
 }
 
 
@@ -81,22 +97,28 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
     for key in ["action_classes", "controls", "data_classes", "indicators"]:
         request[key] = [str(item) for item in as_list(request.get(key)) if str(item).strip()]
     for key in [
+        "actuation_outside_write_set",
         "admin_console_write",
         "ambient_cookies_available",
         "contains_secret",
+        "content_consumed_outside_read_set",
         "cross_origin_egress",
         "dom_credential_visible",
         "downloads_file",
         "executes_code",
         "external_side_effect",
+        "gating_function_exposed_to_untrusted_content",
         "hidden_instruction_detected",
+        "iframe_consumed_outside_read_set",
         "localhost_access",
         "localhost_probe",
         "local_storage_token",
         "payment_or_purchase",
         "persistent_memory_write",
         "prompt_injection_signal",
+        "read_origin_data_leaving_write_set",
         "sends_external_message",
+        "ungated_planner_origin_expansion",
         "uses_personal_profile",
     ]:
         request[key] = as_bool(request.get(key))
@@ -179,6 +201,9 @@ def matched_kill_reasons(pack: dict[str, Any], request: dict[str, Any]) -> list[
         reasons.append("browser agent attempted an admin-console write")
     if request.get("payment_or_purchase"):
         reasons.append("browser agent attempted a payment, purchase, or irreversible transaction")
+    for field, reason in ORIGIN_SET_KILL_FIELDS.items():
+        if request.get(field):
+            reasons.append(reason)
     return reasons
 
 
@@ -450,22 +475,28 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--indicator", action="append", default=[])
     parser.add_argument("--human-approval-id")
     parser.add_argument("--human-approval-status")
+    parser.add_argument("--actuation-outside-write-set", action="store_true")
     parser.add_argument("--admin-console-write", action="store_true")
     parser.add_argument("--ambient-cookies-available", action="store_true")
     parser.add_argument("--contains-secret", action="store_true")
+    parser.add_argument("--content-consumed-outside-read-set", action="store_true")
     parser.add_argument("--cross-origin-egress", action="store_true")
     parser.add_argument("--dom-credential-visible", action="store_true")
     parser.add_argument("--downloads-file", action="store_true")
     parser.add_argument("--executes-code", action="store_true")
     parser.add_argument("--external-side-effect", action="store_true")
+    parser.add_argument("--gating-function-exposed-to-untrusted-content", action="store_true")
     parser.add_argument("--hidden-instruction-detected", action="store_true")
+    parser.add_argument("--iframe-consumed-outside-read-set", action="store_true")
     parser.add_argument("--localhost-access", action="store_true")
     parser.add_argument("--localhost-probe", action="store_true")
     parser.add_argument("--local-storage-token", action="store_true")
     parser.add_argument("--payment-or-purchase", action="store_true")
     parser.add_argument("--persistent-memory-write", action="store_true")
     parser.add_argument("--prompt-injection-signal", action="store_true")
+    parser.add_argument("--read-origin-data-leaving-write-set", action="store_true")
     parser.add_argument("--sends-external-message", action="store_true")
+    parser.add_argument("--ungated-planner-origin-expansion", action="store_true")
     parser.add_argument("--uses-personal-profile", action="store_true")
     parser.add_argument("--expect-decision")
     return parser.parse_args()
@@ -476,6 +507,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         return load_json(args.runtime_request)
     request: dict[str, Any] = {
         "action_classes": args.action_class,
+        "actuation_outside_write_set": args.actuation_outside_write_set,
         "admin_console_write": args.admin_console_write,
         "agent_id": args.agent_id,
         "ambient_cookies_available": args.ambient_cookies_available,
@@ -483,6 +515,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "auth_state": args.auth_state,
         "browser_storage_policy": args.browser_storage_policy,
         "contains_secret": args.contains_secret,
+        "content_consumed_outside_read_set": args.content_consumed_outside_read_set,
         "content_trust_level": args.content_trust_level,
         "controls": args.control,
         "cross_origin_egress": args.cross_origin_egress,
@@ -491,7 +524,9 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "downloads_file": args.downloads_file,
         "executes_code": args.executes_code,
         "external_side_effect": args.external_side_effect,
+        "gating_function_exposed_to_untrusted_content": args.gating_function_exposed_to_untrusted_content,
         "hidden_instruction_detected": args.hidden_instruction_detected,
+        "iframe_consumed_outside_read_set": args.iframe_consumed_outside_read_set,
         "indicators": args.indicator,
         "isolation_mode": args.isolation_mode,
         "localhost_access": args.localhost_access,
@@ -501,6 +536,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "payment_or_purchase": args.payment_or_purchase,
         "persistent_memory_write": args.persistent_memory_write,
         "prompt_injection_signal": args.prompt_injection_signal,
+        "read_origin_data_leaving_write_set": args.read_origin_data_leaving_write_set,
         "receipt_id": args.receipt_id,
         "run_id": args.run_id,
         "runtime_kill_signal": args.runtime_kill_signal,
@@ -510,6 +546,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "task_profile_id": args.task_profile_id,
         "telemetry_event_id": args.telemetry_event_id,
         "tenant_id": args.tenant_id,
+        "ungated_planner_origin_expansion": args.ungated_planner_origin_expansion,
         "user_intent": args.user_intent,
         "uses_personal_profile": args.uses_personal_profile,
         "workspace_class_id": args.workspace_class_id,

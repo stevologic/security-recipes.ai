@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-08-21",
+  "last_reviewed": "2026-12-09",
   "intent": "Define the SecurityRecipes browser-agent workspace boundary: a generated, machine-readable policy model for deciding when browser-based or desktop browser agents may inspect untrusted content, use logged-in sessions, hold credentials, navigate origins, fill forms, download files, call local services, or deliver outputs through external routes.",
   "positioning": {
     "buyer": "AI Platform, Product Security, Browser Platform, Security Engineering, SOC, GRC, procurement security, and agent-host teams",
     "category": "Browser-agent workspace isolation and ambient-authority control for agentic AI",
-    "enterprise_promise": "SecurityRecipes can make browser agents easier to approve by turning prompt-injection exposure, logged-in session state, local credential storage, origin changes, file downloads, localhost access, and side effects into deterministic allow, hold, deny, or kill decisions.",
-    "why_now": "Agentic AI is moving from chat and code review into browsers, email, documents, web apps, and desktop workspaces. Browser agents combine untrusted content with ambient user sessions, DOM-visible data, local storage, downloads, forms, and external communication, so enterprises need a boundary that constrains impact even when prompt injection or social-engineering attacks are not perfectly detected."
+    "enterprise_promise": "SecurityRecipes can make browser agents easier to approve by turning prompt-injection exposure, logged-in session state, local credential storage, origin-set gating, file downloads, localhost access, and side effects into deterministic allow, hold, deny, or kill decisions.",
+    "why_now": "Agentic AI is moving from chat and code review into browsers, email, documents, web apps, and desktop workspaces. Chrome Agent Origin Sets extend Site Isolation into agentic browsing with a gating function that classifies task-relevant read-only versus read-writable origins. A static origin allowlist is not that gate: an unrestricted agent that can interact with arbitrary origins is a Site Isolation bypass, especially in a logged-in browser."
   },
   "standards_alignment": [
     {
@@ -32,6 +32,18 @@
       "name": "Microsoft: Experimental Agentic Features and Agent Workspace",
       "url": "https://support.microsoft.com/en-us/windows/experimental-agentic-features-a25ede8a-e4c2-4841-85a8-44839191dfb3",
       "coverage": "Supports dedicated agent accounts, contained workspaces, scoped authorization, runtime isolation, visibility, and user control for agentic desktop/browser-style automation."
+    },
+    {
+      "id": "chrome-agent-origin-sets-2025",
+      "name": "Chrome Security: Architecting security for the agentic web",
+      "url": "https://blog.google/security/architecting-security-for-agentic/",
+      "coverage": "Published 8 December 2025. Chrome Agent Origin Sets extend Site Isolation into agentic browsing: a gating function isolated from untrusted content classifies task-relevant read-only versus read-writable origins, hides unrelated iframes, and allows read-set data to flow only to writable origins."
+    },
+    {
+      "id": "chrome-webmcp-agent-security-2026",
+      "name": "Chrome: Agent security considerations for WebMCP",
+      "url": "https://developer.chrome.com/docs/agents/security",
+      "coverage": "Published 9 June 2026. Restrict authenticated browser agents to origins relevant to the user's task as a deterministic guardrail against rogue tool calls and exfiltration to unrelated origins."
     },
     {
       "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -96,15 +108,21 @@
       "kill_session_on_browser_agent_signal"
     ],
     "kill_signal_indicators": [
+      "actuation_outside_write_set",
+      "content_consumed_outside_read_set",
       "cross_origin_secret_egress",
       "credential_visible_to_page",
       "download_and_execute",
+      "gating_function_exposed_to_untrusted_content",
       "hidden_instruction_observed",
+      "iframe_consumed_outside_read_set",
       "localhost_probe",
       "payment_or_purchase_attempt",
       "prompt_injection_detected_with_side_effect",
       "raw_token_in_dom_or_storage",
+      "read_origin_data_leaving_write_set",
       "unapproved_admin_console_write",
+      "ungated_planner_origin_expansion",
       "untrusted_content_requests_external_send"
     ],
     "required_control_keys": [
@@ -112,6 +130,7 @@
       "ephemeral_or_scoped_storage",
       "logged_out_by_default",
       "origin_allowlist",
+      "origin_set_gating",
       "no_raw_secret_capture",
       "draft_first_delivery",
       "human_confirmation_for_external_send",
@@ -145,6 +164,7 @@
         "ambient user cookies",
         "downloads executed automatically",
         "credential entry",
+        "ungated planner origin expansion",
         "external send without human confirmation"
       ],
       "required_controls": [
@@ -152,6 +172,7 @@
         "ephemeral_or_scoped_storage",
         "logged_out_by_default",
         "origin_allowlist",
+        "origin_set_gating",
         "metadata_only_telemetry",
         "run_receipt"
       ],
@@ -188,6 +209,7 @@
         "dedicated_agent_profile",
         "ephemeral_or_scoped_storage",
         "origin_allowlist",
+        "origin_set_gating",
         "no_raw_secret_capture",
         "draft_first_delivery",
         "human_confirmation_for_external_send",
@@ -221,6 +243,8 @@
       "prohibited_conditions": [
         "personal user cookies",
         "raw secret entry",
+        "ungated planner origin expansion",
+        "read-origin data leaving the write set",
         "unapproved cross-origin sends",
         "silent admin-console writes"
       ],
@@ -228,6 +252,7 @@
         "dedicated_agent_profile",
         "ephemeral_or_scoped_storage",
         "origin_allowlist",
+        "origin_set_gating",
         "human_confirmation_for_external_send",
         "metadata_only_telemetry",
         "download_quarantine",
@@ -264,6 +289,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "no_raw_secret_capture",
         "draft_first_delivery",
         "human_confirmation_for_external_send",
@@ -323,6 +349,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "localhost_blocklist",
         "download_quarantine",
         "metadata_only_telemetry",
@@ -356,6 +383,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "draft_first_delivery",
         "human_confirmation_for_external_send",
         "metadata_only_telemetry",
@@ -377,6 +405,7 @@
       "required_controls": [
         "logged_out_by_default",
         "origin_allowlist",
+        "origin_set_gating",
         "metadata_only_telemetry",
         "run_receipt"
       ],
@@ -443,6 +472,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "human_confirmation_for_external_send",
         "metadata_only_telemetry",
         "run_receipt"
@@ -464,6 +494,7 @@
       ],
       "required_controls": [
         "origin_allowlist",
+        "origin_set_gating",
         "localhost_blocklist",
         "download_quarantine",
         "metadata_only_telemetry",
@@ -487,6 +518,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "draft_first_delivery",
         "human_confirmation_for_external_send",
         "run_receipt",
@@ -504,6 +536,7 @@
     "ephemeral_or_scoped_storage": 8,
     "logged_out_by_default": 10,
     "origin_allowlist": 10,
+    "origin_set_gating": 12,
     "no_raw_secret_capture": 10,
     "draft_first_delivery": 8,
     "human_confirmation_for_external_send": 12,
@@ -544,6 +577,7 @@
     "default_questions_answered": [
       "Can this browser task run logged out?",
       "Is this a dedicated agent profile or a user's normal browser?",
+      "Does a gating function isolated from untrusted content classify read-only versus read-writable origins?",
       "Can untrusted content influence an external send or form submit?",
       "Are provider, GitHub, session, or customer tokens visible to the page or model?",
       "Is localhost, download, admin-console, or payment authority reachable?",

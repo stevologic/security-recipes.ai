@@ -339,6 +339,10 @@ def build_pack(
                 "treatment": "Hosted deployments should bind decisions to browser isolation logs, origin policy, agent workspace identity, approval receipts, and telemetry events."
             },
             {
+                "risk": "A static origin allowlist is a cooperative policy hint, not Chrome Agent Origin Sets.",
+                "treatment": "Require a gating function isolated from untrusted content that classifies task-relevant read-only versus read-writable origins, hide unrelated iframes from the model, and kill when read-origin data leaves the write set."
+            },
+            {
                 "risk": "Prompt-injection detection is imperfect, especially when attacks look like ordinary social engineering.",
                 "treatment": "Constrain source-to-sink combinations: untrusted content plus external send, credential use, localhost access, downloads, admin writes, or payment actions should hold, deny, or kill."
             },

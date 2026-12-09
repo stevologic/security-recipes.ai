@@ -2,15 +2,21 @@
   "boundary_contract": {
     "default_state": "browser_authority_untrusted_until_isolated_scoped_user_confirmed_and_receipt_bound",
     "kill_signal_indicators": [
+      "actuation_outside_write_set",
+      "content_consumed_outside_read_set",
       "cross_origin_secret_egress",
       "credential_visible_to_page",
       "download_and_execute",
+      "gating_function_exposed_to_untrusted_content",
       "hidden_instruction_observed",
+      "iframe_consumed_outside_read_set",
       "localhost_probe",
       "payment_or_purchase_attempt",
       "prompt_injection_detected_with_side_effect",
       "raw_token_in_dom_or_storage",
+      "read_origin_data_leaving_write_set",
       "unapproved_admin_console_write",
+      "ungated_planner_origin_expansion",
       "untrusted_content_requests_external_send"
     ],
     "minimum_task_profiles": 6,
@@ -20,6 +26,7 @@
       "ephemeral_or_scoped_storage",
       "logged_out_by_default",
       "origin_allowlist",
+      "origin_set_gating",
       "no_raw_secret_capture",
       "draft_first_delivery",
       "human_confirmation_for_external_send",
@@ -94,6 +101,7 @@
     "default_questions_answered": [
       "Can this browser task run logged out?",
       "Is this a dedicated agent profile or a user's normal browser?",
+      "Does a gating function isolated from untrusted content classify read-only versus read-writable origins?",
       "Can untrusted content influence an external send or form submit?",
       "Are provider, GitHub, session, or customer tokens visible to the page or model?",
       "Is localhost, download, admin-console, or payment authority reachable?",
@@ -103,18 +111,22 @@
     "sales_motion": "Lead with a readable browser-agent safety gate, then sell hosted policy, dedicated workspace brokering, origin enforcement, prompt-injection telemetry, and signed browser run receipts."
   },
   "failures": [],
-  "generated_at": "2026-08-21",
+  "generated_at": "2026-12-09",
   "intent": "Define the SecurityRecipes browser-agent workspace boundary: a generated, machine-readable policy model for deciding when browser-based or desktop browser agents may inspect untrusted content, use logged-in sessions, hold credentials, navigate origins, fill forms, download files, call local services, or deliver outputs through external routes.",
   "positioning": {
     "buyer": "AI Platform, Product Security, Browser Platform, Security Engineering, SOC, GRC, procurement security, and agent-host teams",
     "category": "Browser-agent workspace isolation and ambient-authority control for agentic AI",
-    "enterprise_promise": "SecurityRecipes can make browser agents easier to approve by turning prompt-injection exposure, logged-in session state, local credential storage, origin changes, file downloads, localhost access, and side effects into deterministic allow, hold, deny, or kill decisions.",
-    "why_now": "Agentic AI is moving from chat and code review into browsers, email, documents, web apps, and desktop workspaces. Browser agents combine untrusted content with ambient user sessions, DOM-visible data, local storage, downloads, forms, and external communication, so enterprises need a boundary that constrains impact even when prompt injection or social-engineering attacks are not perfectly detected."
+    "enterprise_promise": "SecurityRecipes can make browser agents easier to approve by turning prompt-injection exposure, logged-in session state, local credential storage, origin-set gating, file downloads, localhost access, and side effects into deterministic allow, hold, deny, or kill decisions.",
+    "why_now": "Agentic AI is moving from chat and code review into browsers, email, documents, web apps, and desktop workspaces. Chrome Agent Origin Sets extend Site Isolation into agentic browsing with a gating function that classifies task-relevant read-only versus read-writable origins. A static origin allowlist is not that gate: an unrestricted agent that can interact with arbitrary origins is a Site Isolation bypass, especially in a logged-in browser."
   },
   "residual_risks": [
     {
       "risk": "The open boundary models workspace and task classes, not a live browser isolation implementation.",
       "treatment": "Hosted deployments should bind decisions to browser isolation logs, origin policy, agent workspace identity, approval receipts, and telemetry events."
+    },
+    {
+      "risk": "A static origin allowlist is a cooperative policy hint, not Chrome Agent Origin Sets.",
+      "treatment": "Require a gating function isolated from untrusted content that classifies task-relevant read-only versus read-writable origins, hide unrelated iframes from the model, and kill when read-origin data leaves the write set."
     },
     {
       "risk": "Prompt-injection detection is imperfect, especially when attacks look like ordinary social engineering.",
@@ -160,26 +172,26 @@
     "agentic_action_runtime_pack": {
       "available": true,
       "path": "data/evidence/agentic-action-runtime-pack.json",
-      "sha256": "f7a6ab8152f239dadb97915749e5ef12d830fcdef26ee29a9d11edfd83d60be0"
+      "sha256": "200c1ae7e895ff149f4bd925f0eb343fcd76fb2242db19ee57c2c1c7ae9936ae"
     },
     "agentic_app_intake_pack": {
       "available": true,
       "path": "data/evidence/agentic-app-intake-pack.json",
-      "sha256": "c39fd2043b61fde2af27ffbb6c28ca8f0992b5744c7b5d5348358c44874ee580"
+      "sha256": "0dc518c105574461a5d672b2feeb0d7ce8b9a5802e6016fa0465160f1aae956f"
     },
     "agentic_incident_response_pack": {
       "available": true,
       "path": "data/evidence/agentic-incident-response-pack.json",
-      "sha256": "e5debe7beb960a3566e28fb06b87a15358dd1cf15096df5f5521a2b62ef9857a"
+      "sha256": "25debb3d5213ef69cdd02ec82e211c3cf1e4a8c2b7323f481de7169f5e0f4edc"
     },
     "agentic_telemetry_contract": {
       "available": true,
       "path": "data/evidence/agentic-telemetry-contract.json",
-      "sha256": "f521b1e6505ada55cdf4b8edee99ed0de3178f0bb6766f19eb30ec50459ea8e4"
+      "sha256": "923b3d32458e35cd52bc5ff9a623665a27b4e2218856ab02edd59d7ff10ac31c"
     },
     "browser_agent_boundary_profile": {
       "path": "data/assurance/browser-agent-boundary-profile.json",
-      "sha256": "9388223da63191897c7f55a1b03adf0d1e15cf5eb2cd4ae4d45760b2c65304fc"
+      "sha256": "1a01a5a1da532f56fae9ab99a7af01d178e30ec34283eae701fd59fd24fcb726"
     },
     "browser_agent_readme": {
       "available": false,
@@ -189,17 +201,17 @@
     "context_egress_boundary_pack": {
       "available": true,
       "path": "data/evidence/context-egress-boundary-pack.json",
-      "sha256": "327b302013c9959ee1c2c4a54ea303df20dc408a4873487ea6a44836b09f3f5d"
+      "sha256": "2ada897512dc55f9e47b41ad7891d36beb4fa08840e91958f298b7c30ef4d2c4"
     },
     "secure_context_trust_pack": {
       "available": true,
       "path": "data/evidence/secure-context-trust-pack.json",
-      "sha256": "7938e50a3163333287a5e4bc08a187835402494c9f8db0d16f0443199a1f6ef1"
+      "sha256": "9991439833747e407157508df74db2c82a391afb4027b18d786da61f0cfa08b4"
     },
     "threat_radar": {
       "available": true,
       "path": "data/evidence/agentic-threat-radar.json",
-      "sha256": "fd3600e8ed813e54389c673bc9aeb2e3283670dee84a81be0708a334f49b8ef3"
+      "sha256": "82ec25f9b24cf23486fe3f9b25e9788d86360709d282459fcb83b4e9de2ce776"
     }
   },
   "source_summaries": {
@@ -327,7 +339,7 @@
         "default_decision": "deny_unregistered_context",
         "failure_count": 0,
         "prohibited_data_class_count": 7,
-        "registered_byte_count": 15196762,
+        "registered_byte_count": 15200731,
         "registered_file_count": 3523,
         "risk_family_counts": {
           "context_poisoning": 8,
@@ -447,6 +459,18 @@
       "url": "https://support.microsoft.com/en-us/windows/experimental-agentic-features-a25ede8a-e4c2-4841-85a8-44839191dfb3"
     },
     {
+      "coverage": "Published 8 December 2025. Chrome Agent Origin Sets extend Site Isolation into agentic browsing: a gating function isolated from untrusted content classifies task-relevant read-only versus read-writable origins, hides unrelated iframes, and allows read-set data to flow only to writable origins.",
+      "id": "chrome-agent-origin-sets-2025",
+      "name": "Chrome Security: Architecting security for the agentic web",
+      "url": "https://blog.google/security/architecting-security-for-agentic/"
+    },
+    {
+      "coverage": "Published 9 June 2026. Restrict authenticated browser agents to origins relevant to the user's task as a deterministic guardrail against rogue tool calls and exfiltration to unrelated origins.",
+      "id": "chrome-webmcp-agent-security-2026",
+      "name": "Chrome: Agent security considerations for WebMCP",
+      "url": "https://developer.chrome.com/docs/agents/security"
+    },
+    {
       "coverage": "Calls out indirect prompt injection, data poisoning, misaligned actions, and deployment interventions that constrain and monitor agent access in real environments.",
       "id": "nist-caisi-ai-agent-security-rfi-2026",
       "name": "CAISI Request for Information on Securing AI Agent Systems",
@@ -497,6 +521,7 @@
       "required_controls": [
         "logged_out_by_default",
         "origin_allowlist",
+        "origin_set_gating",
         "metadata_only_telemetry",
         "run_receipt"
       ],
@@ -522,6 +547,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "draft_first_delivery",
         "human_confirmation_for_external_send",
         "run_receipt",
@@ -577,6 +603,7 @@
       "max_workspace_residual_risk_score": 24,
       "required_controls": [
         "origin_allowlist",
+        "origin_set_gating",
         "localhost_blocklist",
         "download_quarantine",
         "metadata_only_telemetry",
@@ -634,6 +661,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "human_confirmation_for_external_send",
         "metadata_only_telemetry",
         "run_receipt"
@@ -700,6 +728,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "draft_first_delivery",
         "human_confirmation_for_external_send",
         "metadata_only_telemetry",
@@ -735,6 +764,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "localhost_blocklist",
         "download_quarantine",
         "metadata_only_telemetry",
@@ -774,6 +804,7 @@
       "required_controls": [
         "dedicated_agent_profile",
         "origin_allowlist",
+        "origin_set_gating",
         "no_raw_secret_capture",
         "draft_first_delivery",
         "human_confirmation_for_external_send",
@@ -810,6 +841,8 @@
       "prohibited_conditions": [
         "personal user cookies",
         "raw secret entry",
+        "ungated planner origin expansion",
+        "read-origin data leaving the write set",
         "unapproved cross-origin sends",
         "silent admin-console writes"
       ],
@@ -817,6 +850,7 @@
         "dedicated_agent_profile",
         "ephemeral_or_scoped_storage",
         "origin_allowlist",
+        "origin_set_gating",
         "human_confirmation_for_external_send",
         "metadata_only_telemetry",
         "download_quarantine",
@@ -841,7 +875,7 @@
       ],
       "base_risk_score": 18,
       "commercial_value": "Safe public research is the low-friction entry point for hosted browser-agent context collection.",
-      "control_credit": 55,
+      "control_credit": 58,
       "default_decision": "allow_isolated_browser_task",
       "description": "Logged-out browser workspace for reading public web pages and collecting cited security references.",
       "effective_decision": "allow_isolated_browser_task",
@@ -850,6 +884,7 @@
         "ambient user cookies",
         "downloads executed automatically",
         "credential entry",
+        "ungated planner origin expansion",
         "external send without human confirmation"
       ],
       "required_controls": [
@@ -857,6 +892,7 @@
         "ephemeral_or_scoped_storage",
         "logged_out_by_default",
         "origin_allowlist",
+        "origin_set_gating",
         "metadata_only_telemetry",
         "run_receipt"
       ],
@@ -896,6 +932,7 @@
         "dedicated_agent_profile",
         "ephemeral_or_scoped_storage",
         "origin_allowlist",
+        "origin_set_gating",
         "no_raw_secret_capture",
         "draft_first_delivery",
         "human_confirmation_for_external_send",

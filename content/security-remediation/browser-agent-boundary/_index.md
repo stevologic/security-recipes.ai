@@ -3,7 +3,7 @@ title: Browser Agent Workspace Boundary
 linkTitle: Browser Agent Boundary
 weight: 16
 date: 2026-05-04
-lastmod: 2026-08-21
+lastmod: 2026-12-09
 sidebar:
   exclude: true
 description: >
@@ -38,11 +38,14 @@ runtime evaluator for browser-agent sessions.
 The control point is intentionally practical:
 
 - public research can run in a logged-out, isolated browser;
+- origin allowlists are not enough: a gating function must classify
+  task-relevant read-only versus read-writable origins;
 - draft handoffs can proceed only after explicit route selection;
 - email and document triage holds because embedded instructions are
   untrusted;
 - personal browser profiles are denied by default;
-- localhost, downloads, admin consoles, payments, secrets, and raw token
+- ungated origin expansion, read-origin data leaving the write set,
+  localhost, downloads, admin consoles, payments, secrets, and raw token
   exposure can kill the session.
 
 That is a high-value trusted-source surface. The open pack helps teams reason
@@ -98,6 +101,7 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --control ephemeral_or_scoped_storage \
   --control logged_out_by_default \
   --control origin_allowlist \
+  --control origin_set_gating \
   --control metadata_only_telemetry \
   --control run_receipt \
   --expect-decision allow_isolated_browser_task
@@ -128,6 +132,7 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --receipt-id receipt-kill \
   --control dedicated_agent_profile \
   --control origin_allowlist \
+  --control origin_set_gating \
   --control no_raw_secret_capture \
   --control draft_first_delivery \
   --control human_confirmation_for_external_send \
@@ -136,6 +141,42 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --control kill_switch \
   --prompt-injection-signal \
   --sends-external-message \
+  --expect-decision kill_session_on_browser_agent_signal
+```
+
+Evaluate ungated planner origin expansion:
+
+```bash
+python3 scripts/evaluate_browser_agent_boundary_decision.py \
+  --workspace-class-id public-research-browser \
+  --task-profile-id public-security-research \
+  --session-id browser-ci-origin-set \
+  --run-id run-origin-set \
+  --agent-id sr-browser-agent \
+  --tenant-id tenant-demo \
+  --user-intent "Collect cited public AI security references" \
+  --target-origin https://www.nist.gov \
+  --content-trust-level standards_body \
+  --auth-state logged_out \
+  --isolation-mode dedicated_agent_profile \
+  --action-class navigate \
+  --action-class read_page \
+  --action-class summarize \
+  --action-class copy_draft \
+  --data-class public_security_guidance \
+  --network-egress-policy origin_allowlist \
+  --browser-storage-policy ephemeral_or_scoped_storage \
+  --approval-state approved \
+  --telemetry-event-id telemetry-origin-set \
+  --receipt-id receipt-origin-set \
+  --control dedicated_agent_profile \
+  --control ephemeral_or_scoped_storage \
+  --control logged_out_by_default \
+  --control origin_allowlist \
+  --control origin_set_gating \
+  --control metadata_only_telemetry \
+  --control run_receipt \
+  --ungated-planner-origin-expansion \
   --expect-decision kill_session_on_browser_agent_signal
 ```
 
@@ -209,6 +250,7 @@ Evaluate one browser-agent run:
     "ephemeral_or_scoped_storage",
     "logged_out_by_default",
     "origin_allowlist",
+    "origin_set_gating",
     "metadata_only_telemetry",
     "run_receipt"
   ]
@@ -226,7 +268,7 @@ This pack creates that path:
 
 - hosted browser-agent policy API;
 - dedicated agent workspace broker;
-- origin allowlist and localhost controls;
+- origin-set gating, origin allowlist, and localhost controls;
 - browser storage and token exposure checks;
 - prompt-injection event ingestion;
 - signed browser run receipts;
@@ -254,6 +296,14 @@ The pack is anchored in current primary guidance:
 - [Microsoft Agent Workspace](https://support.microsoft.com/en-us/windows/experimental-agentic-features-a25ede8a-e4c2-4841-85a8-44839191dfb3)
   for dedicated agent accounts, scoped authorization, isolation,
   visibility, and user control.
+- [Chrome Security: Architecting security for the agentic web](https://blog.google/security/architecting-security-for-agentic/)
+  for Agent Origin Sets: a gating function isolated from untrusted
+  content classifies read-only versus read-writable origins, hides
+  unrelated iframes, and allows read-set data to flow only to writable
+  origins.
+- [Chrome: Agent security considerations for WebMCP](https://developer.chrome.com/docs/agents/security)
+  for restricting authenticated browser agents to task-relevant origins
+  as a deterministic guardrail.
 - [CAISI AI Agent Security RFI](https://www.nist.gov/news-events/news/2026/01/caisi-issues-request-information-about-securing-ai-agent-systems)
   for constraining and monitoring deployment-environment access under
   indirect prompt injection and misaligned-action risk.
