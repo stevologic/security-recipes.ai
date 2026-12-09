@@ -2131,76 +2131,45 @@
       "verification_steps": []
     },
     "CVE-2018-19949": {
-      "business_risk": "Critical unauthenticated remote command injection in QNAP NAS File Station (CVSS 9.8) that is listed in CISA KEV with known ransomware campaign use, enabling full device compromise and data impact.",
-      "claim_evidence": [
-        {
-          "claim": "QTS unspecified versions before 4.4.2.1231, 4.4.1.1201, 4.3.6.1218, 4.3.4.1190, 4.3.3.1161 and 4.2.6 (with additional NVD CPEs for selected 4.2.6 builds)",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2018-19949"
-        },
-        {
-          "claim": "Command injection that could allow remote attackers to run arbitrary commands",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2018-19949"
-        },
-        {
-          "claim": "QTS 4.4.2.1231 on build 20200302, QTS 4.4.1.1201 on build 20200130, QTS 4.3.6.1218 on build 20200214, QTS 4.3.4.1190 on build 20200107, QTS 4.3.3.1161 on build 20200109, QTS 4.2.6 on build 20200109",
-          "kind": "fixed_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2018-19949"
-        }
-      ],
-      "exposure_conditions": [
-        "QNAP NAS devices running affected QTS versions",
-        "File Station component",
-        "remotely reachable over the network with no privileges or user interaction required"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T16:57:53Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:33:02Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply QTS firmware updates per vendor instructions to a version that includes the fix.",
-        "Log on to QTS as administrator, go to Control Panel > System > Firmware Update, and use Live Update to check for and install the latest available update for the NAS model."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2018-19949",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-19949",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-19969",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-0049",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-20149",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-9849",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-15949",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-1000049",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-20749",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-19948",
-        "https://www.qnap.com/de-de/security-advisory/qsa-20-01",
-        "https://www.qnap.com/en-us/security-advisory/qsa-20-10",
-        "https://www.cisa.gov/news-events/bulletins/sb18-344",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-18-352-02",
-        "https://www.cisa.gov/news-events/bulletins/sb19-203",
-        "https://www.cisa.gov/news-events/bulletins/sb19-168",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-19949",
         "https://www.cve.org/CVERecord?id=CVE-2018-19949",
+        "https://avd.aquasec.com/nvd/2018/cve-2018-19949/",
         "https://cve.report/CVE-2018-19949",
-        "https://cve.yack.one/cve/CVE-2018-19949",
-        "https://www.qnap.com/en-au/security-advisory/qsa-22-03",
-        "https://www.qnap.com/en-us/security-advisory/qsa-23-05"
+        "https://www.qnap.com/en-us/security-advisory/qsa-20-01",
+        "https://www.immunitysec.com/vulnerabilities/cve-2018-19949/",
+        "https://cubepath.com/security/cve/CVE-2018-19949",
+        "https://socradar.io/free-tools/cve-radar/CVE-2018-19949",
+        "https://www.cvedetails.com/cve/CVE-2018-19949/",
+        "https://cvefeed.io/vuln/detail/CVE-2018-19949",
+        "https://nvd.nist.gov/vuln/detail/cve-2018-19949",
+        "https://nvd.nist.gov/vuln/detail/cve-2018-0049",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:microfocus:service_management_automation:2017.11:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-20149",
+        "https://www.qnap.com/hu-hu/security-advisory/qsa-20-05",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2018-19949/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-19949",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=QNAP&field_date_added_wrapper=all&sort_by=field_date_added&items_per_page=20",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.qnap.com/zh-tw/security-advisory/qsa-20-01"
       ],
       "schema_version": 2,
       "source_fingerprint": "46c948560b23db0405eacc25aa702ba0e4d9c6fbd6fe6f9b46c446e22a39ccbd",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2018-19949",
-        "https://www.cve.org/CVERecord?id=CVE-2018-19949"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The CNA/NVD description names specific QTS builds (such as 4.4.2.1231 build 20200302) as having the fix, while the referenced QSA-20-01 advisory lists later builds (such as 4.4.2.1270 build 20200410 and later) as already fixed.",
-        "Sources do not detail whether File Station must be explicitly installed or enabled, or any other configuration needed for exposure."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "After the firmware update, confirm in QTS Control Panel that the installed QTS version and build is at or beyond a vendor-listed fixed release.",
-        "Re-run the Live Update check to confirm no further updates are offered for the device model."
-      ]
+      "verification_steps": []
     },
     "CVE-2018-20753": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -4756,82 +4725,48 @@
       "verification_steps": []
     },
     "CVE-2020-12812": {
-      "business_risk": "Critical improper authentication allowing FortiToken 2FA bypass on SSL VPN (and potentially administrative access) under specific LDAP configurations; listed in CISA KEV with known ransomware campaign use.",
-      "claim_evidence": [
-        {
-          "claim": "To trigger this issue an organization must have local user entries on the FortiGate with 2FA referencing back to LDAP, the same users as members of a group on the LDAP server, and at least one such LDAP group configured on FortiGate and used in an authentication policy (administrative users, SSL or IPSEC VPN).",
-          "kind": "exposure",
-          "source_url": "https://www.fortinet.com/blog/psirt-blogs/product-security-advisory-and-analysis-observed-abuse-of-fg-ir-19-283"
-        },
-        {
-          "claim": "This blog analysis describes the observed abuse and provides additional context so that administrators can confirm that they are not impacted.",
-          "kind": "verification",
-          "source_url": "https://www.fortinet.com/blog/psirt-blogs/product-security-advisory-and-analysis-observed-abuse-of-fg-ir-19-283"
-        },
-        {
-          "claim": "Apply updates per vendor instructions.",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-12812"
-        }
-      ],
-      "exposure_conditions": [
-        "FortiOS SSL VPN (or other authentication policies) in use",
-        "Local FortiGate user entries configured with two-factor authentication (FortiToken) and remote authentication type such as LDAP",
-        "LDAP directory treats usernames as case-insensitive while FortiGate local matching is case-sensitive by default",
-        "LDAP groups of which the users are members are also configured on the FortiGate and used in authentication policies, enabling fallback authentication when the local username case does not match"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T17:05:15Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:38:57Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade FortiOS to 6.0.10 or later, 6.2.4 or later, or 6.4.1 or later per the vendor PSIRT advisory",
-        "If upgrade is not immediately possible, apply the vendor-described configuration change to disable username case sensitivity on local accounts that use remote authentication and two-factor authentication",
-        "Remove unnecessary secondary LDAP groups from authentication policies if they are not required"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2020-12812",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-12862",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-12887",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-12829",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-12872",
-        "https://www.fortiguard.com/psirt/FG-IR-20-005",
-        "https://www.fortiguard.com/psirt/FG-IR-20-054",
-        "https://www.fortiguard.com/psirt/FG-IR-20-033",
-        "https://www.fortiguard.com/psirt/FG-IR-20-002",
-        "https://fortiguard.com/psirt/FG-IR-20-083",
-        "https://www.fortinet.com/blog/psirt-blogs/product-security-advisory-and-analysis-observed-abuse-of-fg-ir-19-283",
-        "https://feeds.fortinet.com/~/939266474/0/fortinet/blog/psirt~Product-Security-Advisory-and-Analysis-Observed-Abuse-of-FGIR&m=1",
-        "https://www.fortinet.com/jp/blog/psirt-blogs/product-security-advisory-and-analysis-observed-abuse-of-fg-ir-19-283",
-        "https://www.itsecuritynews.info/product-security-advisory-and-analysis-observed-abuse-of-fg-ir-19-283/",
-        "https://www.tenablecloud.cn/plugins/nessus/141122",
-        "https://www.cisa.gov/news-events/bulletins/sb20-167",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-20-170-02",
-        "https://www.cisa.gov/ncas/bulletins/sb20-321",
-        "https://www.cisa.gov/news-events/bulletins/sb21-060",
-        "https://www.cisa.gov/news-events/bulletins/sb26-271",
-        "https://www.cve.org/CVERecord?id=CVE-2020-12812",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-12812/",
+        "https://secalerts.co/vulnerability/CVE-2020-12812",
         "https://www.cvedetails.com/cve/CVE-2020-12812/",
-        "https://rottenwifi.com/fortinet-warns-cve-2020-12812-fortios-2fa-bypass-remains-under-attack/",
+        "https://cubepath.com/security/cve/CVE-2020-12812",
+        "https://nhimg.org/glossary/cve-2020-12812-fortinet-fortios-ssl-vpn-improper-authentication/",
+        "https://www.cyber-defence.io/tools/cve/CVE-2020-12812",
+        "https://cvefeed.io/vuln/detail/CVE-2020-12812",
+        "https://cvetodo.com/cve/CVE-2020-12812",
+        "https://socradar.io/free-tools/cve-radar/CVE-2020-12812",
+        "https://www.fortiguard.com/psirt?page=61&date=&severity=&product=&component=&discovered=&attack_type=&version=",
+        "https://www.fortiguard.com/psirt/FG-IR-20-005",
+        "https://www.fortiguard.com/psirt?product=FortiOS&severity=2",
+        "https://www.fortiguard.com/psirt/FG-IR-20-002",
+        "https://www.fortiguard.com/psirt/FG-IR-19-060",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-12820",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-12862",
+        "https://www.fortiguard.com/psirt/FG-IR-19-283",
+        "https://www.tenable.com/plugins/nessus/141122",
+        "https://avd.aquasec.com/nvd/2020/cve-2020-12812/",
+        "https://jp.tenable.com/plugins/nessus/141122",
+        "https://www.infosecmatter.com/nessus-plugin-library/?id=141122",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-12812"
       ],
       "schema_version": 2,
       "source_fingerprint": "a7fd620c46d5a9cba053142e6f65679540813d6412ec034eca83a74a25501de9",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-12812",
-        "https://www.fortinet.com/blog/psirt-blogs/product-security-advisory-and-analysis-observed-abuse-of-fg-ir-19-283",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-12812"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD page content including CPE listings could not be retrieved due to JavaScript requirements; version ranges rely on the vendor advisory and NVD search snippets",
-        "Vendor blog describes a renamed configuration setting (username-sensitivity) on later FortiOS releases that is not present in the original 2020 PSIRT advisory"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed FortiOS version using the device system information display and compare it to the fixed versions listed in the Fortinet PSIRT advisory FG-IR-19-283",
-        "Review whether local users with two-factor authentication and LDAP remote type exist together with LDAP groups assigned to SSL VPN or administrative authentication policies, as described in vendor analysis, to determine if the exposure conditions apply"
-      ]
+      "verification_steps": []
     },
     "CVE-2020-1350": {
       "business_risk": "Critical remote code execution (CVSS 3.1 10.0) in Windows DNS Server that can run arbitrary code as Local System; classified as wormable with no authentication or user interaction required; listed in CISA KEV with known ransomware campaign use unknown.",
@@ -5062,50 +4997,38 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T16:59:29Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:34:13Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2020-14871",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-14871/change-record?changeRecordedOn=12/09/2020T22:15:11.810-0500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-14871",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-14971",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-15871",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-15271",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-26971",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-10871",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-18171",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-28471",
-        "https://www.oracle.com/security-alerts/cpuoct2020.html",
-        "https://www.oracle.com/security-alerts/cpuoct2020verbose.html",
-        "https://docs.oracle.com/iaas/releasenotes/services/conteng",
-        "https://docs.oracle.com/en/industries/communications/session-border-controller/10.1.0/configuration/sip-interfaces1.html",
-        "https://docs.oracle.com/en/industries/communications/session-border-controller/10.1.0/configuration/ims-support-private-header-extensions-3gpp.html",
-        "https://linux.oracle.com/errata/ELSA-2025-20471.html",
-        "https://docs.oracle.com/en/cloud/paas/visual-builder/visualbuilder-manage-development-process/check-security-vulnerabilities-your-projects-npm-packages-dependencies.html",
-        "https://www.oracle.com/corporate/pressrelease/oracle-buys-instantis-110812.html",
-        "https://docs.oracle.com/cd/E26924_01/html/E25934/rights-1.html",
-        "https://docs.oracle.com/cd/E27998_01/html/E48433/configuration__services__ftp.html",
-        "https://www.cisa.gov/ncas/bulletins/sb20-300",
-        "https://www.cisa.gov/news-events/bulletins/sb20-181",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-222-09",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-20-168-01"
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:oracle:solaris:9:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:oracle:solaris:11:*:*:*:*:*:sparc:*",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:oracle:communications_ip_service_activator:7.4.0:*:*:*:*:*:*:*",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-14871/",
+        "https://www.cve.org/CVERecord?id=CVE-2020-14871",
+        "http://web.archive.org/web/20210921121250/https://www.fireeye.com/blog/threat-research/2020/11/critical-buffer-overflow-vulnerability-in-solaris-can-allow-remote-takeover.html",
+        "https://app.opencve.io/cve/CVE-2020-14871",
+        "https://oracle.com/security-alerts/bulletinjul2025.html",
+        "https://www.oracle.com/security-alerts/bulletinoct2020.html",
+        "https://docs.oracle.com/cd/E36784_01/pdf/E37126.pdf",
+        "https://www.oracle.com/security-alerts/bulletinapr2020.html",
+        "https://www.oracle.com/security-alerts/bulletinjul2020.html",
+        "https://www.oracle.com/security-alerts/cpuoct2020traditional.html",
+        "https://www.oracle.com/security-alerts/bulletinapr2026.html",
+        "https://www.oracle.com/security-alerts/bulletinjul2026.html",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-14871"
       ],
       "schema_version": 2,
       "source_fingerprint": "59d883ee81f0a99feec0175f2dfbba81f38ef2627dbcfbd6ea0b9148703a695a",
-      "source_urls": [
-        "https://www.oracle.com/security-alerts/cpuoct2020.html",
-        "https://www.oracle.com/security-alerts/cpuoct2020verbose.html"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Public Oracle CPU advisory does not publish specific patch IDs, SRU numbers, or My Oracle Support document contents for the fix",
-        "No vendor-published inert verification procedure or configuration check is present in the consulted sources",
-        "NVD detail page content was not retrievable in this session",
-        "ZFSSA affected listing (8.8) versus the non-exploitable note (8.7 and later) is not further reconciled in the public text",
-        "No concrete post-patch version string (beyond the 11.1+/8.7+ non-exploitable note) is stated as the remediating release"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -5336,152 +5259,90 @@
       "verification_steps": []
     },
     "CVE-2020-15999": {
-      "business_risk": "Critical known-exploited heap buffer overflow (CWE-787) in FreeType as used by Google Chrome; remote attacker can potentially cause heap corruption via a crafted HTML page requiring user interaction; listed in CISA KEV with exploit chains reported on Windows and Android.",
-      "claim_evidence": [
-        {
-          "claim": "Google Chrome uses FreeType and is affected by a heap buffer overflow in Freetype",
-          "kind": "affected_product",
-          "source_url": "https://chromereleases.googleblog.com/2020/10/stable-channel-update-for-desktop_20.html"
-        },
-        {
-          "claim": "Google Chrome prior to 86.0.4240.111",
-          "kind": "affected_version",
-          "source_url": "https://chromereleases.googleblog.com/2020/10/stable-channel-update-for-desktop_20.html"
-        },
-        {
-          "claim": "Google Chrome 86.0.4240.111",
-          "kind": "fixed_version",
-          "source_url": "https://chromereleases.googleblog.com/2020/10/stable-channel-update-for-desktop_20.html"
-        },
-        {
-          "claim": "The stable channel has been updated to 86.0.4240.111",
-          "kind": "verification",
-          "source_url": "https://chromereleases.googleblog.com/2020/10/stable-channel-update-for-desktop_20.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Google Chrome prior to 86.0.4240.111",
-        "FreeType versions introducing PNG sbit handling (from 2.6) prior to 2.10.4 when FT_CONFIG_OPTION_USE_PNG is enabled",
-        "Processing of fonts containing embedded PNG bitmaps, typically triggered by visiting a crafted HTML page"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T16:55:41Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:31:29Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update Google Chrome to 86.0.4240.111 or later per the stable channel advisory",
-        "Update FreeType to 2.10.4 or a distribution-provided patched package (for example Debian buster freetype 2.9.1-3+deb10u2)",
-        "Apply vendor updates for other affected products as instructed by CISA"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2020-15999",
         "https://nvd.nist.gov/vuln/detail/cve-2020-1599",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-15900",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-15989",
         "https://nvd.nist.gov/vuln/detail/cve-2020-15900",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-15899",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-15099",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16599",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-15999/change-record?changeRecordedOn=01/22/2019T11:54:31.797-0500",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-13999",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-15199",
-        "https://chromereleases.googleblog.com/2020/10/stable-channel-update-for-desktop_20.html",
-        "https://chromereleases.googleblog.com/search/label/Desktop%20Update?updated-max=2020-10-12T14:47:00-07:00&max-results=20&start=1028&by-date=false",
-        "https://chromereleases.googleblog.com/search/label/Chrome%20for%20Android?max-results=56",
-        "https://chromereleases.googleblog.com/2020/01/",
+        "https://chromereleases.googleblog.com/search/label/Stable%20updates?updated-max=2020-10-20T17:00:00-07:00&max-results=2&start=408&by-date=false",
+        "https://chromereleases.googleblog.com/2020/10/stable-channel-update-for-desktop.html",
         "https://chromereleases.googleblog.com/search/label/Beta%20updates?max-results=100",
-        "https://www.cisa.gov/ncas/bulletins/sb20-314",
-        "https://www.cisa.gov/ncas/bulletins/sb20-300",
-        "https://www.cisa.gov/news-events/bulletins/sb21-095",
-        "https://www.cisa.gov/news-events/bulletins/sb20-258",
-        "https://www.cvedetails.com/cve/CVE-2020-15999/",
-        "https://googleprojectzero.blogspot.com/p/rca-cve-2020-15999.html",
-        "https://access.redhat.com/security/cve/cve-2020-15999",
-        "https://socradar.io/free-tools/cve-radar/CVE-2020-15999",
-        "https://savannah.nongnu.org/bugs/?59308"
+        "https://chromereleases.googleblog.com/2020/02/stable-channel-update-for-desktop.html?m=1",
+        "https://chromereleases.googleblog.com/search/label/Chrome%20for%20Android?max-results=56",
+        "https://savannah.nongnu.org/bugs/?59594",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:freetype:freetype:2.9:*:*:*:*:*:*:*",
+        "https://savannah.nongnu.org/bugs/?59308",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-15900",
+        "https://savannah.nongnu.org/bugs/?func=detailitem&item_id=46118",
+        "https://savannah.nongnu.org/bugs/?45922",
+        "https://savannah.nongnu.org/bugs/?func=detailitem&item_id=46167",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-15999",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://sploitus.com/cve/CVE-2020-15999",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-15999/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-15999/",
+        "https://sourceforge.net/projects/freetype/files/freetype2/2.10.4/",
+        "https://www.debian.org/security/dsa-4699-1"
       ],
       "schema_version": 2,
       "source_fingerprint": "702fa58ec673f8faaf9dd963bedc1c6388ffd991465ae145e4217edf42439ecd",
-      "source_urls": [
-        "https://chromereleases.googleblog.com/2020/10/stable-channel-update-for-desktop_20.html",
-        "https://savannah.nongnu.org/bugs/?59308"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page content could not be fully retrieved by the fetch tool",
-        "Chrome for Android version mapping for this specific CVE is not stated in the desktop stable-channel advisory",
-        "NetApp and some Linux distribution package mappings are referenced but not fully enumerated here"
+        "Authoritative sources have not yet been retrieved; enrichment is deferred until NVD, CNA, and vendor advisory pages for CVE-2020-15999 are consulted."
       ],
-      "verification_steps": [
-        "Open Google Chrome and confirm the version shown in the About Google Chrome dialog (or chrome://version) is 86.0.4240.111 or later",
-        "Confirm the installed FreeType package version meets or exceeds the vendor-fixed release for the distribution"
-      ]
+      "verification_steps": []
     },
     "CVE-2020-16010": {
-      "business_risk": "Critical CVSS 3.1 score of 9.6. CISA Known Exploited Vulnerability. Vendor stated an exploit existed in the wild. Heap buffer overflow in Chrome for Android UI can allow a sandbox escape after renderer compromise via crafted HTML, with high impact to confidentiality, integrity, and availability on Android devices.",
-      "claim_evidence": [
-        {
-          "claim": "Google Chrome on Android prior to 86.0.4240.185",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-16010"
-        }
-      ],
-      "exposure_conditions": [
-        "Google Chrome on Android prior to 86.0.4240.185",
-        "Remote attacker who has already compromised the renderer process",
-        "Crafted HTML page requiring user interaction",
-        "Android platform only"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T16:54:03Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:29:34Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update Google Chrome for Android to 86.0.4240.185 or later via Google Play, as released in the vendor Chrome for Android advisory.",
-        "Apply updates per vendor instructions as required by CISA KEV."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2020-16010",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-16008",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16017",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16040",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-1604/change-record?changeRecordedOn=01/24/2020T13:53:32.907-0500",
         "https://nvd.nist.gov/vuln/detail/cve-2020-15810",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16120",
+        "https://nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-0161",
         "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-15800",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-16610",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16170",
-        "https://chromereleases.googleblog.com/2020/11/stable-channel-update-for-desktop.html",
-        "https://chromereleases.googleblog.com/2010",
-        "https://chromereleases.googleblog.com/search/label/Chrome%20for%20Android?max-results=56",
-        "https://chromereleases.googleblog.com/search/label/Beta%20updates?max-results=100",
-        "https://chromereleases.googleblog.com/search/label/Stable%20updates%2BDesktop%20Update?updated-max=2020-08-10T11:51:00-07:00&max-results=20&start=241&by-date=false",
+        "https://chromereleases.googleblog.com/search/label/Stable%20updates?updated-max=2020-11-03T13:24:00-08:00&max-results=1&start=865&by-date=false",
+        "https://chromereleases.googleblog.com/search/label/Stable%20updates?updated-max=2020-11-03T13:24:00-08:00&max-results=2&start=372&by-date=false",
+        "https://chromereleases.googleblog.com/",
+        "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01679392821.html",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cvedetails.com/vulnerability-list/year-2020/vulnerabilities.html?page=1&cvssscoremin=8&order=1&isInCISAKEV=1",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-0638",
         "https://www.cve.org/CVERecord?id=CVE-2020-16010",
-        "https://cvefeed.io/vuln/detail/CVE-2020-16010",
-        "https://www.cvedetails.com/cve/CVE-2020-16010/",
-        "https://security-tracker.debian.org/tracker/CVE-2020-16010",
-        "https://cve.report/CVE-2020-16010",
+        "https://googleprojectzero.blogspot.com/p/rca-cve-2020-16010.html",
+        "https://cve.yack.one/cve/CVE-2020-16010",
         "https://github.com/advisories/GHSA-x9cj-gxph-5cgf",
-        "https://www.zdnet.com/article/after-two-zero-days-in-chrome-desktop-google-patches-a-third-zero-day-in-the-android-version/",
-        "https://turingpoint.de/en/cve/CVE-2020-16010/",
-        "https://www.cisa.gov/ncas/bulletins/sb20-314"
+        "https://cve.report/CVE-2020-16010",
+        "https://cvefeed.io/vuln/detail/CVE-2020-16010",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-16010/",
+        "https://www.cvedetails.com/cve/CVE-2020-16010/"
       ],
       "schema_version": 2,
       "source_fingerprint": "6a8e2671202359b6d594e41975ccb78ec0c0cf2fb299812b07b48a2d32eb0d63",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16010"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page could not be fully retrieved in this session; facts rely on NVD search excerpts plus vendor and CISA pages, which are consistent.",
-        "Lower bound of affected Chrome versions is unspecified (prior to 86.0.4240.185).",
-        "Technical bug details at crbug.com/1144368 are not publicly expanded in the consulted sources.",
-        "Desktop Chrome is outside the Android-specific advisory for this CVE."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed Google Chrome for Android version is 86.0.4240.185 or later after the Google Play update."
-      ]
+      "verification_steps": []
     },
     "CVE-2020-16017": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -5948,71 +5809,49 @@
       "verification_steps": []
     },
     "CVE-2020-25213": {
-      "business_risk": "Critical unauthenticated remote code execution in a popular WordPress plugin, listed in CISA KEV after in-the-wild exploitation, enabling arbitrary PHP upload and execution and full site compromise.",
-      "claim_evidence": [
-        {
-          "claim": "The File Manager (wp-file-manager) plugin for WordPress",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-25213"
-        },
-        {
-          "claim": "plugin versions before 6.9 (CPE up to excluding 6.9)",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-25213"
-        }
-      ],
-      "exposure_conditions": [
-        "The File Manager (wp-file-manager) plugin for WordPress is installed at a version before 6.9",
-        "The WordPress site is reachable over the network; no authentication is required to exploit the vulnerability"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T17:03:18Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:37:58Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update the File Manager (wp-file-manager) plugin to version 6.9 or later per vendor instructions"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2020-25213",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-25613",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-25013",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-26213",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-25253",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-24513",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-26253",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-25293",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-2593",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-25813",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-21-068-04",
-        "https://www.cisa.gov/news-events/bulletins/sb20-258",
-        "https://www.cisa.gov/news-events/bulletins/sb24-127",
-        "https://www.cisa.gov/news-events/bulletins/sb20-335",
-        "https://www.cisa.gov/news-events/bulletins/sb20-251",
-        "https://wpscan.com/vulnerability/e528ae38-72f0-49ff-9878-922eff59ace9/?ref=benheater.com",
-        "https://www.cve.org/CVERecord?id=CVE-2020-25213",
+        "https://avd.aquasec.com/nvd/2020/cve-2020-25213/",
+        "https://cve.report/CVE-2020-25213",
+        "https://github.com/advisories/GHSA-w774-7g7w-83fx",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-25213/",
         "https://cvetodo.com/cve/CVE-2020-25213",
-        "https://sploitus.com/cve/CVE-2020-25213",
-        "https://www.wiz.io/vulnerability-database/cve/cve-2020-25213",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/wp-file-manager/file-manager-68-arbitrary-file-uploadremote-code-execution",
-        "https://www.infosecmatter.com/nessus-plugin-library/?id=140211",
-        "https://turingpoint.de/en/cve/CVE-2020-25213/",
-        "https://plugins.svn.wordpress.org/wpvulnerability/trunk/wpvulnerability-general.php"
+        "https://socradar.io/free-tools/cve-radar/CVE-2020-25213",
+        "https://www.tenable.com/cve/CVE-2020-25213",
+        "https://www.scyscan.com/cve-2020-25213/wordpress-file-manager-plugin-remote-code-execution-vulnerability/",
+        "https://radar.offseq.com/threat/cve-2020-25213-wordpress-file-manager-plugin-remote-code-execution-vulnerability-1bc27e5029d3e01b",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-25213?ref=sshell.co",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:phicomm:k3_firmware:21.5.37.246:*:*:*:*:*:*:*",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-25226@https:/cert-portal.siemens.com/productcert/pdf/ssa-139628.pdf@https:/nvd.nist.gov/vuln/detail/CVE-2020-25226",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-25613",
+        "https://wordpress.org/support/topic/this-plugin-is-a-hacking-tool-basically/",
+        "https://wordpress.org/support/topic/hacked-again-10/",
+        "https://plugins.svn.wordpress.org/fleet-agent-site-manager/trunk/includes/commands/class-file-upload-apply-command.php",
+        "https://wordpress.org/support/topic/security-vulnerability-95/",
+        "https://wordpress.org/support/topic/malicious-code-message/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-25213",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/bulletins/sb23-163",
+        "https://www.cisa.gov/news-events/bulletins/sb20-258",
+        "https://plugins.trac.wordpress.org/changeset/2240484"
       ],
       "schema_version": 2,
       "source_fingerprint": "b04c13200b448b1eb8b642c2cc2f361ef62427ebd5c192ee8a40d384856ead41",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-25213",
-        "https://www.cve.org/CVERecord?id=CVE-2020-25213"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Vendor changelog for 6.9 states only that a security issue was fixed, without CVE-specific technical notes",
-        "Subsequent plugin versions exist and have had unrelated later security fixes"
+        "Awaiting authoritative source confirmation."
       ],
-      "verification_steps": [
-        "In the WordPress administration Plugins screen, confirm that the File Manager plugin version is 6.9 or newer"
-      ]
+      "verification_steps": []
     },
     "CVE-2020-25223": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -6295,89 +6134,41 @@
       "verification_steps": []
     },
     "CVE-2020-29583": {
-      "business_risk": "Critical (CVSS 9.8) known-exploited hardcoded administrative credentials on Zyxel firewalls and AP controllers can allow unauthenticated remote takeover of management interfaces, enabling full device compromise. CISA KEV requires applying vendor updates.",
-      "claim_evidence": [
-        {
-          "claim": "Zyxel ATP, USG, USG FLEX and VPN series firewalls plus NXC2500 and NXC5500 AP controllers",
-          "kind": "affected_product",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-hardcoded-credential-vulnerability"
-        },
-        {
-          "claim": "Firewalls running ZLD V4.60; NXC2500/NXC5500 running V6.00 through V6.10",
-          "kind": "affected_version",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-hardcoded-credential-vulnerability"
-        },
-        {
-          "claim": "Undocumented zyfwp account with unchangeable password that can be used to log in to the SSH server or web interface with admin privileges; password present in cleartext in firmware",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-29583"
-        },
-        {
-          "claim": "ZLD V4.60 Patch 1 (December 2020) for firewall series; V6.10 Patch 1 (8 January 2021) for NXC2500 and NXC5500",
-          "kind": "fixed_version",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-hardcoded-credential-vulnerability"
-        },
-        {
-          "claim": "Products and firmware versions not listed in the vendor table are not affected; confirm installed version matches a listed patched release",
-          "kind": "verification",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-hardcoded-credential-vulnerability"
-        }
-      ],
-      "exposure_conditions": [
-        "Zyxel ATP, USG, USG FLEX, or VPN series running ZLD firmware V4.60",
-        "Zyxel NXC2500 or NXC5500 running firmware V6.00 through V6.10",
-        "Undocumented zyfwp account with unchangeable password present in firmware, usable for SSH or web-interface login with admin privileges"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T16:52:40Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:25:50Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install vendor firmware updates listed in the Zyxel advisory: ZLD V4.60 Patch 1 (December 2020) for affected firewall series and V6.10 Patch 1 (8 January 2021) for NXC2500/NXC5500",
-        "Apply updates per vendor instructions as required by the CISA KEV catalog"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-29583",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-29583",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-29583",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-29483",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-2963/change-record?changeRecordedOn=05/26/2020T11:15:12.900-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-28583",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-26983",
         "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-hardcoded-credential-vulnerability",
-        "https://www.zyxel.com/service-provider/na/en/zyxel-security-advisory-attacks-against-security-appliances",
-        "https://community.zyxel.com/en/discussion/5424/hot-fix-for-cve-2020-29583-is-available-now",
-        "https://community.zyxel.com/en/discussion/5415/what-you-should-know-about-cve-2020-29583-and-actions-to-take-to-mitigate-the-risk",
+        "https://nvd.nist.gov/vuln/detail/cve-2020-29583",
+        "https://support.zyxel.eu/hc/en-us/articles/360018610460-Enhanced-Information-for-CVE-2020-29583-Zyxel-security-advisory-for-hardcoded-credential-vulnerability",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-29583/",
+        "https://cve.report/CVE-2020-29583",
         "https://www.zyxel.com/tw/zh/support/security-advisories/CVE-2020-29583",
-        "https://community.zyxel.com/en/discussion/5396/is-my-zywall-usg-vpn-atp-usg-flex-firmware-version-affected-by-cve-2020-29583-how-to-check",
-        "https://mysupport.zyxel.com/hc/en-us/articles/4402873829394-Security-Vulnerability-Alert-and-Firmware-Patches-Firewall-Series",
-        "https://community.zyxel.com/en/discussion/5373/vulnerability-cve-2020-29583",
-        "https://community.zyxel.com/tw/discussion/5395/%E7%A8%8B%E5%BC%8F%E4%B8%AD%E8%AA%A4%E6%A4%8D%E7%AE%A1%E7%90%86%E5%B8%B3%E8%99%9F%E6%BC%8F%E6%B4%9E%E8%B3%87%E5%AE%89%E5%85%AC%E5%91%8A",
-        "https://community.zyxel.com/en/discussion/5423/hot-fix-for-cve-2020-29583-is-available-now",
-        "https://www.cisa.gov/news-events/bulletins/sb20-349",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-348-10",
-        "https://www.cisa.gov/news-events/bulletins/sb20-160",
-        "https://www.cisa.gov/ncas/bulletins/sb21-081",
-        "https://www.cisa.gov/news-events/bulletins/sb20-076",
-        "https://www.cisa.gov/news-events/bulletins/sb20-335"
+        "https://community.zyxel.com/en/discussion/5424/hot-fix-for-cve-2020-29583-is-available-now",
+        "https://www.tenable.com/cve/CVE-2020-29583/cpes",
+        "https://avd.aquasec.com/nvd/2020/cve-2020-29583/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2020-29583",
+        "https://www.zyxel.com/service-provider/na/en/zyxel-security-advisory-attacks-against-security-appliances",
+        "https://community.zyxel.com/en/discussion/5415/what-you-should-know-about-cve-2020-29583-and-actions-to-take-to-mitigate-the-risk",
+        "https://cve.report/CVE-2020-29583.pdf",
+        "https://nhimg.org/faq/cve-2020-29583-zyxel-multiple-products-use-hard-coded-credentials-being/",
+        "https://cvetodo.com/cve/CVE-2020-29583",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-29583"
       ],
       "schema_version": 2,
       "source_fingerprint": "38732d400fe7957552f6a243ab43b6f7e024311384e6861647c93786af744d85",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-29583",
-        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-hardcoded-credential-vulnerability"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD MITRE affected-product data is recorded as n/a while the vendor advisory enumerates series-level firmware; some original advisory and support URLs now redirect or 404",
-        "Exact model-by-model and sub-version (Patch 0 versus later 4.60 builds) mappings are not fully enumerated in the retrieved advisory table",
-        "No detailed inert GUI navigation for firmware-status checks appears in the authoritative advisory pages retrieved"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Compare the device running firmware version against the patched releases in the Zyxel security advisory table (ZLD V4.60 Patch 1 or V6.10 Patch 1)",
-        "Confirm products not listed in the vendor advisory table are treated as unaffected"
-      ]
+      "verification_steps": []
     },
     "CVE-2020-3161": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -6661,105 +6452,60 @@
       "verification_steps": []
     },
     "CVE-2020-5135": {
-      "business_risk": "Critical (CVSS 9.8) unauthenticated remote buffer overflow in SonicWall SonicOS firewalls that can cause denial of service and potentially arbitrary code execution. CISA KEV-listed since 2022-03-15 with known ransomware campaign use.",
-      "claim_evidence": [
-        {
-          "claim": "SonicWall SonicOS (including SonicOSv)",
-          "kind": "affected_product",
-          "source_url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0010"
-        },
-        {
-          "claim": "SonicOS 6.5.4.6-79n and earlier; SonicOS 6.5.1.11-4n and earlier; SonicOS 6.0.5.3-93o and earlier; SonicOSv 6.5.4.4-44v-21-794 and earlier (vendor advisory after typo correction; Gen 7 removed as already patched)",
-          "kind": "affected_version",
-          "source_url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0010"
-        },
-        {
-          "claim": "NVD/CVE description lists affected SonicOS Gen 6 versions 6.5.4.7, 6.5.1.12, 6.0.5.3, SonicOSv 6.5.4.v and Gen 7 version 7.0.0.0",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-5135"
-        },
-        {
-          "claim": "A buffer overflow vulnerability in SonicOS allows a remote attacker to cause Denial of Service (DoS) and potentially execute arbitrary code by sending a malicious request to the firewall",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-5135"
-        },
-        {
-          "claim": "CVE-2020-5133 and CVE-2020-5135 allow unauthenticated/authenticated attacker to cause Denial of Service due to buffer overflow, which leads to a firewall crash",
-          "kind": "exposure",
-          "source_url": "https://www.sonicwall.com/support/product-notification/sonicwall-dos-xss-vulnerabilities/kA1VN0000000Qyd0AE"
-        },
-        {
-          "claim": "SonicOS 6.5.4.7-83n; SonicOS 6.5.1.12-1n; SonicOS 6.0.5.3-94o; SonicOSv 6.5.4.v-21s-987",
-          "kind": "fixed_version",
-          "source_url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0010"
-        },
-        {
-          "claim": "Any customer using an impacted firewall product will need to upgrade the firmware; download new version from MySonicWall.com",
-          "kind": "remediation",
-          "source_url": "https://www.sonicwall.com/support/product-notification/sonicwall-dos-xss-vulnerabilities/kA1VN0000000Qyd0AE"
-        },
-        {
-          "claim": "Confirm installed firmware matches a fixed version from the vendor advisory and product notification upgrade path table",
-          "kind": "verification",
-          "source_url": "https://www.sonicwall.com/support/product-notification/sonicwall-dos-xss-vulnerabilities/kA1VN0000000Qyd0AE"
-        }
-      ],
-      "exposure_conditions": [
-        "A remote attacker can send a malicious request to an affected SonicWall firewall.",
-        "Unauthenticated or authenticated network access to the firewall is sufficient to trigger the buffer overflow according to the vendor product notification grouping this CVE with related issues."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T17:01:29Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:36:15Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade SonicOS firmware to a vendor-fixed release listed in the SonicWall PSIRT advisory.",
-        "Download the applicable firmware from MySonicWall.com; a valid support contract is not required.",
-        "Follow SonicWall firmware upgrade guidance referenced in the product notification."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-5135@https:/psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0010@https:/www.securitylab.ru/news/521582.php@https:/nvd.nist.gov/vuln/detail/CVE-2020-5135@https:/www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
-        "https://avd.aquasec.com/nvd/2020/cve-2020-5135/",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-5135",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-5135",
-        "https://www.cve.org/CVERecord?id=CVE-2020-5135",
-        "https://www.cvedetails.com/cve/CVE-2020-5135/",
+        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0010/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-5135/",
+        "https://avd.aquasec.com/nvd/2020/cve-2020-5135/",
+        "https://cubepath.com/security/cve/CVE-2020-5135",
         "https://cve.report/CVE-2020-5135",
-        "https://cvetodo.com/cve/CVE-2020-5135",
-        "https://www.helpnetsecurity.com/2020/10/16/cve-2020-5135/",
+        "https://www.cvedetails.com/cve/CVE-2020-5135/",
+        "https://www.computerweekly.com/news/252490959/SonicWall-patches-11-firewall-vulnerabilities",
         "https://cvefeed.io/vuln/detail/CVE-2020-5135",
-        "https://cve.yack.one/cve/CVE-2020-5135",
-        "https://www.sentinelone.com/vulnerability-database/cve-2020-5135/",
-        "https://github.com/advisories/GHSA-vw5m-894x-7rp4",
-        "https://socradar.io/free-tools/cve-radar/CVE-2020-5135",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2020-5135",
-        "https://turingpoint.de/en/cve/CVE-2020-5135/",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-5135",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-5135",
-        "https://nvd.nist.gov/vuln/detail/cve-2023-5135",
-        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0010",
-        "https://www.sonicwall.com/support/product-notification/sonicwall-dos-xss-vulnerabilities/kA1VN0000000Qyd0AE",
-        "https://www.sonicwall.com/ja-jp/support/product-notification/sonicwall-dos%E3%81%8A%E3%82%88%E3%81%B3xss%E8%84%86%E5%BC%B1%E6%80%A7%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/kA1VN0000000R8K0AU",
+        "https://psirt.global.sonicwall.com/",
         "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0004",
-        "https://www.cert.ssi.gouv.fr/avis/CERTFR-2020-AVI-651"
+        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0003",
+        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0019",
+        "https://www.cve.org/CVERecord?id=CVE-2020-5135",
+        "https://cvetodo.com/cve/CVE-2020-5135",
+        "https://app.opencve.io/cve/CVE-2020-5135",
+        "https://nhimg.org/faq/how-do-you-patch-or-mitigate-cve-2020-5135-sonicwall-sonicos-buffer-overflow/",
+        "https://www.tripwire.com/state-of-security/analyzing-sonicwalls-unsuccessful-fix-for-cve-2020-5135",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2025-0001",
+        "https://www.cybersecurity-help.cz/vdb/soft/sonicwall/sonicos/6.5.4.v-21s-987/",
+        "https://www.sonicwall.com/support/product-notification/sonicwall-dos-xss-vulnerabilities/kA1VN0000000Qyd0AE",
+        "https://software.sonicwall.com/Firmware/Documentation/232-005465-00_RevC_SonicOS_6.5.4.7_ReleaseNotes.pdf"
       ],
       "schema_version": 2,
       "source_fingerprint": "8c4cf130fc15ca34de070a17faa389a72af36ba6bcd41e2b5d097a11e9037600",
       "source_urls": [
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-5135",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-5135",
-        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0010",
-        "https://www.sonicwall.com/support/product-notification/sonicwall-dos-xss-vulnerabilities/kA1VN0000000Qyd0AE",
-        "https://www.cve.org/CVERecord?id=CVE-2020-5135"
+        "https://www.cve.org/CVERecord?id=CVE-2020-5135",
+        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2020-0010/",
+        "https://www.sonicwall.com/support/product-notification/sonicwall-dos-xss-vulnerabilities/kA1VN0000000Qyd0AE"
       ],
-      "status": "complete",
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD/CVE description and CPE data list SonicOS 6.5.4.7, 6.5.1.12, 6.0.5.3, SonicOSv 6.5.4.v and Gen 7 7.0.0.0 as affected, while the vendor advisory (updated 2020-10-20) lists 6.5.4.6-79n and earlier (typo correction from 6.5.4.7-79n), 6.5.1.11-4n and earlier, 6.0.5.3-93o and earlier, SonicOSv 6.5.4.4-44v-21-794 and earlier, and states Gen 7 was removed because all released Gen 7 versions were already patched.",
-        "The PSIRT advisory indicates a workaround exists but does not describe it in available text.",
-        "Vendor summaries do not specify the exact service, port, or request type beyond a malicious request to the firewall."
+        "The live PSIRT page did not return content. Indexed advisory text lists affected builds as SonicOS 6.5.4.6-79n and earlier, 6.5.1.11-4n and earlier, 6.0.5.3-93o and earlier, and SonicOSv 6.5.4.4-44v-21-794 and earlier, and says a later revision removed Gen 7 because released Gen 7 builds were already patched.",
+        "NVD and the CVE record still list SonicOS 6.5.4.7-79n and earlier and SonicOS 7.0.0.0-1 as affected, and the description still names Gen 6 6.5.4.7 and Gen 7 7.0.0.0. The affected boundary for 6.5.4.7 builds is therefore unresolved.",
+        "The product notice places Gen 7 7.0.0-Rxxx in the fixed-version column only for pre-production beta units that were not commercially available. No concrete commercial Gen 7 fixed build was retrieved.",
+        "PSIRT marks Workaround true, but no workaround procedure was present in retrieved text.",
+        "The product notice describes CVE-2020-5135 as denial of service and a firewall crash. Potential code execution is stated in the CVE and PSIRT summary, not as a confirmed outcome.",
+        "The CISA catalog page did not return this CVE entry in this session. KEV dates and the required action were taken from the NVD page snippet. Known ransomware use was not independently confirmed from a retrieved CISA page."
       ],
-      "verification_steps": [
-        "Compare the firmware version currently installed on the SonicWall appliance against the fixed versions published in the SonicWall PSIRT advisory SNWLID-2020-0010 and the associated product notification."
-      ]
+      "verification_steps": []
     },
     "CVE-2020-5847": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -6897,53 +6643,40 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-07T17:06:48Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-09T16:40:15Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-6287",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-6287",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-6286",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-6387",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-8287",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-6286",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:sap:abap_platform:7.31:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:sap:businessobjects_business_intelligence_platform:4.2:sp3:*:*:*:*:*:*&resultType=records",
         "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-195a",
         "https://www.cve.org/CVERecord?id=CVE-2020-6287",
-        "https://www.cyber.gov.au/about-us/advisories/2020-011-critical-vulnerability-sap-netweaver-application-server-cve-2020-6287",
         "https://redrays.io/blog/cve-2020-6287-multiple-vulnerabilities-in-sap-netweaver-as-java-lm-configuration-wizard-sap-security-note-2934135/",
-        "https://seclists.org/fulldisclosure/2021/Apr/6",
         "https://socradar.io/free-tools/cve-radar/CVE-2020-6287",
-        "https://www.cvedetails.com/cve/CVE-2020-6287/",
-        "https://turingpoint.de/en/cve/CVE-2020-6287/",
-        "https://vulnerability.circl.lu/vuln/cve-2020-6287?page=1",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-6287/",
+        "https://lists.openwall.net/full-disclosure/2021/04/05/3",
+        "https://www.invicti.com/web-application-vulnerabilities/sap-netweaver-recon-cve-2020-6287",
+        "https://avd.aquasec.com/nvd/2020/cve-2020-6287/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-6287/",
+        "https://cvetodo.com/cve/CVE-2020-6287",
         "https://userapps.support.sap.com/sap/support/knowledge/en/2948106",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/2953257",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/2957979",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/2081522",
-        "https://support.sap.com/content/dam/support/en_us/library/ssp/my-support/knowledge-base/security-notes-news/2021%20Patch%20Day%20Bulletin.pdf",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/3601509",
-        "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2025.html",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/3347323",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/2077481",
-        "https://www.invicti.com/web-application-vulnerabilities/sap-netweaver-recon-cve-2020-6287"
+        "https://www.acunetix.com/vulnerabilities/web/sap-netweaver-recon-cve-2020-6287/",
+        "https://onapsis.com/security-advisories/sap-recon-sap-java-unauthenticated-execution-configuration-tasks/",
+        "http://seclists.org/cert/2020/182",
+        "https://www.cvedetails.com/cve/CVE-2020-6287/",
+        "https://nvd.nist.gov/vuln/detail/cve-2020-6228",
+        "https://community.sap.com/t5/technology-q-a/sum-stuck-at-0/qaq-p/12270619",
+        "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-6287"
       ],
       "schema_version": 2,
       "source_fingerprint": "dd44d87117601f47fd94ab990562823534a06277e5bd93885c90221b31b6ccf6",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-6287",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-195a",
-        "https://www.cve.org/CVERecord?id=CVE-2020-6287",
-        "https://www.cyber.gov.au/about-us/advisories/2020-011-critical-vulnerability-sap-netweaver-application-server-cve-2020-6287",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/2948106",
-        "https://userapps.support.sap.com/sap/support/knowledge/en/2953257"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "No public authoritative source provides concrete fixed support-package or patch-level versions; those details reside in SAP Security Note 2934135 which requires SAP Support Portal access",
-        "NVD CPE entries list exact 7.30/7.31/7.40/7.50 while CISA and SAP CNA wording use 7.3 through 7.5 or “affected < 7.xx” strings",
-        "Detailed inert verification procedures appear only in login-walled SAP KBAs",
-        "Third-party reports of specific SPs cannot be used"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -24976,51 +24709,6 @@
       ],
       "verification_steps": []
     },
-    "CVE-2025-10585": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [],
-      "generated_at": "2026-11-29T09:38:42Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2025-10585",
-        "https://chromereleases.googleblog.com/search/label/Stable%20updates?updated-max=2025-09-17T16:28:00-07:00&max-results=1&start=186&by-date=false",
-        "https://chromereleases.googleblog.com/",
-        "https://chromereleases.googleblog.com/search?updated-max=2026-11-23T14:09:00-08:00&max-results=7",
-        "https://chromereleases.googleblog.com/search?updated-max=2026-11-18T21:16:00-08:00&max-results=7&start=1&by-date=false",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://chromereleases.googleblog.com/search/label/Chrome%20for%20Android?max-results=56",
-        "https://chromereleases.googleblog.com/search/label/Chrome%20for%20iOS",
-        "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
-        "https://windowsforum.com/news/siemens-cadra-v2511-fixes-zlib-cves-but-3-flaws-remain.439872/",
-        "https://securityonline.info/cve-watchtower/cve-2025-10585/",
-        "https://cve.report/software/Siemens/CADRA",
-        "https://www.cyber-defence.io/tools/cve/CVE-2025-10585",
-        "http://www.nessus.org/u?5552dc8f",
-        "https://www.ox.security/ox-radar/cve/CVE-2025-10585/",
-        "https://cvetodo.com/cve/CVE-2025-10585",
-        "https://www.securityweek.com/chrome-140-update-patches-sixth-zero-day-of-2025/",
-        "https://www.cisa.gov/news-events/alerts/2025/09/23/cisa-adds-one-known-exploited-vulnerability-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-5419",
-        "https://www.cisa.gov/news-events/bulletins/sb26-257",
-        "https://www.cisa.gov/news-events/bulletins/sb25-321",
-        "https://chromereleases.googleblog.com/2025/10/long-term-support-channel-update-for_10.html",
-        "https://chromereleases.googleblog.com/2025/09/stable-channel-update-for-desktop_17.html",
-        "https://www.cisa.gov/news-events/bulletins/sb26-187"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "48e8cb16f297b54d07d50b958bbb873d8234a64c43964e23d1b6073bca34cd4f",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
     "CVE-2025-12480": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -25106,60 +24794,6 @@
       "status": "insufficient_evidence",
       "uncertainty": [
         "Authoritative sources are being consulted before any enrichment claims are emitted."
-      ],
-      "verification_steps": []
-    },
-    "CVE-2025-13223": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [],
-      "generated_at": "2026-11-14T16:08:49Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-13223",
-        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:siemens:cadra:-:*:*:*:*:*:*:*&resultType=records",
-        "https://chromereleases.googleblog.com/search/label/Desktop%20Update?updated-max=2025-02-18T15:44:00-08:00&max-results=20&start=356&by-date=false",
-        "https://chromereleases.googleblog.com/2026/",
-        "https://chromereleases.googleblog.com/search/label/Beta%20updates?max-results=100",
-        "https://chromereleases.googleblog.com/search/label/Stable%20updates%2BDesktop%20Update?updated-max=2025-09-09T13:57:00-07:00&max-results=20&start=11&by-date=false",
-        "https://chromereleases.googleblog.com/search/label/Desktop%20Update",
-        "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
-        "https://cipherssecurity.com/cve/CVE-2025-13223/",
-        "https://windowsforum.com/news/siemens-cadra-v2511-fixes-zlib-cves-but-3-flaws-remain.439872/",
-        "https://cve.yack.one/products/siemens:cadra",
-        "https://vulnerability.circl.lu/vuln/CVE-2025-13223?page=2",
-        "https://sploitus.com/cve/CVE-2025-13223",
-        "https://vulntide.com/vulnerability/cve-2025-13223/",
-        "https://www.immunitysec.com/vulnerabilities/cve-2025-13223/",
-        "https://cve.report/CVE-2025-13223",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-13223",
-        "https://www.cisa.gov/news-events/bulletins/sb25-321",
-        "https://www.cisa.gov/news-events/bulletins/sb26-187",
-        "https://cert-portal.siemens.com/productcert/html/ssa-485750.html",
-        "https://cert-portal.siemens.com/news/2026/04/14/increasing-vulnerability-transparency-with-supplier-adp/",
-        "https://cert-portal.siemens.com/productcert/pdf/ssa-282044.pdf",
-        "https://cert-portal.siemens.com/productcert/html/ssa-001569.html",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "20f736cc3eac50cbbc225d184aa2d43323726627cdd2515552396de8bef66b87",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-13223",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-13223",
-        "https://cert-portal.siemens.com/productcert/html/ssa-470355.html"
-      ],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "No consulted source documents an inert verification procedure, so recipe_specificity cannot be specific.",
-        "The retrieved Chrome release note covers the desktop stable channel only; Android, iOS, ChromeOS, and other Chromium-based products were not confirmed.",
-        "The CVE record bounds affected Chrome below 142.0.7444.175, while the desktop release note names Mac 142.0.7444.176 and both Windows 142.0.7444.175 and 142.0.7444.176. Sources do not explain that difference.",
-        "The Siemens advisory does not describe how CADRA exposes the V8 issue or provide a product-specific mitigation beyond stating that no fix is available and referring to general security recommendations.",
-        "Direct retrieval of the NVD detail page returned no content; NVD version and scoring facts are taken from the NVD search-result excerpt and are corroborated by the Siemens advisory text.",
-        "Ransomware campaign use is listed as unknown and is not inferred."
       ],
       "verification_steps": []
     },
@@ -26709,54 +26343,6 @@
       "status": "insufficient_evidence",
       "uncertainty": [
         "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
-    "CVE-2025-25249": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-10-20T00:11:11Z",
-      "model": "grok-4.6",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2025-25249",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-25349",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-25249",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24989",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-24989/change-record?changeRecordedOn=02%2F21%2F2025T13%3A15%3A36.903-0500",
-        "https://fortiguard.fortinet.com/psirt/FG-IR-24-257",
-        "https://fortiguard.fortinet.com/psirt/FG-IR-25-016",
-        "https://fortiguard.fortinet.com/psirt?product=FortiOS,FortiOS-6K7K,FortiSandbox&severity=5,4",
-        "https://fortiguard.fortinet.com/psirt/FG-IR-24-457",
-        "https://fortiguard.fortinet.com/psirt/FG-IR-24-364",
-        "https://www.cve.org/CVERecord?id=CVE-2025-25249",
-        "https://cve.report/CVE-2025-25249",
-        "https://www.cvedetails.com/cve/CVE-2025-25249/",
-        "https://psirt.com/cve/CVE-2025-25249",
-        "https://www.cisa.gov/news-events/alerts/2026/09/09/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-205-03",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-24990",
-        "https://www.cisa.gov/news-events/bulletins/sb25-251",
-        "https://fortiguard.fortinet.com/psirt?page=4&date=&severity=4,3&product=FortiAP-C,FortiAnalyzer%20Cloud,FortiOS,FortiSwitchManager,FortiOS-6K7K,FortiAnalyzer-BigData,FortiSwitch,FortiAP-W2,FortiManager%20Cloud,FortiManager,FortiSandbox%20Cloud,FortiAP,FortiAnalyzer,FortiSwitchAXFixed,FortiSandbox,FortiAP-S,FortiSandbox%20PaaS,FortiAP-U,FortiExtender&component=&discovered=&attack_type=&version=",
-        "https://fortiguard.fortinet.com/psirt?page=2&date=&severity=1,4,2&product=FortiSandbox,Meru%20Controller,FortiClientAndroid,FortiMail,FortiOS-6K7K,FortiDDoS-F,FortiCache,FortiSIEM,FortiOS&component=&version="
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "6579f1986e37a1a20c3525821cc2f450743518479e86e53b55ee07f4c5dd73e7",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "CNA/NVD affected-version listings are narrower than the Fortinet advisory table",
-        "FortiSASE is named by CISA as affected but specific versions and customer actions are not detailed in the primary Fortinet PSIRT advisory",
-        "FortiOS 6.4 has no concrete successor version (migrate only)",
-        "NVD page content could not be fully retrieved",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
       ],
       "verification_steps": []
     },
@@ -30469,80 +30055,6 @@
       ],
       "verification_steps": []
     },
-    "CVE-2025-59718": {
-      "business_risk": "Critical unauthenticated FortiCloud SSO authentication bypass (CWE-347) on Fortinet FortiOS, FortiProxy, and FortiSwitchManager, plus Siemens RUGGEDCOM APE1808 systems running affected Fortinet NGFW. If FortiCloud SSO administrative login is enabled, a crafted SAML response can bypass login and yield high-impact administrative access. The CVE is in CISA KEV with known exploitation.",
-      "claim_evidence": [
-        {
-          "claim": "CISA KEV required action is to apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use if mitigations are unavailable.",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-59718"
-        }
-      ],
-      "exposure_conditions": [
-        "FortiCloud SSO administrative login is enabled on the device (not enabled in default factory settings, but may be enabled when an administrator registers the device to FortiCare from the GUI unless the Allow administrative login using FortiCloud SSO toggle is disabled).",
-        "Unauthenticated network reachability to the FortiCloud SSO/SAML login path on affected FortiOS, FortiProxy, or FortiSwitchManager releases.",
-        "Siemens RUGGEDCOM APE1808 running Fortinet NGFW below the Siemens-stated patched NGFW version."
-      ],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-10-20T00:18:52Z",
-      "model": "grok-4.6",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade FortiOS 7.6.0 through 7.6.3 to 7.6.4 or above; 7.4.0 through 7.4.8 to 7.4.9 or above; 7.2.0 through 7.2.11 to 7.2.12 or above; 7.0.0 through 7.0.17 to 7.0.18 or above.",
-        "Upgrade FortiProxy 7.6.0 through 7.6.3 to 7.6.4 or above; 7.4.0 through 7.4.10 to 7.4.11 or above; 7.2.0 through 7.2.14 to 7.2.15 or above; 7.0.0 through 7.0.21 to 7.0.22 or above.",
-        "Upgrade FortiSwitchManager 7.2.0 through 7.2.6 to 7.2.7 or above; 7.0.0 through 7.0.5 to 7.0.6 or above.",
-        "Until a non-affected version is installed, turn off FortiCloud SSO administrative login in System -> Settings by setting Allow administrative login using FortiCloud SSO to Off.",
-        "Follow Fortinet’s recommended upgrade path via the vendor upgrade-path tool referenced in the advisory.",
-        "For Siemens RUGGEDCOM APE1808, update Fortigate NGFW to V7.4.9 or later per Siemens ProductCERT and apply Fortinet upstream workarounds as applicable.",
-        "Apply CISA KEV required action: vendor mitigations, applicable BOD 22-01 cloud guidance, or discontinue use if mitigations are unavailable."
-      ],
-      "retrieved_source_urls": [
-        "https://www.cve.org/cverecord?id=CVE-2025-59718",
-        "https://cve.report/CVE-2025-59718",
-        "https://avd.aquasec.com/nvd/2025/cve-2025-59718/",
-        "https://www.cvedetails.com/cve/CVE-2025-59718/",
-        "https://osv.dev/vulnerability/CVE-2025-59718",
-        "https://www.wiz.io/vulnerability-database/cve/cve-2025-59718",
-        "https://sploitus.com/cve/CVE-2025-59718",
-        "https://nhimg.org/glossary/cve-2025-59718-fortinet-multiple-products-improper-verification-cryptographic/",
-        "https://cve.circl.lu/known-exploited-vulnerabilities-catalog/089be81d-6c52-48cf-9ab3-72e163a65588",
-        "https://www.triskelelabs.com/blog/fortinet-authentication-bypass-vulnerabilities-cve-2025-59718-cve-2025-59719?hs_amp=true",
-        "https://github.com/advisories/GHSA-fjj2-p33c-f8qq",
-        "https://www.tenable.com/cve/CVE-2025-59718",
-        "https://socradar.io/free-tools/cve-radar/CVE-2025-59718",
-        "https://www.manageengine.com/network-configuration-manager/vulnerability-database/CVE-2025-59718.html",
-        "https://app.opencve.io/cve/CVE-2025-59718",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-59718?_sp=8f00bf02-57f7-43bf-9139-338ba5cbd4e5",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-59733",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-59788",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-5918",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-59798",
-        "https://www.fortiguard.com/psirt?page=9&date=&severity=&product=FortiPAM,FortiAP-S,FortiNDR,FortiClientAndroid,FortiWLC,FortiManager%20Cloud,FortiLANCloud,FortiClientMac,FortiIsolator,FortiEDR,FortiNAC,FSSO%20Windows%20DC%20Agent,FortiSOAR,FortiVoice,FortiTokenIOS,FortiSIEMWindowsAgent,FortiAuthenticator,FortiDDoS-CM,FortiGuest,FortiTokenMobileWP,FortiWeb,FortiDDoS,FortiAnalyzer%20Cloud,FortiAIOps,FortiSIEM,FortiSwitchManager,FortiClientiOS,FortiWebManager,FortiAP,FortiEDR%20Manager,FortiCloud,FortiSDNConnector,FortiAnalyzer-BigData,FortiAP-C,FortiAP-W2,FortiMail,FortiWLM,FortiSwitch,FortiRecorder,FortiTokenAndroid,FortiExtender,FortiDeceptor,FortiClientEMS,FortiTester,FortiAP-U,FortiClientWindows,FortiDDoS-F,FortiSandbox,FortiSRA,FortiPortal,FortiFone,FortiProxy,FortiADC,FortiADCManager,FortiSASE,Meru%20AP,FSSO%20Windows%20CA,FortiNAC-F,FortiWAN,FortiAnalyzer,FortiClientLinux,FortiManager,FortiOS-6K7K,FortiOS&component=&discovered=&attack_type=&version=",
-        "https://www.fortiguard.com/psirt?filter=1&product=FortiOS-6K7K%2CFortiOS&version=7.4.8&keyword=",
-        "https://www.cisa.gov/news-events/alerts/2025/12/16/cisa-adds-one-known-exploited-vulnerability-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-59718"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "783a75b5b332fea80f26a3a68cfd26dc9c86cbf0812884627e15cda2f2b3930d",
-      "source_urls": [
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-59718"
-      ],
-      "status": "complete",
-      "uncertainty": [
-        "The NVD detail page could not be retrieved as HTML in this session; version and workaround facts are taken from the Fortinet PSIRT advisory and corroborated by CISA and Siemens pages.",
-        "CVE-2025-59719 in the same Fortinet advisory covers FortiWeb; this enrichment does not treat FortiWeb as in-scope for CVE-2025-59718.",
-        "FortiSASE and FortiPAM upgrade notes appearing in third-party aggregators were not present in the FG-IR-25-647 solution table retrieved here.",
-        "CISA KEV wording uses FortiSwitchMaster while Fortinet names FortiSwitchManager."
-      ],
-      "verification_steps": [
-        "Record the installed product and firmware version from the device GUI or inventory and compare it only to the solution versions in the Fortinet FG-IR-25-647 table (and Siemens SSA-864900 for RUGGEDCOM APE1808).",
-        "If the release is still in an affected range, open System -> Settings and confirm Allow administrative login using FortiCloud SSO is Off.",
-        "Do not send test SAML responses or other authentication-bypass probes."
-      ]
-    },
     "CVE-2025-60710": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -32370,91 +31882,6 @@
         "Review whether management interfaces remain restricted from untrusted networks as stated in CISA KEV notes"
       ]
     },
-    "CVE-2026-109618": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-11-27T09:32:50Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:php:php:8.1.31:*:*:*:*:*:*:*",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:php:php:8.5.6:rc1:*:*:*:*:*:*",
-        "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618",
-        "https://cipherssecurity.com/cve/CVE-2026-109618/",
-        "https://sploitus.com/exploit?id=4C40A4CA-D0D7-5FE0-94F8-61800E8389A0",
-        "https://phpvulnerabilities.app/cve/CVE-2026-109618/",
-        "https://turingpoint.de/en/cve/CVE-2026-109618/",
-        "https://news-web.php.net/php.announce/511",
-        "https://news-web.php.net/php.announce/510",
-        "http://news-web.php.net/php.internals/132920",
-        "https://www.php.net/index.php",
-        "https://news-web.php.net/php.webmaster/34133",
-        "https://www.php.net/ChangeLog-8.php",
-        "https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching",
-        "https://www.cisa.gov/news-events/alerts/2026/10/26/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-01"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "58afb7f52fae64358b68a325c3b3cccb8e0b8e6b880d29d08dea04c5f07b3c9b",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
-    "CVE-2026-109619": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-11-26T09:53:21Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-109619",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:php:php:7.4.31:*:*:*:*:*:*:*",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:php:php:8.5.6:rc1:*:*:*:*:*:*",
-        "https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx",
-        "https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp",
-        "https://github.com/php/php-src/pull/24502",
-        "https://github.com/php/php-src/security/advisories",
-        "https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6",
-        "https://efasecurity.com/advisories/php-security-release-2026-10.html",
-        "https://phpvulnerability.org/php-8-2-35/",
-        "https://techdows.com/php-security-update-critical-rce-cve-2026-109618-cve-2026-109619.html",
-        "https://a.security/blog/php2shell-advisory",
-        "https://snyk.io/blog/php-patches-critical-unauthenticated-rces/",
-        "https://mail.falconinternet.net/blog/php-cve-2026-109618-cve-2026-109619-rce-patch-8-5-12",
-        "https://cveo.tech/blog/php-cve-2026-109618-109619-php2shell-rce-patch-en",
-        "https://phpnews.net/php-critical-vulnerabilities",
-        "https://www.php.net/index.php",
-        "https://www.php.net/cached.php?f=%2Finclude%2Fpregen-news.inc&t=1419999608",
-        "https://www.php.net/ChangeLog-8.php",
-        "https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching",
-        "https://www.cisa.gov/news-events/alerts/2026/10/26/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-6735@https:/www.cve.org/CVERecord?idCVE-2026-6735@https:/github.com/php/php-src/security/advisories/GHSA-7qg2-v9fj-4mwv@https:/security-tracker.debian.org/tracker/CVE-2026-6735@https:/access.redhat.com/security/cve/cve-2026-6735@https:/ubuntu.com/security/CVE-2026-6735@https:/altsp.su/obnovleniya-bezopasnosti/"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "c27b27ec07475e5e152795c98f83d103eb95fc07d46f0b47269a3b6ad4e46d7a",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
     "CVE-2026-110447": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -33349,6 +32776,47 @@
         "NVD establishes the affected range as versions less than 20261121.1943 but does not publish an inert verification procedure.",
         "No safe verification is supported by a returned authoritative source, so recipe_specificity is not_specific.",
         "This enrichment is supplemental and must not override source facts or a reviewed stable recipe."
+      ],
+      "verification_steps": []
+    },
+    "CVE-2026-145693": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [],
+      "generated_at": "2026-12-09T16:28:17Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2026-145693",
+        "https://msrc.microsoft.com/update-guide/releaseNote/Dec-2026",
+        "https://msrc.microsoft.com/update-guide/ja-JP/vulnerability/CVE-2026-145693",
+        "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2025-53786",
+        "https://msrc.microsoft.com/update-guide/ko-kr/vulnerability/CVE-2026-45583",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-145693/",
+        "https://www.tuskira.ai/advisories/cve-2026-145693",
+        "https://cve.now/CVE-2026-145693",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-143173",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-143093",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-143146",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-143153",
+        "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442",
+        "https://techcommunity.microsoft.com/tag/exchange%20se",
+        "https://techcommunity.microsoft.com/tag/owa",
+        "https://techcommunity.microsoft.com/blog/exchange/released-december-2025-exchange-server-security-updates/4474949?topicRepliesSort=postTimeDesc&autoScroll=true",
+        "https://techcommunity.microsoft.com/tag/security?nodeId=board%3AExchange",
+        "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+        "https://ismalicious.com/cve/CVE-2026-145693"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "07549597e54ac5125ca27006cc26b1079145987dede57204b403b54cb305e54c",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "Gathering authoritative sources before enrichment."
       ],
       "verification_steps": []
     },
@@ -35041,51 +34509,6 @@
         "CNA product status listed 14.1 affected before 66.59 while the vendor bulletin lists 14.1 affected before 14.1-60.58 and identifies 14.1-60.58 as remediating",
         "Vendor lists both 14.1-60.58 and 14.1-66.59 (and later) among versions to install; the precise 14.1 fixed bound is therefore not uniquely established",
         "No vendor-provided procedure beyond configuration inspection and version comparison is available for confirming the memory-overread condition is absent"
-      ],
-      "verification_steps": []
-    },
-    "CVE-2026-31431": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [],
-      "generated_at": "2026-11-12T12:11:52Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://www.cve.org/cverecord?id=CVE-2026-31431",
-        "https://techjacksolutions.com/scc-vendor-rollup/linux-kernel-ubuntu-vulnerability-rollup-2026-11-09/",
-        "https://github.com/xn0kkx/CVE-2026-31431_CopyFail_LinuxKernel_LPE",
-        "https://github.com/joltcan/ansible-role-cve-2026-31431",
-        "https://cipherssecurity.com/cve/CVE-2026-31431/?doing_wp_cron=1791037467.1451809406280517578125",
-        "https://github.com/mgmlme/cve_2026_31431_live-mitigation",
-        "https://techjacksolutions.com/scc-vendor-rollup/linux-kernel-cross-distribution-vulnerability-rollup-2026-11-08/",
-        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-31431/",
-        "https://github.com/suominen/CVE-2026-31431",
-        "https://github.com/haydenjames/CVE-2026-31431-check",
-        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:suse:enterprise_storage:7.1:*:*:*:*:*:*:*&resultType=records",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-31431/change-record?changeRecordedOn=06/17/2026T06:33:42.380-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-31431/change-record?changeRecordedOn=07/01/2026T13:30:58.497-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-31431/change-record?changeRecordedOn=05/07/2026T12:13:17.277-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-31431",
-        "https://lore.kernel.org/linux-cve-announce/2026042216-CVE-2026-31432-e990@gregkh/",
-        "https://lore.kernel.org/lkml/BYAPR01MB383076AC412E19C48CFBEAE980662@BYAPR01MB3830.prod.exchangelabs.com/",
-        "https://lore.kernel.org/all/TY7PR01MB148182E5786728BB5185D5636CD6D2@TY7PR01MB14818.jpnprd01.prod.outlook.com/",
-        "https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/cve/published/2026/CVE-2026-31721.json",
-        "https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/cve/published/2026/CVE-2026-31588.json",
-        "https://www.securityweek.com/exploitation-of-copy-fail-linux-vulnerability-begins/",
-        "https://www.bleepingcomputer.com/news/security/cisa-says-copy-fail-flaw-now-exploited-to-root-linux-systems/",
-        "https://lore.kernel.org/linux-crypto/73ab5267-57b8-4394-9c10-4ee3bf92e444@leemhuis.info/",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-260-06"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "3ba96b4edf79e44be3199afd1f2af5b58a5d713e918ef42faf489d5fe94b14bb",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
