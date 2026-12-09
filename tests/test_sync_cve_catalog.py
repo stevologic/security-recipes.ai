@@ -4860,6 +4860,7 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
             before = hashlib.sha256(recipe_path.read_bytes()).hexdigest()
             with redirect_stdout(io.StringIO()):
                 result = catalog.rebuild_markdown_inventory(output_dir, content_dir)
+            self.assertIn("markdown_metadata_drift", result)
             self.assertEqual(result["markdown_metadata_drift"], [])
             self._assert_base_catalog_key_sets(output_dir)
             self.assertEqual(hashlib.sha256(recipe_path.read_bytes()).hexdigest(), before)
@@ -4893,6 +4894,23 @@ class MarkdownMetadataDriftTests(unittest.TestCase):
             self.assertEqual(entries[0]["markdown"], "critical")
             self.assertEqual(entries[0]["catalog"], "high")
             self.assertTrue(entries[0]["path"].endswith("drift.md"))
+
+    def test_report_order_path_before_field(self) -> None:
+        cve = "CVE-2024-1111"
+        with tempfile.TemporaryDirectory(prefix="test-rpt-order-pf-", dir=catalog.ROOT) as tmp:
+            content_dir = Path(tmp)
+            self._write_recipe(content_dir, cve, severity='"high"', kev="false", filename="a.md")
+            self._write_recipe(content_dir, cve, severity='"critical"', kev="true", filename="b.md")
+            inventory = catalog.markdown_inventory(content_dir)
+            record = normalize(_nvd_cve(cve, severity="critical"), existing=inventory)
+            assert record is not None
+            entries = catalog.sort_markdown_metadata_drift(
+                catalog.markdown_metadata_drift_entries(record, inventory[cve])
+            )
+            self.assertEqual(
+                [(Path(entry["path"]).name, entry["field"]) for entry in entries],
+                [("a.md", "severity"), ("b.md", "kev")],
+            )
 
     def _cap_cves(self, count: int) -> list[str]:
         return [f"CVE-2024-{2000 + index}" for index in range(1, count + 1)]
