@@ -2723,24 +2723,59 @@ def serialize_markdown_recipe(recipe: ExistingRecipe) -> dict[str, str]:
     return result
 
 
-def apply_markdown_inventory(
+def assert_stable_markdown_fact_parity(
     record: dict[str, Any], recipes: list[ExistingRecipe]
-) -> dict[str, Any]:
-    """Attach current Markdown metadata without changing normalized source facts."""
-    stable_recipes = [recipe for recipe in recipes if recipe.maturity == "stable"]
-    for recipe in stable_recipes:
-        source_severity = str(record.get("severity") or "").strip().casefold()
+) -> None:
+    """Require stable Markdown severity/KEV to match this catalog record."""
+    source_severity = str(record.get("severity") or "").strip().casefold()
+    source_kev = record.get("kev") is True
+    for recipe in recipes:
+        if recipe.maturity != "stable":
+            continue
         if recipe.severity and recipe.severity != source_severity:
             raise ValueError(
                 f"{recipe.cve} stable Markdown severity {recipe.severity!r} does not "
                 f"match catalog severity {source_severity!r}: {recipe.path}"
             )
-        source_kev = record.get("kev") is True
         if recipe.kev is not None and recipe.kev != source_kev:
             raise ValueError(
                 f"{recipe.cve} stable Markdown KEV value {recipe.kev!r} does not "
                 f"match catalog KEV value {source_kev!r}: {recipe.path}"
             )
+
+
+def validate_stable_markdown_fact_parity(
+    records: Iterable[dict[str, Any]],
+    existing: dict[str, list[ExistingRecipe]],
+) -> None:
+    """Check stable Markdown against winning catalog rows, not each NVD snapshot."""
+    remaining = {
+        cve: recipes
+        for cve, recipes in existing.items()
+        if any(recipe.maturity == "stable" for recipe in recipes)
+    }
+    if not remaining:
+        return
+    for record in records:
+        cve_id = str(record.get("cve") or "")
+        recipes = remaining.pop(cve_id, None)
+        if recipes is None:
+            continue
+        assert_stable_markdown_fact_parity(record, recipes)
+        if not remaining:
+            return
+
+
+def apply_markdown_inventory(
+    record: dict[str, Any],
+    recipes: list[ExistingRecipe],
+    *,
+    require_fact_parity: bool = True,
+) -> dict[str, Any]:
+    """Attach current Markdown metadata without changing normalized source facts."""
+    stable_recipes = [recipe for recipe in recipes if recipe.maturity == "stable"]
+    if require_fact_parity:
+        assert_stable_markdown_fact_parity(record, stable_recipes)
     if stable_recipes:
         record.pop("ai_enrichment", None)
     record["recipe_kind"] = (
@@ -2760,6 +2795,7 @@ def normalize_cve(
     cwe_mapping: dict[str, list[str] | str],
     default_archetype: str,
     existing: dict[str, list[ExistingRecipe]],
+    require_fact_parity: bool = True,
 ) -> dict[str, Any] | None:
     cve_id = str(cve.get("id") or "").upper()
     if not re.fullmatch(r"CVE-\d{4}-\d+", cve_id):
@@ -2823,7 +2859,9 @@ def normalize_cve(
         "archetypes": selected_archetypes,
         "nvd_url": f"{NVD_DETAIL_ROOT}/{cve_id}",
     }
-    return apply_markdown_inventory(record, recipe_files)
+    return apply_markdown_inventory(
+        record, recipe_files, require_fact_parity=require_fact_parity
+    )
 
 
 def cve_shard(record: dict[str, Any]) -> str:
@@ -4421,6 +4459,7 @@ def main(argv: list[str] | None = None) -> int:
                     cwe_mapping=cwe_mapping,
                     default_archetype=default_archetype,
                     existing=existing,
+                    require_fact_parity=False,
                 )
                 if record is None:
                     continue
@@ -4466,6 +4505,7 @@ def main(argv: list[str] | None = None) -> int:
                     cwe_mapping=cwe_mapping,
                     default_archetype=default_archetype,
                     existing=existing,
+                    require_fact_parity=False,
                 )
                 if record is None:
                     continue
@@ -4494,6 +4534,10 @@ def main(argv: list[str] | None = None) -> int:
                     f"{catchup_counts['added_records']:,} added).",
                     flush=True,
                 )
+
+        # Annual feeds can lag lastMod catch-up. Stable Markdown must match the
+        # published catalog row, so fact-parity runs after the winner is selected.
+        validate_stable_markdown_fact_parity(merged_record_spools(spool_paths), existing)
 
         def output_records() -> Iterable[dict[str, Any]]:
             records: Iterable[dict[str, Any]] = merged_record_spools(spool_paths)

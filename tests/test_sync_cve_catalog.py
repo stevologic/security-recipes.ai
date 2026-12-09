@@ -122,6 +122,7 @@ def normalize(
     existing: dict[str, list[catalog.ExistingRecipe]] | None = None,
     cwe_mapping: dict[str, list[str] | str] | None = None,
     default_archetype: str = "generic-remediation",
+    require_fact_parity: bool = True,
 ) -> dict[str, Any] | None:
     return catalog.normalize_cve(
         record,
@@ -131,6 +132,7 @@ def normalize(
         cwe_mapping=cwe_mapping or {},
         default_archetype=default_archetype,
         existing=existing or {},
+        require_fact_parity=require_fact_parity,
     )
 
 
@@ -2488,6 +2490,68 @@ class SyncCveCatalogTests(unittest.TestCase):
                 dict(record),
                 [catalog.ExistingRecipe(**base, severity="high", kev=True)],
             )
+
+    def test_stable_markdown_fact_parity_follows_merged_nvd_record(self) -> None:
+        # Annual feeds can lag lastMod catch-up. Pin the policy rather than one
+        # NVD snapshot: ingest may attach Markdown to a stale row, but parity
+        # is judged against the winning merged catalog record.
+        recipe = catalog.ExistingRecipe(
+            cve="CVE-2026-64849",
+            path="content/recipes/cve/cve-2026-64849-mlflow-webhook-ssrf.md",
+            maturity="stable",
+            title="CVE-2026-64849 reviewed recipe",
+            content_markdown="Reviewed body.",
+            severity="high",
+            kev=True,
+        )
+        inventory = {recipe.cve: [recipe]}
+        stale_source = nvd_record(
+            recipe.cve,
+            observations=[cvss_observation("3.1", 9.3, severity="CRITICAL")],
+        )
+        stale_source["lastModified"] = "2026-08-21T00:00:00.000Z"
+        fresh_source = nvd_record(
+            recipe.cve,
+            observations=[cvss_observation("3.1", 8.6, severity="HIGH")],
+        )
+        fresh_source["lastModified"] = "2026-12-08T17:49:47.600Z"
+        kev_map = {recipe.cve: {"cveID": recipe.cve}}
+
+        with self.assertRaisesRegex(ValueError, "does not match catalog severity"):
+            normalize(stale_source, existing=inventory, kev_map=kev_map)
+
+        stale = normalize(
+            stale_source,
+            existing=inventory,
+            kev_map=kev_map,
+            require_fact_parity=False,
+        )
+        fresh = normalize(
+            fresh_source,
+            existing=inventory,
+            kev_map=kev_map,
+            require_fact_parity=False,
+        )
+        self.assertIsNotNone(stale)
+        self.assertIsNotNone(fresh)
+        assert stale is not None
+        assert fresh is not None
+        self.assertEqual(stale["severity"], "critical")
+        self.assertEqual(fresh["severity"], "high")
+
+        with tempfile.TemporaryDirectory(prefix="test-cve-fact-parity-") as tmpdir:
+            root = Path(tmpdir)
+            feed_spool = root / "2026.jsonl"
+            catchup_spool = root / "nvd-api-catchup.jsonl"
+            feed_spool.write_bytes(catalog.json_bytes(stale))
+            catchup_spool.write_bytes(catalog.json_bytes(fresh))
+            merged = list(catalog.merged_record_spools([feed_spool, catchup_spool]))
+
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["severity"], "high")
+        catalog.validate_stable_markdown_fact_parity(merged, inventory)
+        with self.assertRaisesRegex(ValueError, "does not match catalog severity"):
+            catalog.validate_stable_markdown_fact_parity([stale], inventory)
 
     def test_repository_stable_markdown_declares_fact_parity_fields(self) -> None:
         inventory = catalog.markdown_inventory(
