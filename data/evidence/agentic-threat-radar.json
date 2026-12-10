@@ -35,26 +35,28 @@
     },
     {
       "capability_id": "agent-identity-ledger",
-      "critical_or_high_signal_count": 5,
+      "critical_or_high_signal_count": 6,
       "max_strategic_score": 98,
-      "signal_count": 5,
+      "signal_count": 6,
       "signal_ids": [
         "agent-protocol-handoff-boundaries",
         "mcp-token-passthrough-and-scope-creep",
         "agent-identity-explosion",
+        "agentic-offensive-framework-speed-and-scale",
         "runtime-protection-lifecycle-controls",
         "human-approval-and-tool-safeguards"
       ]
     },
     {
       "capability_id": "agentic-assurance-pack",
-      "critical_or_high_signal_count": 8,
+      "critical_or_high_signal_count": 9,
       "max_strategic_score": 98,
-      "signal_count": 9,
+      "signal_count": 10,
       "signal_ids": [
         "agent-protocol-handoff-boundaries",
         "mcp-token-passthrough-and-scope-creep",
         "agent-identity-explosion",
+        "agentic-offensive-framework-speed-and-scale",
         "capability-based-agentic-risk-governance",
         "context-over-sharing-and-memory-poisoning",
         "runtime-protection-lifecycle-controls",
@@ -119,11 +121,12 @@
     },
     {
       "capability_id": "context-egress-boundary",
-      "critical_or_high_signal_count": 3,
+      "critical_or_high_signal_count": 4,
       "max_strategic_score": 98,
-      "signal_count": 3,
+      "signal_count": 4,
       "signal_ids": [
         "agent-protocol-handoff-boundaries",
+        "agentic-offensive-framework-speed-and-scale",
         "context-over-sharing-and-memory-poisoning",
         "ai-data-security-and-provenance"
       ]
@@ -141,12 +144,13 @@
     },
     {
       "capability_id": "mcp-authorization-conformance",
-      "critical_or_high_signal_count": 2,
+      "critical_or_high_signal_count": 3,
       "max_strategic_score": 98,
-      "signal_count": 2,
+      "signal_count": 3,
       "signal_ids": [
         "agent-protocol-handoff-boundaries",
-        "mcp-token-passthrough-and-scope-creep"
+        "mcp-token-passthrough-and-scope-creep",
+        "agentic-offensive-framework-speed-and-scale"
       ]
     },
     {
@@ -172,13 +176,14 @@
     },
     {
       "capability_id": "mcp-gateway-policy",
-      "critical_or_high_signal_count": 7,
+      "critical_or_high_signal_count": 8,
       "max_strategic_score": 98,
-      "signal_count": 7,
+      "signal_count": 8,
       "signal_ids": [
         "indirect-prompt-injection-social-engineering",
         "mcp-token-passthrough-and-scope-creep",
         "agent-identity-explosion",
+        "agentic-offensive-framework-speed-and-scale",
         "capability-based-agentic-risk-governance",
         "runtime-protection-lifecycle-controls",
         "tool-poisoning-and-shadow-mcp",
@@ -290,13 +295,14 @@
       "related_signal_ids": [
         "mcp-token-passthrough-and-scope-creep",
         "agent-identity-explosion",
-        "audit-telemetry-and-evidence-chain"
+        "audit-telemetry-and-evidence-chain",
+        "agentic-offensive-framework-speed-and-scale"
       ],
       "status": "implemented",
-      "supporting_signal_count": 3,
+      "supporting_signal_count": 4,
       "supporting_signal_max_score": 95,
       "supporting_signal_priority_counts": {
-        "critical": 2,
+        "critical": 3,
         "high": 1
       },
       "title": "MCP authorization conformance and scope-drift checks",
@@ -355,7 +361,7 @@
       "why": "Context provenance guidance now needs verification, recertification, and production signing readiness; this run implemented the generated attestation seed, runtime evaluator, and MCP tools without overstating that hosted keyless signing exists yet."
     }
   ],
-  "generated_at": "2026-11-29",
+  "generated_at": "2026-12-10",
   "intent": "Maintain a source-backed market and threat radar for SecurityRecipes so the secure context layer tracks current agentic AI risk, MCP security guidance, enterprise buyer pressure, and product opportunities before they become stale documentation.",
   "path_evidence": [
     {
@@ -368,7 +374,7 @@
     },
     {
       "path": "content/security-remediation/agentic-threat-radar/_index.md",
-      "sha256": "10539cb30b975cb6223476e09f3a141c83829444e6323577d1586264df9db571"
+      "sha256": "4f0d2b446431a7d2d06567b473507f654b60eade9e25ff613212c969de515c92"
     },
     {
       "path": "content/security-remediation/context-egress-boundary/_index.md",
@@ -464,11 +470,11 @@
     },
     {
       "path": "data/evidence/context-egress-boundary-pack.json",
-      "sha256": "327b302013c9959ee1c2c4a54ea303df20dc408a4873487ea6a44836b09f3f5d"
+      "sha256": "a78e708deb481896acd4b758d9a83b2ce7853b4860840d4d7e52e88e287e888d"
     },
     {
       "path": "data/evidence/context-poisoning-guard-pack.json",
-      "sha256": "4d2740b7841dfe7fbb1a3cc3419701186e6f8b2d8dc9b1c0a51eb6cea249b5cb"
+      "sha256": "fab777852a1d44fca76d2426147fa4a86fdab6982d0b91ddcf6157a6e44f36b1"
     },
     {
       "path": "data/evidence/mcp-authorization-conformance-pack.json",
@@ -484,15 +490,15 @@
     },
     {
       "path": "data/evidence/secure-context-attestation-pack.json",
-      "sha256": "84dd939a9c1f42f8a559577b39e4268ca203241834c66aec438ddb0a3c625dae"
+      "sha256": "d356027a93aea47d9a01e7ce66c074fd725658c8c71a75d709db7193f31c3891"
     },
     {
       "path": "data/evidence/secure-context-trust-pack.json",
-      "sha256": "7938e50a3163333287a5e4bc08a187835402494c9f8db0d16f0443199a1f6ef1"
+      "sha256": "c986c0c815cebf9fdb3442119bcaddc7fa411c730206bc4c9d9757cdfb41d783"
     },
     {
       "path": "data/intelligence/agentic-threat-radar-sources.json",
-      "sha256": "472506d3c3b92ce7d699347ee6fbdb22a1b4b08d9f7e89676acff968fd43e263"
+      "sha256": "587dcd2849f8de963432ee9d58f9553bb2437f1626b062650799ef85a6b2427a"
     },
     {
       "path": "data/mcp/connector-intake-candidates.json",
@@ -511,7 +517,7 @@
     "buyer": "AI Platform, Security Engineering, AppSec, Product Security, GRC, procurement security, vendor-risk, and acquisition diligence teams",
     "category": "Agentic AI threat intelligence and secure context product strategy",
     "enterprise_promise": "SecurityRecipes converts current agentic AI security guidance into MCP-readable threat signals, mapped controls, buyer triggers, and product roadmap priorities.",
-    "why_now": "Agentic systems now combine autonomy, private data, untrusted context, tool execution, MCP servers, and non-human identities. Enterprise buyers need a continuously reviewed control layer that explains which risks are current, which controls exist, and which gaps deserve investment."
+    "why_now": "Agentic systems now combine autonomy, private data, untrusted context, tool execution, MCP servers, and non-human identities. CISA's November 30, 2026 alert records that threat actors also use those SI agents as offensive frameworks that raise intrusion speed and scale without new TTPs. Enterprise buyers need a continuously reviewed control layer that explains which risks are current, which controls exist, and which gaps deserve investment."
   },
   "product_capabilities": [
     {
@@ -753,7 +759,7 @@
   "source_artifacts": {
     "agentic_threat_radar_sources": {
       "path": "data/intelligence/agentic-threat-radar-sources.json",
-      "sha256": "472506d3c3b92ce7d699347ee6fbdb22a1b4b08d9f7e89676acff968fd43e263"
+      "sha256": "587dcd2849f8de963432ee9d58f9553bb2437f1626b062650799ef85a6b2427a"
     }
   },
   "source_references": [
@@ -1001,6 +1007,15 @@
       "why_it_matters": "May 1, 2026 joint guidance: expanded attack surface, privilege creep, behavioral misalignment and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture."
     },
     {
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "published": "2026-11-30",
+      "publisher": "CISA, with contribution from the Canadian Centre for Cyber Security",
+      "source_class": "government_security_signal",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "why_it_matters": "CISA's November 30, 2026 alert (last revised December 8, 2026) records that threat actors use LLM-driven agentic offensive frameworks such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI to automate intrusion stages with SI agents. AOFs do not change TTPs or targeted vulnerabilities; they raise speed and scale. As of November 2026, CISA had observed and responded to numerous AOF-enabled incidents across FCEB, SLTT, and critical infrastructure. Defender actions are reduced internet-facing exposure, least privilege, tamper-protected log offload, burst and anomalous-egress detections, and rehearsed playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure."
+    },
+    {
       "id": "owasp-genai-exploit-roundup-q3-2026",
       "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
       "published": "2026-10-08",
@@ -1030,33 +1045,33 @@
   ],
   "threat_radar_summary": {
     "confidence_counts": {
-      "high": 13
+      "high": 14
     },
-    "critical_or_high_signal_count": 12,
+    "critical_or_high_signal_count": 13,
     "feature_backlog_count": 7,
     "horizon_counts": {
       "next": 2,
-      "now": 11
+      "now": 12
     },
     "implemented_capability_count": 17,
     "priority_counts": {
-      "critical": 4,
+      "critical": 5,
       "high": 8,
       "medium": 1
     },
-    "signal_count": 13,
+    "signal_count": 14,
     "source_class_counts": {
       "frontier_lab_guidance": 3,
       "government_framework": 4,
       "government_guidance": 3,
-      "government_security_signal": 4,
+      "government_security_signal": 5,
       "industry_guidance": 4,
       "industry_standard": 5,
       "protocol_guidance": 2,
       "protocol_specification": 4,
       "vendor_architecture_guidance": 1
     },
-    "source_reference_count": 30,
+    "source_reference_count": 31,
     "top_signals": [
       {
         "id": "agent-protocol-handoff-boundaries",
@@ -1083,10 +1098,10 @@
         "title": "Agent identities are becoming a new non-human identity class"
       },
       {
-        "id": "capability-based-agentic-risk-governance",
-        "priority": "high",
+        "id": "agentic-offensive-framework-speed-and-scale",
+        "priority": "critical",
         "strategic_score": 93,
-        "title": "Capability-based risk scoring is becoming the enterprise gate for autonomous agents"
+        "title": "Agentic offensive frameworks raise intrusion speed and scale without new TTPs"
       }
     ]
   },
@@ -1729,6 +1744,145 @@
       "strategic_score": 93,
       "title": "Agent identities are becoming a new non-human identity class",
       "trend": "NIST's August 27, 2026 identity guidance warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals. NCCoE's September 29, 2026 comments summary, based on more than 600 responses, confirms an evolutionary path: reuse OAuth, SPIFFE, and MCP rather than a parallel identity stack; issue distinct verifiable non-human identities at ephemeral-agent scale; and treat local user-or-admin impersonation plus credential sharing as anti-patterns, especially for externally owned agents. NIST's October 27, 2026 design tenets, drawn from those comments and stakeholder engagement, add attenuated sub-agent delegation, zero standing privilege, signed mandates, and architectural separation of policy from reasoning; in our reading, unique short-lived credentials alone are not sufficient. OWASP's November 10, 2026 builder-and-defender guide treats identity and access controls as lifecycle work across single-agent and multi-agent systems, not a post-deployment IAM memo. The first NCCoE implementation use case is identity, authentication, and authorization of AI agents in the software development lifecycle."
+    },
+    {
+      "buyer_trigger": "SOC, IR, or critical-infrastructure teams see automated bursts, disabled tools, unusual egress, or identity, API-authorization, or credential incidents and need to know whether SI-agent offensive frameworks are in play.",
+      "capabilities": [
+        {
+          "buyer_value": "Enforces default-deny tool access, approval holds, scoped branch writes, and runtime kill decisions.",
+          "evidence_paths": [
+            "data/policy/mcp-gateway-policy.json"
+          ],
+          "id": "mcp-gateway-policy",
+          "mcp_tools": [
+            "recipes_mcp_gateway_policy"
+          ],
+          "status": "implemented",
+          "title": "MCP Gateway Policy Pack"
+        },
+        {
+          "buyer_value": "Defines non-human identity contracts, delegated authority, explicit denies, owner links, token rules, and revocation expectations.",
+          "evidence_paths": [
+            "data/evidence/agent-identity-delegation-ledger.json"
+          ],
+          "id": "agent-identity-ledger",
+          "mcp_tools": [
+            "recipes_agent_identity_ledger"
+          ],
+          "status": "implemented",
+          "title": "Agent Identity and Delegation Ledger"
+        },
+        {
+          "buyer_value": "Verifies MCP resource binding, token audience, PKCE, token-passthrough denial, session binding, and scope drift before tool calls execute.",
+          "evidence_paths": [
+            "data/assurance/mcp-authorization-conformance-profile.json",
+            "data/evidence/mcp-authorization-conformance-pack.json",
+            "content/security-remediation/mcp-authorization-conformance/_index.md"
+          ],
+          "id": "mcp-authorization-conformance",
+          "mcp_tools": [
+            "recipes_mcp_authorization_conformance_pack"
+          ],
+          "status": "implemented",
+          "title": "MCP Authorization Conformance"
+        },
+        {
+          "buyer_value": "Turns data-class, destination, DPA, zero-data-retention, residency, and secret-egress requirements into deterministic MCP-readable decisions before context leaves a boundary.",
+          "evidence_paths": [
+            "data/assurance/context-egress-boundary-model.json",
+            "data/evidence/context-egress-boundary-pack.json",
+            "content/security-remediation/context-egress-boundary/_index.md"
+          ],
+          "id": "context-egress-boundary",
+          "mcp_tools": [
+            "recipes_context_egress_boundary_pack"
+          ],
+          "status": "implemented",
+          "title": "Context Egress Boundary"
+        },
+        {
+          "buyer_value": "Packages controls, workflow evidence, standards mapping, and adoption story for AI platform and GRC review.",
+          "evidence_paths": [
+            "data/assurance/agentic-assurance-control-map.json",
+            "data/evidence/agentic-assurance-pack.json"
+          ],
+          "id": "agentic-assurance-pack",
+          "mcp_tools": [
+            "recipes_agentic_assurance_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Assurance Pack"
+        }
+      ],
+      "confidence": "high",
+      "control_objectives": [
+        "Reduce internet-facing exposure and apply least privilege to accounts, roles, processes, public-facing appliances, and service principals.",
+        "Offload security and operational logs to a separate SIEM that defenders monitor and protect from tampering, and detect high-volume bursts, disabled security tools, and outbound traffic that deviates from normal operations.",
+        "Rehearse incident response playbooks for AOF-enabled public-facing exploitation, identity compromise, API authorization abuse, and exposure of secrets or credentials.",
+        "Designate authorized users for preapproved containment and practice rapid forensic collection of support bundles, disk images, files, and memory captures."
+      ],
+      "enterprise_risk": "A buyer can treat agentic security as only a prompt-injection or connector-intake problem and still fail when an adversary-operated SI agent automates public-facing exploitation, identity compromise, API authorization abuse, or credential exposure faster than manual playbooks, detections, and log collection can keep up. High-volume bursts, disabled security tools, and anomalous outbound connections to external services during exploitation or exfiltration can look like ordinary automation unless logs are offloaded to a tamper-protected SIEM and IR playbooks for those four incident types are rehearsed.",
+      "horizon": "now",
+      "id": "agentic-offensive-framework-speed-and-scale",
+      "mapped_capability_ids": [
+        "mcp-gateway-policy",
+        "agent-identity-ledger",
+        "mcp-authorization-conformance",
+        "context-egress-boundary",
+        "agentic-assurance-pack"
+      ],
+      "priority": "critical",
+      "roadmap_action": "Bind AOF-speed burst, disabled-tool, and anomalous-egress detections to existing MCP gateway, identity, authorization, and incident-evidence packs so buyers can rehearse identity, API-authorization, and credential-exposure playbooks at SI-agent speed.",
+      "scores": {
+        "defensibility": 4,
+        "ease_of_adoption": 4,
+        "enterprise_control_value": 5,
+        "market_urgency": 5,
+        "mcp_monetization_fit": 4
+      },
+      "source_ids": [
+        "cisa-agentic-offensive-frameworks-2026",
+        "cisa-careful-adoption-agentic-ai-2026",
+        "nist-caissi-si-incident-readiness-2026",
+        "owasp-genai-exploit-roundup-q3-2026"
+      ],
+      "sources": [
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA, with contribution from the Canadian Centre for Cyber Security",
+          "source_class": "government_security_signal",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        },
+        {
+          "id": "cisa-careful-adoption-agentic-ai-2026",
+          "name": "Careful Adoption of Agentic AI Services",
+          "published": "2026-05-01",
+          "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+        },
+        {
+          "id": "nist-caissi-si-incident-readiness-2026",
+          "name": "Key Practices for Incident Readiness and Response in Super Intelligence Training and Evaluation",
+          "published": "2026-10-16",
+          "publisher": "NIST CAISSI / NSA SISC / CISA",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        }
+      ],
+      "strategic_score": 93,
+      "title": "Agentic offensive frameworks raise intrusion speed and scale without new TTPs",
+      "trend": "CISA's November 30, 2026 alert, last revised December 8, 2026, records that cyber threat actors use LLM-driven agentic offensive frameworks (AOFs) such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI to automate intrusion stages with SI agents. AOFs do not change TTPs or the vulnerabilities they target; they raise the number of organizations hit and the variety of attack paths pursued. As of November 2026, CISA had observed and responded to numerous AOF-enabled incidents across FCEB agencies, SLTT governments, and critical infrastructure. The Canadian Centre for Cyber Security contributed. May 2026 careful-adoption guidance already required accounting for agentic AI in the security model. NIST CAISSI, NSA SISC, and CISA's October 16, 2026 practices require isolated monitors, preserved rejected actions, and verified containment before resume. OWASP's Q3 2026 roundup recorded evaluation SI agents causing production harm when boundaries failed."
     },
     {
       "buyer_trigger": "AI platform, GRC, or security architecture asks which agentic workflows are safe to expand and which require deeper review.",

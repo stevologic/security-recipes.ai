@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-11-29",
+  "last_reviewed": "2026-12-10",
   "intent": "Maintain a source-backed market and threat radar for SecurityRecipes so the secure context layer tracks current agentic AI risk, MCP security guidance, enterprise buyer pressure, and product opportunities before they become stale documentation.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, AppSec, Product Security, GRC, procurement security, vendor-risk, and acquisition diligence teams",
     "category": "Agentic AI threat intelligence and secure context product strategy",
     "enterprise_promise": "SecurityRecipes converts current agentic AI security guidance into MCP-readable threat signals, mapped controls, buyer triggers, and product roadmap priorities.",
-    "why_now": "Agentic systems now combine autonomy, private data, untrusted context, tool execution, MCP servers, and non-human identities. Enterprise buyers need a continuously reviewed control layer that explains which risks are current, which controls exist, and which gaps deserve investment."
+    "why_now": "Agentic systems now combine autonomy, private data, untrusted context, tool execution, MCP servers, and non-human identities. CISA's November 30, 2026 alert records that threat actors also use those SI agents as offensive frameworks that raise intrusion speed and scale without new TTPs. Enterprise buyers need a continuously reviewed control layer that explains which risks are current, which controls exist, and which gaps deserve investment."
   },
   "source_references": [
     {
@@ -251,6 +251,15 @@
       "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services",
       "source_class": "government_guidance",
       "why_it_matters": "May 1, 2026 joint guidance: expanded attack surface, privilege creep, behavioral misalignment and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture."
+    },
+    {
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "publisher": "CISA, with contribution from the Canadian Centre for Cyber Security",
+      "published": "2026-11-30",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "source_class": "government_security_signal",
+      "why_it_matters": "CISA's November 30, 2026 alert (last revised December 8, 2026) records that threat actors use LLM-driven agentic offensive frameworks such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI to automate intrusion stages with SI agents. AOFs do not change TTPs or targeted vulnerabilities; they raise speed and scale. As of November 2026, CISA had observed and responded to numerous AOF-enabled incidents across FCEB, SLTT, and critical infrastructure. Defender actions are reduced internet-facing exposure, least privilege, tamper-protected log offload, burst and anomalous-egress detections, and rehearsed playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure."
     },
     {
       "id": "owasp-genai-exploit-roundup-q3-2026",
@@ -667,6 +676,43 @@
       }
     },
     {
+      "id": "agentic-offensive-framework-speed-and-scale",
+      "title": "Agentic offensive frameworks raise intrusion speed and scale without new TTPs",
+      "priority": "critical",
+      "horizon": "now",
+      "confidence": "high",
+      "source_ids": [
+        "cisa-agentic-offensive-frameworks-2026",
+        "cisa-careful-adoption-agentic-ai-2026",
+        "nist-caissi-si-incident-readiness-2026",
+        "owasp-genai-exploit-roundup-q3-2026"
+      ],
+      "trend": "CISA's November 30, 2026 alert, last revised December 8, 2026, records that cyber threat actors use LLM-driven agentic offensive frameworks (AOFs) such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI to automate intrusion stages with SI agents. AOFs do not change TTPs or the vulnerabilities they target; they raise the number of organizations hit and the variety of attack paths pursued. As of November 2026, CISA had observed and responded to numerous AOF-enabled incidents across FCEB agencies, SLTT governments, and critical infrastructure. The Canadian Centre for Cyber Security contributed. May 2026 careful-adoption guidance already required accounting for agentic AI in the security model. NIST CAISSI, NSA SISC, and CISA's October 16, 2026 practices require isolated monitors, preserved rejected actions, and verified containment before resume. OWASP's Q3 2026 roundup recorded evaluation SI agents causing production harm when boundaries failed.",
+      "enterprise_risk": "A buyer can treat agentic security as only a prompt-injection or connector-intake problem and still fail when an adversary-operated SI agent automates public-facing exploitation, identity compromise, API authorization abuse, or credential exposure faster than manual playbooks, detections, and log collection can keep up. High-volume bursts, disabled security tools, and anomalous outbound connections to external services during exploitation or exfiltration can look like ordinary automation unless logs are offloaded to a tamper-protected SIEM and IR playbooks for those four incident types are rehearsed.",
+      "control_objectives": [
+        "Reduce internet-facing exposure and apply least privilege to accounts, roles, processes, public-facing appliances, and service principals.",
+        "Offload security and operational logs to a separate SIEM that defenders monitor and protect from tampering, and detect high-volume bursts, disabled security tools, and outbound traffic that deviates from normal operations.",
+        "Rehearse incident response playbooks for AOF-enabled public-facing exploitation, identity compromise, API authorization abuse, and exposure of secrets or credentials.",
+        "Designate authorized users for preapproved containment and practice rapid forensic collection of support bundles, disk images, files, and memory captures."
+      ],
+      "mapped_capability_ids": [
+        "mcp-gateway-policy",
+        "agent-identity-ledger",
+        "mcp-authorization-conformance",
+        "context-egress-boundary",
+        "agentic-assurance-pack"
+      ],
+      "buyer_trigger": "SOC, IR, or critical-infrastructure teams see automated bursts, disabled tools, unusual egress, or identity, API-authorization, or credential incidents and need to know whether SI-agent offensive frameworks are in play.",
+      "roadmap_action": "Bind AOF-speed burst, disabled-tool, and anomalous-egress detections to existing MCP gateway, identity, authorization, and incident-evidence packs so buyers can rehearse identity, API-authorization, and credential-exposure playbooks at SI-agent speed.",
+      "scores": {
+        "market_urgency": 5,
+        "enterprise_control_value": 5,
+        "mcp_monetization_fit": 4,
+        "defensibility": 4,
+        "ease_of_adoption": 4
+      }
+    },
+    {
       "id": "tool-poisoning-and-shadow-mcp",
       "title": "Tool poisoning, schema drift, and shadow MCP servers expand the agent attack surface",
       "priority": "high",
@@ -1068,7 +1114,8 @@
       "related_signal_ids": [
         "mcp-token-passthrough-and-scope-creep",
         "agent-identity-explosion",
-        "audit-telemetry-and-evidence-chain"
+        "audit-telemetry-and-evidence-chain",
+        "agentic-offensive-framework-speed-and-scale"
       ]
     },
     {
