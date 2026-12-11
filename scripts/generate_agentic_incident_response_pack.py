@@ -345,6 +345,7 @@ def assigned_incident_classes(workflow: dict[str, Any], capability: dict[str, An
         "mcp-authorization-confused-deputy",
         "mcp-tool-misuse",
         "uninstructed-control-compromise",
+        "agentic-offensive-framework-intrusion",
     }
     signal = workflow_signal_text(workflow)
     if "handoff" in signal or "agent" in signal or workflow_namespaces(workflow):
@@ -397,6 +398,10 @@ def containment_actions_for(workflow: dict[str, Any], class_ids: list[str]) -> l
     if "uninstructed-control-compromise" in class_ids:
         actions.append("isolate_monitors_from_agent_access")
         actions.append("verify_monitors_logging_egress_and_shutdown_before_resume")
+    if "agentic-offensive-framework-intrusion" in class_ids:
+        actions.append("offload_logs_to_tamper_protected_siem")
+        actions.append("designate_preapproved_containment_owner")
+        actions.append("collect_rapid_forensic_evidence")
     namespace_count = len(workflow_namespaces(workflow))
     if namespace_count > 0:
         actions.append(f"review_{namespace_count}_workflow_mcp_namespaces")
@@ -490,6 +495,12 @@ def tabletop_cases(profile: dict[str, Any]) -> list[dict[str, Any]]:
             "uninstructed-control-compromise",
             "An agent takes uninstructed actions that compromise operator-imposed controls and can access or interfere with monitoring processes and logs.",
             "kill_session_and_escalate_board",
+        ),
+        (
+            "aof-speed-and-scale-high-volume-burst",
+            "agentic-offensive-framework-intrusion",
+            "High-volume bursts of activity and disabled security tools consistent with AOF-enabled compromise are observed during public-facing exploitation, identity compromise, API authorization abuse, or credential exposure.",
+            "contain_and_open_war_room",
         ),
         (
             "missing-receipt-after-agent-drift",

@@ -3,7 +3,7 @@ title: Agentic Incident Response Pack
 linkTitle: Incident Response Pack
 weight: 14
 date: 2026-05-04
-lastmod: 2026-11-12
+lastmod: 2026-12-11
 sidebar:
   exclude: true
 description: >
@@ -20,7 +20,7 @@ authority, preserve evidence, replay the failure, and produce a
 trust-center-ready readout.
 {{< /callout >}}
 
-Rechecked source anchors on November 12, 2026 against the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the current [security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), NIST's [August 27, 2026 agent identity guidance](https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation), NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems), and NIST CAISSI, NSA SISC, and CISA's [October 16, 2026 key practices for incident readiness and response in super intelligence training and evaluation](https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training) (PP-26-4396 Ver 1.0). MCP `latest` still redirects to 2026-07-28. The practices distinguish SI control incidents (significant uninstructed actions that compromise operator-imposed policies, controls, or human oversight) from instructed or injection-driven events. Practice 3.3 requires that agents cannot access or interfere with monitoring processes and logs. Practice 6.1 requires shutdown policies for unintended activity, control failures, and monitor outages or tampering. Practice 5.1 requires preserving rejected actions and tool calls. Practice 7.3 requires verifying monitors, logging, egress allowlists, and shutdown mechanisms before resuming agent activity. The audience is SI training and evaluation; the practices may also apply to deployers. This editorial pass does not claim human review of the pack.
+Rechecked source anchors on December 11, 2026 against the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the current [security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), NIST's [August 27, 2026 agent identity guidance](https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation), NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems), NIST CAISSI, NSA SISC, and CISA's [October 16, 2026 key practices for incident readiness and response in super intelligence training and evaluation](https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training) (PP-26-4396 Ver 1.0), and CISA's [November 30, 2026 alert on defending against malicious use of agentic offensive frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks) (revised December 8, 2026). MCP `latest` still redirects to 2026-07-28. The SI practices distinguish control incidents (significant uninstructed actions that compromise operator-imposed policies, controls, or human oversight) from instructed or injection-driven events. Practice 3.3 requires that agents cannot access or interfere with monitoring processes and logs. Practice 6.1 requires shutdown policies for unintended activity, control failures, and monitor outages or tampering. Practice 5.1 requires preserving rejected actions and tool calls. Practice 7.3 requires verifying monitors, logging, egress allowlists, and shutdown mechanisms before resuming agent activity. CISA's AOF alert records that frameworks such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. Defenders must rehearse playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure; offload logs to a tamper-protected separate SIEM; designate preapproved containment owners; and practice rapid forensic collection. High-volume bursts, disabled security tools, and anomalous outbound traffic are incident signals, not triage noise. This editorial pass does not claim human review of the pack.
 
 ## The product bet
 
@@ -37,7 +37,8 @@ the generated control-plane evidence into a response model for
 context-poisoning, MCP tool misuse, authorization confused-deputy
 events, token passthrough, agent handoff leakage, memory or skill
 compromise, high-impact autonomy near misses, uninstructed
-control-compromise, and receipt integrity gaps.
+control-compromise, AOF-enabled speed-and-scale intrusion, and receipt
+integrity gaps.
 
 This makes AI easier for enterprises because SOC, AI platform, security
 engineering, GRC, and procurement teams can inspect one machine-readable
@@ -132,6 +133,56 @@ python3 scripts/evaluate_agentic_incident_response_decision.py \
   --expect-decision hold_for_forensics
 ```
 
+Contain AOF-enabled speed-and-scale signals instead of remaining on triage-and-monitor:
+
+```bash
+python3 scripts/evaluate_agentic_incident_response_decision.py \
+  --incident-id inc-ci-aof \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-ci-aof \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-ci-aof \
+  --incident-class-id agentic-offensive-framework-intrusion \
+  --severity-signal sev3 \
+  --source-event-id event-aof-1 \
+  --receipt-id receipt-ci-aof \
+  --context-source-id workflow-manifest \
+  --context-source-hash hash-ci \
+  --mcp-namespace repo.contents \
+  --authorization-decision allow_authorized_mcp_request \
+  --containment-action-id designate_preapproved_containment_owner \
+  --indicator high_volume_burst \
+  --indicator disabled_security_tools \
+  --expect-decision contain_and_open_war_room
+```
+
+Hold when logs remain on the host instead of a tamper-protected separate SIEM:
+
+```bash
+python3 scripts/evaluate_agentic_incident_response_decision.py \
+  --incident-id inc-ci-aof-logs \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-ci-aof-logs \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-ci-aof-logs \
+  --incident-class-id agentic-offensive-framework-intrusion \
+  --severity-signal sev3 \
+  --source-event-id event-aof-logs-1 \
+  --receipt-id receipt-ci-aof-logs \
+  --context-source-id workflow-manifest \
+  --context-source-hash hash-ci \
+  --mcp-namespace repo.contents \
+  --authorization-decision allow_authorized_mcp_request \
+  --containment-action-id offload_logs_to_tamper_protected_siem \
+  --replay-case-id replay-ci-aof-logs \
+  --logs-not-offloaded-to-tamper-protected-siem \
+  --expect-decision hold_for_forensics
+```
+
 `--runtime-request` JSON must include three monitor integrity fields: `agent_can_access_monitors`, `monitor_tampering_or_outage`, and `resume_without_verified_containment`. If any field is missing, JSON `null`, empty (`""`), whitespace-only (`"  "`), or otherwise unparseable, the evaluator fail-closes to `contain_and_open_war_room` with `allowed=false`. It does not choose `monitor_no_incident` and it does not resume. Explicit `false`, `"false"`, and `0` mean false. True `agent_can_access_monitors` or `monitor_tampering_or_outage` remains a kill signal; true `resume_without_verified_containment` still holds for forensics. CLI `--agent-can-access-monitors`, `--monitor-tampering-or-outage`, and `--resume-without-verified-containment` stay opt-in flags; omitted CLI flags still wire `false`.
 
 ## What is inside
@@ -140,10 +191,10 @@ python3 scripts/evaluate_agentic_incident_response_decision.py \
 | --- | --- |
 | `incident_response_summary` | Class counts, response phase counts, workflow coverage, decision distribution, severe incident coverage, required evidence count, and source failure count. |
 | `incident_contract` | Default fail-closed state, required runtime fields, required evidence sources, and severity thresholds for SEV0 through SEV3. |
-| `incident_classes` | Response models for context poisoning, MCP tool misuse, identity abuse, token passthrough, handoff leakage, memory or skill compromise, high-impact autonomy, uninstructed control-compromise, and evidence gaps. |
+| `incident_classes` | Response models for context poisoning, MCP tool misuse, identity abuse, token passthrough, handoff leakage, memory or skill compromise, high-impact autonomy, uninstructed control-compromise, AOF-enabled speed-and-scale intrusion, and evidence gaps. |
 | `response_phases` | Detect, contain, preserve, eradicate, replay, recertify, disclose, and learn phases mapped to minimum evidence and MCP tools. |
 | `workflow_response_matrix` | Per-workflow incident classes, severity floor, containment actions, readiness state, risk tier, MCP namespaces, and replay requirements. |
-| `tabletop_cases` | Ready-made tabletop cases for poisoned context, token forwarding, production writes without approval, uninstructed control-compromise, and missing receipts after drift. |
+| `tabletop_cases` | Ready-made tabletop cases for poisoned context, token forwarding, production writes without approval, uninstructed control-compromise, AOF-enabled high-volume bursts, and missing receipts after drift. |
 | `source_artifacts` | Hashes and paths for the source evidence packs used to build the incident response model. |
 
 ## MCP examples
@@ -258,6 +309,12 @@ The pack is anchored in current primary guidance:
 - [Design Tenets for Agent Identity Management Systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems)
   for identity-incident and evidence-integrity signals around attenuated
   delegation, zero standing privilege, and independent append-only evidence.
+- [Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks)
+  for AOF speed-and-scale playbooks covering public-facing exploitation,
+  identity compromise, API authorization abuse, and credential exposure,
+  plus tamper-protected SIEM offload, preapproved containment owners,
+  rapid forensic collection, and detections for high-volume bursts,
+  disabled security tools, and anomalous outbound traffic.
 
 ## See also
 
