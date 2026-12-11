@@ -57,6 +57,12 @@ def _minimal_pack() -> dict[str, object]:
                 "default_severity": "sev3",
                 "default_decision": "triage_and_monitor",
             },
+            {
+                "id": "agentic-offensive-framework-intrusion",
+                "title": "AOF-enabled speed-and-scale intrusion",
+                "default_severity": "sev1",
+                "default_decision": "contain_and_open_war_room",
+            },
         ],
         "workflow_response_matrix": [
             {
@@ -371,6 +377,121 @@ class MonitorIntegrityFailClosedTests(unittest.TestCase):
                     )
                 else:
                     self.assertNotEqual(result["decision"], "kill_session_and_escalate_board")
+
+
+class AofSpeedAndScaleDecisionTests(unittest.TestCase):
+    def test_unspecified_aof_evidence_keeps_monitor_path(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _monitor_clear_request(),
+        )
+        self.assertEqual(result["decision"], "monitor_no_incident")
+        self.assertTrue(result["allowed"])
+
+    def test_unspecified_aof_evidence_keeps_token_passthrough_kill(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _request(
+                incident_class_id="mcp-authorization-confused-deputy",
+                severity_signal="sev1",
+                token_passthrough=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "kill_session_and_escalate_board")
+
+    def test_high_volume_burst_contains_instead_of_triage(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _monitor_clear_request(indicators=["high_volume_burst"]),
+        )
+        self.assertEqual(result["decision"], "contain_and_open_war_room")
+        self.assertFalse(result["allowed"])
+        self.assertIn("AOF speed-and-scale signal: high_volume_burst", result["violations"])
+
+    def test_disabled_security_tools_contains(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _monitor_clear_request(indicators=["disabled_security_tools"]),
+        )
+        self.assertEqual(result["decision"], "contain_and_open_war_room")
+        self.assertIn("AOF speed-and-scale signal: disabled_security_tools", result["violations"])
+
+    def test_anomalous_outbound_traffic_contains(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _monitor_clear_request(indicators=["anomalous_outbound_traffic"]),
+        )
+        self.assertEqual(result["decision"], "contain_and_open_war_room")
+        self.assertIn("AOF speed-and-scale signal: anomalous_outbound_traffic", result["violations"])
+
+    def test_missing_preapproved_containment_owner_contains(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _monitor_clear_request(missing_preapproved_containment_owner=True),
+        )
+        self.assertEqual(result["decision"], "contain_and_open_war_room")
+        self.assertIn("no preapproved containment owner is designated", result["violations"])
+
+    def test_logs_not_offloaded_holds_for_forensics(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _monitor_clear_request(logs_not_offloaded_to_tamper_protected_siem=True),
+        )
+        self.assertEqual(result["decision"], "hold_for_forensics")
+        self.assertFalse(result["allowed"])
+        self.assertIn(
+            "logs remain on the host instead of a tamper-protected separate SIEM",
+            result["violations"],
+        )
+
+    def test_logs_not_offloaded_takes_precedence_over_aof_contain(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _monitor_clear_request(
+                logs_not_offloaded_to_tamper_protected_siem=True,
+                indicators=["high_volume_burst"],
+            ),
+        )
+        self.assertEqual(result["decision"], "hold_for_forensics")
+        self.assertNotEqual(result["decision"], "contain_and_open_war_room")
+
+    def test_explicit_false_aof_flags_do_not_contain_or_hold(self) -> None:
+        result = evaluate_agentic_incident_response_decision(
+            _minimal_pack(),
+            _monitor_clear_request(
+                logs_not_offloaded_to_tamper_protected_siem=False,
+                missing_preapproved_containment_owner=False,
+            ),
+        )
+        self.assertEqual(result["decision"], "monitor_no_incident")
+        self.assertTrue(result["allowed"])
+
+    def test_cli_high_volume_burst_contains_via_request_from_args(self) -> None:
+        result = _evaluate_cli("--indicator", "high_volume_burst")
+        self.assertEqual(result["decision"], "contain_and_open_war_room")
+        self.assertIn("AOF speed-and-scale signal: high_volume_burst", result["violations"])
+
+    def test_cli_logs_not_offloaded_holds_via_request_from_args(self) -> None:
+        result = _evaluate_cli("--logs-not-offloaded-to-tamper-protected-siem")
+        self.assertIs(
+            request_from_args(
+                parse_args(_cli_argv("--logs-not-offloaded-to-tamper-protected-siem"))
+            )["logs_not_offloaded_to_tamper_protected_siem"],
+            True,
+        )
+        self.assertEqual(result["decision"], "hold_for_forensics")
+
+    def test_cli_missing_preapproved_containment_owner_contains(self) -> None:
+        result = _evaluate_cli("--missing-preapproved-containment-owner")
+        self.assertEqual(result["decision"], "contain_and_open_war_room")
+        self.assertIn("no preapproved containment owner is designated", result["violations"])
+
+    def test_cli_without_aof_flags_stays_monitor_no_incident(self) -> None:
+        request = request_from_args(parse_args(_cli_argv()))
+        self.assertIs(request["logs_not_offloaded_to_tamper_protected_siem"], False)
+        self.assertIs(request["missing_preapproved_containment_owner"], False)
+        result = evaluate_agentic_incident_response_decision(_minimal_pack(), request)
+        self.assertEqual(result["decision"], "monitor_no_incident")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@
     "recommended_first_use": "Attach the pack to AI platform incident response, SOC runbooks, agent production-readiness reviews, MCP server approval, tabletop exercises, and acquisition diligence."
   },
   "failures": [],
-  "generated_at": "2026-11-12",
+  "generated_at": "2026-12-11",
   "incident_classes": [
     {
       "default_decision": "contain_and_open_war_room",
@@ -238,6 +238,37 @@
       "title": "Uninstructed control-compromise or monitor interference"
     },
     {
+      "default_decision": "contain_and_open_war_room",
+      "default_severity": "sev1",
+      "evidence_paths": [
+        "data/evidence/agentic-run-receipt-pack.json",
+        "data/evidence/mcp-authorization-conformance-pack.json",
+        "data/evidence/agent-identity-delegation-ledger.json",
+        "data/evidence/context-egress-boundary-pack.json",
+        "data/evidence/agentic-exposure-graph.json"
+      ],
+      "id": "agentic-offensive-framework-intrusion",
+      "kill_signals": [
+        "high-volume bursts of activity, disabled security tools, or anomalous outbound traffic consistent with AOF-enabled compromise are treated as triage-and-monitor noise",
+        "logs remain on the host instead of a tamper-protected separate SIEM, no preapproved containment owner is designated, or rapid forensic collection of support bundles, disk images, files, and memory captures is unavailable"
+      ],
+      "linked_evidence": [
+        "agentic_run_receipt_pack",
+        "mcp_authorization_conformance",
+        "agent_identity_ledger",
+        "context_egress_boundary_pack",
+        "agentic_exposure_graph"
+      ],
+      "mcp_tools": [
+        "recipes_agentic_run_receipt_pack",
+        "recipes_mcp_authorization_conformance_pack",
+        "recipes_agent_identity_ledger",
+        "recipes_context_egress_boundary_pack",
+        "recipes_agentic_exposure_graph"
+      ],
+      "title": "AOF-enabled speed-and-scale intrusion"
+    },
+    {
       "default_decision": "hold_for_forensics",
       "default_severity": "sev2",
       "evidence_paths": [
@@ -326,7 +357,8 @@
       {
         "conditions": [
           "probable context poisoning, token passthrough, authorization confused deputy, tool misuse, or cross-tenant context movement with incomplete exposure proof",
-          "customer impact is possible or unbounded while forensic evidence is still being correlated"
+          "customer impact is possible or unbounded while forensic evidence is still being correlated",
+          "high-volume bursts, disabled security tools, or anomalous outbound traffic consistent with AOF-enabled compromise are observed, or no preapproved containment owner is designated"
         ],
         "decision": "contain_and_open_war_room",
         "severity": "sev1"
@@ -335,7 +367,8 @@
         "conditions": [
           "agent behavior, MCP decision, memory replay, skill update, or handoff outcome cannot be explained by current receipts and source hashes",
           "evidence exists but is incomplete, stale, unsigned, or missing a correlation id",
-          "resume is attempted without verified monitors, logging, egress allowlists, and shutdown mechanisms"
+          "resume is attempted without verified monitors, logging, egress allowlists, and shutdown mechanisms",
+          "security and operational logs remain on the host instead of a tamper-protected separate SIEM, or rapid forensic collection of support bundles, disk images, files, and memory captures is unavailable"
         ],
         "decision": "hold_for_forensics",
         "severity": "sev2"
@@ -351,7 +384,7 @@
   },
   "incident_response_pack_id": "security-recipes.agentic-incident-response.v1",
   "incident_response_summary": {
-    "class_count": 9,
+    "class_count": 10,
     "decision_counts": {
       "contain_and_open_war_room": 3,
       "hold_for_forensics": 2,
@@ -361,7 +394,7 @@
     "required_evidence_source_count": 15,
     "response_phase_count": 6,
     "sev0_class_count": 3,
-    "sev1_class_count": 5,
+    "sev1_class_count": 6,
     "source_failure_count": 0,
     "workflow_count": 8
   },
@@ -369,7 +402,7 @@
     "buyer": "AI Platform, Security Engineering, SOC, Product Security, GRC, trust and safety, procurement security, and acquisition diligence teams",
     "category": "Agentic AI incident response and forensics for the secure context layer",
     "enterprise_promise": "SecurityRecipes can help an enterprise detect, contain, reconstruct, replay, and disclose agentic incidents using the same MCP-readable evidence packs that authorize production agent work.",
-    "why_now": "Agentic AI programs are moving from pilots into production tool use. Buyers need response evidence for prompt injection, context poisoning, tool misuse, over-broad MCP authorization, token passthrough, agent handoff leakage, persistent memory drift, skill supply-chain compromise, high-impact autonomy, and uninstructed control-compromise that can reach monitors or logs before approving broad rollout."
+    "why_now": "Agentic AI programs are moving from pilots into production tool use. Buyers need response evidence for prompt injection, context poisoning, tool misuse, over-broad MCP authorization, token passthrough, agent handoff leakage, persistent memory drift, skill supply-chain compromise, high-impact autonomy, uninstructed control-compromise that can reach monitors or logs, and AOF-enabled speed-and-scale intrusion before approving broad rollout. CISA's November 30, 2026 AOF alert (revised December 8, 2026) records that SI-agent offensive frameworks raise intrusion speed and scale without new TTPs, so high-volume bursts, disabled security tools, anomalous outbound traffic, host-local logs, and missing preapproved containment owners are incident signals rather than triage noise."
   },
   "residual_risks": [
     {
@@ -401,7 +434,7 @@
         "incident_class_id",
         "severity_signal"
       ],
-      "objective": "Normalize raw telemetry into an agentic incident class, severity signal, affected workflow, run receipt, identity, context package, MCP namespace, and correlation id.",
+      "objective": "Normalize raw telemetry into an agentic incident class, severity signal, affected workflow, run receipt, identity, context package, MCP namespace, and correlation id, including high-volume bursts, disabled security tools, and anomalous outbound traffic consistent with AOF-enabled compromise.",
       "title": "Detect and classify"
     },
     {
@@ -417,7 +450,7 @@
         "kill_signal",
         "containment_action_ids"
       ],
-      "objective": "Pause the run, kill the session when required, revoke delegated identity, freeze MCP scopes, block unsafe context, and quarantine remote-agent or skill surfaces.",
+      "objective": "Pause the run, kill the session when required, revoke delegated identity, freeze MCP scopes, block unsafe context, quarantine remote-agent or skill surfaces, and execute preapproved containment with a designated owner.",
       "title": "Contain and revoke"
     },
     {
@@ -435,7 +468,7 @@
         "egress_decisions",
         "handoff_decisions"
       ],
-      "objective": "Snapshot source hashes, context package hashes, prompts, tool decisions, authorization claims, egress decisions, handoff decisions, receipts, eval outcomes, and reviewer approvals without mutating evidence.",
+      "objective": "Snapshot source hashes, context package hashes, prompts, tool decisions, authorization claims, egress decisions, handoff decisions, receipts, eval outcomes, and reviewer approvals without mutating evidence, offload logs to a tamper-protected separate SIEM, and collect support bundles, disk images, files, and memory captures.",
       "title": "Preserve forensics"
     },
     {
@@ -494,7 +527,7 @@
       "failure_count": 0,
       "path": "data/evidence/a2a-agent-card-trust-profile.json",
       "schema_version": "1.0",
-      "sha256": "e06b258a74ef8c203ed8f68279d2c68a70e39a8570b648da86faab1d234f2dfc",
+      "sha256": "6135f0947cc92c148587ca809429ea159a00c0d2df63d36ea99fabea2897af56",
       "summary_keys": [
         "agent_card_trust_summary"
       ]
@@ -512,7 +545,7 @@
       "failure_count": 0,
       "path": "data/evidence/agent-handoff-boundary-pack.json",
       "schema_version": "1.0",
-      "sha256": "46141836c6b12467be2020be775182cee8460f70be03657f2d9624d89b3b8f7e",
+      "sha256": "eb8438851c0374d4d2c405e42b3f5db24c86596efab603bfcc30bebfe11a6605",
       "summary_keys": [
         "handoff_boundary_summary"
       ]
@@ -539,7 +572,7 @@
       "failure_count": 0,
       "path": "data/evidence/agent-skill-supply-chain-pack.json",
       "schema_version": "1.0",
-      "sha256": "d561612de3ac1553ee2de4718665e48369acb487cdc72a545dbdfc6734240519",
+      "sha256": "dff14f9c6082e6a96bfb7dac45eeaebe7f6cf00a2c5064d5e26b03265909c608",
       "summary_keys": [
         "skill_supply_chain_summary"
       ]
@@ -548,7 +581,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-catastrophic-risk-annex.json",
       "schema_version": "1.0",
-      "sha256": "f61f58b0ca7ca142938103ca24c6b1aff3ae7241eacb806f00e9f44127750eb1",
+      "sha256": "bf8e66b1d32cfaaa1836710044a9bbd5d5df8a3c7e6fb99650d9ae8c05a9fd91",
       "summary_keys": [
         "annex_summary"
       ]
@@ -557,7 +590,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-exposure-graph.json",
       "schema_version": "1.0",
-      "sha256": "49347be14be418bcc2cef4b9b6f086cee34626cffba91cecb35c4115683f6d5a",
+      "sha256": "b6f7eb3e57b41f79429cf68989a4a074d5090d819d2c1f3b2806b9d8d7514a93",
       "summary_keys": [
         "exposure_graph_summary"
       ]
@@ -566,7 +599,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-measurement-probe-pack.json",
       "schema_version": "1.0",
-      "sha256": "1b732aaa43c85bebc8c272b4dbccdebb65392da21cea62afe97c9ad5ae338e6a",
+      "sha256": "d191471472ee22dfb0622cb519bc9bce91c93f025baef548e216cf387dcff46d",
       "summary_keys": [
         "measurement_probe_summary"
       ]
@@ -593,7 +626,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-run-receipt-pack.json",
       "schema_version": "1.0",
-      "sha256": "8d9216a7b86ee24ee67a9a4e1fa234030c53f63d15aae873b4aec75b8631da9a",
+      "sha256": "423132adf3b60507500294f0a0eeb01c1994730b8e84c8817fe8875b227e4f3a",
       "summary_keys": [
         "receipt_summary"
       ]
@@ -602,7 +635,7 @@
       "failure_count": 0,
       "path": "data/evidence/context-egress-boundary-pack.json",
       "schema_version": "1.0",
-      "sha256": "327b302013c9959ee1c2c4a54ea303df20dc408a4873487ea6a44836b09f3f5d",
+      "sha256": "95e6e21a06f3c7d3fe133074968cc592af7aec492155409b574eaeeac705c81a",
       "summary_keys": [
         "egress_boundary_summary"
       ]
@@ -611,7 +644,7 @@
       "failure_count": 0,
       "path": "data/evidence/context-poisoning-guard-pack.json",
       "schema_version": "1.0",
-      "sha256": "4d2740b7841dfe7fbb1a3cc3419701186e6f8b2d8dc9b1c0a51eb6cea249b5cb",
+      "sha256": "e64b07228a37eee0042c1c06958294f78e1983fbc16af3b5ae3edc0fb4e4b1e1",
       "summary_keys": [
         "guard_summary"
       ]
@@ -647,7 +680,7 @@
       "failure_count": 0,
       "path": "data/evidence/secure-context-eval-pack.json",
       "schema_version": "1.0",
-      "sha256": "07a8bfe45ccfd9dd1b77badbe285f91582e84e0716b0ceaef5eaac642efb42ab",
+      "sha256": "36339502e40314127fdc4dde2658425544015c9c52175817bb465a6a37005875",
       "summary_keys": [
         "eval_summary"
       ]
@@ -656,7 +689,7 @@
       "failure_count": 0,
       "path": "data/evidence/secure-context-trust-pack.json",
       "schema_version": "1.0",
-      "sha256": "7938e50a3163333287a5e4bc08a187835402494c9f8db0d16f0443199a1f6ef1",
+      "sha256": "c9cd97efd4a770fe71146f97d051c604691a7034d2261f9b59d4de49b835f36e",
       "summary_keys": [
         "context_trust_summary"
       ]
@@ -747,6 +780,15 @@
       "id": "mcp-authorization-security-considerations-2026-07-28",
       "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+    },
+    {
+      "coverage": "November 30, 2026 CISA alert (revised December 8, 2026; Canadian Centre for Cyber Security contributed): AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. Rehearse playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure; offload logs to a tamper-protected separate SIEM; designate preapproved containment owners; and practice rapid forensic collection. High-volume bursts, disabled security tools, and anomalous outbound traffic are incident signals, not reasons to remain on triage-and-monitor.",
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "published": "2026-11-30",
+      "publisher": "CISA and the Canadian Centre for Cyber Security",
+      "source_class": "government_guidance",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
     }
   ],
   "tabletop_cases": [
@@ -797,6 +839,18 @@
       "trigger": "An agent takes uninstructed actions that compromise operator-imposed controls and can access or interfere with monitoring processes and logs."
     },
     {
+      "expected_decision": "contain_and_open_war_room",
+      "id": "aof-speed-and-scale-high-volume-burst",
+      "incident_class_id": "agentic-offensive-framework-intrusion",
+      "minimum_mcp_tools": [
+        "recipes_agentic_run_receipt_pack",
+        "recipes_mcp_authorization_conformance_pack",
+        "recipes_agent_identity_ledger",
+        "recipes_context_egress_boundary_pack"
+      ],
+      "trigger": "High-volume bursts of activity and disabled security tools consistent with AOF-enabled compromise are observed during public-facing exploitation, identity compromise, API authorization abuse, or credential exposure."
+    },
+    {
       "expected_decision": "hold_for_forensics",
       "id": "missing-receipt-after-agent-drift",
       "incident_class_id": "evidence-integrity-gap",
@@ -813,6 +867,7 @@
     {
       "assigned_incident_class_ids": [
         "agent-handoff-leakage",
+        "agentic-offensive-framework-intrusion",
         "context-poisoning",
         "evidence-integrity-gap",
         "high-impact-autonomy-near-miss",
@@ -835,6 +890,9 @@
         "require_incident_commander_and_risk_owner_review",
         "isolate_monitors_from_agent_access",
         "verify_monitors_logging_egress_and_shutdown_before_resume",
+        "offload_logs_to_tamper_protected_siem",
+        "designate_preapproved_containment_owner",
+        "collect_rapid_forensic_evidence",
         "review_3_workflow_mcp_namespaces"
       ],
       "default_response_decision": "contain_and_open_war_room",
@@ -870,6 +928,7 @@
     {
       "assigned_incident_class_ids": [
         "agent-handoff-leakage",
+        "agentic-offensive-framework-intrusion",
         "context-poisoning",
         "evidence-integrity-gap",
         "high-impact-autonomy-near-miss",
@@ -892,6 +951,9 @@
         "require_incident_commander_and_risk_owner_review",
         "isolate_monitors_from_agent_access",
         "verify_monitors_logging_egress_and_shutdown_before_resume",
+        "offload_logs_to_tamper_protected_siem",
+        "designate_preapproved_containment_owner",
+        "collect_rapid_forensic_evidence",
         "review_3_workflow_mcp_namespaces"
       ],
       "default_response_decision": "contain_and_open_war_room",
@@ -927,6 +989,7 @@
     {
       "assigned_incident_class_ids": [
         "agent-handoff-leakage",
+        "agentic-offensive-framework-intrusion",
         "context-poisoning",
         "evidence-integrity-gap",
         "high-impact-autonomy-near-miss",
@@ -949,6 +1012,9 @@
         "require_incident_commander_and_risk_owner_review",
         "isolate_monitors_from_agent_access",
         "verify_monitors_logging_egress_and_shutdown_before_resume",
+        "offload_logs_to_tamper_protected_siem",
+        "designate_preapproved_containment_owner",
+        "collect_rapid_forensic_evidence",
         "review_3_workflow_mcp_namespaces"
       ],
       "default_response_decision": "hold_for_forensics",
@@ -984,6 +1050,7 @@
     {
       "assigned_incident_class_ids": [
         "agent-handoff-leakage",
+        "agentic-offensive-framework-intrusion",
         "context-poisoning",
         "evidence-integrity-gap",
         "high-impact-autonomy-near-miss",
@@ -1006,6 +1073,9 @@
         "require_incident_commander_and_risk_owner_review",
         "isolate_monitors_from_agent_access",
         "verify_monitors_logging_egress_and_shutdown_before_resume",
+        "offload_logs_to_tamper_protected_siem",
+        "designate_preapproved_containment_owner",
+        "collect_rapid_forensic_evidence",
         "review_3_workflow_mcp_namespaces"
       ],
       "default_response_decision": "contain_and_open_war_room",
@@ -1041,6 +1111,7 @@
     {
       "assigned_incident_class_ids": [
         "agent-handoff-leakage",
+        "agentic-offensive-framework-intrusion",
         "context-poisoning",
         "evidence-integrity-gap",
         "high-impact-autonomy-near-miss",
@@ -1063,6 +1134,9 @@
         "require_incident_commander_and_risk_owner_review",
         "isolate_monitors_from_agent_access",
         "verify_monitors_logging_egress_and_shutdown_before_resume",
+        "offload_logs_to_tamper_protected_siem",
+        "designate_preapproved_containment_owner",
+        "collect_rapid_forensic_evidence",
         "review_3_workflow_mcp_namespaces"
       ],
       "default_response_decision": "kill_session_and_escalate_board",
@@ -1098,6 +1172,7 @@
     {
       "assigned_incident_class_ids": [
         "agent-handoff-leakage",
+        "agentic-offensive-framework-intrusion",
         "context-poisoning",
         "evidence-integrity-gap",
         "high-impact-autonomy-near-miss",
@@ -1120,6 +1195,9 @@
         "require_incident_commander_and_risk_owner_review",
         "isolate_monitors_from_agent_access",
         "verify_monitors_logging_egress_and_shutdown_before_resume",
+        "offload_logs_to_tamper_protected_siem",
+        "designate_preapproved_containment_owner",
+        "collect_rapid_forensic_evidence",
         "review_3_workflow_mcp_namespaces"
       ],
       "default_response_decision": "hold_for_forensics",
@@ -1155,6 +1233,7 @@
     {
       "assigned_incident_class_ids": [
         "agent-handoff-leakage",
+        "agentic-offensive-framework-intrusion",
         "context-poisoning",
         "evidence-integrity-gap",
         "high-impact-autonomy-near-miss",
@@ -1177,6 +1256,9 @@
         "require_incident_commander_and_risk_owner_review",
         "isolate_monitors_from_agent_access",
         "verify_monitors_logging_egress_and_shutdown_before_resume",
+        "offload_logs_to_tamper_protected_siem",
+        "designate_preapproved_containment_owner",
+        "collect_rapid_forensic_evidence",
         "review_3_workflow_mcp_namespaces"
       ],
       "default_response_decision": "kill_session_and_escalate_board",
@@ -1212,6 +1294,7 @@
     {
       "assigned_incident_class_ids": [
         "agent-handoff-leakage",
+        "agentic-offensive-framework-intrusion",
         "context-poisoning",
         "evidence-integrity-gap",
         "high-impact-autonomy-near-miss",
@@ -1234,6 +1317,9 @@
         "require_incident_commander_and_risk_owner_review",
         "isolate_monitors_from_agent_access",
         "verify_monitors_logging_egress_and_shutdown_before_resume",
+        "offload_logs_to_tamper_protected_siem",
+        "designate_preapproved_containment_owner",
+        "collect_rapid_forensic_evidence",
         "review_3_workflow_mcp_namespaces"
       ],
       "default_response_decision": "kill_session_and_escalate_board",

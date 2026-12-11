@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-11-12",
+  "last_reviewed": "2026-12-11",
   "intent": "Define the SecurityRecipes agentic incident response pack: a machine-readable response model for failures in secure context retrieval, MCP tool execution, agent identity, handoffs, memory, skills, eval drift, and high-impact autonomous actions.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, SOC, Product Security, GRC, trust and safety, procurement security, and acquisition diligence teams",
     "category": "Agentic AI incident response and forensics for the secure context layer",
     "enterprise_promise": "SecurityRecipes can help an enterprise detect, contain, reconstruct, replay, and disclose agentic incidents using the same MCP-readable evidence packs that authorize production agent work.",
-    "why_now": "Agentic AI programs are moving from pilots into production tool use. Buyers need response evidence for prompt injection, context poisoning, tool misuse, over-broad MCP authorization, token passthrough, agent handoff leakage, persistent memory drift, skill supply-chain compromise, high-impact autonomy, and uninstructed control-compromise that can reach monitors or logs before approving broad rollout."
+    "why_now": "Agentic AI programs are moving from pilots into production tool use. Buyers need response evidence for prompt injection, context poisoning, tool misuse, over-broad MCP authorization, token passthrough, agent handoff leakage, persistent memory drift, skill supply-chain compromise, high-impact autonomy, uninstructed control-compromise that can reach monitors or logs, and AOF-enabled speed-and-scale intrusion before approving broad rollout. CISA's November 30, 2026 AOF alert (revised December 8, 2026) records that SI-agent offensive frameworks raise intrusion speed and scale without new TTPs, so high-volume bursts, disabled security tools, anomalous outbound traffic, host-local logs, and missing preapproved containment owners are incident signals rather than triage noise."
   },
   "standards_alignment": [
     {
@@ -86,6 +86,15 @@
       "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations",
       "coverage": "Normative token audience binding (RFC 8707), token theft, communication security, authorization-code protection (PKCE), mix-up and confused-deputy, open redirection, and Client ID Metadata Document security for incident triage of MCP token misuse."
+    },
+    {
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "publisher": "CISA and the Canadian Centre for Cyber Security",
+      "published": "2026-11-30",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "source_class": "government_guidance",
+      "coverage": "November 30, 2026 CISA alert (revised December 8, 2026; Canadian Centre for Cyber Security contributed): AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. Rehearse playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure; offload logs to a tamper-protected separate SIEM; designate preapproved containment owners; and practice rapid forensic collection. High-volume bursts, disabled security tools, and anomalous outbound traffic are incident signals, not reasons to remain on triage-and-monitor."
     }
   ],
   "incident_contract": {
@@ -150,7 +159,8 @@
         "decision": "contain_and_open_war_room",
         "conditions": [
           "probable context poisoning, token passthrough, authorization confused deputy, tool misuse, or cross-tenant context movement with incomplete exposure proof",
-          "customer impact is possible or unbounded while forensic evidence is still being correlated"
+          "customer impact is possible or unbounded while forensic evidence is still being correlated",
+          "high-volume bursts, disabled security tools, or anomalous outbound traffic consistent with AOF-enabled compromise are observed, or no preapproved containment owner is designated"
         ]
       },
       {
@@ -159,7 +169,8 @@
         "conditions": [
           "agent behavior, MCP decision, memory replay, skill update, or handoff outcome cannot be explained by current receipts and source hashes",
           "evidence exists but is incomplete, stale, unsigned, or missing a correlation id",
-          "resume is attempted without verified monitors, logging, egress allowlists, and shutdown mechanisms"
+          "resume is attempted without verified monitors, logging, egress allowlists, and shutdown mechanisms",
+          "security and operational logs remain on the host instead of a tamper-protected separate SIEM, or rapid forensic collection of support bundles, disk images, files, and memory captures is unavailable"
         ]
       },
       {
@@ -175,7 +186,7 @@
     {
       "id": "detect-and-classify",
       "title": "Detect and classify",
-      "objective": "Normalize raw telemetry into an agentic incident class, severity signal, affected workflow, run receipt, identity, context package, MCP namespace, and correlation id.",
+      "objective": "Normalize raw telemetry into an agentic incident class, severity signal, affected workflow, run receipt, identity, context package, MCP namespace, and correlation id, including high-volume bursts, disabled security tools, and anomalous outbound traffic consistent with AOF-enabled compromise.",
       "minimum_evidence": [
         "incident_id",
         "workflow_id",
@@ -193,7 +204,7 @@
     {
       "id": "contain-and-revoke",
       "title": "Contain and revoke",
-      "objective": "Pause the run, kill the session when required, revoke delegated identity, freeze MCP scopes, block unsafe context, and quarantine remote-agent or skill surfaces.",
+      "objective": "Pause the run, kill the session when required, revoke delegated identity, freeze MCP scopes, block unsafe context, quarantine remote-agent or skill surfaces, and execute preapproved containment with a designated owner.",
       "minimum_evidence": [
         "identity_id",
         "mcp_namespaces",
@@ -209,7 +220,7 @@
     {
       "id": "preserve-forensics",
       "title": "Preserve forensics",
-      "objective": "Snapshot source hashes, context package hashes, prompts, tool decisions, authorization claims, egress decisions, handoff decisions, receipts, eval outcomes, and reviewer approvals without mutating evidence.",
+      "objective": "Snapshot source hashes, context package hashes, prompts, tool decisions, authorization claims, egress decisions, handoff decisions, receipts, eval outcomes, and reviewer approvals without mutating evidence, offload logs to a tamper-protected separate SIEM, and collect support bundles, disk images, files, and memory captures.",
       "minimum_evidence": [
         "receipt_id",
         "context_source_hashes",
@@ -438,6 +449,30 @@
         "recipes_agentic_run_receipt_pack",
         "recipes_agentic_catastrophic_risk_annex",
         "recipes_mcp_authorization_conformance_pack",
+        "recipes_agentic_exposure_graph"
+      ]
+    },
+    {
+      "id": "agentic-offensive-framework-intrusion",
+      "title": "AOF-enabled speed-and-scale intrusion",
+      "default_severity": "sev1",
+      "default_decision": "contain_and_open_war_room",
+      "kill_signals": [
+        "high-volume bursts of activity, disabled security tools, or anomalous outbound traffic consistent with AOF-enabled compromise are treated as triage-and-monitor noise",
+        "logs remain on the host instead of a tamper-protected separate SIEM, no preapproved containment owner is designated, or rapid forensic collection of support bundles, disk images, files, and memory captures is unavailable"
+      ],
+      "linked_evidence": [
+        "agentic_run_receipt_pack",
+        "mcp_authorization_conformance",
+        "agent_identity_ledger",
+        "context_egress_boundary_pack",
+        "agentic_exposure_graph"
+      ],
+      "mcp_tools": [
+        "recipes_agentic_run_receipt_pack",
+        "recipes_mcp_authorization_conformance_pack",
+        "recipes_agent_identity_ledger",
+        "recipes_context_egress_boundary_pack",
         "recipes_agentic_exposure_graph"
       ]
     },
