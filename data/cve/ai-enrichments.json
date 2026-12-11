@@ -3258,74 +3258,41 @@
       "verification_steps": []
     },
     "CVE-2019-17621": {
-      "business_risk": "Critical unauthenticated command execution as root on LAN-reachable D-Link consumer routers; CISA KEV-listed since 2023 with a past due date; primary model DIR-859 and several related models are end-of-life with firmware development ceased.",
-      "claim_evidence": [
-        {
-          "claim": "DIR-859 all hardware revisions have reached EOL/EOS; D-Link recommends the product be retired and replaced",
-          "kind": "remediation",
-          "source_url": "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10371"
-        }
-      ],
-      "exposure_conditions": [
-        "Listed D-Link router models running affected firmware",
-        "Attacker can reach the device on the local network (LAN-side/in-home)",
-        "UPnP service is reachable without authentication"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-10T15:36:30Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-11T09:52:24Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Identify the exact model, hardware revision, affected firmware, and any listed hotfix from D-Link announcements SAP10146 and SAP10147.",
-        "For models that still have a published hotfix, apply the vendor firmware through the device web configuration GUI, including any required two-step update.",
-        "For DIR-859 and other end-of-life models, discontinue use and replace the device.",
-        "Apply updates per vendor instructions or discontinue use of the product if updates are unavailable, per CISA KEV."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2019-17621",
-        "https://nvd.nist.gov/vuln/detail/cve-2019-1761",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-17624",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-17626",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-17624",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-17621",
-        "https://web.nvd.nist.gov/vuln/detail/CVE-2018-17621",
-        "https://nvd.nist.gov/vuln/detail/cve-2019-17421",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-17021",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-18421",
+        "https://nvd.nist.gov/vuln/detail?vulnId=CVE-2019-17621@https:/medium.com/@s1kr10s/d-link-dir-859-rce-unautenticated-cve-2019-17621-en-d94b47a15104@https:/supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10147@http:/packetstormsecurity.com/files/156054/D-Link-DIR-859-Unauthenticated-Remote-Command-Execution.html",
         "https://www.cve.org/CVERecord?id=CVE-2019-17621",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-20217@https:/nvd.nist.gov/vuln/detail/CVE-2019-20217@https:/supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10147@https:/medium.com/@s1kr10s/d-link-dir-859-rce-unauthenticated-cve-2019-20216-cve-2019-20217-en-6bca043500ae@https:/medium.com/@s1kr10s/d-link-dir-859-rce-unauthenticated-cve-2019-20216-cve-2019-20217-es-e11ca6168d35",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2019-17621/",
         "https://cve.report/CVE-2019-17621.pdf",
-        "https://cvefeed.io/vuln/detail/CVE-2019-17621",
-        "https://socradar.io/free-tools/cve-radar/CVE-2019-17621",
         "https://cvetodo.com/cve/CVE-2019-17621",
-        "https://turingpoint.de/en/cve/CVE-2019-17621/",
+        "https://avd.aquasec.com/nvd/2019/cve-2019-17621",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10146",
         "https://www.cvedetails.com/cve/CVE-2019-17621/",
-        "https://cve.circl.lu/cve/CVE-2019-17621",
-        "https://www.cisa.gov/news-events/bulletins/sb19-028",
-        "https://www.cisa.gov/news-events/bulletins/sb19-294",
-        "https://www.cisa.gov/news-events/bulletins/sb20-160",
-        "https://www.cisa.gov/news-events/bulletins/sb19-210",
-        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10371"
+        "https://socradar.io/free-tools/cve-radar/CVE-2019-17621",
+        "https://secalerts.co/vulnerability/CVE-2019-17621",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10150",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10156",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10133",
+        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10123",
+        "https://bit.ly/2QRQFuI",
+        "https://www.immunitysec.com/vulnerabilities/cve-2019-17621/"
       ],
       "schema_version": 2,
       "source_fingerprint": "bb996cf12488086a41042d8ec316edb416fb87222dec24ab39a0b0a203af2f14",
-      "source_urls": [
-        "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10371",
-        "https://nvd.nist.gov/vuln/detail/cve-2019-17621"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD page content (full description, CPEs, and analysis) was not retrieved in this session.",
-        "DIR-859 end-of-support date is 12/10/2020; later vendor guidance recommends retirement of all hardware revisions.",
-        "Availability of 2019/2020 hotfix firmware files on legacy download locations is not confirmed.",
-        "CISA KEV due date of 2023-07-20 has passed."
+        "Gathering authoritative sources before enrichment."
       ],
-      "verification_steps": [
-        "Read the model and hardware revision from the product label on the underside of the device.",
-        "Open the device web configuration interface and record the firmware version it reports.",
-        "Compare the observed model, revision, and firmware version with the affected and fixed firmware listed in vendor announcement SAP10147."
-      ]
+      "verification_steps": []
     },
     "CVE-2019-18935": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -4280,126 +4247,91 @@
       "verification_steps": []
     },
     "CVE-2020-0618": {
-      "business_risk": "Critical remote code execution in Microsoft SQL Server Reporting Services (CISA KEV catalog entry with known ransomware campaign use). An authenticated attacker can execute code as the Report Server service account, risking full compromise of the reporting host, data access, and further movement.",
-      "claim_evidence": [
-        {
-          "claim": "The vulnerability affects Microsoft SQL Server Reporting Services on Microsoft SQL Server 2012 Service Pack 4, 2014 Service Pack 3, and 2016 Service Pack 2.",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-0618"
-        },
-        {
-          "claim": "NVD CPE configurations list cpe:2.3:a:microsoft:sql_server:2012:sp4, cpe:2.3:a:microsoft:sql_server:2014:sp3, and cpe:2.3:a:microsoft:sql_server:2016:sp2:*:*:*:*:x64.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-0618"
-        }
-      ],
-      "exposure_conditions": [
-        "Microsoft SQL Server Reporting Services is installed on an affected SQL Server 2012 SP4, 2014 SP3, or 2016 SP2 instance",
-        "An authenticated attacker can submit a specially crafted page request to the Reporting Services instance",
-        "The Reporting Services endpoint is reachable by the attacker"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:43:55Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-11T09:47:28Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Identify whether SQL Server Reporting Services is hosted and determine the exact SQL Server version and update branch (GDR versus CU).",
-        "Apply the matching Microsoft February 11 2020 security update for the installed branch: KB4532098 (SQL Server 2012 SP4), KB4532095 (SQL Server 2014 SP3 GDR), KB4535288 (SQL Server 2014 SP3 CU4), KB4532097 (SQL Server 2016 SP2 GDR), or KB4535706 (SQL Server 2016 SP2 CU11).",
-        "If the installed version is not listed in the vendor update table, upgrade to a currently supported SQL Server service pack or product so that security updates can be applied.",
-        "Follow CISA KEV required action: apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-0618",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-0618",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-0616",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-0618",
-        "https://nvd.nist.gov/vuln/detail/cve-2011-0618",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-6106",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-16118",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-1618/change-record?changeRecordedOn=04/13/2020T13:51:40.387-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-0618",
-        "https://nvd.nist.gov/vuln/detail/CVE-2012-0618",
-        "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2020-0618",
         "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2020-0618",
-        "https://portal.msrc.microsoft.com/zh-cn/security-guidance/advisory/CVE-2020-0618",
-        "https://portal.msrc.microsoft.com/pt-br/security-guidance/advisory/CVE-2020-0618",
         "https://portal.msrc.microsoft.com/fr-fr/security-guidance/advisory/CVE-2020-0618",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-0617",
-        "https://msrc.microsoft.com/update-guide/en-US/advisory/cve-2020-0601",
+        "https://portal.msrc.microsoft.com/zh-tw/security-guidance/advisory/CVE-2020-0618",
+        "https://portal.msrc.microsoft.com/zh-cn/security-guidance/advisory/CVE-2020-0618",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-1044",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-124239",
         "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2020-0617",
         "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2020-0616",
-        "http://portal.msrc.microsoft.com/de-DE/security-guidance/advisory/CVE-2020-0611",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-014a",
-        "https://www.cisa.gov/news-events/bulletins/sb20-160",
-        "https://www.cisa.gov/news-events/directives/ed-20-02-mitigate-windows-vulnerabilities-january-2020-patch-tuesday-closed",
-        "https://www.cisa.gov/ncas/bulletins/sb20-181"
+        "http://portal.msrc.microsoft.com/de-DE/security-guidance/advisory/CVE-2019-0618",
+        "https://portal.msrc.microsoft.com/fr-fr/security-guidance/advisory/CVE-2020-0610",
+        "https://www.cve.org/CVERecord?id=CVE-2020-0618",
+        "https://cve.report/CVE-2020-0618",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-0618/",
+        "https://avd.aquasec.com/nvd/2020/cve-2020-0618/",
+        "https://sploitus.com/cve/CVE-2020-0618",
+        "https://nvd.nist.gov/vuln/detail/cve-2020-0618",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-0616",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://msrc.microsoft.com/update-guide/acknowledgment",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118011",
+        "https://support.microsoft.com/en-us/topic/kb4535706-description-of-the-security-update-for-sql-server-2016-sp2-cu11-february-11-2020-dd41febf-e25e-4171-d43e-6cca29f0ce07",
+        "https://radar.offseq.com/threat/cve-2020-0618-microsoft-sql-server-reporting-services-remote-code-execution-vulnerability-bfbe6b610bac2c3f",
+        "https://senserva.com/microsoft-patch-tracker.html",
+        "https://www.sentinelone.com/vulnerability-database/cve-2020-0618/"
       ],
       "schema_version": 2,
       "source_fingerprint": "9a65d38f0bb0cbf4597a31220951db4ca2e7d491c6f36c2c9ea52db01550aa7d",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-0618"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "SQL Server versions 2017 and later, and later service packs of 2012/2014/2016 that are not listed in the 2020 advisory, are not identified as affected in the consulted NVD, CNA, or vendor sources.",
-        "Current Microsoft support lifecycle status for SQL Server 2012, 2014, and 2016 is not restated in the 2020 patch articles; the vendor directed unsupported versions to upgrade.",
-        "NVD base score (8.8, privileges required) differs from the CISA-ADP vector (9.8, no privileges required)."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Determine the installed SQL Server and Reporting Services product version using the process described in Microsoft Knowledge Base Article 321185 (referenced from the vendor advisory).",
-        "Confirm the product version equals or exceeds the patched builds documented in the applicable Microsoft security-update article (11.0.7493.4 for 2012 SP4, 12.0.6118.4 for 2014 SP3 GDR, 12.0.6372.1 for 2014 SP3 CU4, 13.0.5102.14 for 2016 SP2 GDR, or 13.0.5622.0 for 2016 SP2 CU11).",
-        "Review Microsoft Update or Windows Update history to confirm installation of the corresponding KB article."
-      ]
+      "verification_steps": []
     },
     "CVE-2020-0646": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:47:06Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-11T09:50:35Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-0646",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-0646",
-        "https://nvd.nist.gov/vuln/detail/cve-2010-0646",
-        "http://nvd.nist.gov/vuln/detail/CVE-2024-0646",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-0646",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-6546",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-7464",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-0464",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-6464",
         "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-0646",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/cve-2020-0646",
+        "https://portal.msrc.microsoft.com/pt-br/security-guidance/advisory/cve-2020-0646",
         "https://portal.msrc.microsoft.com/fr-fr/security-guidance/advisory/CVE-2020-0646",
-        "https://www.microsoft.com/en-us/security/blog/2026/09/30/unauthenticated-command-injection-on-internet-facing-mail-servers-tracking-cve-2026-73570/",
-        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-May",
-        "https://support.microsoft.com/ja-jp/topic/-net-framework-3-5-1-4-5-2-4-6-4-6-1-4-6-2-4-7-4-7-1-4-7-2-4-8-%E3%81%AE-windows-7-sp1-%E3%81%8A%E3%82%88%E3%81%B3-windows-server-2008-r2-sp1-%E3%81%AE%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%81%A8%E5%93%81%E8%B3%AA%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97-kb4556399-9ede730c-5ceb-7f0f-d26f-3cfce9709b5a",
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-28446",
-        "https://support.microsoft.com/zh-cn/topic/%E9%80%82%E7%94%A8%E4%BA%8E-windows-server-2012-%E7%9A%84-net-framework-3-5-4-5-2-4-6-4-6-1-4-6-2-4-7-4-7-1-4-7-2-%E5%92%8C-4-8-%E7%9A%84%E5%AE%89%E5%85%A8%E4%B8%8E%E8%B4%A8%E9%87%8F%E6%B1%87%E6%80%BB-kb4556400-1f5cd9e3-f65c-da6a-acc4-18cc18ff5d3b",
-        "https://support.microsoft.com/zh-cn/topic/%E9%80%82%E7%94%A8%E4%BA%8E-windows-server-2008-sp2-%E7%9A%84-net-framework-2-0-3-0-4-5-2-%E5%92%8C-4-6-%E6%9B%B4%E6%96%B0%E7%9A%84%E4%BB%85%E5%AE%89%E5%85%A8%E6%9B%B4%E6%96%B0-kb4556406-7c614f5c-e44e-f1e7-c516-2f608b560e47",
-        "https://www.cisa.gov/news-events/bulletins/sb20-181",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-014a",
-        "https://www.cisa.gov/news-events/bulletins/sb20-167",
-        "https://www.cisa.gov/news-events/bulletins/sb20-265",
-        "https://support.microsoft.com/en-us/topic/security-only-update-for-net-framework-4-8-for-windows-server-2012-kb4532950-7fca9baf-da57-31d6-5ead-3b21ad321cf2"
+        "https://msrc.microsoft.com/en-us/security-guidance/advisory/cve-2020-1147",
+        "https://portal.msrc.microsoft.com/de-de/security-guidance/advisory/CVE-2020-0647",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-0646/",
+        "https://mail2.dshield.org/vuln.html?cve=2020-0646",
+        "https://cve.report/CVE-2020-0646",
+        "https://www.cvedetails.com/cve/CVE-2020-0646/",
+        "https://msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2020-0646",
+        "https://senserva.com/microsoft-patch-tracker.html",
+        "https://www.epifive.com/blog/patch-tuesday-december-2026",
+        "https://socradar.io/free-tools/cve-radar/CVE-2020-0646",
+        "https://senserva.com/patch-tuesday.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-0646",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-50646",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://www.rapid7.com/db/vulnerabilities/msft-cve-2020-0646/",
+        "https://www.tenable.com/plugins/nessus/132999",
+        "https://www.rapid7.com/db/vulnerabilities/cve-2020-0646/",
+        "https://support.microsoft.com/en-us/topic/security-and-quality-rollup-for-net-framework-4-6-4-6-1-4-6-2-4-7-4-7-1-4-7-2-for-windows-7-sp1-and-windows-server-2008-r2-sp1-and-windows-server-2008-sp2-kb4552919-e1227f6b-717f-871d-b353-b1037a8683f3",
+        "https://support.microsoft.com/en-us/servicing/os/windows-10/2020/01/january-14-2020-kb4534306-os-build-10240-18453",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories"
       ],
       "schema_version": 2,
       "source_fingerprint": "b1a9468157fafc1d3b65353e7769054597974b7136d981ec918e95e26e3bca02",
-      "source_urls": [
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-0646",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-0646",
-        "https://support.microsoft.com/en-us/topic/security-only-update-for-net-framework-4-8-for-windows-server-2012-kb4532950-7fca9baf-da57-31d6-5ead-3b21ad321cf2"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD and Microsoft MSRC advisory pages could not be retrieved (JavaScript or tool limitations), so complete per-OS/.NET version mappings, all KBs, and exact file versions are not established from retrieved content.",
-        "No single concrete fixed_version number is stated by authoritative sources; patches are distributed as January 2020 security-only and rollup KBs for multiple .NET Framework releases.",
-        "Inert verification steps (for example, confirming specific KBs) are not provided in the retrieved vendor or CISA pages."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -4552,51 +4484,43 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-08T16:57:27Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:49:12Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-1040",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-10401",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-1040",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-1040?ref=thestack.technology",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-1040",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-8840",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-28400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-9940",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-1740",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-6480",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-1040",
         "https://portal.msrc.microsoft.com/de-DE/security-guidance/advisory/CVE-2020-1040",
-        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-May",
-        "https://msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-1040",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2020-1046",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-1040",
-        "https://msrc.microsoft.com/update-guide/de-de/advisory/CVE-2020-1046",
-        "https://portal.msrc.microsoft.com/zh-cn/security-guidance/advisory/cve-2018-1040",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2020-0980",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2020-1140",
-        "https://portal.msrc.microsoft.com/de-DE/security-guidance/advisory/CVE-2020-1380",
-        "https://www.cve.org/CVERecord?id=CVE-2020-1040",
-        "https://cvefeed.io/vuln/detail/CVE-2020-1040",
+        "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2020-1041",
+        "https://msrc.microsoft.com/update-guide/fr-fr/vulnerability/CVE-2020-1042",
+        "https://msrc.microsoft.com/update-guide/zh-TW/vulnerability/CVE-2020-1036",
+        "https://portal.msrc.microsoft.com/zh-CN/security-guidance/advisory/CVE-2020-1032",
+        "https://portal.msrc.microsoft.com/fr-fr/security-guidance/advisory/adv200006",
+        "https://msrc.microsoft.com/update-guide/ja-JP/advisory/CVE-2020-1080",
+        "https://portal.msrc.microsoft.com/zh-CN/security-guidance/advisory/CVE-2020-0904",
+        "https://portal.msrc.microsoft.com/de-DE/security-guidance/advisory/CVE-2020-1046",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-1040",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-1040/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-1040/",
+        "https://cve.report/CVE-2020-1040",
+        "https://getrff.com/kb/",
+        "https://senserva.com/kb-catalog.html",
+        "https://senserva.com/microsoft-patch-tracker.html",
+        "https://ugetfix.com/updates/2026-12/",
+        "https://www.itmedia.co.jp/enterprise/articles/2612/10/news027.html",
+        "https://pureinfotech.com/microsoft-december-2026-update-fixes-811-vulnerabilities-windows/",
+        "https://www.opsmatters.com/videos/patch-tuesday-december-2026-what-microsoft-fixed-and-what-patch-first-motadata",
         "https://socradar.io/free-tools/cve-radar/CVE-2020-1040",
-        "https://cve.report/CVE-2020-1040"
+        "https://support.microsoft.com/en-us/servicing/os/windows/2020/07/kb4570006-update-to-disable-and-remove-the-remotefx-vgpu-component-in-windows",
+        "https://www.cisa.gov/news-events/bulletins/sb21-095"
       ],
       "schema_version": 2,
       "source_fingerprint": "391d9ce7b508413f9178b1c5e14de24979c985a036b3072d575fb7fc04eebf15",
-      "source_urls": [
-        "https://portal.msrc.microsoft.com/de-DE/security-guidance/advisory/CVE-2020-1040",
-        "https://www.cve.org/CVERecord?id=CVE-2020-1040"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Microsoft CVRF for July 2020 lists CVE-2020-1040 as known affected but has an empty Remediations element for this CVE, so no CVE-specific KB-to-SKU mapping or concrete fixed_version is published in that record.",
-        "Microsoft states there is no patch that fixes the vulnerability; updates forcibly disable then remove RemoteFX vGPU. That is not a conventional fixed product version.",
-        "The English MSRC advisory page did not return readable content (JavaScript app). Description and FAQ were taken from the July 2020 CVRF document and the German MSRC advisory snapshot.",
-        "July 2020 KB articles document the RemoteFX disablement using CVE-2020-1036 as the linked example CVE; they describe the same disablement program that also covers CVE-2020-1040 per KB4570006.",
-        "NVD HTML detail page did not return content; affected versions were taken from the NVD REST CVE API and Microsoft CNA data.",
-        "No authoritative source provided a single numeric fixed_version for all affected SKUs, so recipe_specificity cannot be specific."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -4653,49 +4577,43 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:39:31Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-11T09:43:27Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-12271",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-12271",
+        "https://www.cve.org/CVERecord?id=CVE-2020-12271",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-12271/change-record?changeRecordedOn=04/27/2020T08:15:12.637-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-12270",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-12272",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-12272",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-12278",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-12267",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-12271",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-12271",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-12271",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-12271",
-        "https://www.cisa.gov/ncas/bulletins/sb20-321",
-        "https://www.cisa.gov/news-events/bulletins/sb21-053",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-20-163-02",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-20-161-02",
-        "https://www.cisa.gov/news-events/bulletins/sb20-111",
-        "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-21-019-01",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-226-21",
+        "https://support.sophos.com/support/articles/en_US/Knowledge/KBA-000007319",
         "https://cve.report/CVE-2020-12271.pdf",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-12271/",
         "https://github.com/advisories/ghsa-hv48-76w3-p5fp",
         "https://asec.ahnlab.com/en/85159/",
-        "https://support.sophos.com/support/s/article/KBA-000007319?language=en_US&c__displayLanguage=en_US"
+        "https://app.opencve.io/cve/CVE-2020-12271",
+        "https://cvefeed.io/vuln/detail/CVE-2020-12271",
+        "https://nvd.nist.gov/vuln/detail/cve-2020-12271",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-12279",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://support.sophos.com/support/s/article/KBA-000007319?language=en_US&c__displayLanguage=en_US",
+        "https://community.sophos.com/sophos-xg-firewall/b/blog/posts/xg-firewall-17-5-mr12-released",
+        "https://community.sophos.com/sophos-xg-firewall/b/blog/posts/sophos-firewall-v22-re_2d00_release-build-411-is-now-available-",
+        "https://support.sophos.com/support/s/article/KBA-000041290",
+        "https://www.sophos.com/ja-jp/support/downloads/firewall-installers",
+        "https://www.sophos.com/en-us/security-advisories/sophos-sa-20250721-sfos-rce",
+        "https://support.sophos.com/support/s/article/KBA-000006818",
+        "https://download.sophos.com/firmware/HW/index.html",
+        "https://community.sophos.com/sophos-xg-firewall/f/discussions/120004/kba-135412-fixing-sql-injection-vulnerability-and-malicious-code-execution-in-xg-firewall-sfos",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-12271",
+        "https://www.securityweek.com/sophos-patches-critical-firewall-vulnerabilities/"
       ],
       "schema_version": 2,
       "source_fingerprint": "74db912c7385a6113ebf011ddb1d5448801235f1d7e2fd64864878296bd5e4b5",
-      "source_urls": [
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-12271",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-12271/change-record?changeRecordedOn=04/27/2020T08:15:12.637-0400",
-        "https://support.sophos.com/support/s/article/KBA-000007319?language=en_US&c__displayLanguage=en_US"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD page content was not retrieved.",
-        "Vendor knowledge-base article did not return complete page content.",
-        "No concrete numbered firmware version (for example a specific MR or build) is identified as the fixed release; sources describe a hotfix applied around 2020-04-25 to the listed SFOS branches.",
-        "No inert, source-supported verification procedure (without referring to unretrieved articles) is available."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -4769,95 +4687,49 @@
       "verification_steps": []
     },
     "CVE-2020-1350": {
-      "business_risk": "Critical remote code execution (CVSS 3.1 10.0) in Windows DNS Server that can run arbitrary code as Local System; classified as wormable with no authentication or user interaction required; listed in CISA KEV with known ransomware campaign use unknown.",
-      "claim_evidence": [
-        {
-          "claim": "Microsoft Windows Server (including 2008 SP2, 2008 R2 SP1, 2012, 2012 R2, 2016, 2019, and Server Core versions 1803/1903/1909/2004) when the DNS Server role is configured",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2020-1350"
-        },
-        {
-          "claim": "Affected versions include Windows Server 2019, 2016, 2012 R2, 2012, 2008 R2 SP1, 2008 SP2 and corresponding Server Core installations plus versions 1903, 1909 and 2004",
-          "kind": "affected_version",
-          "source_url": "https://support.microsoft.com/en-gb/servicing/os/windows-server/2020/08/kb4569509-guidance-for-dns-server-vulnerability-cve-2020-1350"
-        },
-        {
-          "claim": "Windows servers that are configured as DNS servers are at risk; an unauthenticated attacker could send malicious requests to a Windows DNS server",
-          "kind": "exposure",
-          "source_url": "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2020-1350"
-        },
-        {
-          "claim": "The update addresses the vulnerability by modifying how Windows DNS servers handle requests; a registry workaround (TcpReceivePacketSize=0xFF00) is available if the update cannot be applied immediately",
-          "kind": "remediation",
-          "source_url": "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2020-1350"
-        },
-        {
-          "claim": "Apply updates per vendor instructions; CISA required action is to apply the July 2020 Security Update or registry modification workaround",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-1350"
-        },
-        {
-          "claim": "Customers with automatic updates turned on do not need to take any additional action; applying the security update resolves the vulnerability and the workaround should be removed afterward",
-          "kind": "verification",
-          "source_url": "https://msrc.microsoft.com/blog/2020/07/july-2020-security-update-cve-2020-1350-vulnerability-in-windows-domain-name-system-dns-server/"
-        }
-      ],
-      "exposure_conditions": [
-        "Windows Server operating systems configured with the DNS Server role",
-        "Unauthenticated remote attacker can send malicious DNS requests to an affected Windows DNS server"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-08T16:55:18Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:47:40Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the Microsoft security updates released on 14 July 2020 for the applicable Windows Server version as documented in the vendor advisory",
-        "If the security update cannot be applied immediately, implement the documented registry-based workaround restricting inbound TCP DNS response packet size, then remove the workaround after the update is installed"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-1350",
+        "https://www.cve.org/CVERecord?id=CVE-2020-1350",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-1350",
+        "https://www.cvedetails.com/cve/CVE-2020-1350/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-1350/",
+        "http://feeds.feedburner.com/~r/nist-nvd-vulnerability-database/~3/13_FcrswEpQ/detail",
+        "https://www.microsoft.com/en-us/msrc/blog/2020/07/july-2020-security-update-cve-2020-1350-vulnerability-in-windows-domain-name-system-dns-server",
+        "https://cubepath.com/security/cve/CVE-2020-1350",
+        "https://socradar.io/free-tools/cve-radar/CVE-2020-1350",
+        "https://app.opencve.io/cve/CVE-2020-1350",
+        "https://www.fortiguard.com/encyclopedia/endpoint-vuln/64185",
+        "https://msrc.microsoft.com/blog/2020/07/july-2020-security-update-cve-2020-1350-vulnerability-in-windows-domain-name-system-dns-server/",
+        "https://portal.msrc.microsoft.com/security-guidance/advisory/ADV200013",
+        "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2020-1350",
+        "https://portal.msrc.microsoft.com/zh-CN/security-guidance/advisory/CVE-2020-1350",
+        "https://portal.msrc.microsoft.com/fr-FR/security-guidance/advisory/CVE-2020-1350",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-1350/change-record?changeRecordedOn=07%2F15%2F2020T12%3A13%3A19.937-0400",
         "https://nvd.nist.gov/vuln/detail/cve-2020-13500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-13536",
-        "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2020-1350",
-        "https://msrc.microsoft.com/blog/2020/07/july-2020-security-update-cve-2020-1350-vulnerability-in-windows-domain-name-system-dns-server/",
-        "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2020-1350",
-        "https://portal.msrc.microsoft.com/pt-BR/security-guidance/advisory/CVE-2020-1350",
-        "https://portal.msrc.microsoft.com/zh-CN/security-guidance/advisory/CVE-2020-1350",
-        "https://support.microsoft.com/en-gb/servicing/os/windows-server/2020/08/kb4569509-guidance-for-dns-server-vulnerability-cve-2020-1350",
+        "https://www.cisa.gov/news-events/news/emergency-directive-ed-20-03-windows-dns-server-vulnerability",
         "https://www.cisa.gov/news-events/directives/ed-20-03-mitigate-windows-dns-server-remote-code-execution-vulnerability-july-2020-patch-tuesday",
-        "https://research.checkpoint.com/2020/resolving-your-way-into-domain-admin-exploiting-a-17-year-old-bug-in-windows-dns-servers/",
-        "https://ncsc.gov.ie/pdfs/MSDNS_140720.pdf",
-        "https://www.cvedetails.com/cve/CVE-2020-1350/",
+        "https://support.microsoft.com/en-us/servicing/os/windows-server/2020/08/kb4569509-guidance-for-dns-server-vulnerability-cve-2020-1350",
         "https://media.defense.gov/2020/Jul/16/2002458198/-1/-1/0/CSA_CVE20201350-V_1_0%20-%20COPY.PDF",
-        "https://www.cisa.gov/news-events/alerts/2020/07/14/microsoft-addresses-wormable-rce-vulnerability-windows-dns-server",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-1350",
-        "https://www.cisa.gov/news-events/bulletins/sb20-272",
-        "https://support.microsoft.com/en-gb/topic/kb4569509-guidance-for-dns-server-vulnerability-cve-2020-1350-6bdf3ae7-1961-2d25-7244-cce61b056569",
-        "https://support.microsoft.com/en-us/topic/july-14-2020-kb4565511-os-build-14393-3808-4f1e2d5c-cb64-92bf-e7d6-54cde984723b"
+        "https://www.cyber.gov.au/advisory/asds-acsc-advisory-2020-012-critical-remote-code-execution-vulnerability-in-windows-dns-server-cve-2020-1350",
+        "https://support.microsoft.com/en-gb/servicing/os/windows-server/2020/08/kb4569509-guidance-for-dns-server-vulnerability-cve-2020-1350",
+        "https://support.microsoft.com/en-gb/topic/kb4569509-guidance-for-dns-server-vulnerability-cve-2020-1350-6bdf3ae7-1961-2d25-7244-cce61b056569"
       ],
       "schema_version": 2,
       "source_fingerprint": "ff6f6c4d5317403a4f1a161b99a5e600956ffd253f2875799658ebe9ac23b1ae",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-1350",
-        "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2020-1350",
-        "https://msrc.microsoft.com/blog/2020/07/july-2020-security-update-cve-2020-1350-vulnerability-in-windows-domain-name-system-dns-server/",
-        "https://support.microsoft.com/en-gb/servicing/os/windows-server/2020/08/kb4569509-guidance-for-dns-server-vulnerability-cve-2020-1350",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-1350",
-        "https://www.cisa.gov/news-events/directives/ed-20-03-mitigate-windows-dns-server-remote-code-execution-vulnerability-july-2020-patch-tuesday"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Microsoft Security Update Guide pages are JavaScript-rendered and did not return a complete per-SKU KB/build mapping in retrieved content",
-        "No single concrete OS build number applies across all affected Windows Server versions; each SKU has its own July 2020 cumulative update",
-        "Safe verification is limited to high-level confirmation of vendor updates; no additional inert file-path or configuration checks were published in the consulted sources"
+        "Authoritative sources have not yet been consulted for this CVE."
       ],
-      "verification_steps": [
-        "Confirm installation of the applicable 14 July 2020 Microsoft security update via Windows Update history or the vendor update guide",
-        "After applying the update or workaround, confirm the DNS Server role continues to operate and that the workaround registry value is removed once the update is in place"
-      ]
+      "verification_steps": []
     },
     "CVE-2020-14644": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -5081,136 +4953,92 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-08T17:02:33Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:52:52Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-15069",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-1509@https:/portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-1509",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-15169",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-15568",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-15169",
-        "https://community.sophos.com/b/security-blog/posts/advisory-buffer-overflow-vulnerability-in-user-portal",
-        "https://community.sophos.com/?pifragment-4691=3",
-        "https://community.sophos.com/sophos-labs/b/application-control",
-        "https://community.sophos.com/sophos-xg-firewall/f/discussions/136595/new-code-injection-vulnerability-in-the-user-portal-and-webadmin-of-sophos-firewall",
-        "https://community.sophos.com/b/security-blog/posts/advisory-resolved-sql-injection-in-cyberoam-os-webadmin-cve-2020-29574",
         "https://www.cve.org/CVERecord?id=CVE-2020-15069",
-        "https://cve.report/CVE-2020-15069.pdf",
         "https://www.sophos.com/en-us/security-advisories/sophos-sa-20200625-xg-user-portal-rce",
-        "https://www.cvedetails.com/cve/CVE-2020-15069/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-15069/",
+        "https://cve.report/CVE-2020-15069.pdf",
+        "https://www.cvedetails.com/vulnerability-list/vendor_id-2047/Sophos.html?page=1&opov=1&order=1",
+        "https://cubepath.com/security/cve/CVE-2020-15069",
+        "https://community.sophos.com/b/security-blog/posts/advisory-buffer-overflow-vulnerability-in-user-portal",
         "https://avd.aquasec.com/nvd/2020/cve-2020-15069/",
-        "https://socradar.io/free-tools/cve-radar/CVE-2020-15069",
-        "https://cvefeed.io/vuln/detail/CVE-2020-15069",
-        "https://stack.watch/vuln/CVE-2020-15069/",
-        "https://www.cyber-defence.io/tools/cve/CVE-2020-15069",
-        "https://www.cisa.gov/news-events/bulletins/sb20-181",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-11899",
-        "https://www.cisa.gov/news-events/bulletins/sb20-258"
+        "https://cipherssecurity.com/cve/CVE-2020-15069/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-15069/",
+        "https://nvd.nist.gov/vuln/detail/cve-2020-15069",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-1509",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:action_view_project:action_view:6.0.3:-:*:*:*:ruby:*:*",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:pdfresurrect_project:pdfresurrect:0.15:*:*:*:*:*:*:*",
+        "https://community.sophos.com/b/security-blog",
+        "https://community.sophos.com/sophos-xg-firewall/f/discussions/136595/new-code-injection-vulnerability-in-the-user-portal-and-webadmin-of-sophos-firewall",
+        "https://community.sophos.com/sophos-xg-firewall/b/blog/posts/sfos-17-1-0-ga-released",
+        "https://community.sophos.com/sophos-xg-firewall/f/discussions/120015/how-was-the-sql-injection-done-we-blocked-off-admin-login",
+        "https://community.sophos.com/sophos-xg-firewall/f/discussions/136622/sophos-connect-and-delivery-of-configuration-via-user-portal",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15069",
+        "https://www.cisa.gov/news-events/bulletins/sb20-223",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "a6be5d689f0323392b3e2f9ad8b95be3a7e00973ee251ec1cfe52fbecc1bd872",
       "source_urls": [
-        "https://www.sophos.com/en-us/security-advisories/sophos-sa-20200625-xg-user-portal-rce",
         "https://community.sophos.com/b/security-blog/posts/advisory-buffer-overflow-vulnerability-in-user-portal",
-        "https://www.cve.org/CVERecord?id=CVE-2020-15069",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-15069"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15069"
       ],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page content could not be retrieved (JavaScript-rendered); CPE ranges are taken from consistent CVE/vendor text rather than a live NVD configuration table.",
-        "No vendor-published inert verification procedure (UI-only confirmation of hotfix or version without commands) was located.",
-        "Remediation is a named hotfix (HF062020.1) plus upgrade to unimpacted v18 rather than a subsequent 17.x maintenance-release number.",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+        "Web search and page retrieval returned no usable content from NVD, the Sophos advisory, or the CISA KEV entry, so fixed version, exposure, remediation, and verification claims could not be confirmed from returned source text."
       ],
       "verification_steps": []
     },
     "CVE-2020-15415": {
-      "business_risk": "Critical unauthenticated remote OS command injection (CWE-78) on DrayTek Vigor3900, Vigor2960, and Vigor300B routers that can result in full device compromise; listed in CISA KEV as known exploited.",
-      "claim_evidence": [
-        {
-          "claim": "DrayTek Vigor3900, Vigor2960, and Vigor300B devices",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15415"
-        },
-        {
-          "claim": "firmware versions before 1.5.1",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15415"
-        },
-        {
-          "claim": "cgi-bin/mainfunction.cgi/cvmcfgupload allows remote command execution via shell metacharacters in a filename when the text/x-python-script content type is used",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15415"
-        },
-        {
-          "claim": "upgrade firmware to version 1.5.1.1 or later",
-          "kind": "fixed_version",
-          "source_url": "https://www.draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-remote-code-injection-execution-vulnerability-(cve-2020-14472)"
-        },
-        {
-          "claim": "Users of affected models should upgrade firmware to version 1.5.1.1 or later as soon as possible",
-          "kind": "remediation",
-          "source_url": "https://www.draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-remote-code-injection-execution-vulnerability-(cve-2020-14472)"
-        }
-      ],
-      "exposure_conditions": [
-        "DrayTek Vigor3900, Vigor2960, or Vigor300B devices running firmware before 1.5.1",
-        "Remote unauthenticated access to the web management interface enabling the cvmcfgupload functionality with text/x-python-script content type"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-08T16:59:05Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:50:38Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade firmware on affected Vigor3900, Vigor2960, and Vigor300B models to version 1.5.1.1 or later per the vendor advisory.",
-        "If upgrade cannot be performed immediately, disable remote access or restrict it with an access control list, then apply the firmware update as soon as possible.",
-        "If vendor mitigations cannot be applied, discontinue use of the product."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2020-15415",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-15415",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-16015",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-15415",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-15715",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-1615/change-record?changeRecordedOn=04/13/2020T13:47:33.990-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-16915",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-14315",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-24815",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-16015",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-8515",
+        "https://nvd.nist.gov/products/cpe/detail/59E53080-9F29-4DAF-8392-9FEC0977FCED?namingFormat=2.3&orderBy=CPEURI&keyword=cpe:2.3:o:draytek:vigor300b_firmware&status=FINAL%2CDEPRECATED",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-14993",
+        "https://www.draytek.co.uk/support/security-advisories/kb-advisory-jun20",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-15415/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2020-15415",
+        "https://www.cvedetails.com/cve/CVE-2020-15415/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-15415/",
+        "https://turingpoint.de/en/cve/CVE-2020-15415/",
+        "https://www.cyber-defence.io/tools/cve/CVE-2020-15415",
+        "https://vulnerability.circl.lu/vuln/fkie_cve-2020-15415",
+        "https://www.sentinelone.com/vulnerability-database/cve-2020-15415/",
         "https://www.draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-remote-code-injection-execution-vulnerability-(cve-2020-14472)",
-        "https://draytek.com/about/security-advisory/",
-        "https://www.draytek.com/ftp/Vigor3900/Firmware/v1.4.0/DrayTek_Vigor3900_V1.4.0_release-note.pdf",
-        "https://www.draytek.com/ftp/Vigor2830n-v2/Firmware/v3.8.1/Vigor2830n-V2_v3.8.1_release-note.pdf",
-        "https://www.draytek.com/ftp/Vigor2865/Firmware/v4.5.0/DrayTek_Vigor2865_V4.5.0_release-note.pdf",
-        "https://www.draytek.com/ftp/VigorIPPBX2820/Firmware/v3.5.10.2/VigorIPPBX2820_v3.5.10.2_release_note.pdf",
-        "https://www.draytek.com/ftp/Vigor2962/Firmware/v4.4.5.1/DrayTek_Vigor2962_V4.4.5.1_release-note.pdf",
-        "https://www.draytek.com/security-policy",
-        "https://www.draytek.com/ftp/Utility/Port%20Knocking%20Tool/v1.3/DrayTek_Port_Knocking_Tool_V1.3_release-note.pdf",
-        "https://www.draytek.com/ftp/Vigor2860/Firmware/v3.8.4.5/DrayTek_Vigor2860_V3.8.4.5_release-note.pdf",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-257-01",
-        "https://www.cisa.gov/news-events/bulletins/sb20-272",
-        "https://www.cisa.gov/news-events/bulletins/sb20-223"
+        "https://www.draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)/",
+        "https://www.draytek.com/zh/about/security-advisory/vigor3900-vigor2960-vigor300b-remote-code-injection-execution-vulnerability-(cve-2020-19664)/",
+        "https://www.draytek.com/about/security-advisory/security-notification-about-dnsmasq-vulnerability",
+        "https://www.draytek.com/products/vigor3900/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-12987",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
+        "https://www.cisa.gov/news-events/alerts/2020/04/01/ms-isac-releases-advisory-draytek-devices",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-158a"
       ],
       "schema_version": 2,
       "source_fingerprint": "176f74762e775fe47fe343a4fd44e6d317d21dadca6e4888d87a698dadc92486",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-15415",
-        "https://www.draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-remote-code-injection-execution-vulnerability-(cve-2020-14472)"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD, CVE, and CPE data describe affected firmware as versions before 1.5.1 while the vendor advisory specifies a fixed version of 1.5.1.1 or later; the precise relationship between these version identifiers is not explained in the retrieved sources.",
-        "Full NVD page body was not retrievable via browse and details were taken from search snippets together with vendor and CISA pages."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Using the device web management interface, review the system status or firmware information display and confirm the reported version is 1.5.1.1 or later.",
-        "Obtain the model-specific firmware only from the vendor advisory or official download location and follow the vendor upgrade procedure."
-      ]
+      "verification_steps": []
     },
     "CVE-2020-15505": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -5387,91 +5215,47 @@
       "verification_steps": []
     },
     "CVE-2020-1631": {
-      "business_risk": "Critical unauthenticated path traversal and local file inclusion in Junos OS HTTP/HTTPS services (J-Web and related features) that can allow file reads including configuration on some releases, limited command injection as user nobody, or theft of active J-Web session tokens. The issue is listed in the CISA Known Exploited Vulnerabilities catalog with confirmed in-the-wild exploitation.",
-      "claim_evidence": [
-        {
-          "claim": "Juniper Networks Junos OS",
-          "kind": "affected_product",
-          "source_url": "https://supportportal.juniper.net/s/article/Updated-2020-04-Out-of-Cycle-Security-Advisory-Junos-OS-Security-vulnerability-in-J-Web-and-web-based-HTTP-HTTPS-services-CVE-2020-1631"
-        },
-        {
-          "claim": "Junos OS 12.3 versions prior to 12.3R12-S16; 12.3X48 versions prior to 12.3X48-D101, 12.3X48-D105; 14.1X53 versions prior to 14.1X53-D54; 15.1 versions prior to 15.1R7-S7; 15.1X49 versions prior to 15.1X49-D211, 15.1X49-D220; 16.1 versions prior to 16.1R7-S8; 17.2 versions prior to 17.2R3-S4; 17.3 versions prior to 17.3R3-S8; 17.4 versions prior to 17.4R2-S11, 17.4R3-S2; 18.1 versions prior to 18.1R3-S10; 18.2 versions prior to 18.2R2-S7, 18.2R3-S4; 18.3 versions prior to 18.3R2-S4, 18.3R3-S2; 18.4 versions prior to 18.4R1-S7, 18.4R3-S2; 19.1, 19.2, 19.3, 19.4 and 20.1 versions prior to the c…",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2020-1631"
-        },
-        {
-          "claim": "A vulnerability in the HTTP/HTTPS service used by J-Web, Web Authentication, Dynamic-VPN (DVPN), Firewall Authentication Pass-Through with Web-Redirect, and Zero Touch Provisioning (ZTP) allows an unauthenticated attacker to perform local file inclusion or path traversal",
-          "kind": "exposure",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2020-1631"
-        },
-        {
-          "claim": "12.3R12-S16, 12.3X48-D101, 12.3X48-D105, 14.1X53-D54, 15.1X49-D211, 15.1X49-D220, 15.1X53-D593, 15.1R7-S7, 16.1R7-S8, 17.2R3-S4, 17.4R2-S11, 17.3R3-S8, 17.4R3-S2, 18.1R3-S10, 18.2R2-S7, 18.2R3-S4, 18.3R2-S4, 18.3R3-S2, 18.4R1-S7, 18.4R3-S2, 19.1R1-S5, 19.1R3-S1, 19.2R2, 19.3R2-S3, 19.3R3, 19.4R1-S2, 19.4R2, 20.1R1-S1, 20.1R2 and all subsequent releases",
-          "kind": "fixed_version",
-          "source_url": "https://supportportal.juniper.net/s/article/Updated-2020-04-Out-of-Cycle-Security-Advisory-Junos-OS-Security-vulnerability-in-J-Web-and-web-based-HTTP-HTTPS-services-CVE-2020-1631"
-        },
-        {
-          "claim": "Upgrade to the fixed release as soon as possible or disable/limit the HTTP services until the device is upgraded to the fixed release",
-          "kind": "remediation",
-          "source_url": "https://supportportal.juniper.net/s/article/Updated-2020-04-Out-of-Cycle-Security-Advisory-Junos-OS-Security-vulnerability-in-J-Web-and-web-based-HTTP-HTTPS-services-CVE-2020-1631"
-        },
-        {
-          "claim": "Apply updates per vendor instructions and confirm the running release is one listed as resolved in the Juniper advisory",
-          "kind": "verification",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-1631"
-        }
-      ],
-      "exposure_conditions": [
-        "HTTP or HTTPS services used by J-Web, Web Authentication, Dynamic-VPN (DVPN), Firewall Authentication Pass-Through with Web-Redirect, or Zero Touch Provisioning (ZTP) are enabled and reachable by an unauthenticated attacker",
-        "J-Web is enabled, which can allow an attacker to obtain the access level of an actively logged-in user including an administrator",
-        "Affected Junos OS release is installed"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-08T17:05:12Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-11T09:41:58Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade to a vendor-listed fixed Junos OS release such as 12.3R12-S16, 12.3X48-D101, 12.3X48-D105, 14.1X53-D54, 15.1R7-S7, 15.1X49-D211, 15.1X49-D220, 16.1R7-S8, 17.2R3-S4, 17.3R3-S8, 17.4R2-S11, 17.4R3-S2, 18.1R3-S10, 18.2R2-S7, 18.2R3-S4, 18.3R2-S4, 18.3R3-S2, 18.4R1-S7, 18.4R3-S2, 19.1R1-S5, 19.1R3-S1, 19.2R2, 19.3R2-S3, 19.3R3, 19.4R1-S2, 19.4R2, 20.1R1-S1, 20.1R2, or a subsequent release",
-        "If upgrade cannot be performed immediately, disable or limit the HTTP/HTTPS services until the device is running a fixed release"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://www.cve.org/CVERecord?id=CVE-2020-1631",
+        "https://cvefeed.io/vuln/detail/CVE-2020-1631",
+        "https://socradar.io/free-tools/cve-radar/CVE-2020-1631",
+        "https://www.sentinelone.com/vulnerability-database/cve-2020-1631/",
+        "https://www.tenable.com/plugins/nessus/136285",
+        "https://www.thehackerwire.com/vulnerability/CVE-2020-1631/",
+        "https://kb.juniper.net/InfoCenter/index?page=content&id=JSA11021%E3%80%82",
+        "https://kb.juniper.net/JSA11021/%22,/%22source/%22:/%22af854a3a-2127-422b-91ae-364da2661108/%22,/%22tags/%22:%5B/%22Mitigation/%22,/%22Vendor",
+        "http://kb.juniper.net/InfoCenter/index?page=content&id=JSA10623%E2%96%A0Junos%20OS%2013.3R1",
+        "https://kb.juniper.net/InfoCenter/index?page=content&id=KB25385&cat=T_SERIES&actp=LIST",
+        "https://kb.juniper.net/InfoCenter/index?page=content&id=JSA",
         "https://nvd.nist.gov/vuln/detail/cve-2020-1631",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-1631/change-record?changeRecordedOn=05/08/2020T12:45:58.503-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-16301",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-16301",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-1630/change-record?changeRecordedOn=04/13/2020T14:57:31.673-0400",
-        "https://kb.juniper.net/InfoCenter/index?page=content&id=JSA11021%E3%80%82",
-        "https://www.cve.org/CVERecord?id=CVE-2020-1631",
-        "https://supportportal.juniper.net/s/article/Updated-2020-04-Out-of-Cycle-Security-Advisory-Junos-OS-Security-vulnerability-in-J-Web-and-web-based-HTTP-HTTPS-services-CVE-2020-1631",
-        "https://cvefeed.io/vuln/detail/CVE-2020-1631",
-        "https://www.tenable.com/plugins/nessus/136285",
-        "https://turingpoint.de/en/cve/CVE-2020-1631/",
-        "https://www.thehackerwire.com/vulnerability/CVE-2020-1631/",
-        "https://socradar.io/free-tools/cve-radar/CVE-2020-1631",
-        "https://ismalicious.com/cve/CVE-2020-1631",
-        "https://service.securitm.ru/vm/vulnerability/cve/show/CVE-2020-1631",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-1631",
-        "https://www.cisa.gov/news-events/bulletins/sb20-104",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-348-10",
-        "https://www.cisa.gov/ncas/bulletins/sb20-181",
-        "https://www.cisa.gov/news-events/bulletins/sb20-160"
+        "https://www.rapid7.com/db/vulnerabilities/juniper-junos-os-jsa11021/",
+        "https://www.tenable.com/plugins/nessus/136285/changelog",
+        "https://www.tenablecloud.cn/plugins/nessus/136285/changelog/1.17",
+        "https://www.tenablecloud.cn/plugins/nessus/136285",
+        "https://supportportal.juniper.net/s/article/Jweb-Troubleshooting-HTTP-and-HTTPs",
+        "https://supportportal.juniper.net/s/article/Accessing-both-Routing-Engines-via-J-Web-http-at-the-same-time-is-not-possible",
+        "https://supportportal.juniper.net/s/article/2021-07-Security-Bulletin-Junos-OS-Multiple-J-Web-vulnerabilities-resolved-in-Junos-OS-21-2R1",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-1631"
       ],
       "schema_version": 2,
       "source_fingerprint": "90fb991f08e51d186b64ddfd32aab6f612ca17af0e283efc02cb0d942e8ac84e",
-      "source_urls": [
-        "https://supportportal.juniper.net/s/article/Updated-2020-04-Out-of-Cycle-Security-Advisory-Junos-OS-Security-vulnerability-in-J-Web-and-web-based-HTTP-HTTPS-services-CVE-2020-1631",
-        "https://www.cve.org/CVERecord?id=CVE-2020-1631",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-1631"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD and Juniper knowledge-base pages did not return complete rendered content; affected and fixed version lists are taken from search extracts of the CVE record and vendor advisory and show small differences in branch coverage such as 16.1 and 15.1X53",
-        "Sources do not publish an explicit inert functional test beyond version comparison and service-enablement review"
+        "Authoritative sources have not yet been consulted for this CVE."
       ],
-      "verification_steps": [
-        "Compare the device Junos OS version against the resolved releases published in Juniper advisory JSA11021",
-        "Confirm whether the HTTP/HTTPS services associated with J-Web and the other listed features remain enabled and reachable from untrusted networks"
-      ]
+      "verification_steps": []
     },
     "CVE-2020-17463": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -6175,18 +5959,38 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:39:42Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-11T09:44:30Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
-      "retrieved_source_urls": [],
+      "retrieved_source_urls": [
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-voip-phones-rce-dos-rB6EeRXs.html",
+        "https://www.cisco.com/c/ja_jp/support/docs/csa/2020/cisco-sa-voip-phones-rce-dos-rB6EeRXs.html",
+        "https://www.cisco.com/c/ja_jp/support/docs/csa/2020/cisco-sa-phone-logs-2O7f7ExM.html",
+        "https://community.cisco.com/t5/security-blogs/insights-about-multiple-vulnerabilities-in-cisco-discovery/ba-p/4023505",
+        "https://www.cisco.com/c/ja_jp/support/docs/csa/2021/cisco-sa-ipphone-rce-dos-U2PsSkz3.html",
+        "https://www.cisco.com/c/en/us/support/field-notices/index.html",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-dnsmasq-dns-2021-c5mrdf3g",
+        "https://www.cisco.com/site/jp/ja/solutions/sovereign-critical-infrastructure/index.html",
+        "https://www.cisco.com/c/ja_jp/support/docs/csa/2023/cisco-sa-uipphone-xss-NcmUykqA.pdf",
+        "https://nso-docs.cisco.com/releases",
+        "https://nvd.nist.gov/vuln/detail/cve-2020-3161",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2020-3161/",
+        "https://ismalicious.com/cve/CVE-2020-3161",
+        "https://www.cve.org/CVERecord?id=CVE-2020-3161",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-3161",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:cisco:8831_firmware:11.0%5C(5%5C)sr1:*:*:*:*:*:*:*",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-3161",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://us-cert.cisa.gov/ncas/alerts/aa21-209a"
+      ],
       "schema_version": 2,
       "source_fingerprint": "c2239ba82d095c5ec82f5046a87edfce6f33155ca1e9a8c5b5b2f75345ca318c",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Authoritative vendor and NVD ource page content ha not been retrieved yet."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -6830,90 +6634,44 @@
       "verification_steps": []
     },
     "CVE-2020-8515": {
-      "business_risk": "Critical unauthenticated remote code execution as root on DrayTek Vigor3900, Vigor2960, and Vigor300B routers, listed in the CISA Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "Vigor2960 1.3.1_Beta, Vigor3900 1.4.4_Beta, and Vigor300B 1.3.3_Beta, 1.4.2.1_Beta, and 1.4.4_Beta",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2020-8515"
-        },
-        {
-          "claim": "Unauthenticated remote code execution as root related to the WebUI / web management page",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2020-8515"
-        },
-        {
-          "claim": "1.5.1",
-          "kind": "fixed_version",
-          "source_url": "https://draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)"
-        },
-        {
-          "claim": "Users of affected models should upgrade to 1.5.1 firmware or later as soon as possible",
-          "kind": "remediation",
-          "source_url": "https://draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)"
-        },
-        {
-          "claim": "After upgrading, check that the web interface now shows the new firmware version",
-          "kind": "verification",
-          "source_url": "https://draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)"
-        }
-      ],
-      "exposure_conditions": [
-        "Web management interface (WebUI) is reachable, including remotely without authentication",
-        "Affected Vigor3900, Vigor2960, or Vigor300B devices running firmware prior to the vendor-fixed release"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:45:32Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-11T09:49:06Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade affected Vigor3900, Vigor2960, and Vigor300B devices to firmware 1.5.1 or later as soon as possible",
-        "Back up the configuration before performing the firmware upgrade",
-        "If upgrade cannot be performed immediately, disable remote access (admin) and SSL VPN and restrict remaining access with an ACL",
-        "After upgrade, confirm no unauthorized remote-access profiles, admin users, or ACL changes were added"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2020-8515",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-8515",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-8515",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-8515",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-8715",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-15151",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-6815",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-8015",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-8815",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-28215",
-        "https://draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)",
-        "https://www.draytek.com/zh/about/security-advisory/vigor3900-/-vigor2960-/-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)/",
-        "https://draytek.com/about/security-advisory/",
-        "https://www.draytek.com/ftp/VigorIPPBX2820/Firmware/v3.5.7.1/VigorIPPBX2820_V3.5.7.1_release_note.pdf",
-        "https://www.draytek.com/security-policy",
-        "https://www.draytek.com/ftp/Vigor2925/Firmware/v3.8.5/DrayTek_Vigor2925_V3.8.5_release-note.pdf",
-        "https://www.draytek.com/ftp/VigorIPPBX3510/Firmware/v3.5.10/VigorIPPBX3510_v3.5.10_release_note.pdf",
-        "https://www.draytek.com/ftp/Vigor2850/Firmware/v3.6.8.5/DrayTek_Vigor2850_V3.6.8.5_release-note.pdf",
-        "https://draytek.com/about/newsroom/2018/notification-of-urgent-security-updates-to-draytek-routers",
-        "http://draytek.com/ftp/Vigor2830/Firmware/v3.8.8.2/Single%20Band/DrayTek_Vigor2830_sb_V3.8.8.2_release-note.pdf",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-257-01",
-        "https://www.cisa.gov/news-events/bulletins/sb20-272",
-        "https://www.cisa.gov/news-events/bulletins/sb20-356"
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-8515",
+        "https://nvd.nist.gov/products/cpe/detail/59E53080-9F29-4DAF-8392-9FEC0977FCED?namingFormat=2.3&orderBy=CPEURI&keyword=cpe:2.3:o:draytek:vigor300b_firmware&status=FINAL%2CDEPRECATED",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-15415",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-132143",
+        "https://www.draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)/",
+        "https://www.draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-remote-code-injection-execution-vulnerability-(cve-2020-14472)",
+        "https://www.draytek.com/about/security-advisory/",
+        "https://www.draytek.com/zh/about/security-advisory/vigor3900-vigor2960-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)/",
+        "https://www.draytek.com/zh/about/security-advisory",
+        "https://sploitus.com/cve/CVE-2020-8515",
+        "https://cvetodo.com/cve/CVE-2020-8515",
+        "http://draytek.com/ftp/Vigor300B/Firmware/v1.5.1/DrayTek_Vigor300B_V1.5.1_01release-note.pdf",
+        "https://www.draytek.com/support/resources?type=version",
+        "https://www.draytek.com/ftp/Vigor3900/Firmware/v1.5.1.4/DrayTek_Vigor3900_V1.5.1.4_01release-note.pdf",
+        "https://www.cisa.gov/news-events/alerts/2020/04/01/ms-isac-releases-advisory-draytek-devices",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-12987",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-158a",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "abb36b72c331bf17df32028ac34fad3805d6b233bc387eedd001739de201123f",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2020-8515",
-        "https://draytek.com/about/security-advisory/vigor3900-vigor2960-vigor300b-router-web-management-page-vulnerability-(cve-2020-8515)"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD names specific beta firmware builds as affected while the vendor advisory addresses the three models generally and recommends 1.5.1 or later",
-        "CISA KEV entry describes the issue as an unspecified remote-code-execution vulnerability on the named models"
+        "Gathering authoritative sources before enrichment."
       ],
-      "verification_steps": [
-        "After upgrading, confirm the web interface displays firmware version 1.5.1 or later",
-        "Review the device for unexpected remote-access profiles, extra admin users, or altered ACLs"
-      ]
+      "verification_steps": []
     },
     "CVE-2020-8599": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -7047,96 +6805,44 @@
       "verification_steps": []
     },
     "CVE-2020-9054": {
-      "business_risk": "Critical unauthenticated remote code execution (CVSS 9.8) on Zyxel NAS and certain firewall appliances that is listed in CISA KEV as known exploited. Successful exploitation can yield root-level control of the device when its web interface is reachable.",
-      "claim_evidence": [
-        {
-          "claim": "Zyxel NAS products running firmware version 5.21 and earlier, plus UTM/ATP/VPN firewalls running ZLD V4.35 Patch 0 through ZLD V4.35 Patch 2",
-          "kind": "affected_product",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/update-zyxel-security-advisory-for-the-remote-code-execution-vulnerability-of-nas-and-firewall-products"
-        },
-        {
-          "claim": "NAS326, NAS520, NAS540, NAS542 and listed older NSA models; firewalls on ZLD 4.35 Patch 0-2",
-          "kind": "affected_version",
-          "source_url": "https://kb.cert.org/vuls/id/498544/"
-        },
-        {
-          "claim": "Pre-authentication OS command injection in weblogin.cgi that allows a remote unauthenticated attacker to execute arbitrary code, potentially with root privileges",
-          "kind": "exposure",
-          "source_url": "https://kb.cert.org/vuls/id/498544/"
-        },
-        {
-          "claim": "NAS326 V5.21(AAZF.10)C0, NAS540 V5.21(AATB.7)C0, NAS542 V5.21(ABAG.7)C0 and corresponding ZLD 4.35(.3)C0 builds for listed firewalls",
-          "kind": "fixed_version",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/update-zyxel-security-advisory-for-the-remote-code-execution-vulnerability-of-nas-and-firewall-products"
-        },
-        {
-          "claim": "Install the standard firmware patches immediately; for end-of-support NAS models apply network isolation workarounds",
-          "kind": "remediation",
-          "source_url": "https://www.zyxel.com/global/en/support/security-advisories/update-zyxel-security-advisory-for-the-remote-code-execution-vulnerability-of-nas-and-firewall-products"
-        },
-        {
-          "claim": "Firmware updates are available for the listed supported models; owners should install them",
-          "kind": "verification",
-          "source_url": "https://kb.cert.org/vuls/id/498544/"
-        }
-      ],
-      "exposure_conditions": [
-        "Web management interface (HTTP/HTTPS) of an affected ZyXEL NAS or listed firewall is reachable by an unauthenticated remote attacker",
-        "Device is running firmware identified as affected (NAS 5.21 and earlier, or firewall ZLD V4.35 Patch 0 through Patch 2)",
-        "End-of-support NAS models left directly exposed to the internet"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:41:34Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-11T09:45:38Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install the model-specific standard firmware patch published by Zyxel for supported devices",
-        "For end-of-support NAS models (NSA210, NSA220, NSA220+, NSA221, NSA310, NSA310S, NSA320, NSA320S, NSA325, NSA325v2), do not leave the product directly exposed to the internet; place it behind a security router or firewall",
-        "Block untrusted access to the device web interface on TCP ports 80 and 443"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-9054",
         "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-9054@https:/securitylab.ru/vulnerability/505363.php@https:/nvd.nist.gov/vuln/detail/CVE-2020-9054@https:/krebsonsecurity.com/2020/02/zyxel-fixes-0day-in-network-storage-devices/@https:/www.zyxel.com/support/remote-code-execution-vulnerability-of-NAS-products.shtml",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2020-9055",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-9054",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-9054",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-1054",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-5554",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-10554",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-8654",
-        "https://nvd.nist.gov/vuln/detail/cve-2020-10754",
         "https://www.zyxel.com/global/en/support/security-advisories/update-zyxel-security-advisory-for-the-remote-code-execution-vulnerability-of-nas-and-firewall-products",
-        "https://www.zyxel.com/service-provider/na/en/zyxel-security-advisory-attacks-against-security-appliances",
+        "https://www.immunitysec.com/vulnerabilities/cve-2020-9054/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2020-9054",
+        "https://avd.aquasec.com/nvd/2020/cve-2020-9054/",
+        "https://cve.circl.lu/search?vendor=zyxel&product=zywall310_firmware",
+        "https://github.com/advisories/GHSA-w6h5-rjp3-hxvc",
+        "https://app.opencve.io/cve/CVE-2020-9054",
+        "https://www.cvefind.com/en/cve/cve-2020-9054.html",
+        "https://www.sentinelone.com/vulnerability-database/cve-2020-9054/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-9054",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-9054",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-9054",
+        "https://cybersixt.com/cve/CVE-2020-9054",
+        "https://cubepath.com/security/cve/CVE-2020-9054",
+        "https://www.cvedetails.com/cve/CVE-2020-9054/",
         "https://www.zyxel.com/tw/zh/support/security-advisories/update-zyxel-security-advisory-for-the-remote-code-execution-vulnerability-of-nas-and-firewall-products",
-        "https://community.zyxel.com/en/discussion/3953/usg110-unintended-dhcp-relay-after-installing-cve-2020-9054",
-        "https://community.zyxel.com/en/discussion/3936/is-usg50-vulnerable-cve-2020-9054",
-        "https://mysupport.zyxel.com/hc/en-us/articles/4402873829394-Security-Vulnerability-Alert-and-Firmware-Patches-Firewall-Series",
-        "https://spdl.zyxel.com/DX3301-T0/firmware(public_version)/DX3301-T0_5.50(ABVY.5.4)C0.pdf",
-        "https://www.zyxel.com/global/en/support/security-advisories",
-        "https://www.zyxel.com/service-provider/emea/en/zyxel-security-advisory-dnspooq",
-        "https://service-provider.zyxel.com/service-provider/sa/en/security-advisories/zyxel-security-advisory-buffer-overflow-post-authentication-command-injection-vulnerabilities-12-03-2024",
-        "https://kb.cert.org/vuls/id/498544/",
-        "https://kb.cert.org/artifacts/cve-2020-9054.html",
-        "https://kb.cert.org/vuls/id/142629",
-        "https://www.kb.cert.org/vuls/byid?searchview=&query=CVE-2019-11478"
+        "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-multiple-vulnerabilities-in-nas-products-06-04-2024"
       ],
       "schema_version": 2,
       "source_fingerprint": "3a35f16d6b7ab0638c85080bca06bb144a1f7804a4ed5bb950817c65081b01c9",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-9054",
-        "https://www.zyxel.com/global/en/support/security-advisories/update-zyxel-security-advisory-for-the-remote-code-execution-vulnerability-of-nas-and-firewall-products",
-        "https://kb.cert.org/vuls/id/498544/"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Original CERT/NVD descriptions cite earlier 'before' firmware strings (for example V5.21(AAZF.7)C0) while the later vendor advisory lists subsequent patch builds such as V5.21(AAZF.10)C0 for some NAS models",
-        "Consulted sources do not describe a non-destructive, UI-path-specific method to confirm the installed firmware version",
-        "NVD CPE data and vendor tables cover overlapping but not identical product/firmware combinations, including additional firewall models"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Compare the firmware version shown by the device against the patched versions listed in the current Zyxel security advisory"
-      ]
+      "verification_steps": []
     },
     "CVE-2021-1497": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -8864,73 +8570,59 @@
       "verification_steps": []
     },
     "CVE-2021-34473": {
-      "business_risk": "Critical unauthenticated remote code execution in on-premises Microsoft Exchange Server that CISA lists as known exploited, including in ransomware campaigns.",
-      "claim_evidence": [
-        {
-          "claim": "Microsoft Exchange Server 2013 Cumulative Update 23, 2016 Cumulative Update 19, 2016 Cumulative Update 20, 2019 Cumulative Update 8, and 2019 Cumulative Update 9",
-          "kind": "affected_product",
-          "source_url": "https://msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2021-34473"
-        },
-        {
-          "claim": "Security update builds 15.00.1497.015, 15.01.2176.012, 15.01.2242.008, 15.02.0792.013, and 15.02.0858.010",
-          "kind": "fixed_version",
-          "source_url": "https://msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2021-34473"
-        }
-      ],
-      "exposure_conditions": [
-        "On-premises Microsoft Exchange Server 2013 Cumulative Update 23, 2016 Cumulative Update 19, 2016 Cumulative Update 20, 2019 Cumulative Update 8, or 2019 Cumulative Update 9 is installed",
-        "The affected Exchange services are reachable over the network without authentication"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-10T15:34:06Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:45:22Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install Microsoft security update KB5001779 for the installed Cumulative Update, or a later Exchange security or cumulative update that supersedes it, following Microsoft vendor instructions",
-        "Install subsequent Microsoft Exchange security updates (the May 2021 update supersedes the April 2021 update)"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2021-34473",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2021-34470",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-34473",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2021-41374",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-32473",
         "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-34473",
         "https://msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2021-34473",
-        "https://msrc.microsoft.com/update-guide/de-de/vulnerability/CVE-2021-34473",
         "https://msrc.microsoft.com/update-guide/fr-fr/vulnerability/CVE-2021-34473",
-        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-aug",
-        "https://techcommunity.microsoft.com/tag/announcements",
-        "https://msrc.microsoft.com/update-guide/releaseNote/2026-Oct",
-        "https://support.microsoft.com/en-us/servicing/exchange/server/update/2026/5121574",
-        "https://techcommunity.microsoft.com/blog/exchange/released-september-2026-v2-exchange-server-security-updates/4561718",
-        "https://techcommunity.microsoft.com/tag/exchange%202016",
-        "https://learn.microsoft.com/en-us/answers/questions/528699/which-exchange-2016-cu-are-vulnerable-to-vulnerabi",
-        "https://techcommunity.microsoft.com/blog/exchange/released-october-2025-exchange-server-security-updates/4461276?WT.mc_id=M365-MVP-5000284",
+        "https://msrc.microsoft.com/blog/2021/03/multiple-security-updates-released-for-exchange-server/",
+        "https://msrc.microsoft.com/update-guide/de-de/vulnerability/CVE-2021-34473",
+        "https://www.cve.org/CVERecord?id=CVE-2021-34473",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2021-34473/",
+        "https://www.cvedetails.com/cve/CVE-2021-34473/",
+        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-34473",
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-34473",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://www.immunitysec.com/vulnerabilities/cve-2021-34473/",
+        "https://gbhackers.com/microsoft-exchange-server-december-security-updates/",
+        "https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/",
+        "https://cybersecuritynews.com/35000-exchange-email-servers-open-to-zero-day/",
+        "https://www.myabt.com/blog/december-2026-patch-tuesday-financial-institutions",
+        "https://malware.news/t/december-2026-patch-tuesday-1-329-flaws-exchange-zero-day-still-open/128090",
+        "https://support.microsoft.com/de-de/topic/hinweise-zum-sicherheitsupdate-f%C3%BCr-microsoft-exchange-server-2019-2016-und-2013-13-april-2021-kb5001779-8e08f3b3-fc7b-466c-bbb7-5d5aa16ef064",
+        "https://support.microsoft.com/en-us/servicing/exchange/server/update/2026/5121573",
+        "https://support.microsoft.com/de-de/topic/beschreibung-des-sicherheitsupdates-f%C3%BCr-microsoft-exchange-server-abonnementedition-rtm-10-februar-2026-kb5074992-00c99e72-6a3b-4ac8-9eec-5369cd6c9526",
+        "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442",
         "https://www.cisa.gov/news-events/alerts/2021/08/21/urgent-protect-against-active-exploitation-proxyshell-vulnerabilities",
-        "https://www.cisa.gov/news-events/bulletins/sb21-200",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-22-104-05",
-        "https://www.microsoft.com/en-us/download/details.aspx?id=103004",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-34473?roistat_visit=498897"
+        "https://support.microsoft.com/en-us/topic/description-of-the-security-update-for-microsoft-exchange-server-2019-2016-and-2013-april-13-2021-kb5001779-8e08f3b3-fc7b-466c-bbb7-5d5aa16ef064",
+        "https://techcommunity.microsoft.com/t5/exchange-team-blog/troubleshooting-legacy-public-folder-migration-endpoints-in/ba-p/2332296"
       ],
       "schema_version": 2,
       "source_fingerprint": "c247eb6cba01d75f51a69177985da28164ac537d5dfdaa1c5727246bb6a91621",
       "source_urls": [
         "https://msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2021-34473",
-        "https://www.cisa.gov/news-events/alerts/2021/08/21/urgent-protect-against-active-exploitation-proxyshell-vulnerabilities"
+        "https://www.cve.org/CVERecord?id=CVE-2021-34473",
+        "https://www.cisa.gov/news-events/alerts/2021/08/21/urgent-protect-against-active-exploitation-proxyshell-vulnerabilities",
+        "https://support.microsoft.com/en-us/topic/description-of-the-security-update-for-microsoft-exchange-server-2019-2016-and-2013-april-13-2021-kb5001779-8e08f3b3-fc7b-466c-bbb7-5d5aa16ef064"
       ],
-      "status": "complete",
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Microsoft and CVE.org records describe the issue only as a remote code execution vulnerability without further technical mechanism details",
-        "The full NVD detail page could not be retrieved",
-        "KB5001779 is superseded by later Exchange updates; current Microsoft guidance should be checked for the latest applicable patch",
-        "Exchange Server 2013, 2016, and 2019 are out of mainstream support"
+        "The Security Update Guide still lists the April 2021 KB5001779 builds, while the Microsoft support article says that package is unavailable and that the May 2021 update supersedes it.",
+        "The retrieved May 2021 Exchange release note does not name CVE-2021-34473 or publish build numbers, so the CISA May 2021 remediation statement cannot be mapped here to a concrete build.",
+        "Only some guide build numbers were confirmed on the retrieved Microsoft Learn build table. A single current fixed build for every supported Exchange release was not established.",
+        "NVD CPE entries mark the named cumulative updates vulnerable without expressing the CNA less-than build boundary.",
+        "No retrieved source provides a CVE-specific inert test that the vulnerability is closed.",
+        "Applicability to Exchange versions outside the five listed cumulative updates, and to Exchange Online for this specific CVE, was not established."
       ],
-      "verification_steps": [
-        "Confirm the running Exchange Server build number is at or above the Microsoft-listed security update build for the installed Cumulative Update",
-        "Confirm the applicable security update appears as installed through Windows Update or Microsoft Update Catalog reporting"
-      ]
+      "verification_steps": []
     },
     "CVE-2021-34523": {
       "business_risk": "On-premises Microsoft Exchange Server installations on the five listed cumulative updates below Microsoft's fixed builds are affected by an elevation-of-privilege vulnerability. CISA catalogs it as known exploited, including known ransomware campaign use, and describes it as one of the ProxyShell issues. In combination with CVE-2021-34473 and CVE-2021-31207, CISA says a remote actor can execute arbitrary code against Client Access Service, which typically listens on port 443 and is commonly internet-exposed. Microsoft scores this CVE Important at 9.0 with a local vector; NVD scores it 9.8 wit…",
@@ -24709,6 +24401,51 @@
       ],
       "verification_steps": []
     },
+    "CVE-2025-10585": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [],
+      "generated_at": "2026-12-10T09:39:14Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/cve-2025-10585",
+        "https://chromereleases.googleblog.com/search/label/Stable%20updates?updated-max=2025-09-17T16:28:00-07:00&max-results=1&start=186&by-date=false",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:google:v8:5.0.71:*:*:*:*:*:*:*",
+        "https://chromereleases.googleblog.com/search?updated-max=2026-12-01T12:15:00-08:00&max-results=7&reverse-paginate=true&start=7&by-date=false",
+        "https://chromereleases.googleblog.com/2026/05/stable-channel-update-for-desktop_12.html",
+        "https://chromereleases.googleblog.com/search?updated-max=2026-12-09T00:00:00-08:00&max-results=5",
+        "https://chromereleases.googleblog.com/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://cert-portal.siemens.com/productcert/html/ssa-470355.html",
+        "https://securityonline.info/cve-watchtower/cve-2025-10585/",
+        "https://cve.report/software/Siemens/CADRA",
+        "https://www.cyber-defence.io/tools/cve/CVE-2025-10585",
+        "https://cve.circl.lu/vuln/ssa-470355?page=3",
+        "https://chromereleases.googleblog.com/2025/09/stable-channel-update-for-desktop_17.html?ref=thestack.technology",
+        "https://www.tenable.com/plugins/nessus/265355",
+        "https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-six-critical-vulnerabilities",
+        "https://cvetodo.com/cve/CVE-2025-10585",
+        "https://chromereleases.googleblog.com/search/label/Extended%20Stable%20updates?updated-max=2025-09-23T12:52:00-07:00&max-results=20&start=9&by-date=false",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-5419",
+        "https://www.cisa.gov/news-events/bulletins/sb26-257",
+        "https://www.cisa.gov/news-events/bulletins/sb25-321",
+        "https://www.cisa.gov/news-events/bulletins/sb26-187",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:google:v8:3.30.33.14:*:*:*:*:*:*:*"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "1a12c9a8b03c97a5e0188e82beec694eb48d9393a4779d2343d68c09467acdf1",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "The available sources were insufficient for CVE-specific remediation guidance."
+      ],
+      "verification_steps": []
+    },
     "CVE-2025-12480": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -25140,146 +24877,95 @@
       "verification_steps": []
     },
     "CVE-2025-21042": {
-      "business_risk": "Critical known-exploited remote code execution on Samsung Android mobile devices via out-of-bounds write, listed in CISA KEV with a federal remediation due date.",
-      "claim_evidence": [
-        {
-          "claim": "Unaffected at SMR Apr-2025 Release in Android 13, 14, 15 (SMR Apr-2025 Release 1)",
-          "kind": "fixed_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-21042"
-        }
-      ],
-      "exposure_conditions": [
-        "Samsung mobile devices running Android 13, 14, or 15 that have not received SMR Apr-2025 Release 1",
-        "Remote attackers can execute arbitrary code due to an out-of-bounds write in libimagecodec.quram.so"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:37:29Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:43:05Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the Samsung SMR Apr-2025 Release 1 security update (or later) on affected Android 13, 14, and 15 devices following vendor instructions.",
-        "Federal Civilian Executive Branch agencies must remediate per CISA KEV by 2025-12-01 or discontinue use if mitigations are unavailable."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2025-21042",
         "https://nvd.nist.gov/vuln/detail/cve-2025-21042",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-21042/",
+        "https://secalerts.co/vulnerability/CVE-2025-21042",
+        "https://stack.watch/vuln/CVE-2025-21042/",
+        "https://securityaffairs.com/184452/hacking/u-s-cisa-adds-samsung-mobile-devices-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://cve.report/CVE-2025-21042",
+        "https://ismalicious.com/cve/CVE-2025-21042",
+        "https://cve.socradar.io/cve/CVE-2025-21042",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2025-21042/",
+        "https://administrator.de/cve/CVE-2025-21042/",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-21042/change-record?changeRecordedOn=09/19/2025T16:12:59.913-0400",
-        "https://www.wiz.io/vulnerability-database/cve/cve-2025-21042",
-        "https://sploitus.com/cve/CVE-2025-21042",
-        "https://www.sentinelone.com/vulnerability-database/cve-2025-21042/",
-        "https://cvepremium.circl.lu/vuln/fkie_cve-2025-21042",
-        "https://www.cyber-defence.io/tools/cve/CVE-2025-21042",
-        "https://avd.aquasec.com/nvd/2025/cve-2025-21042/",
-        "https://github.com/advisories/GHSA-jh44-w65q-8p7f",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2025-21042",
-        "https://socradar.io/free-tools/cve-radar/CVE-2025-21042",
-        "https://turingpoint.de/en/cve/CVE-2025-21042/",
-        "https://www.tenable.com/cve/CVE-2025-21042",
-        "https://www.thehackerwire.com/vulnerability/CVE-2025-21042/",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-21043",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-21048",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-21942",
-        "https://security.samsungmobile.com/securityUpdate.smsb?year=2025",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-21642",
+        "https://security.samsungmobile.com/securityUpdate.smsb",
         "https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=09",
-        "https://r.srvtrck.com/v1/redirect?url=https%3A%2F%2Fsecurity.samsungmobile.com%2FsecurityUpdate.smsb&type=url&abtag=abp:false&api_key=238621be58f59770152dac0d4ef09b6f&site_id=4f329b08d537771acc385347&tid=08353157-7555-4688-a71d-4e284c183e99&dch=gaia&tna=gaia&tv=0.121&title=(5)%20Samsung%20Galaxy%20Note10%20%2F%20Note10%2B%204G%20%2F%205G%20-%20Neuigkeiten%20und%20Rollouts%20der%20Firmware%20(keine%20Diskussion%2FFragen)%20%7C%20Seite%204%20%E2%80%93%20Android-Hilfe.de&refr=https%3A%2F%2Fwww.android-hilfe.de%2Fforum%2Fsamsung-galaxy-note-10-note-10-5g.3565%2Fsamsung-galaxy-note10-note10-4g-5g-neuigkeiten-und-rollouts-der-firmware-keine-diskussion-fragen.933819-page-5.html&page=https%3A%2F%2Fwww.android-hilfe.de%2Fforum%2Fsamsung-galaxy-note-10-note-10-5g.3565%2Fsamsung-galaxy-note10-note10-4g-5g-neuigkeiten-und-rollouts-der-firmware-keine-diskussion-fragen.933819-page-4.html&afsrc=1&cache=65SOLE1BSRABGHITORUOCQJFT303SKOI&vid=20&dnt=0&ad_k=Samsung%20Mobile%20Security&ad_t=advertiser&ad_zi=YieldLink&ad_dt=link",
-        "https://www.cisa.gov/news-events/alerts/2025/11/10/cisa-adds-one-known-exploited-vulnerability-catalog?ref=blog.alphahunt.io"
+        "https://security.samsungmobile.com/securityUpdate.smsb?year=2020",
+        "https://security.samsungmobile.com/privacy/china/privacy_notice_china.html",
+        "https://www.cisa.gov/news-events/alerts/2025/11/10/cisa-adds-one-known-exploited-vulnerability-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-21042",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cve.org/CVERecord?id=CVE-2025-21042"
       ],
       "schema_version": 2,
       "source_fingerprint": "3ddd95f4b84655a215024993b2cd2dbb86a08de8cad2cdd2b884d00ff6f9d857",
-      "source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2025-21042"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "CNA-assigned CVSS 3.1 score is 8.8 (UI:R) while NVD analysis uses 9.8 (UI:N).",
-        "Vendor advisory lists Android 13/14/15 versions only; specific models and regional rollout timing are not enumerated and may vary.",
-        "Vendor and CISA descriptions do not detail the precise image-delivery or user-interaction conditions required to reach the library."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "On the device, open Settings and review About phone / Software information for the Security software version field and confirm it shows SMR Apr-2025 Release 1 or a later Samsung security maintenance release."
-      ]
+      "verification_steps": []
     },
     "CVE-2025-21043": {
-      "business_risk": "Critical remote code execution on Samsung Android devices via an out-of-bounds write in the image codec library; confirmed exploited in the wild and added to CISA KEV, enabling full device compromise.",
-      "claim_evidence": [
-        {
-          "claim": "Samsung Mobile Devices on Android 13, 14, 15, 16",
-          "kind": "affected_product",
-          "source_url": "https://security.samsungmobile.com/securityUpdate.smsb?year=2025"
-        },
-        {
-          "claim": "prior to SMR Sep-2025 Release 1",
-          "kind": "affected_version",
-          "source_url": "https://security.samsungmobile.com/securityUpdate.smsb?year=2025"
-        },
-        {
-          "claim": "Out-of-bounds write in libimagecodec.quram.so allows remote attackers to execute arbitrary code; Samsung was notified that an exploit existed in the wild",
-          "kind": "exposure",
-          "source_url": "https://security.samsungmobile.com/securityUpdate.smsb?year=2025"
-        },
-        {
-          "claim": "SMR Sep-2025 Release 1",
-          "kind": "fixed_version",
-          "source_url": "https://security.samsungmobile.com/securityUpdate.smsb?year=2025"
-        },
-        {
-          "claim": "Samsung security index (SSI) is found in “Security software version”",
-          "kind": "verification",
-          "source_url": "https://security.samsungmobile.com/securityUpdate.smsb?year=2025"
-        }
-      ],
-      "exposure_conditions": [
-        "Samsung mobile devices on Android 13, 14, 15, or 16 that have not received SMR Sep-2025 Release 1",
-        "Remote attackers able to cause the device to process a crafted image through libimagecodec.quram.so"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:35:31Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:41:51Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Install Samsung SMR Sep-2025 Release 1 (or a later SMR) on affected Android 13–16 devices.",
-        "Follow CISA KEV required action: apply vendor mitigations or discontinue use of the product if mitigations are unavailable."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-21043/",
+        "https://secalerts.co/vulnerability/CVE-2025-21043",
+        "https://stack.watch/vuln/CVE-2025-21043/",
+        "https://cubepath.com/security/cve/CVE-2025-21043",
+        "https://asec.ahnlab.com/en/90202/",
+        "https://www.cvedetails.com/cve/CVE-2025-21043/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2025-21043",
+        "https://administrator.de/cve/CVE-2025-21043/",
+        "https://cvefeed.io/vuln/detail/CVE-2025-21043",
+        "https://www.cyber-defence.io/tools/cve/CVE-2025-21043",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-21043",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-21043/change-record?changeRecordedOn=09/19/2025T16:10:07.140-0400",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
         "https://nvd.nist.gov/vuln/detail/cve-2025-21743",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-4143/change-record?changeRecordedOn=04/30/2025T21:15:54.127-0400",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-40343",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-21643",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-46343",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-43343",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80743",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-40143",
-        "https://security.samsungmobile.com/securityUpdate.smsb?year=2025",
-        "https://r.srvtrck.com/v1/redirect?url=https%3A%2F%2Fsecurity.samsungmobile.com%2FsecurityUpdate.smsb&type=url&abtag=abp:false&api_key=238621be58f59770152dac0d4ef09b6f&site_id=4f329b08d537771acc385347&tid=08353157-7555-4688-a71d-4e284c183e99&dch=gaia&tna=gaia&tv=0.121&title=(5)%20Samsung%20Galaxy%20Note10%20%2F%20Note10%2B%204G%20%2F%205G%20-%20Neuigkeiten%20und%20Rollouts%20der%20Firmware%20(keine%20Diskussion%2FFragen)%20%7C%20Seite%204%20%E2%80%93%20Android-Hilfe.de&refr=https%3A%2F%2Fwww.android-hilfe.de%2Fforum%2Fsamsung-galaxy-note-10-note-10-5g.3565%2Fsamsung-galaxy-note10-note10-4g-5g-neuigkeiten-und-rollouts-der-firmware-keine-diskussion-fragen.933819-page-5.html&page=https%3A%2F%2Fwww.android-hilfe.de%2Fforum%2Fsamsung-galaxy-note-10-note-10-5g.3565%2Fsamsung-galaxy-note10-note10-4g-5g-neuigkeiten-und-rollouts-der-firmware-keine-diskussion-fragen.933819-page-4.html&afsrc=1&cache=65SOLE1BSRABGHITORUOCQJFT303SKOI&vid=20&dnt=0&ad_k=Samsung%20Mobile%20Security&ad_t=advertiser&ad_zi=YieldLink&ad_dt=link",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-21443",
         "https://security.samsungmobile.com/securityUpdate.smsb",
+        "https://security.samsungmobile.com/privacy/china/privacy_notice_china.html",
         "https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=09",
+        "https://security.samsungmobile.com/securityUpdate.smsb?month=05&year=2023",
         "https://security.samsungmobile.com/serviceWeb.smsb?year=2025",
-        "https://security.samsungmobile.com/securityReportingRiskClassification.smsb",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-21042",
-        "https://www.cisa.gov/news-events/bulletins/sb25-265",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-071-04",
-        "https://www.cisa.gov/news-events/bulletins/sb25-349",
-        "https://www.cve.org/CVERecord?id=CVE-2025-21043"
+        "https://www.cve.org/CVERecord?id=CVE-2025-21043",
+        "https://www.cve.org/CVERecord?id=CVE-2025-20243"
       ],
       "schema_version": 2,
       "source_fingerprint": "08617f3edd59863d2600e0a1b86d3c18d737bfea97a1f01e3e19aef026b4ef41",
       "source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2025-21043",
-        "https://security.samsungmobile.com/securityUpdate.smsb?year=2025"
+        "https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=09"
       ],
-      "status": "complete",
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD and CNA CVSS v3.1 vectors differ on the User Interaction metric (N versus R).",
-        "Affected device models are not exhaustively listed; patch availability varies by model and region.",
-        "Direct retrieval of the full NVD detail page returned no content in this session."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "On the device, review the Security software version (Samsung security index) and confirm it shows SMR Sep-2025 Release 1 or a subsequent release."
-      ]
+      "verification_steps": []
     },
     "CVE-2025-21333": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -31011,116 +30697,46 @@
       "verification_steps": []
     },
     "CVE-2025-9242": {
-      "business_risk": "Critical unauthenticated remote code execution on WatchGuard Firebox firewalls via the Fireware OS iked process, with confirmed active exploitation and CISA KEV listing requiring urgent mitigation.",
-      "claim_evidence": [
-        {
-          "claim": "WatchGuard Fireware OS on Firebox appliances",
-          "kind": "affected_product",
-          "source_url": "https://psirt.watchguard.com/CVE-2025-9242"
-        },
-        {
-          "claim": "Fireware OS Default: >= 2025.0 and < 2025.1.1, >= 12.0 and < 12.11.4, >= 11.0 and <= 11.12.4+541730; T15/T35: >= 12.0 and < 12.5.13; FIPS: >= 12.0 and < 12.3.1+722811",
-          "kind": "affected_version",
-          "source_url": "https://psirt.watchguard.com/CVE-2025-9242"
-        },
-        {
-          "claim": "Affected from 11.0 through 11.12.4+541730, from 12.0 before 12.11.4, from 2025.0 before 2025.1.1, from 12.0 before 12.3.1+722811, and from 12.0 before 12.5.13",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-9242"
-        },
-        {
-          "claim": "Affects mobile user VPN with IKEv2 and branch office VPN using IKEv2 when configured with a dynamic gateway peer; a Firebox may remain vulnerable after those configurations are deleted if a branch office VPN to a static gateway peer is still configured",
-          "kind": "exposure",
-          "source_url": "https://psirt.watchguard.com/CVE-2025-9242"
-        },
-        {
-          "claim": "Resolved in Fireware OS 2025.1.1, 12.11.4, 12.5.13, and 12.3.1+722811",
-          "kind": "fixed_version",
-          "source_url": "https://psirt.watchguard.com/CVE-2025-9242"
-        },
-        {
-          "claim": "Resolved versions: 2025.1 to 2025.1.1, 12.x to 12.11.4, 12.5.x (T15 & T35) to 12.5.13, 12.3.1 (FIPS) to 12.3.1_Update3 (B722811); 11.x end of life",
-          "kind": "fixed_version",
-          "source_url": "https://www.watchguard.com/wgrd-psirt/advisory/wgsa-2025-00015"
-        },
-        {
-          "claim": "Upgrade to the latest Fireware OS release that contains the fix and rotate all locally stored secrets on vulnerable Firebox appliances",
-          "kind": "remediation",
-          "source_url": "https://www.watchguard.com/wgrd-psirt/advisory/wgsa-2025-00015"
-        },
-        {
-          "claim": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-9242"
-        },
-        {
-          "claim": "Indicators of attack on unpatched devices include an IKE_AUTH request with abnormally large IDi payload (greater than 100 bytes) at Info logging level, IKED process hang, or IKED process crash",
-          "kind": "verification",
-          "source_url": "https://psirt.watchguard.com/CVE-2025-9242"
-        }
-      ],
-      "exposure_conditions": [
-        "Mobile user VPN with IKEv2 is configured",
-        "Branch office VPN using IKEv2 is configured with a dynamic gateway peer",
-        "A Firebox previously configured with mobile user VPN with IKEv2 or branch office VPN using IKEv2 to a dynamic gateway peer remains potentially vulnerable after those configurations are deleted if a branch office VPN to a static gateway peer is still present"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-10T15:31:29Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:40:42Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade Fireware OS to a resolved version applicable to the platform and model: 2025.1.1, 12.11.4, 12.5.13 (T15/T35), or 12.3.1+722811 (FIPS)",
-        "Fireware OS 11.x is end of life with no patch; discontinue use if mitigations are unavailable",
-        "Rotate all locally stored secrets on the Firebox after upgrading, due to evidence of active exploitation",
-        "If immediate upgrade is not possible and the Firebox has only branch office VPN tunnels to static gateway peers, apply the vendor temporary workaround for secure access to branch office VPNs that use IPSec and IKEv2"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-9242?ref=blog.wavasec.com",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-9242",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-9242",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-9242",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-32442",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-29042",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-9242/change-record?changeRecordedOn=10/04/2024T02:15:05.647-0400",
-        "https://nvd.nist.gov/vuln/detail?vulnId=CVE-2025-21042",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-90042",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-9242",
         "https://psirt.watchguard.com/CVE-2025-9242",
-        "https://community.watchguard.com/watchguard-community/discussion/4414/cve-2025-9242-update-for-unmanaged-devices",
-        "https://www.watchguard.com/wgrd-blog/fireware-updates-available-upgrade-your-firebox-firmware-now",
         "https://www.watchguard.com/wgrd-partners/blog/update-firebox-firmware-apply-security-patch",
-        "http://watchguard.com/es/wgrd-psirt/advisories?order=field_adv_impact&sort=asc&text=",
-        "https://www.watchguard.com/wgrd-security-hub/podcast-the-443/episode-386",
-        "https://www.watchguard.com/wgrd-security-hub/podcast-the-443/episode-390",
+        "https://www.watchguard.com/wgrd-blog/fireware-updates-available-upgrade-your-firebox-firmware-now",
+        "https://www.watchguard.com/de/wgrd-psirt/advisories",
+        "https://www.watchguard.com/wgrd-blog/watchguard-fireware-versions-202514-12116-and-12515-available-now",
+        "https://www.watchguard.com/wgrd-blog/update-your-firebox-fireware-20264-12124-and-12522",
+        "https://www.watchguard.com/support/release-notes/fireware/12/en-US/EN_ReleaseNotes_Fireware_12_3_1/Fireware_Release-Notes_v12_3_1.pdf",
         "https://www.watchguard.com/wgrd-psirt/advisories",
-        "https://www.watchguard.com/wgrd-security-hub/podcast-the-443/episode-389",
-        "https://www.watchguard.com/wgrd-security-hub/podcast-the-443/episode-372",
+        "https://www.watchguard.com/wgrd-psirt/advisory/wgsa-2026-00005",
+        "https://www.watchguard.com/wgrd-partners/blog/keep-it-healthy-upgrade-your-firebox-firmware",
         "https://www.cve.org/CVERecord?id=CVE-2025-9242",
-        "https://www.watchguard.com/wgrd-psirt/advisory/wgsa-2025-00015",
-        "https://cve.report/CVE-2025-9242",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-9242"
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-9242/",
+        "https://arcticwolf.com/resources/blog/cve-2025-9242/",
+        "https://digital.nhs.uk/cyber-alerts/2025/cc-4716",
+        "https://cybersecuritynews.com/watchguard-vpn-vulnerability/",
+        "http://watchguard.com/de/wgrd-psirt/advisories",
+        "https://www.all-about-security.de/cisa-warnt-vor-watchguard-firebox-kritische-out-of-bounds-write-sicherheitsluecke-bedroht-vpn-funktionalitaet/",
+        "https://www.crn.com/news/security/2025/cisa-critical-watchguard-firebox-vulnerability-exploited-in-attacks",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-9242",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-9242",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs"
       ],
       "schema_version": 2,
       "source_fingerprint": "fa5550dcf15be9a442de48b0125c1f35730b2d0ade3d5c5f13606a39751a2dda",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-9242",
-        "https://psirt.watchguard.com/CVE-2025-9242",
-        "https://www.watchguard.com/wgrd-psirt/advisory/wgsa-2025-00015",
-        "https://www.cve.org/CVERecord?id=CVE-2025-9242",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-9242",
-        "https://www.watchguard.com/wgrd-blog/fireware-updates-available-upgrade-your-firebox-firmware-now"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Reported affected version ranges show minor differences across sources (for example 11.0 versus 11.10.2 as the start of 11.x impact)",
-        "Full procedural details of the static-BOVPN workaround are referenced but not reproduced in the consulted advisory pages",
-        "No patch exists for Fireware OS 11.x"
+        "I need to consult authoritative sources before making claims."
       ],
-      "verification_steps": [
-        "Confirm the installed Fireware OS version matches a resolved version published by WatchGuard for the device platform",
-        "If the device ran an affected version, review diagnostic logs for vendor-published indicators of attack such as an abnormally large IDi payload in IKE_AUTH or IKED process hang or crash"
-      ]
+      "verification_steps": []
     },
     "CVE-2025-9377": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -32779,44 +32395,90 @@
       ],
       "verification_steps": []
     },
+    "CVE-2026-142748": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [],
+      "generated_at": "2026-12-11T09:38:49Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142248",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142808",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142848",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-142764",
+        "https://www.ervik.as/cves/CVE-2026-142748",
+        "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+        "https://censys.com/advisory/cve-2026-142748/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-142748/",
+        "https://learn.microsoft.com/en-us/dotnet/framework/release-notes/2026/12-08-december-cumulative-update",
+        "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
+        "https://www.cve.org/CVERecord?id=CVE-2026-142748",
+        "https://support.microsoft.com/en-us/servicing/dotnetframework/windows-11/25h2/december-8-2026-5137282",
+        "https://securityonline.info/cve-watchtower/cve-2026-142748/",
+        "https://beaconlab.us/en/publication/alert-2026-200-critical-vulnerability-in-net-framework-allows-unauthenticated-remote-code-execution-on-iis-with-asp-net/",
+        "https://www.neowin.net/news/microsoft-outs-kb5137299-kb5137282-to-patch-cve-2026-142748-aspnet-remote-code-flaw/",
+        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-feb",
+        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-May",
+        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-aug",
+        "https://support.microsoft.com/en-us/servicing/dotnetframework/windows-11/26h2/december-8-2026-5137299",
+        "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
+        "https://support.microsoft.com/en-us/servicing/dotnetframework/microsoft-server/2022/2026/12/december-8-2026-5137287"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "0f34705f282cb27a5badeb8dc7b8cb878d24f7c19c7f0d085c2a5c825908df92",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "The available sources were insufficient for CVE-specific remediation guidance."
+      ],
+      "verification_steps": []
+    },
     "CVE-2026-145693": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-12-09T16:28:17Z",
+      "generated_at": "2026-12-11T09:40:41Z",
       "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
         "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2026-145693",
-        "https://msrc.microsoft.com/update-guide/releaseNote/Dec-2026",
-        "https://msrc.microsoft.com/update-guide/ja-JP/vulnerability/CVE-2026-145693",
-        "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2025-53786",
-        "https://msrc.microsoft.com/update-guide/ko-kr/vulnerability/CVE-2026-45583",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
-        "https://www.immunitysec.com/vulnerabilities/cve-2026-145693/",
         "https://www.tuskira.ai/advisories/cve-2026-145693",
-        "https://cve.now/CVE-2026-145693",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-145693/",
+        "https://hackit.ee/blog/exchange-owa-zero-day-mitigation",
+        "https://northboundintelligence.com/advisories/exchange-owa-xss-2026/",
+        "https://threatprotect.qualys.com/2026/12/07/microsoft-exchange-server-spoofing-vulnerability-exploited-in-attack-cve-2026-145693/",
+        "https://www.threatwire.tech/news/exchange-zero-day-cve-2026-145693-cvss-9-3-exploited-via-crafted-emails-in-owa-no-patch-yet",
+        "https://censys.com/advisory/cve-2026-145693/",
+        "https://ismalicious.com/cve/CVE-2026-145693",
+        "https://msrc.microsoft.com/update-guide/ja-jp/vulnerability/CVE-2026-145693",
+        "https://nvd.nist.gov/general/nvd-dashboard",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-143173",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-143093",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-143146",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-143153",
+        "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
         "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442",
-        "https://techcommunity.microsoft.com/tag/exchange%20se",
-        "https://techcommunity.microsoft.com/tag/owa",
-        "https://techcommunity.microsoft.com/blog/exchange/released-december-2025-exchange-server-security-updates/4474949?topicRepliesSort=postTimeDesc&autoScroll=true",
-        "https://techcommunity.microsoft.com/tag/security?nodeId=board%3AExchange",
+        "https://techcommunity.microsoft.com/category/exchange/blog/exchange/all-posts",
+        "https://techcommunity.microsoft.com/category/exchange",
         "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
-        "https://ismalicious.com/cve/CVE-2026-145693"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
-      "source_fingerprint": "07549597e54ac5125ca27006cc26b1079145987dede57204b403b54cb305e54c",
+      "source_fingerprint": "e9a0b91bb0a2aa562f3c0b2476a007019764593ab13f985263444d3b7f23bf46",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Gathering authoritative sources before enrichment."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -36345,72 +36007,49 @@
       "verification_steps": []
     },
     "CVE-2026-63030": {
-      "business_risk": "Critical WordPress Core interpretation-conflict issue (CWE-436) that, chained with CVE-2026-60137, can allow SQL injection and remote code execution. CISA KEV listing (added 2026-07-21, due 2026-07-24) requires vendor mitigations, internet-exposure evaluation, BOD 26-04 compliance, and forensic triage. WordPress issued 7.0.2/6.9.5 security releases and enabled forced automatic updates.",
-      "claim_evidence": [
-        {
-          "claim": "NVD/CNA ranges are WordPress 6.9.x before 6.9.5 and 7.0.x before 7.0.2 (CPE from 6.9 inclusive up to 6.9.5 exclusive, and from 7.0 inclusive up to 7.0.2 exclusive).",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63030"
-        }
-      ],
-      "exposure_conditions": [
-        "WordPress Core 6.9.0 through 6.9.4 or 7.0.0 through 7.0.1 (6.9.x before 6.9.5 and 7.0.x before 7.0.2)",
-        "REST API batch-route confusion (interpretation conflict) that can be chained with CVE-2026-60137 to perform SQL injection and achieve remote code execution",
-        "CISA requires stakeholders to evaluate each asset's internet exposure"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-09T16:33:44Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-10T09:38:20Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update 7.0.x installations to WordPress 7.0.2 and 6.9.x installations to WordPress 6.9.5 immediately, or to a later patched release.",
-        "Apply the update from Dashboard > Updates (Update Now) or from the WordPress.org 7.0.2/6.9.5 releases; WordPress.org enabled forced automatic updates for affected sites.",
-        "Follow vendor instructions together with CISA BOD 26-04 guidance and the KEV forensic-triage requirement; discontinue use if mitigations cannot be applied."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2026-63030",
-        "https://ubuntu.com/security/CVE-2026-63030",
         "https://security-tracker.debian.org/tracker/CVE-2026-63030",
-        "https://dailycve.com/wordpress-remote-code-execution-cve-2026-63030-critical-dc-oct2026-2879/",
-        "https://cipherssecurity.com/cve/CVE-2026-63030/",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-63030",
-        "https://www.cve.org/CVERecord?id=CVE-2026-63030",
-        "https://sploitus.com/cve/CVE-2026-63030",
-        "https://cvedb.shodan.io/dashboard/cve/CVE-2026-63030",
-        "https://radar.offseq.com/threat/wordpress-exploitation-underway-cve-2026-63030-mon-jul-20th-6af51131c68e4a21",
-        "https://avd.aquasec.com/nvd/2026/cve-2026-63030/",
-        "https://www.cyber-defence.io/tools/cve/CVE-2026-63030",
-        "https://turingpoint.de/en/cve/CVE-2026-63030/",
-        "https://www.tenable.com/cve/CVE-2026-63030",
-        "https://www.tenable.com/plugins/nessus/328672",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-63073",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-102830",
-        "https://wordpress.org/plugins/batch-rest-guard/",
-        "https://en-gb.wordpress.org/plugins/compromise-scanner-for-wp2shell/",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/bulletins/sb26-257",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-265-02",
-        "https://www.cisa.gov/news-events/bulletins/sb26-159",
-        "https://github.com/highcharts/highcharts/security/advisories"
+        "https://ubuntu.com/security/CVE-2026-63030",
+        "https://cve.report/CVE-2026-63030",
+        "https://powersec.io/vulnerability/cve-2026-63030",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-63030/",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-core/wordpress-core-69-701-remote-code-execution-via-rest-api-batch-request-route-confusion?asset_slug=wordpress",
+        "https://app.opencve.io/cve/CVE-2026-63030",
+        "https://security.snyk.io/vuln/SNYK-PHP-JOHNPBLOCHWORDPRESSCORE-18134060",
+        "https://cve.circl.lu/known-exploited-vulnerabilities-catalog/52d5288e-4cf6-435f-95fd-5a35606b08f2",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-63930",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-53130",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80630",
+        "https://wordpress.org/news/2026/07/wordpress-7-0-2-release/",
+        "https://wordpress.org/documentation/wordpress-version/version-7-0-2/",
+        "https://wordpress.org/plugins/compromise-scanner-for-wp2shell/",
+        "https://cn.wordpress.org/2026/07/18/wordpress-7-0-2/",
+        "https://de.wordpress.org/2026/07/wordpress-7-0-2-sicherheitsrelease/",
+        "https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-fpp7-x2x2-2mjf",
+        "https://x.com/spazef0rze/status/2078957652374151559",
+        "https://github.com/PrivacySafe/security-patches/blob/main/web-apps/wordpress/README.md",
+        "https://mail-archive.com/search?l=debian-bugs-dist%40lists.debian.org&q=date:20260720&o=newest&f=1",
+        "https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-ff9f-jf42-662q"
       ],
       "schema_version": 2,
       "source_fingerprint": "107f8995f8648e374c064037a6b0a88afb581d0b7bf3779b277c3bf98065df29",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-63030",
-        "https://www.cve.org/CVERecord?id=CVE-2026-63030"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page could not be retrieved as full HTML; version and scoring facts also rely on NVD search excerpts plus GitHub GHSA, WordPress.org, and CISA KEV.",
-        "WordPress.org also notes 7.1 beta as affected until 7.1 beta2; published CPE/GHSA ranges for this CVE are 6.9.x and 7.0.x.",
-        "Vendor and CISA describe RCE as a chain with CVE-2026-60137, not this issue in isolation.",
-        "Authoritative pages retrieved do not document a concrete REST path or an exploit-time test; verification is limited to confirming the patched version in the admin UI."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "After the vendor update, open WordPress admin Dashboard > Updates and confirm the reported core version is 6.9.5, 7.0.2, or a later patched release.",
-        "Confirm the site received the 7.0.2 or 6.9.5 security release described in the WordPress.org release notes."
-      ]
+      "verification_steps": []
     },
     "CVE-2026-65400": {
       "business_risk": "CISA lists CVE-2026-65400 as a known-exploited Apple macOS improper authentication issue that can allow a network attacker to authenticate to Screen Sharing without valid credentials. CISA requires vendor-directed mitigation, internet-exposure evaluation, and BOD 26-04 forensic triage.",
