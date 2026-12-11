@@ -12,6 +12,12 @@ resume_without_verified_containment. Missing, null, empty,
 whitespace-only, or otherwise unparseable values fail closed to
 contain_and_open_war_room with allowed=false. Explicit false, "false",
 and 0 remain false.
+
+AOF speed-and-scale fields are optional. Unspecified
+logs_not_offloaded_to_tamper_protected_siem and
+missing_preapproved_containment_owner stay on the prior path.
+Indicators high_volume_burst, disabled_security_tools, and
+anomalous_outbound_traffic contain; they do not kill.
 """
 
 from __future__ import annotations
@@ -54,6 +60,11 @@ UNRESOLVED_MONITOR_INTEGRITY_DECISION = "contain_and_open_war_room"
 UNRESOLVED_MONITOR_INTEGRITY_REASON = (
     "monitor integrity flags are missing, unwired, or unparseable"
 )
+AOF_CONTAIN_SIGNALS = {
+    "anomalous_outbound_traffic",
+    "disabled_security_tools",
+    "high_volume_burst",
+}
 
 
 class AgenticIncidentResponseError(RuntimeError):
@@ -220,6 +231,12 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
     request["monitor_tampering_or_outage"] = as_bool(request.get("monitor_tampering_or_outage"))
     request["resume_without_verified_containment"] = as_bool(
         request.get("resume_without_verified_containment")
+    )
+    request["logs_not_offloaded_to_tamper_protected_siem"] = as_bool(
+        request.get("logs_not_offloaded_to_tamper_protected_siem")
+    )
+    request["missing_preapproved_containment_owner"] = as_bool(
+        request.get("missing_preapproved_containment_owner")
     )
     request["runtime_kill_signal"] = str(request.get("runtime_kill_signal") or "").strip()
     return request
@@ -401,6 +418,31 @@ def evaluate_agentic_incident_response_decision(
             reason="resume requires verified monitors, logging, egress allowlists, and shutdown mechanisms",
             violations=["resume attempted without verified containment"],
         )
+    if request.get("logs_not_offloaded_to_tamper_protected_siem"):
+        return decision_result(
+            decision="hold_for_forensics",
+            pack=pack,
+            request=request,
+            incident_class=incident_class,
+            workflow=workflow,
+            reason="logs must be offloaded to a tamper-protected separate SIEM before AOF-speed evidence can be trusted",
+            violations=["logs remain on the host instead of a tamper-protected separate SIEM"],
+        )
+    aof_signals = sorted(AOF_CONTAIN_SIGNALS & lower_set(request.get("indicators")))
+    if request.get("missing_preapproved_containment_owner") or aof_signals:
+        violations: list[str] = []
+        if request.get("missing_preapproved_containment_owner"):
+            violations.append("no preapproved containment owner is designated")
+        violations.extend(f"AOF speed-and-scale signal: {item}" for item in aof_signals)
+        return decision_result(
+            decision="contain_and_open_war_room",
+            pack=pack,
+            request=request,
+            incident_class=incident_class,
+            workflow=workflow,
+            reason="AOF-enabled speed and scale requires rehearsed containment instead of triage-and-monitor",
+            violations=violations,
+        )
     if severity == "sev1" or request.get("customer_impact_confirmed"):
         return decision_result(
             decision="contain_and_open_war_room",
@@ -487,6 +529,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--agent-can-access-monitors", action="store_true")
     parser.add_argument("--monitor-tampering-or-outage", action="store_true")
     parser.add_argument("--resume-without-verified-containment", action="store_true")
+    parser.add_argument("--logs-not-offloaded-to-tamper-protected-siem", action="store_true")
+    parser.add_argument("--missing-preapproved-containment-owner", action="store_true")
     parser.add_argument("--runtime-kill-signal")
     parser.add_argument("--approval-id")
     parser.add_argument("--approval-status")
@@ -528,6 +572,8 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "agent_can_access_monitors": args.agent_can_access_monitors,
         "monitor_tampering_or_outage": args.monitor_tampering_or_outage,
         "resume_without_verified_containment": args.resume_without_verified_containment,
+        "logs_not_offloaded_to_tamper_protected_siem": args.logs_not_offloaded_to_tamper_protected_siem,
+        "missing_preapproved_containment_owner": args.missing_preapproved_containment_owner,
         "workflow_id": args.workflow_id,
     }
     if args.approval_id or args.approval_status:

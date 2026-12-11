@@ -701,12 +701,19 @@
       "value": {
         "failure_count": 0,
         "freshness_class_counts": {
-          "current_reference": 34,
-          "recent_signal": 8,
-          "standing_reference": 14,
+          "current_reference": 32,
+          "recent_signal": 9,
+          "standing_reference": 16,
           "undated_review_required": 6
         },
         "newest_sources": [
+          {
+            "id": "cisa-agentic-offensive-frameworks-2026",
+            "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+            "published": "2026-11-30",
+            "publisher_family": "CISA",
+            "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+          },
           {
             "id": "owasp-securing-agentic-apps-v2-2026",
             "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
@@ -755,13 +762,6 @@
             "published": "2026-09-01",
             "publisher_family": "OWASP",
             "url": "https://genai.owasp.org/resource/genai-security-industry-framework-crosswalk/"
-          },
-          {
-            "id": "nist-agentic-identity-foundation-2026",
-            "name": "Back to the Future: Why Agentic AI Needs a Strong Identity Foundation",
-            "published": "2026-08-27",
-            "publisher_family": "NIST",
-            "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
           }
         ],
         "primary_watchlist_count": 10,
@@ -769,7 +769,7 @@
         "publisher_family_counts": {
           "A2A": 2,
           "Anthropic": 1,
-          "CISA": 4,
+          "CISA": 5,
           "Cloud Security Alliance": 6,
           "Linux Foundation": 1,
           "Microsoft": 1,
@@ -783,7 +783,7 @@
         "source_class_counts": {
           "frontier_lab_guidance": 6,
           "government_framework": 5,
-          "government_guidance": 4,
+          "government_guidance": 5,
           "government_security_signal": 4,
           "industry_framework": 2,
           "industry_guidance": 4,
@@ -795,7 +795,7 @@
           "vendor_architecture_guidance": 1
         },
         "status": "source_freshness_ready",
-        "unique_source_reference_count": 62,
+        "unique_source_reference_count": 63,
         "watch_decision_counts": {
           "current": 9
         },
@@ -1157,7 +1157,7 @@
         },
         "failure_count": 0,
         "incident_response_summary": {
-          "class_count": 9,
+          "class_count": 10,
           "decision_counts": {
             "contain_and_open_war_room": 3,
             "hold_for_forensics": 2,
@@ -1167,7 +1167,7 @@
           "required_evidence_source_count": 15,
           "response_phase_count": 6,
           "sev0_class_count": 3,
-          "sev1_class_count": 5,
+          "sev1_class_count": 6,
           "source_failure_count": 0,
           "workflow_count": 8
         },
@@ -1626,7 +1626,7 @@
       "proof_role": "Primary buyer evidence index across secure context, MCP, identity, runtime, eval, readiness, and commercialization artifacts.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "a581a6aaadd6b18d123da0a5e52dc73dafd7c644e006d5494d7524fb3ada381e",
+      "sha256": "224ca2c46a53acd003bac860b78a5121cb43b53763651e5ff7dd868b1dac2b08",
       "status": "ready",
       "summary": {
         "key": "export_summary",
@@ -1926,7 +1926,7 @@
           },
           "failure_count": 0,
           "incident_response_summary": {
-            "class_count": 9,
+            "class_count": 10,
             "decision_counts": {
               "contain_and_open_war_room": 3,
               "hold_for_forensics": 2,
@@ -1936,7 +1936,7 @@
             "required_evidence_source_count": 15,
             "response_phase_count": 6,
             "sev0_class_count": 3,
-            "sev1_class_count": 5,
+            "sev1_class_count": 6,
             "source_failure_count": 0,
             "workflow_count": 8
           },
@@ -2061,7 +2061,7 @@
       "proof_role": "Acquisition and enterprise-value model with conservative assumptions, paid wedges, buyer segments, and missing proof points.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "85f6bec8b267502e1c19fd4677930f1f85e5b37b35122c72c5df278265ffa5af",
+      "sha256": "9a406b6029a815cfb5e7bc084273d930413b63ba3749c9fbc12cbadb05657462",
       "status": "ready",
       "summary": {
         "key": "value_model_summary",
@@ -2098,7 +2098,7 @@
       "proof_role": "Executable pilot motion for converting open evidence into customer runtime data, renewal evidence, and paid wedge validation.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "4fa94b8d72f6a70f9c02fa36004dae0278d36a84b7c75782fd5ccf33fdd90ca6",
+      "sha256": "2c9dee2d82763085cd6b9aa565af3a69b96aa55a3a1a6cf7373c32a67f9b1a91",
       "status": "ready",
       "summary": {
         "key": "pilot_summary",
@@ -2127,19 +2127,26 @@
       "proof_role": "Standards and source-drift proof that buyer-facing claims are maintained against current primary sources.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "1f2e1d569084a9068f942a5f7e278ddc6f1aa03a05d6d60561b6455e7d4abd53",
+      "sha256": "4d17f0b2128ecb9762b321040eaac845b3e46eed52273fd237b56903952b894d",
       "status": "ready",
       "summary": {
         "key": "freshness_summary",
         "value": {
           "failure_count": 0,
           "freshness_class_counts": {
-            "current_reference": 34,
-            "recent_signal": 8,
-            "standing_reference": 14,
+            "current_reference": 32,
+            "recent_signal": 9,
+            "standing_reference": 16,
             "undated_review_required": 6
           },
           "newest_sources": [
+            {
+              "id": "cisa-agentic-offensive-frameworks-2026",
+              "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+              "published": "2026-11-30",
+              "publisher_family": "CISA",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+            },
             {
               "id": "owasp-securing-agentic-apps-v2-2026",
               "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
@@ -2188,13 +2195,6 @@
               "published": "2026-09-01",
               "publisher_family": "OWASP",
               "url": "https://genai.owasp.org/resource/genai-security-industry-framework-crosswalk/"
-            },
-            {
-              "id": "nist-agentic-identity-foundation-2026",
-              "name": "Back to the Future: Why Agentic AI Needs a Strong Identity Foundation",
-              "published": "2026-08-27",
-              "publisher_family": "NIST",
-              "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
             }
           ],
           "primary_watchlist_count": 10,
@@ -2202,7 +2202,7 @@
           "publisher_family_counts": {
             "A2A": 2,
             "Anthropic": 1,
-            "CISA": 4,
+            "CISA": 5,
             "Cloud Security Alliance": 6,
             "Linux Foundation": 1,
             "Microsoft": 1,
@@ -2216,7 +2216,7 @@
           "source_class_counts": {
             "frontier_lab_guidance": 6,
             "government_framework": 5,
-            "government_guidance": 4,
+            "government_guidance": 5,
             "government_security_signal": 4,
             "industry_framework": 2,
             "industry_guidance": 4,
@@ -2228,7 +2228,7 @@
             "vendor_architecture_guidance": 1
           },
           "status": "source_freshness_ready",
-          "unique_source_reference_count": 62,
+          "unique_source_reference_count": 63,
           "watch_decision_counts": {
             "current": 9
           },
@@ -2248,7 +2248,7 @@
       "proof_role": "Architecture and commercialization map for context, identity, MCP, handoff, telemetry, receipts, evals, and severe-risk control layers.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "f1a7c4d12982c68e92e9e447b51fe5e3dd886e414a557280063b593dbab6eb2d",
+      "sha256": "7d360dc45fdf46bcc79451aefb7196a4676503599f85f9370faff28195c94980",
       "status": "ready",
       "summary": {
         "key": "control_plane_summary",
@@ -2300,7 +2300,7 @@
       "proof_role": "Standards-to-evidence map across OWASP, NIST, MCP, OpenAI, Anthropic, and adjacent agentic security guidance.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "5dc0a388c5d8db0d213045f036ca3f1c916b990bdc10798fc7ce60d225110074",
+      "sha256": "fc13955c6d8b8925769eb193f95aabc2bdbb32d101f5ad5479fd48b776253bb5",
       "status": "ready",
       "summary": {
         "key": "crosswalk_summary",
@@ -2344,7 +2344,7 @@
       "proof_role": "MCP and A2A protocol conformance evidence for authorization, tool metadata, drift, Agent Cards, identity, handoffs, and prompt-injection boundaries.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "3fc67964684c05936c376b8bed7aa1846529f5f986132b4947124e8a91cea6bc",
+      "sha256": "0e48a116116480cd2163199e05422264dfd720cfd32239a137cef043e1a2cf1f",
       "status": "ready",
       "summary": {
         "key": "protocol_conformance_summary",
@@ -2376,7 +2376,7 @@
       "proof_role": "NIST-aligned critical-infrastructure readiness profile for sector hazards, secure context, MCP authorization, operator approval, safety-case gates, telemetry, and runtime CI decisions.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "e593869bbe76f1e2e78d5b7b6e5426cb5e3620b94d224e1d9fd34167714d498e",
+      "sha256": "2ffafb2b9fc82a109bfe6fb9b4242a6017949d7c4247bcecab653b5d0dfd36d3",
       "status": "ready",
       "summary": {
         "key": "critical_infrastructure_summary",
@@ -2453,7 +2453,7 @@
       "proof_role": "OpenTelemetry-aligned trace contract for agent, model, MCP, context, policy, egress, approval, verifier, incident, redaction, and receipt evidence.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "f521b1e6505ada55cdf4b8edee99ed0de3178f0bb6766f19eb30ec50459ea8e4",
+      "sha256": "570c75fb07b8a0ecbe3cd996d101f8d03acb5fbfcf8290e0e3d902e3ec848bc1",
       "status": "ready",
       "summary": {
         "key": "telemetry_summary",
@@ -2485,7 +2485,7 @@
       "proof_role": "Runtime proof templates that tie identities, context, tool decisions, egress, approvals, verifier output, evidence retention, and revocation into one receipt.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "8d9216a7b86ee24ee67a9a4e1fa234030c53f63d15aae873b4aec75b8631da9a",
+      "sha256": "423132adf3b60507500294f0a0eeb01c1994730b8e84c8817fe8875b227e4f3a",
       "status": "ready",
       "summary": {
         "key": "receipt_summary",
@@ -2514,7 +2514,7 @@
       "proof_role": "Launch-review decisions for agentic apps, agent hosts, production MCP rollouts, autonomy, data, tools, memory, guardrails, telemetry, and approvals.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "c39fd2043b61fde2af27ffbb6c28ca8f0992b5744c7b5d5348358c44874ee580",
+      "sha256": "b6de5d6e16ab0e4a44b5cfc586bfa21a507e49e24f27c721b3736c3df96ca6d3",
       "status": "ready",
       "summary": {
         "key": "app_intake_summary",
@@ -2556,7 +2556,7 @@
       "proof_role": "Buyer-facing posture summary across workflow posture, XPIA factors, MCP/A2A trust rollups, source hashes, and decision evidence.",
       "required": true,
       "schema_version": "1.0",
-      "sha256": "777a8fc7c13374aafcbf7f34ecf68ca66a710631f5338c36430c7e5da9daaeb7",
+      "sha256": "b83f3d3712c41b354ae39580a001c0e52e705e478ac8dfc222883109ecd4427e",
       "status": "ready",
       "summary": {
         "key": "posture_summary",
@@ -2594,42 +2594,42 @@
       {
         "key": "enterprise_trust_center_export",
         "path": "data/evidence/enterprise-trust-center-export.json",
-        "sha256": "a581a6aaadd6b18d123da0a5e52dc73dafd7c644e006d5494d7524fb3ada381e"
+        "sha256": "224ca2c46a53acd003bac860b78a5121cb43b53763651e5ff7dd868b1dac2b08"
       },
       {
         "key": "secure_context_value_model",
         "path": "data/evidence/secure-context-value-model.json",
-        "sha256": "85f6bec8b267502e1c19fd4677930f1f85e5b37b35122c72c5df278265ffa5af"
+        "sha256": "9a406b6029a815cfb5e7bc084273d930413b63ba3749c9fbc12cbadb05657462"
       },
       {
         "key": "design_partner_pilot_pack",
         "path": "data/evidence/design-partner-pilot-pack.json",
-        "sha256": "4fa94b8d72f6a70f9c02fa36004dae0278d36a84b7c75782fd5ccf33fdd90ca6"
+        "sha256": "2c9dee2d82763085cd6b9aa565af3a69b96aa55a3a1a6cf7373c32a67f9b1a91"
       },
       {
         "key": "agentic_source_freshness_watch",
         "path": "data/evidence/agentic-source-freshness-watch.json",
-        "sha256": "1f2e1d569084a9068f942a5f7e278ddc6f1aa03a05d6d60561b6455e7d4abd53"
+        "sha256": "4d17f0b2128ecb9762b321040eaac845b3e46eed52273fd237b56903952b894d"
       },
       {
         "key": "agentic_control_plane_blueprint",
         "path": "data/evidence/agentic-control-plane-blueprint.json",
-        "sha256": "f1a7c4d12982c68e92e9e447b51fe5e3dd886e414a557280063b593dbab6eb2d"
+        "sha256": "7d360dc45fdf46bcc79451aefb7196a4676503599f85f9370faff28195c94980"
       },
       {
         "key": "agentic_standards_crosswalk",
         "path": "data/evidence/agentic-standards-crosswalk.json",
-        "sha256": "5dc0a388c5d8db0d213045f036ca3f1c916b990bdc10798fc7ce60d225110074"
+        "sha256": "fc13955c6d8b8925769eb193f95aabc2bdbb32d101f5ad5479fd48b776253bb5"
       },
       {
         "key": "agentic_protocol_conformance_pack",
         "path": "data/evidence/agentic-protocol-conformance-pack.json",
-        "sha256": "3fc67964684c05936c376b8bed7aa1846529f5f986132b4947124e8a91cea6bc"
+        "sha256": "0e48a116116480cd2163199e05422264dfd720cfd32239a137cef043e1a2cf1f"
       },
       {
         "key": "critical_infrastructure_secure_context_pack",
         "path": "data/evidence/critical-infrastructure-secure-context-pack.json",
-        "sha256": "e593869bbe76f1e2e78d5b7b6e5426cb5e3620b94d224e1d9fd34167714d498e"
+        "sha256": "2ffafb2b9fc82a109bfe6fb9b4242a6017949d7c4247bcecab653b5d0dfd36d3"
       },
       {
         "key": "mcp_authorization_conformance_pack",
@@ -2639,22 +2639,22 @@
       {
         "key": "agentic_telemetry_contract",
         "path": "data/evidence/agentic-telemetry-contract.json",
-        "sha256": "f521b1e6505ada55cdf4b8edee99ed0de3178f0bb6766f19eb30ec50459ea8e4"
+        "sha256": "570c75fb07b8a0ecbe3cd996d101f8d03acb5fbfcf8290e0e3d902e3ec848bc1"
       },
       {
         "key": "agentic_run_receipt_pack",
         "path": "data/evidence/agentic-run-receipt-pack.json",
-        "sha256": "8d9216a7b86ee24ee67a9a4e1fa234030c53f63d15aae873b4aec75b8631da9a"
+        "sha256": "423132adf3b60507500294f0a0eeb01c1994730b8e84c8817fe8875b227e4f3a"
       },
       {
         "key": "agentic_app_intake_pack",
         "path": "data/evidence/agentic-app-intake-pack.json",
-        "sha256": "c39fd2043b61fde2af27ffbb6c28ca8f0992b5744c7b5d5348358c44874ee580"
+        "sha256": "b6de5d6e16ab0e4a44b5cfc586bfa21a507e49e24f27c721b3736c3df96ca6d3"
       },
       {
         "key": "agentic_posture_snapshot",
         "path": "data/evidence/agentic-posture-snapshot.json",
-        "sha256": "777a8fc7c13374aafcbf7f34ecf68ca66a710631f5338c36430c7e5da9daaeb7"
+        "sha256": "b83f3d3712c41b354ae39580a001c0e52e705e478ac8dfc222883109ecd4427e"
       }
     ]
   },

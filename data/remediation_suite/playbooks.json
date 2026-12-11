@@ -1613,12 +1613,12 @@
         {
           "label": "Decision",
           "title": "Contain active authority",
-          "detail": "Kill sessions, revoke tokens/entitlements, isolate monitors from agent access, block tools/connectors, quarantine context/skills, and preserve evidence including rejected actions."
+          "detail": "Kill sessions, revoke tokens/entitlements, isolate monitors from agent access, block tools/connectors, quarantine context/skills, offload logs to a tamper-protected SIEM, execute preapproved containment, collect rapid forensics, and preserve evidence including rejected actions."
         },
         {
           "label": "Action",
           "title": "Eradicate and recover",
-          "detail": "Remove root causes, rotate credentials, repair policy, replay safe tests, verify monitors, logging, egress allowlists, and shutdown mechanisms, then restore bounded service."
+          "detail": "Remove root causes, rotate credentials, repair policy, replay safe tests, verify monitors, logging, egress allowlists, and shutdown mechanisms, rehearse AOF-enabled playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure, then restore bounded service."
         },
         {
           "label": "Proof",
@@ -1627,9 +1627,9 @@
         }
       ],
       "gate": {
-        "question": "Is the threat contained, are monitors isolated from the agent, and is recovery supported by verified monitors, logging, egress allowlists, shutdown mechanisms, clean identities, context, tools, policies, and replay evidence?",
+        "question": "Is the threat contained, are monitors isolated from the agent, are logs offloaded to a tamper-protected SIEM, is a preapproved containment owner designated, and is recovery supported by verified monitors, logging, egress allowlists, shutdown mechanisms, rapid forensic collection, clean identities, context, tools, policies, and replay evidence?",
         "pass": "Restore only the bounded service after verified containment and maintain enhanced monitoring.",
-        "stop": "Remain isolated and escalate when scope, evidence, credentials, monitor integrity, or root cause is unresolved."
+        "stop": "Remain isolated and escalate when scope, evidence, credentials, monitor integrity, tamper-protected log offload, preapproved containment, rapid forensics, or root cause is unresolved."
       },
       "evidence": [
         "correlated incident timeline",
