@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-11-12",
-  "intent": "Create an enterprise buyer and AI-platform standards crosswalk for SecurityRecipes so OWASP Agentic Top 10, CSA AI Controls Matrix, NIST AI agent guidance, MCP authorization requirements, critical-infrastructure AI expectations, and frontier-lab prompt-injection defenses map directly to generated evidence packs, MCP tools, and runtime decision surfaces.",
+  "last_reviewed": "2026-12-12",
+  "intent": "Create an enterprise buyer and AI-platform standards crosswalk for SecurityRecipes so OWASP Agentic Top 10, CSA AI Controls Matrix, NIST AI agent guidance, MCP authorization requirements, CISA agentic operational defense, critical-infrastructure AI expectations, and frontier-lab prompt-injection defenses map directly to generated evidence packs, MCP tools, and runtime decision surfaces.",
   "positioning": {
     "buyer": "AI Platform, Product Security, AppSec, GRC, procurement security, model-risk, and acquisition diligence teams",
     "category": "Agentic AI standards-to-evidence crosswalk",
     "enterprise_promise": "SecurityRecipes can answer standards and due-diligence questions with current source references, mapped controls, generated JSON evidence, and MCP tools instead of narrative claims.",
-    "why_now": "Agentic AI systems now combine autonomy, private context, tool execution, remote MCP servers, local STDIO servers, browser-like agents, persistent memory, and agent-to-agent handoffs. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. In our reading, unique short-lived credentials alone are not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, or the agent can write its own logs. Standards and buyer guidance are converging on the same requirement: prove context, authority, tool use, egress, evals, telemetry, and receipts before agents act."
+    "why_now": "Agentic AI systems now combine autonomy, private context, tool execution, remote MCP servers, local STDIO servers, browser-like agents, persistent memory, and agent-to-agent handoffs. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. In our reading, unique short-lived credentials alone are not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, or the agent can write its own logs. CISA's November 30, 2026 AOF alert (revised December 8, 2026) adds an operational bar beyond May 1 careful-adoption: AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. In our reading, starting with low-risk use cases is not sufficient when public-facing appliances and service principals keep excess internal access, logs stay host-local, containment owners are not preapproved, or public-facing exploitation, identity compromise, API authorization abuse, and credential-exposure playbooks are unrehearsed. Standards and buyer guidance are converging on the same requirement: prove context, authority, tool use, egress, evals, telemetry, receipts, and rehearsed containment before agents act."
   },
   "control_plane_contract": {
     "default_state": "not_enterprise_ready_until_each_referenced_standard_control_has_generated_evidence",
@@ -276,6 +276,15 @@
       "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services",
       "source_class": "government_framework",
       "why_it_matters": "May 1, 2026 joint guidance: expanded attack surface, privilege creep, behavioral misalignment and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture."
+    },
+    {
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "publisher": "CISA and the Canadian Centre for Cyber Security",
+      "published": "2026-11-30",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "source_class": "government_guidance",
+      "why_it_matters": "November 30, 2026 CISA alert (revised December 8, 2026; Canadian Centre for Cyber Security contributed): AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. Least privilege must cover public-facing appliances and service principals; logs must offload to a tamper-protected separate SIEM; containment owners must be preapproved; and playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure must be rehearsed. High-volume bursts, disabled security tools, and anomalous outbound traffic are operational-defense signals, not reasons to remain on triage-and-monitor."
     }
   ],
   "capabilities": [
@@ -1434,6 +1443,59 @@
           "evidence_expectation": "The annex, capability risk register, authorization conformance pack, and egress boundary identify high-impact action classes, residual risk, token scope constraints, and data-boundary decisions."
         }
       ]
+    },
+    {
+      "id": "cisa-agentic-operational-defense-2026",
+      "title": "CISA Agentic AI Operational Defense",
+      "kind": "government_operational_defense",
+      "source_ids": [
+        "cisa-agentic-offensive-frameworks-2026",
+        "cisa-careful-adoption-agentic-ai-2026",
+        "nist-critical-infrastructure-ai-profile-2026"
+      ],
+      "buyer_question": "Can SecurityRecipes map CISA's careful-adoption and AOF speed-and-scale guidance to least-privilege, tamper-protected telemetry, rehearsed containment, and fail-safe evidence rather than treating agentic AI as only a prompt-injection or low-risk-pilot problem?",
+      "minimum_required_controls": 3,
+      "controls": [
+        {
+          "id": "CISA-AOF-01",
+          "title": "Least Privilege for Public-Facing and Service-Principal Access",
+          "objective": "Bound agent, connector, and service-principal access so public-facing appliances and non-human identities reach only the internal resources they need, matching CISA AOF least-privilege and May 1 careful-adoption unrestricted-access warnings.",
+          "required_capability_ids": [
+            "agent-identity-ledger",
+            "agentic-entitlement-review-pack",
+            "mcp-authorization-conformance",
+            "mcp-gateway-policy"
+          ],
+          "diligence_question": "What stops a public-facing appliance, MCP connector, or service principal from inheriting broader internal access than its assigned function?",
+          "evidence_expectation": "Identity, entitlement, authorization, and gateway evidence show scoped leases, resource indicators, denied privilege paths, and least-privilege holds for public-facing and service-principal identities."
+        },
+        {
+          "id": "CISA-AOF-02",
+          "title": "Tamper-Protected Telemetry and Automated-Intrusion Detection",
+          "objective": "Offload agent, MCP, policy, and egress logs to a tamper-protected SIEM separate from the agent host, and treat high-volume bursts, disabled security tools, and anomalous outbound traffic as AOF speed-and-scale signals.",
+          "required_capability_ids": [
+            "agentic-telemetry-contract",
+            "agentic-soc-detection-pack",
+            "agentic-run-receipt-pack",
+            "context-egress-boundary-pack"
+          ],
+          "diligence_question": "Can defenders reconstruct an automated burst if host-local logs were tampered with or security tools were disabled?",
+          "evidence_expectation": "Telemetry, SOC, receipt, and egress evidence show independent log paths, burst and disabled-tool detections, anomalous-egress denials, correlation ids, and kill or hold outcomes when logs remain host-local."
+        },
+        {
+          "id": "CISA-AOF-03",
+          "title": "Preapproved Containment and Rehearsed AOF Playbooks",
+          "objective": "Designate preapproved containment owners and rehearse playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure before an AOF-enabled incident, rather than remaining on triage-and-monitor.",
+          "required_capability_ids": [
+            "agentic-incident-response-pack",
+            "agentic-red-team-drill-pack",
+            "agentic-catastrophic-risk-annex",
+            "agentic-readiness-scorecard"
+          ],
+          "diligence_question": "Who can execute tested containment without waiting for ad-hoc approval, and which playbooks cover AOF-enabled public-facing, identity, API, and credential incidents?",
+          "evidence_expectation": "Incident, red-team, catastrophic-risk, and readiness evidence show containment owners, tabletop cases, kill signals, and promotion holds when rehearsal or owner designation is missing."
+        }
+      ]
     }
   ],
   "buyer_views": [
@@ -1446,7 +1508,8 @@
         "nist-agentic-ai-risk-management",
         "mcp-authorization-and-security",
         "csa-ai-controls-matrix-2025",
-        "csa-agentic-trust-framework-2026"
+        "csa-agentic-trust-framework-2026",
+        "cisa-agentic-operational-defense-2026"
       ],
       "answer_contract": "Return standards, controls, source references, evidence paths, and MCP tools with no customer-private data required."
     },
@@ -1482,7 +1545,8 @@
       "required_standard_ids": [
         "nist-critical-infrastructure-ai-profile-2026",
         "csa-ai-controls-matrix-2025",
-        "csa-catastrophic-risk-annex-2026"
+        "csa-catastrophic-risk-annex-2026",
+        "cisa-agentic-operational-defense-2026"
       ],
       "answer_contract": "Return fail-safe action boundaries, monitoring evidence, incident response, readiness gates, and buyer-readable proof for high-impact AI deployment review."
     }
