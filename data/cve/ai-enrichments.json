@@ -5,48 +5,40 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-10T15:45:46Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-12T09:44:07Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2010-5332",
-        "https://nvd.nist.gov/vuln/detail/cve-2010-5338",
-        "https://nvd.nist.gov/vuln/detail/CVE-2010-5333",
-        "http://nvd.nist.gov/nvd.cfm?cvename=CVE-2012-5330",
-        "https://nvd.nist.gov/vuln/detail/cve-2015-5330",
-        "https://nvd.nist.gov/vuln/detail/CVE-2007-5330",
-        "https://nvd.nist.gov/vuln/detail/CVE-2010-0533",
-        "https://nvd.nist.gov/vuln/detail/CVE-2013-5330",
-        "https://nvd.nist.gov/vuln/detail/CVE-2006-5330",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-5330",
-        "https://www.cve.org/CVERecord?id=CVE-2010-5330",
-        "https://cvefeed.io/vuln/detail/CVE-2010-5330",
-        "https://www.cvedetails.com/cve/CVE-2010-5330/",
-        "https://app.opencve.io/cve/CVE-2010-5330",
         "https://avd.aquasec.com/nvd/2010/cve-2010-5330/",
-        "https://cve.komodosec.com/cve?id=CVE-2010-5330",
-        "https://cve.report/CVE-2010-5330",
-        "https://advisories.checkpoint.com/defense/advisories/public/2022/cpai-2010-0669.html/",
-        "https://cvetodo.com/cve/CVE-2010-5330",
-        "https://app.opencve.io/cve/?vendor=ui&product=airos",
-        "https://www.cisa.gov/news-events/bulletins/sb10-298",
+        "https://www.immunitysec.com/vulnerabilities/cve-2010-5330/",
+        "https://www.cve.org/CVERecord?id=CVE-2010-5330",
+        "https://www.cvedetails.com/cve/CVE-2010-5330/",
+        "https://cve.yack.one/cve/CVE-2010-5330",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2010-5334",
+        "https://nvd.nist.gov/vuln/detail/cve-2010-5332",
+        "https://nvd.nist.gov/vuln/detail/CVE-2010-5333",
+        "https://security-tracker.debian.org/tracker/CVE-2010-5330",
+        "https://www.cisa.gov/news-events/bulletins/sb10-242",
+        "https://www.cisa.gov/news-events/bulletins/sb20-265",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/bulletins/sb10-172",
-        "https://www.cisa.gov/news-events/bulletins/sb10-263"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?af=9202&page=42",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://community.ui.com/questions/AirOS-Security-Exploit-Updated-Firmware/9645e2ad-9779-4760-9c4c-9225c4183e4c",
+        "https://community.ui.com/questions/badb45a6-0051-4e27-bbcc-12775650ec80",
+        "https://community.ui.com/releases/UAP-Firmware-5-43-35/976b34cb-ff48-4ea7-8de4-1bb2bc32ee63",
+        "https://community.ui.com/questions/Is-it-possible-to-downgrafe-from-XM-v5-5-beta-signed-to-5-3-5-throught-tftp-procedure/95383baa-5c23-4e56-a2ed-e15688f71021",
+        "https://community.ui.com/releases/85eee834-c987-4875-8de2-51c6842d7bd3",
+        "https://nvd.nist.gov/vuln/detail/CVE-2010-5331",
+        "http://bit.ly/2X2dFfr"
       ],
       "schema_version": 2,
       "source_fingerprint": "4be37ed4a31dee0be49cd715502de01eaee110fcef84c77aee45bd07369d9ec9",
-      "source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2010-5330"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD detail page content was not retrievable",
-        "CVE/CNA product status is listed as information not provided",
-        "Vendor details come from a community forum post rather than dedicated release notes or a non-forum advisory",
-        "Exact current download locations, ongoing product support, and a documented inert verification procedure are not established in retrieved sources"
+        "Gathering authoritative sources before enrichment."
       ],
       "verification_steps": []
     },
@@ -2530,130 +2522,128 @@
       "verification_steps": []
     },
     "CVE-2019-0604": {
-      "business_risk": "Critical remote code execution allowing arbitrary code in the SharePoint application pool and server farm account context; CISA KEV-listed with known ransomware campaign use.",
-      "claim_evidence": [
-        {
-          "claim": "Microsoft SharePoint Server 2010 Service Pack 2, Microsoft SharePoint Server 2019, Microsoft SharePoint Foundation 2013 Service Pack 1, and Microsoft SharePoint Enterprise Server 2016 are affected.",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2019-0604"
-        },
-        {
-          "claim": "A remote code execution vulnerability exists in Microsoft SharePoint when the software fails to check the source markup of an application package; exploitation requires that a user uploads a specially crafted SharePoint application package.",
-          "kind": "exposure",
-          "source_url": "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-0604"
-        },
-        {
-          "claim": "The security update addresses the vulnerability by correcting how SharePoint checks the source markup of application packages.",
-          "kind": "remediation",
-          "source_url": "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-0604"
-        }
-      ],
-      "exposure_conditions": [
-        "A user uploads a specially crafted SharePoint application package to an affected SharePoint version",
-        "Unpatched Microsoft SharePoint Server 2010 Service Pack 2, SharePoint Server 2019, SharePoint Foundation 2013 Service Pack 1, or SharePoint Enterprise Server 2016"
-      ],
-      "gaps": [],
-      "generated_at": "2026-10-11T16:05:44Z",
-      "model": "grok-4.6",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the vendor security updates that resolve CVE-2019-0604 for the installed product (March 12, 2019 updates such as KB4462184 for SharePoint Server 2010 SP2, KB4462199 for SharePoint Server 2019, KB4462211 for SharePoint Enterprise Server 2016, and KB4462202 for SharePoint Enterprise Server 2013 SP1).",
-        "Apply updates per vendor instructions as required by CISA."
-      ],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0604",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0603",
-        "https://nvd.nist.gov/vuln/detail/cve-2019-6504",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-0604",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-0609",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-18604",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-0604",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-0604",
-        "https://portal.msrc.microsoft.com/pt-br/security-guidance/advisory/CVE-2019-0604",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2019-0604",
-        "https://msrc.microsoft.com/update-guide/zh-tw/vulnerability/CVE-2019-0604",
-        "https://portal.msrc.microsoft.com/de-de/security-guidance/advisory/CVE-2019-0604",
-        "https://portal.msrc.microsoft.com/zh-CN/security-guidance/advisory/CVE-2019-0604",
-        "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2019-0603",
-        "https://techcommunity.microsoft.com/tag/exchange%20se",
-        "https://support.microsoft.com/en-us/topic/description-of-the-security-only-update-for-net-framework-4-6-4-6-1-4-6-2-4-7-4-7-1-and-4-7-2-for-windows-7-sp1-and-server-2008-r2-sp1-and-for-net-framework-4-6-for-server-2008-sp2-kb-4483470-47ecae57-947e-6a20-9b34-6857231466a1",
-        "https://learn.microsoft.com/de-de/security-updates/securitybulletins/2009/ms09-060",
-        "https://dev-isc.sans.edu/vuln.html?cve=2019-0604",
-        "https://blog.cloudflare.com/stopping-cve-2019-0604/",
-        "https://cvetodo.com/cve/CVE-2019-0604",
-        "https://socradar.io/free-tools/cve-radar/CVE-2019-0604",
-        "https://www.cvedetails.com/cve/CVE-2019-0604/",
-        "https://www.thezdi.com/blog/2019/12/18/looking-back-at-the-impact-of-cve-2019-0604-a-sharepoint-rce",
-        "https://vuldb.com/vuln/130778"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "fb741b210f884fe781ac2620df7d5ac62c5689b7de29bea64cb93918ad52d386",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0604",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-0604"
-      ],
-      "status": "complete",
-      "uncertainty": [
-        "Full NVD page content could not be retrieved in this session.",
-        "Exact patch KB coverage for every SharePoint Foundation 2013 SKU versus Enterprise Server 2013 is described only in the product-specific support articles.",
-        "Later cumulative updates may supersede the March 2019 KBs; always follow current vendor guidance for the installed build."
-      ],
-      "verification_steps": [
-        "Confirm the applicable March 12, 2019 security update KB is present through Microsoft Update or the Microsoft Update Catalog on each SharePoint server.",
-        "After installation, compare installed file versions against the file version tables published in the corresponding Microsoft support article for that KB."
-      ]
-    },
-    "CVE-2019-0708": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-11T15:58:28Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-12T09:49:59Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0708",
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-0604",
+        "https://nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-0594@https:/portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-0594",
+        "https://dev-isc.sans.edu/vuln.html?cve=2019-0604",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2019-0604/",
+        "http://bit.ly/2ZPvQUb",
+        "https://cvetodo.com/cve/CVE-2019-0604",
+        "https://www.immunitysec.com/vulnerabilities/cve-2019-0604/",
+        "https://blog.cloudflare.com/stopping-cve-2019-0604/",
+        "https://www.cvedetails.com/cve/CVE-2019-0604/",
+        "https://avd.aquasec.com/nvd/2019/cve-2019-0604/",
+        "https://portal.msrc.microsoft.com/pt-br/security-guidance/advisory/CVE-2019-0604",
+        "https://portal.msrc.microsoft.com/zh-tw/security-guidance/advisory/CVE-2019-0604",
+        "https://portal.msrc.microsoft.com/zh-CN/security-guidance/advisory/CVE-2019-0604",
+        "https://portal.msrc.microsoft.com/de-de/security-guidance/advisory/CVE-2019-0604",
+        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2019-0603",
+        "https://ctid.mitre.org/mappings/external/kev/attack-15.1/domain-enterprise/kev-02.13.2025/CVE-2019-0604/",
+        "https://support.microsoft.com/en-us/topic/description-of-the-security-update-for-sharepoint-server-2019-march-12-2019-ed7864d1-92c9-6840-36ae-165b78bea067",
+        "https://www.thezdi.com/blog/2019/12/18/looking-back-at-the-impact-of-cve-2019-0604-a-sharepoint-rce",
+        "https://support.microsoft.com/en-us/servicing/office/hotfix/sharepoint/5002953",
+        "https://support.microsoft.com/en-us/topic/description-of-the-security-update-for-sharepoint-enterprise-server-2013-march-12-2019-ac07f528-9b2c-d578-87be-d88fee631839",
+        "https://support.microsoft.com/en-us/topic/description-of-the-security-update-for-sharepoint-foundation-2013-february-12-2019-ee1e6b6f-0217-bfdd-9f2c-cf4748f7adcd",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-0604",
+        "https://support.microsoft.com/en-us/topic/description-of-the-security-update-for-sharepoint-server-2010-march-12-2019-2b28c146-997e-9444-f54d-c5f0721fcc64",
+        "https://support.microsoft.com/en-us/servicing/office/update/sharepoint/description-of-the-security-update-for-sharepoint-enterprise-server-2013-march-12-2019"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "fb741b210f884fe781ac2620df7d5ac62c5689b7de29bea64cb93918ad52d386",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "The available sources were insufficient for CVE-specific remediation guidance."
+      ],
+      "verification_steps": []
+    },
+    "CVE-2019-0708": {
+      "business_risk": "Critical pre-authentication remote code execution in Remote Desktop Services on older Windows systems. An unauthenticated attacker who can reach RDP can execute arbitrary code, install programs, change or delete data, or create accounts with full user rights. Microsoft and CISA describe the issue as wormable. CISA lists CVE-2019-0708 in the Known Exploited Vulnerabilities catalog with known ransomware campaign use.",
+      "claim_evidence": [
+        {
+          "claim": "For listed out-of-support Windows XP and Windows Server 2003 editions, Microsoft customer guidance documents security update KB4500331; Windows Vista SP2 is listed under article 4499180.",
+          "kind": "fixed_version",
+          "source_url": "https://support.microsoft.com/en-us/servicing/os/windows/2019/05/customer-guidance-for-cve-2019-0708-remote-desktop-services-remote-code-execution-vulnerability-may"
+        },
+        {
+          "claim": "CISA advises installing available patches, including patches Microsoft released for some unsupported operating systems, and testing patches before installation.",
+          "kind": "remediation",
+          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-168a"
+        }
+      ],
+      "exposure_conditions": [
+        "Remote Desktop Services is enabled and reachable, so an attacker can send a specially crafted RDP request before authentication and without user interaction.",
+        "Microsoft's May 2019 advisory lists Windows 7 SP1 (32-bit and x64) and Windows Server 2008 SP2 and Windows Server 2008 R2 SP1, including the listed Server Core and Itanium editions, as affected.",
+        "Network Level Authentication blocks unauthenticated exploitation but does not prevent exploitation by an attacker who can authenticate with a valid account.",
+        "Blocking TCP port 3389 at the enterprise perimeter reduces Internet-originated exposure but does not stop attacks from inside the perimeter.",
+        "Microsoft states that Windows 8 and Windows 10 are not affected."
+      ],
+      "gaps": [],
+      "generated_at": "2026-12-12T09:46:43Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [
+        "Install the May 14, 2019 vendor fix for the installed product and complete the required restart. Windows 7 SP1 and Windows Server 2008 R2 SP1: monthly rollup KB4499164 or security-only update KB4499175. Windows Server 2008 SP2: monthly rollup KB4499149 or security-only update KB4499180.",
+        "Install the vendor update even if workarounds remain in place. Microsoft states that workarounds are not a substitute for the update.",
+        "If Remote Desktop Services is not required, disable it.",
+        "Partial mitigations only: enable Network Level Authentication on supported Windows 7, Windows Server 2008, and Windows Server 2008 R2, and block TCP port 3389 at the enterprise perimeter firewall.",
+        "For the out-of-support platforms covered by Microsoft customer guidance, use the catalog updates documented there: KB4500331 for listed Windows XP and Windows Server 2003 editions, and the update under article 4499180 for Windows Vista SP2. Microsoft recommends upgrading unsupported systems."
+      ],
+      "retrieved_source_urls": [
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2019-0708/",
         "https://nvd.nist.gov/vuln/detail/CVE-2019-0708/change-record?changeRecordedOn=06%2F03%2F2019T10%3A43%3A11.197-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0708/change-record?changeRecordedOn=07/25/2024T10:09:24.257-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0707",
-        "https://nvd.nist.gov/vuln/detail/cve-2019-0703",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0704",
-        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:microsoft:word:2007:*:*:*:*:*:*:*&resultType=records",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-7108",
-        "https://nvd.nist.gov/vuln/detail/CVE-2020-0708/change-record?changeRecordedOn=02/18/2020T13:40:36.533-0500",
-        "https://portal.msrc.microsoft.com/security-guidance/advisory/CVE-2019-0708",
-        "https://msrc.microsoft.com/update-guide/zh-TW/advisory/CVE-2019-0708",
-        "https://portal.msrc.microsoft.com/ja-jp/security-guidance/advisory/CVE-2019-0708",
+        "https://avd.aquasec.com/nvd/2019/cve-2019-0708/",
+        "https://www.rapid7.com/db/vulnerabilities/msft-cve-2019-0708/",
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-GOOGLESKY-CVE-2019-0708",
+        "https://socradar.io/free-tools/cve-radar/CVE-2019-0708",
+        "https://www.cyber.gc.ca/en/alerts/critical-microsoft-remote-desktop-vulnerability/",
+        "https://radar.offseq.com/threat/cve-2019-0708-microsoft-remote-desktop-services-remote-code-execution-vulnerability-23e3b3becd03edf3",
+        "https://vulnerability.circl.lu/vuln/cve-2019-0708?page=3",
+        "https://portal.msrc.microsoft.com/fr-fr/security-guidance/advisory/CVE-2019-0708",
+        "https://portal.msrc.microsoft.com/zh-tw/security-guidance/advisory/CVE-2019-0708",
+        "https://portal.msrc.microsoft.com/de-de/security-guidance/advisory/CVE-2019-0708",
         "https://portal.msrc.microsoft.com/pt-br/security-guidance/advisory/CVE-2019-0708",
         "https://portal.msrc.microsoft.com/zh-cn/security-guidance/advisory/cve-2019-0708",
-        "https://portal.msrc.microsoft.com/fr-fr/security-guidance/advisory/CVE-2019-0708",
-        "https://portal.msrc.microsoft.com/de-de/security-guidance/advisory/CVE-2019-0708",
-        "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2019-0707",
-        "https://portal.msrc.microsoft.com/de-de/security-guidance/advisory/cve-2019-0703",
-        "https://portal.msrc.microsoft.com/de-de/security-guidance/advisory/CVE-2019-0716",
         "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-168a",
-        "https://www.cisa.gov/news-events/alerts/2019/05/16/microsoft-releases-security-updates-address-remote-code-execution-vulnerability",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-19-339-02",
-        "https://www.cve.org/CVERecord?id=CVE-2019-0708"
+        "https://www.cve.org/CVERecord?id=CVE-2019-0708",
+        "https://www.immunitysec.com/vulnerabilities/cve-2019-0708/",
+        "https://digital.nhs.uk/cyber-alerts/2019/cc-3057",
+        "https://support.microsoft.com/en-us/servicing/os/windows/2019/05/customer-guidance-for-cve-2019-0708-remote-desktop-services-remote-code-execution-vulnerability-may",
+        "https://support.microsoft.com/zh-tw/servicing/os/windows/2019/05/customer-guidance-for-cve-2019-0708-remote-desktop-services-remote-code-execution-vulnerability-may",
+        "https://support.microsoft.com/de-de/servicing/os/windows/2019/05/customer-guidance-for-cve-2019-0708-remote-desktop-services-remote-code-execution-vulnerability-may",
+        "https://support.microsoft.com/nb-no/servicing/os/windows/2019/05/customer-guidance-for-cve-2019-0708-remote-desktop-services-remote-code-execution-vulnerability-may",
+        "https://support.microsoft.com/sv-se/servicing/os/windows/2019/05/customer-guidance-for-cve-2019-0708-remote-desktop-services-remote-code-execution-vulnerability-may",
+        "https://support.microsoft.com/en-us/servicing/os/windows-7/2019/05/may-14-2019-kb4499175-security-only-update"
       ],
       "schema_version": 2,
       "source_fingerprint": "7fee0b19a239d6391517e945fb111e7540498e4ad3de8c727d2a85effd08378f",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0708",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-168a"
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa19-168a",
+        "https://support.microsoft.com/en-us/servicing/os/windows/2019/05/customer-guidance-for-cve-2019-0708-remote-desktop-services-remote-code-execution-vulnerability-may"
       ],
-      "status": "insufficient_evidence",
+      "status": "complete",
       "uncertainty": [
-        "The Microsoft Security Update Guide product/KB/build table did not contain usable rows in retrieved page content, so no concrete patched build or KB-to-product mapping for in-support Windows 7/Server 2008/Server 2008 R2 could be taken from the advisory itself",
-        "No authoritative source provided an inert, non-probing verification procedure (for example, a documented file version or update-history check)",
-        "CISA lists additional older Windows versions (including Windows XP, Server 2003, Vista, and Windows 2000) beyond the Microsoft-affected versions shown in NVD configuration snippets",
-        "NVD also enumerates third-party products; this enrichment is limited to Microsoft Remote Desktop Services on Windows"
+        "The NVD detail page did not return content in this retrieval, so NVD CPE rows were not revalidated here.",
+        "Siemens and other third-party firmware products in the supplied record were not checked against those vendors' advisories.",
+        "CISA also names Windows 2000, Vista, XP, and Windows Server 2003. The Microsoft May 2019 CVRF affected-product list retrieved for this CVE covers Windows 7 SP1 and Windows Server 2008/2008 R2 only. Windows 2000 patch availability was not confirmed in the Microsoft sources retrieved.",
+        "Fixed versions are KB identifiers, not OS build numbers. The retrieved CVE remediation block records the prior update each fix supersedes; it does not enumerate later updates that include the fix.",
+        "At publication Microsoft recorded Exploited:No. CISA later cataloged known exploitation and known ransomware use."
       ],
-      "verification_steps": []
+      "verification_steps": [
+        "After the required restart, confirm through installed-update inventory that the product-specific May 2019 KB is present. Do not send crafted RDP requests or other exploit probes.",
+        "Test the vendor update on a non-production system before broad deployment, as CISA advises.",
+        "Confirm Remote Desktop Services is disabled where it is not required, and that perimeter handling of TCP port 3389 matches the intended exposure, without active exploitation testing."
+      ]
     },
     "CVE-2019-10068": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -2929,143 +2919,87 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-11T15:56:28Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-12T09:45:15Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2019-11634",
-        "https://www.cvedetails.com/cve/CVE-2019-11634/",
+        "https://support.citrix.com/article/CTX251986",
         "https://www.cve.org/CVERecord?id=CVE-2019-11634",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2019-11634/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2019-11634/",
         "https://cve.report/CVE-2019-11634",
         "https://avd.aquasec.com/nvd/2019/cve-2019-11634/",
         "https://cve.report/CVE-2019-11634.pdf",
-        "https://v2.cvefeed.io/vuln/detail/CVE-2019-11634",
+        "https://www.nccgroup.com/research-blog/technical-advisory-citrix-workspace-receiver-remote-code-execution-vulnerability/",
         "https://socradar.io/free-tools/cve-radar/CVE-2019-11634",
-        "https://cvetodo.com/cve/CVE-2019-11634",
-        "https://www.cyber-defence.io/tools/cve/CVE-2019-11634",
-        "https://vulners.com/cve/CVE-2019-11634",
-        "https://app.opencve.io/cve/CVE-2019-11634",
-        "https://synscan.net/vuln/cve-2019-11634",
-        "https://www.rapid7.com/db/vulnerabilities/cve-2019-11634/",
-        "https://senserva.com/cve/CVE-2019-11634.html",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:citrix:receiver:4.9:cumulative_update_6:*:*:windows:*:*:*",
         "https://nvd.nist.gov/vuln/detail/cve-2019-11696",
         "https://nvd.nist.gov/vuln/detail/cve-2019-1161",
-        "https://support.citrix.com/article/CTX251986",
-        "https://support.citrix.com/article/CTX253828",
-        "https://support.citrix.com/article/CTX256918",
-        "https://support.citrix.com/external/article/CTX131792/citrix-adc-application-firewall-appfw-co.html",
-        "https://support.citrix.com/external/article/CTX697098/microsoft-security-update-validation-rep.html",
-        "https://www.cisa.gov/news-events/bulletins/sb19-231",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-11634"
+        "https://support.citrix.com/external/article/CTX251986/cve201911634-remote-code-execution-vuln.html",
+        "https://support.citrix.com/external/article/CTX275460/vulnerabilities-in-citrix-workspace-app.html",
+        "https://support.citrix.com/external/article/CTX253828/cve201911634-improper-access-control-vu.html",
+        "https://support.citrix.com/external/article/CTX338435/citrix-workspace-app-for-linux-security.html",
+        "https://support.citrix.com/external/article/CTX477617/citrix-workspace-app-for-windows-securit.html",
+        "https://cvefeed.io/vuln/detail/CVE-2019-11634",
+        "https://www.cvedetails.com/cve/CVE-2019-11634/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "901c95fb723101780cebad5b5ee29e538ad55a217b2f664b9d7e05acfcceac26",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2019-11634",
-        "https://support.citrix.com/article/CTX251986",
-        "https://www.cve.org/CVERecord?id=CVE-2019-11634"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD and Citrix advisory pages could not be fully retrieved as static content (JavaScript-dependent sites); details rely on search-result extracts of those pages",
-        "Consulted sources do not publish an inert verification procedure such as how to inspect the installed version or confirm access-control enforcement after upgrade",
-        "Precise attacker positioning or session requirements beyond the described failure to enforce local drive access preferences are not specified",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
     "CVE-2019-11708": {
-      "business_risk": "Critical (CVSS 3.1 score 10.0) sandbox-escape vulnerability in Mozilla Firefox and Thunderbird that can be chained with other flaws for arbitrary code execution; listed in the CISA Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "Firefox and Firefox ESR",
-          "kind": "affected_product",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2019-19/"
-        },
-        {
-          "claim": "Thunderbird",
-          "kind": "affected_product",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2019-20/"
-        },
-        {
-          "claim": "Firefox ESR < 60.7.2, Firefox < 67.0.4, and Thunderbird < 60.7.2",
-          "kind": "affected_version",
-          "source_url": "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-11708"
-        },
-        {
-          "claim": "Firefox 67.0.4 and Firefox ESR 60.7.2",
-          "kind": "fixed_version",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2019-19/"
-        },
-        {
-          "claim": "Thunderbird 60.7.2",
-          "kind": "fixed_version",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2019-20/"
-        },
-        {
-          "claim": "Insufficient vetting of parameters passed with the Prompt:Open IPC message between child and parent processes can result in the non-sandboxed parent process opening web content chosen by a compromised child process. When combined with additional vulnerabilities this could result in executing arbitrary code on the user's computer.",
-          "kind": "exposure",
-          "source_url": "https://www.mozilla.org/en-US/security/advisories/mfsa2019-19/"
-        }
-      ],
-      "exposure_conditions": [
-        "Insufficient vetting of parameters in the Prompt:Open IPC message allows a compromised child process to cause the non-sandboxed parent process to open attacker-chosen web content.",
-        "Arbitrary code execution requires combination with additional vulnerabilities.",
-        "Affects Firefox before 67.0.4, Firefox ESR before 60.7.2, and Thunderbird before 60.7.2."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-10T15:43:27Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-12T09:42:26Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update Firefox to 67.0.4 or later.",
-        "Update Firefox ESR to 60.7.2 or later.",
-        "Update Thunderbird to 60.7.2 or later.",
-        "Apply updates per vendor instructions."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-11708",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2019-11708/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2019-11708/",
+        "https://github.com/0vercl0k/CVE-2019-11708",
+        "https://secalerts.co/vulnerability/CVE-2019-11708",
+        "https://threatpost.com/mozilla-fixes-second-actively-exploited-firefox-flaw/145893/",
+        "https://www.ox.security/ox-radar/cve/CVE-2019-11708/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2019-11708",
+        "https://vuldb.com/vuln/136806",
+        "https://bugzilla.suse.com/show_bug.cgi?format=multiple&id=1138872",
+        "https://turingpoint.de/en/cve/CVE-2019-11708/",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-11708@https:/nvd.nist.gov/vuln/detail/CVE-2019-11708@https:/security-tracker.debian.org/tracker/CVE-2019-11708@https:/www.mozilla.org/en-US/security/advisories/mfsa2019-20/",
         "https://nvd.nist.gov/vuln/detail/cve-2019-11708",
         "https://nvd.nist.gov/vuln/detail/CVE-2019-1178/change-record?changeRecordedOn=08/19/2019T13:19:28.337-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2019-11706",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2020-11708",
-        "https://nvd.nist.gov/vuln/detail/cve-2019-11508",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-11808",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-11708",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-1188/change-record?changeRecordedOn=05%2F29%2F2024T13%3A16%3A10.430-0400",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-17008",
+        "https://nvd.nist.gov/vuln/detail/cve-2019-11717",
+        "https://nvd.nist.gov/general/nvd-dashboard",
         "https://www.mozilla.org/en-US/security/advisories/mfsa2019-19/",
-        "https://www.mozilla.org/en-US/security/advisories/mfsa2019-20/",
+        "https://mozilla.org/en-US/security/advisories/mfsa2019-17/",
         "https://www.mozilla.org/en-US/security/advisories/mfsa2019-18/",
-        "https://bugzilla.mozilla.org/show_bug.cgi?id=1543804",
-        "https://bugzilla.mozilla.org/1544386",
         "https://mozilla.org/en-US/security/advisories/mfsa2019-25/",
         "https://www.mozilla.org/en-US/security/advisories/mfsa2019-28/",
-        "https://bugzilla.mozilla.org/show_bug.cgi?id=1552627",
-        "https://mozilla.org/en-US/security/advisories/mfsa2019-17/",
-        "https://bugzilla.mozilla.org/show_bug.cgi?id=1556230",
-        "https://www.cve.org/CVERecord?id=CVE-2019-11708",
-        "https://access.redhat.com/security/cve/cve-2019-11708",
-        "https://socradar.io/free-tools/cve-radar/CVE-2019-11708",
-        "https://www.cisa.gov/news-events/bulletins/sb19-210"
+        "https://www.mozilla.org/en-US/security/advisories/mfsa2019-20/",
+        "https://www.cisa.gov/news-events/alerts/2019/06/20/mozilla-releases-security-updates-firefox-thunderbird",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/alerts/2008/11/14/mozilla-updates-multiple-vulnerabilities"
       ],
       "schema_version": 2,
       "source_fingerprint": "b0e8fa8199b39b5ce3044b13afd86b3fd3c71ccdc96e0cd9cf32a73d6b65fa43",
-      "source_urls": [
-        "https://www.mozilla.org/en-US/security/advisories/mfsa2019-19/",
-        "https://www.mozilla.org/en-US/security/advisories/mfsa2019-20/",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-11708"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Consulted NVD, CNA, and vendor advisories do not describe product-specific inert verification procedures such as UI dialogs or configuration checks."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm installed Firefox, Firefox ESR, or Thunderbird versions meet or exceed the fixed versions stated in Mozilla Foundation Security Advisories MFSA2019-19 and MFSA2019-20."
-      ]
+      "verification_steps": []
     },
     "CVE-2019-12989": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -3452,90 +3386,49 @@
       ]
     },
     "CVE-2019-19781": {
-      "business_risk": "Critical unauthenticated remote code execution on Citrix ADC, Gateway, and SD-WAN WANOP network appliances. The vulnerability is listed in CISA KEV with known ransomware campaign use, enabling full compromise of confidentiality, integrity, and availability of affected systems and connected networks.",
-      "claim_evidence": [
-        {
-          "claim": "Citrix NetScaler ADC and NetScaler Gateway 10.5 all supported builds before 10.5.70.12; 11.1 before 11.1.63.15; 12.0 before 12.0.63.13; 12.1 before 12.1.55.18; 13.0 before 13.0.47.24; SD-WAN WANOP models 4000-WO, 4100-WO, 5000-WO, 5100-WO before 10.2.6b and 11.0.3b",
-          "kind": "affected_version",
-          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-020a"
-        },
-        {
-          "claim": "A remote, unauthenticated attacker could exploit the vulnerability to perform arbitrary code execution",
-          "kind": "exposure",
-          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-020a"
-        },
-        {
-          "claim": "Refresh Build 10.5.70.12 (ADC/Gateway 10.5), 11.1.63.15 (11.1), 12.0.63.13 (12.0), 12.1.55.18 (12.1), 13.0.47.24 (13.0); SD-WAN WANOP Build 10.2.6b and 11.0.3b",
-          "kind": "fixed_version",
-          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-020a"
-        },
-        {
-          "claim": "Upgrade vulnerable appliances as soon as possible; until then apply Citrix interim mitigation steps and verify them with the vendor tool",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-020a"
-        },
-        {
-          "claim": "Configuration changes using responder policies that block requests containing /vpns/ and directory-traversal sequences serve as a mitigation",
-          "kind": "remediation",
-          "source_url": "https://support.citrix.com/external/article/CTX267679/mitigation-steps-for-cve201919781.html"
-        },
-        {
-          "claim": "Use the tool in CTX269180 to verify successful application of mitigations; CISA also published a detection utility",
-          "kind": "verification",
-          "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-020a"
-        }
-      ],
-      "exposure_conditions": [
-        "Citrix ADC, Citrix Gateway, or Citrix SD-WAN WANOP appliances running affected firmware builds that are reachable by unauthenticated remote attackers",
-        "Presence of the directory-traversal condition that allows access to restricted web-server features such as the /vpns/ path"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-11T15:54:30Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-12T09:39:22Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade affected Citrix ADC, Gateway, and SD-WAN WANOP appliances to the vendor-released refresh builds as soon as possible",
-        "If immediate upgrade is not possible, apply the interim configuration mitigations published by Citrix",
-        "After remediation, review systems for indicators of prior compromise using vendor and CISA-provided scanning guidance"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2019-19781",
         "https://nvd.nist.gov/vuln/detail/CVE-2019-19781/change-record?changeRecordedOn=12/31/2019T10:59:25.187-0500",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-19791",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-19787",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-18197",
-        "https://support.citrix.com/external/article/CTX267679/mitigation-steps-for-cve201919781.html",
-        "https://support.citrix.com/external/article/CTX269180/cve201919781-verification-tool.html",
-        "https://support.citrix.com/article/CTX267679",
-        "https://support.citrix.com/external/article/CTX691192/worldwide-support-services-delivery-guid.html",
-        "https://support.citrix.com/article/CTX134349",
-        "https://www.ncsc.gov.uk/news/citrix-alert",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:citrix:netscaler_gateway_firmware:10.5:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:citrix:application_delivery_controller_firmware:12.1:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-18177",
+        "https://www.citrix.com/blogs/2020/01/24/citrix-releases-final-fixes-for-cve-2019-19781/",
+        "https://www.bleepingcomputer.com/news/security/citrix-patches-cve-2019-19781-flaw-in-citrix-adc-111-and-120/",
+        "https://www.citrix.com/blogs/2020/07/07/citrix-provides-context-on-security-bulletin-ctx276688/amp/",
+        "https://www.citrix.com/blogs/2020/01/24/citrix-releases-final-fixes-for-cve-2019-19781/embed/",
         "https://www.cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-0",
-        "https://avd.aquasec.com/nvd/2019/cve-2019-19781/",
+        "https://www.citrix.com/blogs/2020/01/19/vulnerability-update-first-permanent-fixes-available-timeline-accelerated/",
+        "https://www.bleepingcomputer.com/news/security/citrix-releases-final-patch-as-ransomware-attacks-ramp-up/",
+        "https://www.citrix.com/blogs/2020-01/update-on-cve-2019-19781-fixes-now-available-for-citrix-sd-wan-wanop",
+        "https://support.citrix.com/external/article/CTX267679/mitigation-steps-for-cve201919781.html",
+        "https://support.citrix.com/article/CTX269180",
+        "https://support.citrix.com/article/CTX267679",
+        "https://support.citrix.com/external/article/CTX276688/citrix-application-delivery-controller-c.html",
+        "https://support.citrix.com/external/article/CTX694799/steps-to-take-if-netscaler-adc-is-suspec.html",
         "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-020a",
-        "https://www.cisa.gov/news-events/alerts/2020/01/23/citrix-releases-security-updates-sd-wan-wanop",
-        "https://www.cisa.gov/news-events/alerts/2020/01/17/citrix-adds-sd-wan-wanop-updated-mitigations-cve-2019-19781-advisory",
+        "https://www.immunitysec.com/vulnerabilities/cve-2019-19781/",
+        "https://www.ncsc.gov.uk/news/citrix-alert",
         "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-031a",
-        "https://www.cisa.gov/news-events/bulletins/sb20-006"
+        "https://www.citrix.com/blogs/2020/01/23/fixes-now-available-for-citrix-adc-citrix-gateway-versions-12-1-and-13-0/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-19781"
       ],
       "schema_version": 2,
       "source_fingerprint": "a7ea2c7e9e4d1d9feb1b901fb2a9f2392f73dcb9d4ee100fd079849b5b63b1a9",
-      "source_urls": [
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-020a",
-        "https://support.citrix.com/external/article/CTX267679/mitigation-steps-for-cve201919781.html"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The primary Citrix security bulletin CTX267027 page did not return full content",
-        "The NVD detail page did not return a complete description via retrieval tools",
-        "Firmware support status and exact current recommended builds may have evolved since the 2020 advisories"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed firmware build meets or exceeds the refresh builds listed in CISA and Citrix sources",
-        "Consult the Citrix CVE-2019-19781 verification tool described in vendor documentation to check remaining exposure",
-        "Review appliance configuration and logs against CISA and Citrix IOC guidance for signs of exploitation"
-      ]
+      "verification_steps": []
     },
     "CVE-2019-2725": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -3841,49 +3734,38 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-10T15:38:52Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-12T09:41:02Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2019-7193",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-7195",
-        "https://nvd.nist.gov/vuln/detail/cve-2016-7193",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-7193",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-9793",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-7193",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0193",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-7693",
-        "https://nvd.nist.gov/vuln/detail/CVE-2015-7193",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2023-54193",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-7193@https:/nvd.nist.gov/vuln/detail/CVE-2019-7193@http:/packetstormsecurity.com/files/157857/QNAP-QTS-And-Photo-Station-6.0.3-Remote-Command-Execution.html@https:/www.qnap.com/zh-tw/security-advisory/nas-201911-25@https:/www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
         "https://nvd.nist.gov/vuln/detail/CVE-2019-7193",
-        "https://www.qnap.com/en/security-advisory/nas-201911-25",
-        "https://www.cve.org/CVERecord?id=CVE-2019-7193",
-        "https://cvefeed.io/vuln/detail/CVE-2019-7193",
-        "https://cve.yack.one/cve/CVE-2019-7193",
-        "https://socradar.io/free-tools/cve-radar/CVE-2019-7193",
-        "https://app.opencve.io/cve/CVE-2019-7193",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:qnap:photo_station:5.4.15:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:qnap:qts:5.2.7.3256:build_20250913:*:*:*:*:*:*",
+        "https://www.qnap.com/en/security-advisory/nas-201908-26",
         "https://avd.aquasec.com/nvd/2019/cve-2019-7193/",
         "https://secalerts.co/vulnerability/CVE-2019-7193",
-        "https://cve.report/CVE-2019-7193",
+        "https://cvetodo.com/cve/CVE-2019-7193",
+        "https://cvefeed.io/vuln/detail/CVE-2019-7193",
+        "https://www.immunitysec.com/vulnerabilities/cve-2019-7193/",
+        "https://cubepath.com/security/cve/CVE-2019-7193",
+        "https://www.qnap.com/en/security-advisory/nas-201911-25",
         "https://forum.qnap.com/viewtopic.php?t=154999",
-        "https://forum.qnap.com/viewtopic.php?t=155222",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-348-10"
+        "https://forum.qnap.com/viewtopic.php?t=155222&view=print",
+        "https://www.ciopages.com/trackers/exploited-vulnerabilities/vendor/qnap",
+        "https://sploitus.com/cve/CVE-2019-7193",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=QNAP&field_date_added_wrapper=all&sort_by=field_date_added&items_per_page=20",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-209a",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "33fd19e6e73eff987c99c3d33a209a3f9ee72749bd13e383cedd12c2b640345f",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-7193",
-        "https://www.qnap.com/en/security-advisory/nas-201911-25",
-        "https://www.cve.org/CVERecord?id=CVE-2019-7193"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Consulted vendor advisory groups CVE-2019-7193 with Photo Station issues and lists affected products as NAS devices running Photo Station, while the CNA record specifies only QTS version ranges",
-        "Full content of the NVD detail page and some vendor advisory pages could not be retrieved",
-        "Sources do not describe an explicit inert method to confirm the installed QTS build",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -4015,103 +3897,49 @@
       "verification_steps": []
     },
     "CVE-2019-7609": {
-      "business_risk": "Critical arbitrary code execution (CWE-94) in Kibana's Timelion visualizer, listed in CISA KEV, with CVSS 3.1 score 10.0. An attacker with Timelion access may execute JavaScript that can run arbitrary commands as the Kibana process, potentially compromising the host. Also listed against Red Hat OpenShift Container Platform 3.11 and 4.1.",
-      "claim_evidence": [
-        {
-          "claim": "Elastic Kibana",
-          "kind": "affected_product",
-          "source_url": "https://discuss.elastic.co/t/elastic-stack-6-6-1-and-5-6-15-security-update/169077"
-        },
-        {
-          "claim": "Red Hat OpenShift Container Platform 3.11 and 4.1",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2019-7609"
-        },
-        {
-          "claim": "Kibana versions before 5.6.15 and 6.6.1",
-          "kind": "affected_version",
-          "source_url": "https://discuss.elastic.co/t/elastic-stack-6-6-1-and-5-6-15-security-update/169077"
-        },
-        {
-          "claim": "Kibana up to (excluding) 5.6.15; Kibana from 6.0.0 up to (excluding) 6.6.1",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2019-7609"
-        },
-        {
-          "claim": "An attacker with access to the Timelion application could send a request that will attempt to execute javascript code. This could possibly lead to an attacker executing arbitrary commands with permissions of the Kibana process on the host system.",
-          "kind": "exposure",
-          "source_url": "https://discuss.elastic.co/t/elastic-stack-6-6-1-and-5-6-15-security-update/169077"
-        },
-        {
-          "claim": "Kibana 5.6.15 or 6.6.1",
-          "kind": "fixed_version",
-          "source_url": "https://discuss.elastic.co/t/elastic-stack-6-6-1-and-5-6-15-security-update/169077"
-        },
-        {
-          "claim": "Users should upgrade to Kibana version 6.6.1 or 5.6.15. Users unable to upgrade can disable Timelion as described in the advisory.",
-          "kind": "remediation",
-          "source_url": "https://discuss.elastic.co/t/elastic-stack-6-6-1-and-5-6-15-security-update/169077"
-        }
-      ],
-      "exposure_conditions": [
-        "Kibana Timelion visualizer/application is accessible to an attacker",
-        "Kibana versions before 5.6.15 or 6.x versions before 6.6.1",
-        "Red Hat OpenShift Container Platform 3.11 or 4.1 deployments that include an affected Kibana"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-11T16:00:23Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-12T09:48:27Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade Kibana to 5.6.15 or 6.6.1 per the Elastic vendor advisory",
-        "If upgrade is not immediately possible, disable Timelion as described in the Elastic vendor advisory",
-        "For Red Hat OpenShift Container Platform 4.1 apply RHSA-2019:2860",
-        "For Red Hat OpenShift Container Platform 3.11 apply RHBA-2019:2824",
-        "Apply updates per vendor instructions as required by CISA KEV"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-7609",
         "https://nvd.nist.gov/vuln/detail/cve-2019-7609",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2019-7610",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:elastic:kibana:7.9.0:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/general/nvd-dashboard",
         "https://nvd.nist.gov/vuln/detail/CVE-2020-7609",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-7609",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-7609",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-6009",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-9809",
-        "https://nvd.nist.gov/vuln/detail/CVE-2015-7609",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-20099",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-20009",
-        "https://www.cve.org/CVERecord?id=CVE-2019-7609",
-        "https://socradar.io/free-tools/cve-radar/CVE-2019-7609",
-        "https://cve.report/CVE-2019-7609",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2019-7609",
-        "https://www.mend.io/vulnerability-database/CVE-2019-7609/",
-        "https://www.pentestreports.com/cve/CVE-2019-7609",
-        "https://www.suse.com/security/cve/CVE-2019-7609.html",
-        "https://cvetodo.com/cve/CVE-2019-7609",
-        "https://www.cvedetails.com/cve/CVE-2019-7609/",
+        "https://discuss.elastic.co/t/kibana-9-5-6-security-update-esa-2026-3xhw-23v3/391834",
+        "https://discuss.elastic.co/t/dec-10th-2026-en-all-i-want-for-christmas-is-a-reproducible-air-gapped-deployment/391134",
+        "https://discuss.elastic.co/t/kibana-8-19-11-9-2-5-security-update-esa-2026-15/385251",
+        "https://discuss.elastic.co/t/kibana-9-5-6-security-update-esa-2026-j72q-4v7g/392150",
+        "https://discuss.elastic.co/t/kibana-8-19-16-and-9-3-5-security-update-esa-2026-36/386556",
+        "https://www.cve.org/CVERecord?id=CVE-2019-7609&source=post_page-----d4e9fcf62a4c-----------------------------------------",
+        "https://cve.report/CVE-2019-7609.pdf",
         "https://discuss.elastic.co/t/elastic-stack-6-6-1-and-5-6-15-security-update/169077",
-        "https://www.elastic.co/guide/en/security/8.9/prebuilt-rule-8-9-9-prebuilt-rules-8-9-9-summary.html",
-        "https://www.docker.elastic.co/r/kibana/kibana:6.8.9",
-        "https://www.elastic.co/security-labs/blog/ai-soc-automation-alertzero",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-23-348-10"
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-CYBERCTF-VULHUB-KIBANA-CVE-2019-7609",
+        "https://cvefeed.io/vuln/detail/CVE-2019-7609",
+        "https://cybersixt.com/cve/CVE-2019-7609",
+        "https://www.cvedetails.com/cve/CVE-2019-7609/",
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2019-7609",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-7609",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/sites/default/files/publications/AA20-133A_Top_10_Routinely_Exploited_Vulnerabilities_S508C.pdf",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:elastic:kibana:5.6.0:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2019-7616",
+        "https://access.redhat.com/errata/RHSA-2019:2860"
       ],
       "schema_version": 2,
       "source_fingerprint": "a9defd4584350b5a485c2c0966bf30c7cfbe3df42b577c8f69948ad3111ad39a",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-7609",
-        "https://discuss.elastic.co/t/elastic-stack-6-6-1-and-5-6-15-security-update/169077"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD full page could not be retrieved by browse (JavaScript); CPE ranges taken from NVD search snippets",
-        "Vendor phrasing 'before 5.6.15 and 6.6.1' does not explicitly state a 5.x lower bound",
-        "No authoritative source provided an inert, non-operational procedure for confirming Timelion is disabled or the patch is active",
-        "OpenShift fixed package/image versions are those published in the cited errata"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Consult Elastic and Red Hat vendor documentation and release notes to confirm the running Kibana or OpenShift version matches a listed fixed release"
-      ]
+      "verification_steps": []
     },
     "CVE-2019-8720": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -18977,92 +18805,47 @@
       "verification_steps": []
     },
     "CVE-2024-21413": {
-      "business_risk": "Critical (CVSS 9.8) Microsoft Outlook remote code execution via improper input validation (CWE-20). Attackers can bypass Office Protected View, leak NTLM credentials, and achieve RCE. Listed in CISA KEV as known exploited. Preview Pane is a confirmed attack vector, with network-accessible exploitation and no privileges required.",
-      "claim_evidence": [
-        {
-          "claim": "Microsoft Outlook in Microsoft 365 Apps for Enterprise, Microsoft Office 2016, Microsoft Office 2019, and Microsoft Office LTSC 2021 (32-bit and x64-based systems).",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21413"
-        },
-        {
-          "claim": "Microsoft Office 2016 versions from 16.0.0 before 16.0.5435.1001 are affected; Microsoft 365 Apps for Enterprise, Office 2019, and Office LTSC 2021 versions from 16.0.1/19.0.0 before the releases at https://aka.ms/OfficeSecurityReleases are affected.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21413"
-        },
-        {
-          "claim": "The Preview Pane is an attack vector. An attacker could craft a malicious link that bypasses the Protected View Protocol, which leads to the leaking of local NTLM credential information and remote code execution.",
-          "kind": "exposure",
-          "source_url": "https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2024-21413"
-        },
-        {
-          "claim": "Microsoft Office 2016 security updates provide build 16.0.5435.1001.",
-          "kind": "fixed_version",
-          "source_url": "https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2024-21413"
-        },
-        {
-          "claim": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-21413"
-        }
-      ],
-      "exposure_conditions": [
-        "Affected Microsoft Outlook in Microsoft 365 Apps for Enterprise, Office 2016, Office 2019, or Office LTSC 2021 processes a crafted malicious link (including via Preview Pane).",
-        "Bypass of Office Protected View allowing content to open in editing mode rather than protected mode.",
-        "No user interaction required per vendor CVSS (UI:N); Preview Pane confirmed as vector."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-11T15:52:41Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-12T09:37:28Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply Microsoft security updates for the affected Office products as documented in the vendor advisory.",
-        "For Microsoft Office 2016, install the February 2024 security updates to reach build 16.0.5435.1001.",
-        "For Microsoft 365 Apps for Enterprise, Office 2019, and Office LTSC 2021, apply current Click-to-Run security updates per https://aka.ms/OfficeSecurityReleases.",
-        "Follow CISA required action: apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-21413",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-21413",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-21413",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-21413/change-record?changeRecordedOn=01/16/2025T15:33:54.630-0500",
-        "https://web.nvd.nist.gov/vuln/detail/CVE-2023-21413",
-        "https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2024-21413",
-        "https://msrc.microsoft.com/update-guide/zh-cn/vulnerability/CVE-2024-21413",
-        "https://portal.msrc.microsoft.com/ja-JP/security-guidance/advisory/CVE-2024-21413",
-        "https://msrc.microsoft.com/update-guide/fr-fr/vulnerability/CVE-2024-21413",
-        "https://msrc.microsoft.com/update-guide/ko-kr/vulnerability/CVE-2024-21413",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-21413",
-        "https://www.cisa.gov/news-events/alerts/2024/02/13/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-24-074-01",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-226-07",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21413?source=post_page-----65b4263819cf------------------------------------------",
         "https://www.cve.org/CVERecord?id=CVE-2024-21413",
-        "https://www.cvedetails.com/cve/CVE-2024-21413/",
         "https://cve.report/CVE-2024-21413",
-        "https://cve.report/CVE-2024-21413.pdf",
-        "https://socradar.io/free-tools/cve-radar/CVE-2024-21413",
+        "https://www.immunitysec.com/vulnerabilities/cve-2024-21413/",
         "https://fortiguard.fortinet.com/encyclopedia/endpoint-vuln/78286",
-        "https://www.techradar.com/pro/security/us-government-warns-users-to-patch-this-critical-microsoft-outlook-bug",
-        "https://learn.microsoft.com/en-us/answers/questions/4618190/security-updates-about-cve-2024-21413-msrc-microso?forum=outlook_com-all"
+        "https://app.opencve.io/cve/CVE-2024-21413",
+        "https://www.bleepingcomputer.com/news/security/critical-rce-bug-in-microsoft-outlook-now-exploited-in-attacks/",
+        "https://msrc.microsoft.com/update-guide/zh-cn/vulnerability/CVE-2024-21413",
+        "https://msrc.microsoft.com/update-guide/ko-kr/vulnerability/CVE-2024-21413",
+        "https://msrc.microsoft.com/update-guide/fr-fr/vulnerability/CVE-2024-21413",
+        "https://msrc.microsoft.com/update-guide/vulnerability/cve-2024-38213",
+        "https://cve.report/CVE-2024-21413.pdf",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-21413",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-11/2026/kb5143900-windows-11-24h2-25h2-26h2-security-update",
+        "https://learn.microsoft.com/en-us/officeupdates/microsoft365-apps-security-updates",
+        "https://learn.microsoft.com/en-us/answers/questions/4618190/security-updates-about-cve-2024-21413-msrc-microso?forum=outlook_com-all",
+        "https://support.microsoft.com/en-us/servicing/office/hotfix/august/5002755",
+        "https://support.microsoft.com/en-us/topic/description-of-the-security-update-for-office-2016-february-13-2024-kb5002519-6a886179-73ca-4ed9-bbe3-2883cb235751",
+        "https://learn.microsoft.com/en-us/officeupdates/monthly-channel-archived"
       ],
       "schema_version": 2,
       "source_fingerprint": "9ed7cfdb4d4f676f6329c50575bc96515c1b0d2efa57d0888d3581c5e8a3681a",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-21413",
-        "https://portal.msrc.microsoft.com/en-us/security-guidance/advisory/CVE-2024-21413",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-21413",
-        "https://www.cve.org/CVERecord?id=CVE-2024-21413"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Click-to-Run products (Microsoft 365 Apps, Office 2019, Office LTSC 2021) have no single numeric fixed version; the advisory points to a living Office security releases page.",
-        "No vendor source provides a specific inert, non-command verification procedure beyond consulting the listed builds/releases.",
-        "NVD has not published its own CVSS assessment."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm installed Office product and build against the affected version ranges published by Microsoft and NVD (Office 2016 before 16.0.5435.1001; Click-to-Run products before the releases listed at aka.ms/OfficeSecurityReleases)."
-      ]
+      "verification_steps": []
     },
     "CVE-2024-21762": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -32395,51 +32178,6 @@
       ],
       "verification_steps": []
     },
-    "CVE-2026-142748": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [],
-      "generated_at": "2026-12-11T09:38:49Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
-        "https://nvd.nist.gov/general/nvd-dashboard",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142248",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142808",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142848",
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-142764",
-        "https://www.ervik.as/cves/CVE-2026-142748",
-        "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
-        "https://censys.com/advisory/cve-2026-142748/",
-        "https://www.immunitysec.com/vulnerabilities/cve-2026-142748/",
-        "https://learn.microsoft.com/en-us/dotnet/framework/release-notes/2026/12-08-december-cumulative-update",
-        "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
-        "https://www.cve.org/CVERecord?id=CVE-2026-142748",
-        "https://support.microsoft.com/en-us/servicing/dotnetframework/windows-11/25h2/december-8-2026-5137282",
-        "https://securityonline.info/cve-watchtower/cve-2026-142748/",
-        "https://beaconlab.us/en/publication/alert-2026-200-critical-vulnerability-in-net-framework-allows-unauthenticated-remote-code-execution-on-iis-with-asp-net/",
-        "https://www.neowin.net/news/microsoft-outs-kb5137299-kb5137282-to-patch-cve-2026-142748-aspnet-remote-code-flaw/",
-        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-feb",
-        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-May",
-        "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-aug",
-        "https://support.microsoft.com/en-us/servicing/dotnetframework/windows-11/26h2/december-8-2026-5137299",
-        "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
-        "https://support.microsoft.com/en-us/servicing/dotnetframework/microsoft-server/2022/2026/12/december-8-2026-5137287"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "0f34705f282cb27a5badeb8dc7b8cb878d24f7c19c7f0d085c2a5c825908df92",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
     "CVE-2026-145693": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -32475,6 +32213,48 @@
       ],
       "schema_version": 2,
       "source_fingerprint": "e9a0b91bb0a2aa562f3c0b2476a007019764593ab13f985263444d3b7f23bf46",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "The available sources were insufficient for CVE-specific remediation guidance."
+      ],
+      "verification_steps": []
+    },
+    "CVE-2026-147577": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [
+        "generic_ecosystem"
+      ],
+      "generated_at": "2026-12-12T09:50:45Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+        "https://www.cve.org/CVERecord?id=CVE-2026-147577",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-147577/",
+        "https://openstackgit.com/cves/CVE-2026-147577",
+        "https://cve.report/CVE-2026-147577",
+        "https://www.tuskira.ai/advisories/cve-2026-147577",
+        "https://searchandshield.com/cve/cve-2026-147577-fortimanager",
+        "https://vulnerability.circl.lu/known-exploited-vulnerabilities-catalog/564e6de1-2bf7-484f-a136-68ea9d7e8546",
+        "https://secalerts.co/vulnerability/CVE-2026-147577",
+        "https://app.opencve.io/cve/CVE-2026-147577",
+        "https://fortiguard.fortinet.com/psirt?page=1&date=&severity=5&product=FortiAnalyzer",
+        "https://fortiguard.fortinet.com/psirt?product=FortiOS&severity=5,4&date=2026",
+        "https://fortiguard.fortinet.com/psirt?page=3&date=&severity=5,3&product=FortiAuthenticator,FortiCloud,FortiAnalyzer-BigData,FortiAnalyzer,FortiTester,FortiOS,FortiSIEM,FortiSIEMWindowsAgent,FortiDeceptor,FortiSOAR,FortiWebManager,FortiClientiOS,FortiAP-U,FortiDDoS-CM,FortiDB,FortiSwitch,FortiAP,FortiManager&component=&discovered=&attack_type=&version=",
+        "https://fortiguard.fortinet.com/known-exploited-threats",
+        "https://fortiguard.fortinet.com/psirt/FG-IR-26-093",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://fortiguard.fortinet.com/psirt/FG-IR-26-255",
+        "https://fortiguard.fortinet.com/psirt?page=4&severity=5,3&product=FortiClientAndroid,FortiAnalyzer,FortiCloud,FortiDB,FortiADC,FortiGuard,FortiSOAR,FortiExtender,Meru%20AP,FortiTokenIOS,FortiMail,FortiCache,FortiProxy,FortiClientLinux,FortiWAN-Manager,FortiWeb,FortiManager",
+        "https://www.fortiguard.com/psirt/FG-IR-26-290"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "78ff631cb7d263f06ed53ca6096f331d6b460b4be452d6c5c8ee2bacb6903fc7",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
