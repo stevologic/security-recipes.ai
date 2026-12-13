@@ -1352,201 +1352,129 @@
       "verification_steps": []
     },
     "CVE-2018-0125": {
-      "business_risk": "Critical unauthenticated remote code execution as root on Cisco RV132W and RV134W VPN routers, allowing full device control or denial of service; listed in CISA KEV with known exploitation.",
-      "claim_evidence": [
-        {
-          "claim": "Cisco RV132W ADSL2+ Wireless-N VPN Router and RV134W VDSL2 Wireless-AC VPN Router",
-          "kind": "affected_product",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-rv13x.html"
-        },
-        {
-          "claim": "all firmware releases of the RV132W and RV134W",
-          "kind": "affected_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-rv13x.html"
-        },
-        {
-          "claim": "unauthenticated remote attacker can send a crafted HTTP request to the web interface due to incomplete input validation",
-          "kind": "exposure",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-rv13x.html"
-        },
-        {
-          "claim": "firmware version 1.0.1.11",
-          "kind": "fixed_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-rv13x.html"
-        },
-        {
-          "claim": "Cisco released firmware updates; no workarounds; obtain from Software Center under Small Business RV Series Routers",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-rv13x.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Web interface of an affected RV132W or RV134W router is reachable by an unauthenticated remote attacker",
-        "Attacker can send a crafted HTTP request containing user-controlled input"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-12T19:31:35Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-13T09:49:57Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade firmware to version 1.0.1.11 on Cisco RV132W ADSL2+ Wireless-N VPN Router and RV134W VDSL2 Wireless-AC VPN Router",
-        "Download the firmware from the Cisco Software Center by navigating to Products > Routers > Small Business Routers > Small Business RV Series Routers",
-        "No workarounds are available",
-        "Customers without a service contract may contact Cisco TAC with the product serial number and the advisory URL to obtain the update"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-rv-132w134w-overflow-Pptt4H2p?vs_f=Cisco+Security+Advisory&vs_cat=Security+Intelligence&vs_type=RSS&vs_p=Cisco+Small+Business+RV132W+and+RV134W+Routers+Management+Interface+Remote+Command+Execution+and+Denial+of+Service+Vulnerability&vs_k=1",
+        "http://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/Cisco-SA-20141105-CVE-2014-2178",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180814-cpusidechannel",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-dnsmasq-dns-2021-c5mrdf3g",
+        "http://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180926-ir800-memwrite",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20181003-webex-rce",
         "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-0125@http:/www.securitytracker.com/id/1040336@http:/www.securityfocus.com/bid/103140@http:/www.securityfocus.com/bid/103140@http:/www.securitytracker.com/id/1040336@https:/tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180207-rv13x@https:/www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
+        "https://www.cve.org/CVERecord?id=CVE-2018-0125",
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-rv13x.html",
         "https://nvd.nist.gov/vuln/detail/cve-2018-0125",
+        "https://secalerts.co/vulnerability/CVE-2018-0125",
+        "https://cve.report/CVE-2018-0125",
+        "https://avd.aquasec.com/nvd/2018/cve-2018-0125/",
+        "https://app.opencve.io/cve/CVE-2018-0125",
+        "https://www.immunitysec.com/vulnerabilities/cve-2018-0125/",
+        "https://cvetodo.com/cve/CVE-2018-0125",
+        "https://nvd.nist.gov/general/nvd-dashboard",
         "https://nvd.nist.gov/vuln/detail/CVE-2017-0125",
         "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-12825",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2018-8725",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-25125",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-18025",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-25012",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-19725",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-rv13x.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2018/cisco-sa-20180207-rv13x.html",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-ios.html",
-        "https://nso-docs.cisco.com/guides/resources/man/ncs.conf.5",
-        "https://gblogs.cisco.com/jp/2018/01/talos-ms-tuesday-201801/",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180418-wbs",
-        "https://community.cisco.com/t5/custom/page/page-id/CiscoPage.unanswered",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2018/cisco-sa-20180207-rv13x-2.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2018/cisco-sa-20180328-lldp.pdf",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2018/cisco-sa-20180620-fx-os-cli-execution.html",
-        "https://www.cve.org/CVERecord?id=CVE-2018-0125",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180207-rv13x",
-        "https://cve.report/CVE-2018-0125",
+        "https://sec.cloudapps.cisco.com/security/center/resources/identification_asa_exploits",
         "https://www.cisa.gov/news-events/bulletins/sb18-043",
-        "https://www.cisa.gov/news-events/bulletins/sb18-344"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "a20b4a3bc2aa4f881ae9adfddf5e0280f9e48db66e938679d61bade7ae487910",
-      "source_urls": [
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180207-rv13x.html"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Consulted advisories do not document a specific GUI path, CLI command, or other inert procedure for reading the firmware version",
-        "Current firmware availability and end-of-support status for these 2018-era products are not restated beyond the advisory text"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed firmware version is 1.0.1.11 using the version identification method documented by Cisco for these routers"
-      ]
+      "verification_steps": []
     },
     "CVE-2018-0147": {
-      "business_risk": "Critical unauthenticated remote code execution as root on Cisco Secure Access Control System (ACS), an identity and network access-control platform. CISA lists this CVE in the Known Exploited Vulnerabilities catalog; Cisco reported additional attempted exploitation in the wild in 2022. Compromise can undermine authentication and authorization for connected networks.",
-      "claim_evidence": [
-        {
-          "claim": "Cisco released software updates that address the vulnerability; there are no workarounds. Apply the 5.8.0.32.9 Cumulative Patch from Cisco Software Center.",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180307-acs2.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Cisco Secure ACS is running any release prior to 5.8 patch 9.",
-        "The ACS management/application interface is reachable over the network.",
-        "For releases prior to 5.8 Patch 7, an unauthenticated remote attacker can attempt exploitation by sending a crafted serialized Java object.",
-        "Cisco Secure ACS 5.8 Patch 7 or Patch 8 require authentication to exploit."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-12T19:29:16Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-13T09:48:30Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the vendor-fixed Cisco Secure ACS 5.8.0.32.9 Cumulative Patch as stated in the Cisco security advisory.",
-        "Download the patch from Cisco Software Center under Products > Security > Network Visibility and Enforcement > Secure Access Control System > Secure Access Control System 5.8, subject to a valid license.",
-        "There are no workarounds that address this vulnerability.",
-        "Follow the CISA KEV required action: apply updates per vendor instructions."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2018-0147",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-0147",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-0146",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-0147/change-record?changeRecordedOn=03/20/2017T10:34:31.543-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-0147/change-record?changeRecordedOn=07%2F02%2F2024T09%3A00%3A45.723-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-20147",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-14907",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-5147",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180307-acs2?vs_f=Cisco%20Security%20Advisory&vs_cat=Security%20Intelligence&vs_type=RSS&vs_p=Cisco%20Secure%20Access%20Control%20System%20Java%20Deserialization%20Vulnerability&vs_k=1",
-        "https://www.cve.org/CVERecord?id=CVE-2018-0147",
-        "https://www.cvedetails.com/cve/CVE-2018-0147/",
-        "https://cve.yack.one/cve/CVE-2018-0147",
-        "https://cvefeed.io/vuln/detail/CVE-2018-0147",
-        "https://socradar.io/free-tools/cve-radar/CVE-2018-0147",
-        "https://vulnerability.circl.lu/vuln/cisco-sa-20180307-acs2",
-        "https://cve.report/CVE-2018-0147",
-        "https://www.tenable.com/cve/CVE-2018-0147",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/bulletins/sb18-120",
-        "https://www.cisa.gov/news-events/bulletins/sb18-288",
-        "https://www.cisa.gov/news-events/bulletins/sb18-204",
-        "https://www.cisa.gov/news-events/bulletins/sb18-190",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-0147",
         "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180307-acs2.html",
-        "https://www.cisa.gov/resources-tools/resources/kev-catalog"
+        "https://app.opencve.io/cve/CVE-2018-0147",
+        "https://www.immunitysec.com/vulnerabilities/cve-2018-0147/",
+        "https://cve.report/CVE-2018-0147",
+        "https://www.cvedetails.com/cve/CVE-2018-0147/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2018-0147",
+        "https://cubepath.com/security/cve/CVE-2018-0147",
+        "https://www.tenable.com/cve/CVE-2018-0147",
+        "https://cvetodo.com/cve/CVE-2018-0147",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180307-acs",
+        "https://tools.cisco.com/security/center/viewErp.x?alertId=ERP-70108",
+        "http://tools.cisco.com/security/center/viewErp.x?alertId=ERP-69981",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180521-cpusidechannel",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20181128-plm-sql-inject?emailclick=CNSemail",
+        "https://www.cve.org/CVERecord?id=CVE-2018-0147",
+        "https://cve.report/CVE-2018-0147.pdf",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180307-ise3",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180606-ucsdimcs",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180926-ipsec",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180129-asa1/csaf/cisco-sa-20180129-asa1.json",
+        "https://www.cisa.gov/ncas/bulletins/SB18-071"
       ],
       "schema_version": 2,
       "source_fingerprint": "4def8b40cedba852599c9d23ecac91f0ec74840385e8551ab8080dcd87df2c03",
-      "source_urls": [
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180307-acs2.html"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page did not return usable content in this session, so NVD CPE listings were not independently confirmed from nvd.nist.gov.",
-        "Cisco ACS 5.8 is past end-of-sale; long-term Software Center availability and TAC support may be limited even though the advisory still points to the 5.8.0.32.9 patch.",
-        "The advisory does not name the specific service, port, or protocol that accepts the serialized Java object."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Identify the installed Cisco Secure ACS release and patch list using the vendor-documented command-line version display or the web-based interface About page described in the Cisco advisory.",
-        "Confirm the running software is 5.8 patch 9, equivalent to the 5.8.0.32.9 Cumulative Patch, and is not any earlier ACS release."
-      ]
+      "verification_steps": []
     },
     "CVE-2018-0151": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-12T19:27:35Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-13T09:47:22Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2018-0151",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-0155",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-20151",
-        "https://nvd.nist.gov/vuln/detail/cve-2019-0151",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-15151",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-8151",
         "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180328-qos.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2018/cisco-sa-20180328-qos.html",
-        "https://community.cisco.com/t5/eventos-de-tecnologia-online-e-webinars/eb-p/pt-eventos-webinars-bd/label-name/seguran%C3%A7a",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2018/cisco-sa-20180606-ucsdimcs.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2018/cisco-sa-20180307-acs2.html",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-qos",
         "https://www.cve.org/CVERecord?id=CVE-2018-0151",
+        "https://goo.gl/fb/jH9qmZ",
+        "https://www.immunitysec.com/vulnerabilities/cve-2018-0151/",
+        "https://cve.report/CVE-2018-0151.pdf",
         "https://socradar.io/free-tools/cve-radar/CVE-2018-0151",
+        "https://secalerts.co/vulnerability/CVE-2018-0151",
+        "https://github.com/advisories/GHSA-mpwr-vh8m-qpfg",
+        "https://cubepath.com/security/cve/CVE-2018-0151",
         "https://www.rapid7.com/db/vulnerabilities/cisco-ios-cve-2018-0151/",
-        "https://cvepremium.circl.lu/vuln/cisco-sa-20180328-qos",
-        "https://vulnerability.circl.lu/vuln/cve-2018-0151",
-        "https://cvepremium.circl.lu/vuln/cve-2018-0151",
-        "https://cve.circl.lu/cve/CVE-2018-0151",
-        "https://vulnerability.circl.lu/vuln/CVE-2018-0151",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-qos"
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-ipv4",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-privesc2",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180129-asa1/csaf/cisco-sa-20180129-asa1.json",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180606-ucsdimcs",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asa5500x-entropy-6v9bHVYP/csaf/cisco-sa-asa5500x-entropy-6v9bHVYP.json",
+        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-qos",
+        "https://nvd.nist.gov/vuln/detail/cve-2018-0151",
+        "https://sec.cloudapps.cisco.com/security/center/selectIOSVersion.x?technologiesStore=Select%2BTechnologies&versionsSelected=203295&versionNamesSelected=16.1%281%29&allAdvisoriesSelectedByTree=N&advisoryType=0&iosBundleId=cisco-sa-20140924-bundle",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180926-cdp-dos",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20100217-fwsm"
       ],
       "schema_version": 2,
       "source_fingerprint": "71227c9170a78690b8377b30de56195813df7c8bc48855b28acd59c347098268",
-      "source_urls": [
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180328-qos.html",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-qos"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "The vendor advisory does not list concrete affected or fixed version numbers and instead requires use of the Cisco IOS Software Checker tool",
-        "NVD detail page content could not be retrieved",
-        "No single concrete fixed_version applies across all IOS and IOS XE trains"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -1555,147 +1483,153 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-12T19:25:54Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-13T09:46:19Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-0171",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-0171",
-        "https://nvd.nist.gov/vuln/detail/CVE-2017-0171",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-0171",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-17101",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-21171",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-16871",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1691",
-        "https://nvd.nist.gov/vuln/detail/CVE-2016-0171/change-record?changeRecordedOn=05/11/2016T17:26:11.443-0400",
         "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180328-smi2.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-0171",
+        "https://www.immunitysec.com/vulnerabilities/cve-2018-0171/",
         "https://www.cvedetails.com/cve/CVE-2018-0171/",
         "https://www.tenable.com/plugins/nessus/108723",
-        "https://turingpoint.de/en/cve/CVE-2018-0171/",
-        "https://cipherssecurity.com/cve/CVE-2018-0171/",
-        "https://v2.cvefeed.io/vuln/detail/CVE-2018-0171",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2018-0171",
-        "https://www.cyber-defence.io/tools/cve/CVE-2018-0171",
         "https://www.cert.europa.eu/publications/security-advisories/2018-009/",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-smi2?emailclick=CNSemail",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180824-linux-ip-fragment",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20160129-openssl",
-        "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20181101-ap",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20181107-struts-commons-fileupload"
+        "https://cipherssecurity.com/cve/CVE-2018-0171/",
+        "https://vulnerability.circl.lu/vuln/cisco-sa-20180328-smi2",
+        "https://www.cisco.com/c/ja_jp/support/docs/csa/2018/cisco-sa-20180328-smi2.html",
+        "https://www.cyber-defence.io/tools/cve/CVE-2018-0171",
+        "http://nvd.nist.gov/nvd.cfm?cvename=CVE-2018-0171",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-0171",
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-0171",
+        "https://secalerts.co/vulnerability/CVE-2018-0171",
+        "https://cve.circl.lu/vuln/cisco-sa-20180328-smi2",
+        "https://cve.report/CVE-2018-0171",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-wfw",
+        "https://sec.cloudapps.cisco.com/security/center/selectIOSVersion.x?technologiesStore=Select%2BTechnologies&versionsSelected=203295&versionNamesSelected=16.1%281%29&allAdvisoriesSelectedByTree=N&advisoryType=0&iosBundleId=cisco-sa-20140924-bundle",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-apic-UOXWtfh",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
+        "https://bst.cloudapps.cisco.com/quickview/bug/CSCvk05099",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20020212-snmp-msgs"
       ],
       "schema_version": 2,
       "source_fingerprint": "d2c5dc09bc390d2ee7613c771fc340b7e2bc8b434fc521577ad6d31958ade19d",
       "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-0171",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180328-smi2.html"
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-20180328-smi2.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-0171"
       ],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Authoritative Cisco advisory text retrieved for this enrichment does not enumerate a complete affected-version matrix or a concrete first-fixed version; Cisco directs operators to the Cisco IOS Software Checker",
-        "NVD known affected configurations retrieved here include Cisco IOS 15.2(5)E only, which is incomplete relative to Cisco's product-scope statement covering vulnerable IOS and IOS XE releases with Smart Install client enabled",
-        "Whether a given device is reachable on TCP port 4786, and whether Smart Install client is currently enabled, is environment-specific and was not verified",
-        "Advisory revision history notes that Cisco Catalyst 6500 and 6800 Series Switches were identified as not vulnerable, reducing the set of vulnerable releases; the full remaining product list was not retrieved as a complete table"
+        "The retrieved Cisco advisory does not list concrete first-fixed release numbers. It directs customers to the Cisco IOS Software Checker, so no fixed_version claim can be made from the sources retrieved.",
+        "NVD search results showed only cpe:2.3:o:cisco:ios:15.2(5)e as a known affected configuration. That single CPE is not a complete affected-version inventory and must not be used as the sole upgrade target or exclusion rule.",
+        "Public retrieval of Cisco bug CSCvg76186 known fixed releases was not available.",
+        "This enrichment does not establish that any particular device is patched, reachable on TCP port 4786, or already compromised."
       ],
       "verification_steps": []
     },
     "CVE-2018-1000861": {
-      "business_risk": "Critical known-exploited vulnerability (CISA KEV) in Jenkins Stapler that allows invocation of unintended Java methods via crafted URLs, with potential for session invalidation, object creation, and broader code-execution impact on network-reachable instances.",
+      "business_risk": "Critical code-execution exposure in Jenkins through the Stapler HTTP framework. The vendor rates SECURITY-595 critical because crafted URLs can invoke methods that were not intended to be reachable, and states that the attack surface is broader than the attacks known at publication. NVD scores the issue 9.8 (CVSS:3.1 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H) and records it in the CISA Known Exploited Vulnerabilities catalog, with the required action to apply updates per vendor instructions. On unfixed releases current at the advisory, unauthenticated session invalidation was possible when using th…",
       "claim_evidence": [
         {
-          "claim": "Jenkins (core) uses the Stapler web framework for HTTP request handling",
+          "claim": "Jenkins core uses the Stapler web framework for HTTP request handling, and SECURITY-595/CVE-2018-1000861 is a code-execution issue in that handling.",
           "kind": "affected_product",
-          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05/"
+          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05"
         },
         {
-          "claim": "Jenkins weekly up to and including 2.153; Jenkins LTS up to and including 2.138.3",
+          "claim": "Affected versions are Jenkins weekly up to and including 2.153 and Jenkins LTS up to and including 2.138.3.",
           "kind": "affected_version",
-          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05/"
+          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05"
         },
         {
-          "claim": "Attackers can invoke some methods on Java objects by accessing crafted URLs that were not intended to be invoked this way",
+          "claim": "Crafted URLs can invoke methods not intended to be invoked this way; on then-current unfixed releases, unauthenticated users could invalidate all sessions when using the built-in Winstone-Jetty server, and Overall/Read users could reach additional unintended actions.",
           "kind": "exposure",
-          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05/"
+          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05"
         },
         {
-          "claim": "Jenkins weekly 2.154; Jenkins LTS 2.138.4 or 2.150.1",
+          "claim": "NVD assigns CVSS 3.1 base score 9.8 with vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H and records the CVE in CISA's Known Exploited Vulnerabilities catalog, with required action to apply updates per vendor instructions.",
+          "kind": "exposure",
+          "source_url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1000861"
+        },
+        {
+          "claim": "Red Hat states that for OpenShift Container Platform 3.x the vulnerability is only exploitable by a user with developer permissions and rates it Important.",
+          "kind": "exposure",
+          "source_url": "https://access.redhat.com/security/cve/cve-2018-1000861"
+        },
+        {
+          "claim": "Jenkins weekly should be updated to 2.154, and Jenkins LTS should be updated to either 2.138.4 or 2.150.1; those versions include the fixes.",
           "kind": "fixed_version",
-          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05/"
+          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05"
         },
         {
-          "claim": "Jenkins weekly should be updated to version 2.154; Jenkins LTS should be updated to version either 2.138.4 or 2.150.1",
+          "claim": "Update Jenkins weekly to 2.154 and Jenkins LTS to 2.138.4 or 2.150.1, and do not disable the earlier security improvements that are an essential part of the SECURITY-595 fix.",
           "kind": "remediation",
-          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05/"
+          "source_url": "https://www.jenkins.io/blog/2018/12/05/security-updates/"
         },
         {
-          "claim": "Patched versions 2.138.4 and 2.154",
-          "kind": "fixed_version",
-          "source_url": "https://github.com/advisories/GHSA-hhpm-5cp2-hg4x"
-        },
-        {
-          "claim": "Affected versions <= 2.138.3 and >= 2.140, <= 2.153",
-          "kind": "affected_version",
-          "source_url": "https://github.com/advisories/GHSA-hhpm-5cp2-hg4x"
+          "claim": "The vendor states that weekly 2.154 and LTS 2.138.4 or 2.150.1 include the fixes, so an inert check is to match the installed version to one of those stated releases rather than probing with crafted URLs.",
+          "kind": "verification",
+          "source_url": "https://www.jenkins.io/security/advisory/2018-12-05"
         }
       ],
       "exposure_conditions": [
-        "Jenkins web interface is reachable over the network",
-        "Running Jenkins weekly 2.153 or earlier or LTS 2.138.3 or earlier",
-        "Unauthenticated session invalidation possible when using the built-in Winstone-Jetty server",
-        "Some impacts require Overall/Read permission"
+        "Jenkins weekly up to and including 2.153, or Jenkins LTS up to and including 2.138.3, with its HTTP interface reachable.",
+        "On unfixed releases current when the 2018-12-05 advisory was published, unauthenticated users could invalidate all sessions when Jenkins used the built-in Winstone-Jetty server.",
+        "Users with Overall/Read permission could create new in-memory user objects and manually start otherwise periodic AsyncPeriodicWork runs.",
+        "Security improvements shipped in Jenkins LTS 2.121.3 and 2.138, and in 2.138.2 and 2.146, are part of the fix; disabling them re-enables some attacks described by the vendor.",
+        "Red Hat states that, for OpenShift Container Platform 3.x, exploitation requires a user with developer permissions and rates the issue Important."
       ],
       "gaps": [],
-      "generated_at": "2026-10-12T19:20:31Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-13T09:42:33Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [
-        "Upgrade Jenkins weekly to 2.154 or later",
-        "Upgrade Jenkins LTS to 2.138.4 or 2.150.1 or later",
-        "Apply updates per vendor instructions for Jenkins and any downstream distributions"
+        "Update Jenkins weekly to version 2.154.",
+        "Update Jenkins LTS to version 2.138.4 or 2.150.1.",
+        "Do not disable the earlier Jenkins core security improvements that the vendor identifies as an essential part of the SECURITY-595 fix.",
+        "Apply the vendor update; NVD records the CISA KEV required action as applying updates per vendor instructions."
       ],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-1000861",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-10086",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-1000863",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-1000866",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-1000869",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-1000851",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-1000879",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-0861",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-10087",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-1000876",
-        "https://www.jenkins.io/security/advisory/2018-12-05/",
-        "https://www.jenkins.io/security/advisory/2018-10-29/",
-        "https://www.jenkins.io/security/advisory/2018-06-25/",
-        "https://www.jenkins.io/security/advisory/2021-01-13/",
-        "https://www.jenkins.io/security/advisory/2018-10-10",
-        "https://www.jenkins.io/security/advisory/2018-09-25/",
-        "https://www.jenkins.io/security/advisory/2018-02-26/",
-        "http://updates.jenkins.io/update-center.json",
-        "https://www.jenkins.io/security/advisory/2018-02-14/",
-        "https://www.jenkins.io/security/advisory/2018-01-22/",
         "https://www.jenkins.io/security/advisory/2018-12-05",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1000861",
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-1000861",
         "https://www.cve.org/CVERecord?id=CVE-2018-1000861",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2018-1000861/",
         "https://github.com/advisories/GHSA-hhpm-5cp2-hg4x",
-        "https://www.cisa.gov/news-events/bulletins/sb18-358"
+        "https://access.redhat.com/security/cve/cve-2018-1000861",
+        "https://cve.report/CVE-2018-1000861",
+        "https://www.ox.security/ox-radar/cve/CVE-2018-1000861/",
+        "https://www.cyber-defence.io/tools/cve/CVE-2018-1000861",
+        "https://www.jenkins.io/blog/2018/12/05/security-updates/",
+        "https://www.jenkins.io/security/advisory/2018-10-29/",
+        "https://www.jenkins.io/security/advisory/2018-10-10",
+        "https://www.jenkins.io/security/advisory/2021-01-13/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-10086",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2017-1000353",
+        "https://www.cisa.gov/news-events/bulletins/sb19-014",
+        "https://www.cisa.gov/ncas/bulletins/SB18-211-0"
       ],
       "schema_version": 2,
       "source_fingerprint": "c032c587e186e4bb8b57b93472beaf100993aa1b8da929e80ca3e300b3c70f37",
       "source_urls": [
-        "https://www.jenkins.io/security/advisory/2018-12-05/",
+        "https://www.jenkins.io/security/advisory/2018-12-05",
+        "https://www.jenkins.io/blog/2018/12/05/security-updates/",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1000861",
         "https://nvd.nist.gov/vuln/detail/CVE-2018-1000861",
-        "https://github.com/advisories/GHSA-hhpm-5cp2-hg4x"
+        "https://access.redhat.com/security/cve/cve-2018-1000861"
       ],
       "status": "complete",
       "uncertainty": [
-        "Full NVD configuration/CPE page content could not be retrieved; version ranges and fixes are taken from the Jenkins vendor advisory referenced by NVD and CISA",
-        "Impact can vary with plugins, authentication realm, and container; the advisory notes additional unenumerated attacks remain possible on unpatched releases",
-        "Red Hat rates a related OpenShift Container Platform 3.x case as requiring developer permissions"
+        "The advisory names 2.154, 2.138.4, and 2.150.1 as the fixing releases and does not enumerate later releases in the retrieved text.",
+        "The retrieved RHBA-2019:0024 page is a general OpenShift Container Platform 3.11.59 update and does not name CVE-2018-1000861, so no concrete OpenShift package fixed version is established here.",
+        "The CISA catalog page for this CVE was not retrieved; the KEV listing and required action are taken from the NVD page extract.",
+        "The Jenkins advisory describes reflective invocation of unintended methods through crafted URLs. CWE-502 is the catalog classification and is not described as a separate deserialization procedure in the retrieved advisory text.",
+        "No functional verification procedure is published in the retrieved vendor advisory."
       ],
       "verification_steps": [
-        "Confirm the Jenkins version shown by the application after upgrade matches a fixed release from the vendor advisory (weekly 2.154 or later; LTS 2.138.4 or 2.150.1 or later)"
+        "Using the product's normal version display, confirm that Jenkins weekly is 2.154 or that Jenkins LTS is 2.138.4 or 2.150.1, the releases the vendor states include this fix. Do not send crafted URLs.",
+        "Confirm that the earlier security improvements the vendor says are part of this fix remain enabled. The retrieved advisory text does not name the related system properties, so do not guess them."
       ]
     },
     "CVE-2018-1273": {
@@ -1829,160 +1763,101 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-12T19:21:59Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-13T09:43:43Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2018-14667",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-14666",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-14650",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-1466/change-record?changeRecordedOn=08/19/2020T15:02:00.363-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2019-14667",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-20167",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-14567",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-0467",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-14467",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-14867",
+        "https://www.cve.org/CVERecord?id=CVE-2018-14667",
+        "https://cve.report/CVE-2018-14667.pdf",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2018-14667/",
+        "https://avd.aquasec.com/nvd/2018/cve-2018-14667/",
         "https://access.redhat.com/security/cve/CVE-2018-14667",
-        "https://access.redhat.com/solutions/3660371",
+        "https://www.immunitysec.com/vulnerabilities/cve-2018-14667/",
+        "https://www.cvedetails.com/cve/CVE-2018-14667/",
+        "https://app.opencve.io/cve/CVE-2018-14667",
+        "https://www.ox.security/ox-radar/cve/CVE-2018-14667/",
+        "https://cubepath.com/security/cve/CVE-2018-14667",
         "https://access.redhat.com/errata/RHSA-2018:3517",
-        "https://access.redhat.com/errata/RHSA-2018:3518",
-        "https://access.redhat.com/security/cve/cve-2018-14664",
+        "https://access.redhat.com/errata/RHSA-2018:3581",
+        "https://access.redhat.com/solutions/3660371",
+        "https://access.redhat.com/security/vulnerabilities",
+        "https://access.redhat.com/errata/RHSA-2018:2748",
         "https://access.redhat.com/errata/RHSA-2018:3431",
-        "https://access.redhat.com/security/cve/cve-2018-14634",
-        "https://access.redhat.com/errata/RHSA-2018:3432",
-        "https://access.redhat.com/errata/RHSA-2018:2666",
-        "https://access.redhat.com/errata/RHSA-2018:1815",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2018-14667",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=1637761",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=1638130",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2018-14661"
+        "https://access.redhat.com/errata/RHSA-2018:3643",
+        "https://access.redhat.com/errata/RHSA-2018:0115",
+        "https://access.redhat.com/errata/RHSA-2026:70228",
+        "https://nvd.nist.gov/vuln/detail/cve-2018-14667",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:redhat:richfaces:3.3.0:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-14666",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:ibm:storwize_v3700_firmware:7.3.0.0:*:*:*:*:*:*:*",
+        "https://access.redhat.com/errata/RHSA-2018:3519"
       ],
       "schema_version": 2,
       "source_fingerprint": "dc4e6c660ca229411113021b54e152b88e86774b2fc4544c568e69511a09c41b",
       "source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2018-14667",
+        "https://www.cve.org/CVERecord?id=CVE-2018-14667",
         "https://access.redhat.com/security/cve/CVE-2018-14667",
-        "https://access.redhat.com/solutions/3660371",
         "https://access.redhat.com/errata/RHSA-2018:3517",
-        "https://access.redhat.com/errata/RHSA-2018:3518",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2018-14667"
+        "https://access.redhat.com/errata/RHSA-2018:3519",
+        "https://access.redhat.com/errata/RHSA-2018:3581",
+        "https://access.redhat.com/solutions/3660371"
       ],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "No concrete upstream fixed version of standalone RichFaces 3.3.4 was identified in consulted sources; available patches are Red Hat product-specific RPM updates",
-        "Full NVD vulnerability detail page content could not be retrieved",
-        "Sources do not document a specific inert verification procedure, configuration check, or test result",
-        "Exposure is limited to applications that use the UserResource feature"
+        "No authoritative upstream or Maven fixed version was found. NVD lists RichFaces 3.1.0 through 3.3.4 inclusive as affected, so 3.3.4 must not be treated as a fix. Third-party claims that 3.3.4 is fixed conflict with NVD and were not used.",
+        "RHSA-2018:3518, RHSA-2018:3519, and RHSA-2018:3581 do not publish a concrete package or patch version string in the retrieved advisory text; downloads are login-gated.",
+        "Red Hat says only applications using certain RichFaces features are exposed, but the retrieved solution text does not fully define that feature set beyond UserResource and Expression Language handling.",
+        "The Red Hat solution article was retrieved with status solution-in-progress and dated 2018-11-07, so its mitigation text is incomplete relative to the later errata.",
+        "A full Red Hat product-status matrix, including products marked not affected or out of support, was not confirmed in the page content retrieved from the CVE page.",
+        "Evidence is not sufficient for one specific recipe covering both community RichFaces and every Red Hat packaging."
       ],
       "verification_steps": []
     },
     "CVE-2018-14847": {
-      "business_risk": "Critical known-exploited directory traversal in MikroTik RouterOS WinBox that allows unauthenticated remote arbitrary file reads (including the user database) and authenticated arbitrary file writes; listed in CISA KEV.",
-      "claim_evidence": [
-        {
-          "claim": "MikroTik RouterOS (WinBox interface)",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14847"
-        },
-        {
-          "claim": "RouterOS through 6.42 (NVD CPE up to and including 6.42)",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14847"
-        },
-        {
-          "claim": "bugfix releases 6.30.1 to 6.40.7; current releases 6.29 to 6.42; RC releases 6.29rc1 to 6.43rc3",
-          "kind": "affected_version",
-          "source_url": "https://mikrotik.com/supportsec/winbox-vulnerability/"
-        },
-        {
-          "claim": "Unauthenticated remote attackers can read arbitrary files and authenticated attackers can write arbitrary files due to directory traversal in the WinBox interface",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14847"
-        },
-        {
-          "claim": "If the Winbox port is open to untrusted networks, assume affected; devices with default firewall enabled are not vulnerable, but those with it manually disabled might be",
-          "kind": "exposure",
-          "source_url": "https://mikrotik.com/supportsec/winbox-vulnerability/"
-        },
-        {
-          "claim": "6.40.8 (bugfix), 6.42.1 (current), 6.43rc4 (RC)",
-          "kind": "fixed_version",
-          "source_url": "https://mikrotik.com/supportsec/winbox-vulnerability/"
-        },
-        {
-          "claim": "Upgrade Winbox and RouterOS, change passwords, and firewall the Winbox port from public/untrusted networks (or use IP Services Allowed From)",
-          "kind": "remediation",
-          "source_url": "https://mikrotik.com/supportsec/winbox-vulnerability/"
-        },
-        {
-          "claim": "No sure way to confirm prior compromise; logs may show unsuccessful then successful logins from unknown IPs; inspect configuration for abnormalities such as unknown SOCKS proxy settings",
-          "kind": "verification",
-          "source_url": "https://mikrotik.com/supportsec/winbox-vulnerability/"
-        }
-      ],
-      "exposure_conditions": [
-        "WinBox interface is reachable by unauthenticated remote attackers",
-        "Winbox port is open to untrusted networks",
-        "Default firewall has been manually disabled"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-12T19:23:54Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-13T09:44:50Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade RouterOS (and Winbox) to a vendor-fixed release for the applicable channel",
-        "Change all passwords after the upgrade",
-        "Restrict the Winbox port from public interfaces and untrusted networks using firewall rules or the IP Services Allowed From setting limited to trusted addresses",
-        "Inspect the configuration for abnormalities such as unknown SOCKS proxy settings or scripts"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2018-14847",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-14847",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:mikrotik:routeros:6.43:*:*:*:-:*:*:*",
         "https://nvd.nist.gov/vuln/detail/cve-2019-14847",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-14807",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-14887",
-        "https://nvd.nist.gov/vuln/detail/cve-2018-14880",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-20147",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-14847?_hsenc=p2ANqtz-8SiKvUvjR85gu3nh5YiUn-7m9SA-wH2rpyYVgv3kPSaPUaY_7rkYKs5vmB7hpcwcvnSzlD",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-14788",
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-14648",
-        "https://mikrotik.com/supportsec/winbox-vulnerability/",
+        "https://nvd.nist.gov/vuln/detail/cve-2018-0147",
+        "https://nvd.nist.gov/?utm_account%28SOCIAL_ACCOUNT%29=",
+        "https://forum.mikrotik.com/t/advisory-vulnerability-exploiting-the-winbox-port-solved/118771",
         "https://mikrotik.com/supportsec/new-exploit-for-mikrotik-router-winbox-vulnerability/",
-        "https://forum.mikrotik.com/t/mikrotik-in-the-news-bad-news/122002",
-        "https://forum.mikrotik.com/t/uncovering-trickbot-s-use-of-iot-devices-in-command-and-control-infrastructure/156620",
-        "https://forum.mikrotik.com/t/security-announcement-blog/121761?page=4",
-        "https://forum.mikrotik.com/t/has-this-remote-root-exploit-been-patched/126330",
-        "https://mum.mikrotik.com/presentations/ID18/presentation_5554_1540255240.pdf",
-        "https://forum.mikrotik.com/t/winbox-vulnerability-please-upgrade/122004?page=4",
-        "https://forum.mikrotik.com/t/winbox-vulnerability-please-upgrade/122004?page=7",
-        "https://forum.mikrotik.com/t/crs317-mlag-hyper-v-set-vm-connectivity-failures-after-migration-and-pfsense-carp-events/273728",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-18-296-01",
-        "https://www.cisa.gov/ncas/bulletins/SB18-232",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/ncas/bulletins/SB18-351"
+        "https://forum.mikrotik.com/t/urgent-security-advisory/117944",
+        "https://forum.mikrotik.com/t/winbox-vulnerability-please-upgrade/122004",
+        "https://manual.mikrotik.com/docs/getting-started/securing-your-router",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-14847",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-18-254-01",
+        "https://www.cisa.gov/news-events/bulletins/sb18-288",
+        "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+        "https://bit.ly/2ErY4hb",
+        "https://www.cve.org/CVERecord?id=CVE-2018-14847",
+        "https://www.cvedatabase.com/cve/CVE-2018-14847",
+        "https://www.exploit-db.com/exploits/45578",
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-THEMALWAREGUARDIAN-CVE-2018-14847",
+        "https://web.archive.org/web/20190628203926/https:/cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-14847",
+        "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2018-14847"
       ],
       "schema_version": 2,
       "source_fingerprint": "45035e34fe5a32a48a477775c250fa7ca3bdb1103587ce8777512e726f0be638",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2018-14847",
-        "https://mikrotik.com/supportsec/winbox-vulnerability/",
-        "https://mikrotik.com/supportsec/new-exploit-for-mikrotik-router-winbox-vulnerability/"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD affected range is RouterOS through 6.42 (inclusive) while the vendor advisory lists more granular per-channel ranges and corresponding fixed releases",
-        "Vendor states there is currently no sure way to determine prior exploitation"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Compare the installed RouterOS version against the vendor-stated fixed versions for the bugfix, current, or RC channel in use",
-        "Determine whether the WinBox service is reachable from untrusted networks",
-        "Review logs for unsuccessful login attempts followed by successful logins from unknown IP addresses",
-        "Review the configuration for unexpected entries such as unknown SOCKS proxies or scripts"
-      ]
+      "verification_steps": []
     },
     "CVE-2018-15961": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -7299,113 +7174,49 @@
       "verification_steps": []
     },
     "CVE-2021-22893": {
-      "business_risk": "Critical unauthenticated remote code execution on Pulse Connect Secure SSL VPN gateways (CVSS 3.1 10.0), known exploited in the wild including ransomware campaigns, enabling persistent unauthorized access such as webshells on the appliance.",
-      "claim_evidence": [
-        {
-          "claim": "Pulse Connect Secure (PCS) gateway / Ivanti Pulse Connect Secure",
-          "kind": "affected_product",
-          "source_url": "https://kb.cert.org/vuls/id/213092"
-        },
-        {
-          "claim": "PCS 9.0R3 or higher or 9.1R1 through 9.2R11.3 (CERT/CC); equivalently PCS 9.0R3/9.1R1 up to 9.1R11.3 (CERT-EU)",
-          "kind": "affected_version",
-          "source_url": "https://kb.cert.org/vuls/id/213092"
-        },
-        {
-          "claim": "Pulse Connect Secure 9.0R3/9.1R1 and higher; CNA affected PCS 9.0R3 or above, PCS 9.1R1 and above",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22893"
-        },
-        {
-          "claim": "Unauthenticated remote attacker can execute arbitrary code via a use-after-free on a license server handling endpoint; license-server configuration is not required because the endpoints are present anyway; also described as authentication bypass exposed by Windows File Share Browser and Pulse Secure Collaboration",
-          "kind": "exposure",
-          "source_url": "https://kb.cert.org/vuls/id/213092"
-        },
-        {
-          "claim": "This vulnerability is addressed in Pulse Connect Secure 9.1R11.4",
-          "kind": "fixed_version",
-          "source_url": "https://kb.cert.org/vuls/id/213092"
-        },
-        {
-          "claim": "Ivanti released PCS version 9.1R11.4 which fixes CVE-2021-22893; affected by CVE-2021-22893 is PCS 9.0R3/9.1R1 up to PCS 9.1R11.3",
-          "kind": "fixed_version",
-          "source_url": "https://www.cert.europa.eu/publications/security-advisories/2021-021/"
-        },
-        {
-          "claim": "Apply the security update for SA44784 (CVE-2021-22893); customers should move quickly to apply the update",
-          "kind": "remediation",
-          "source_url": "https://www.ivanti.com/blog/pulse-connect-secure-patch-availability-sa44784"
-        },
-        {
-          "claim": "Run the PCS Integrity Assurance / Pulse Connect Secure Integrity Tool to check filesystem hash integrity; the tool causes an automatic reboot and a compromised device may display misleading results",
-          "kind": "verification",
-          "source_url": "https://kb.cert.org/vuls/id/213092"
-        }
-      ],
-      "exposure_conditions": [
-        "Pulse Connect Secure (PCS) appliances running affected 9.0R3/9.1R1-and-higher versions that are reachable over the network without authentication",
-        "Use-after-free reachable via license-server handling endpoints that are present regardless of whether license-server configuration is enabled",
-        "Authentication-bypass exposure associated with Windows File Share Browser and Pulse Secure Collaboration features"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-12T19:18:57Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-13T09:41:06Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade Pulse Connect Secure to 9.1R11.4 (the vendor security update addressing SA44784/CVE-2021-22893) for 9.0Rx and 9.1Rx trains",
-        "If upgrade cannot be applied immediately, import the vendor Workaround-2104.xml configuration, which disables Windows File Share Browser, Pulse Secure Collaboration, and related URI patterns",
-        "Apply subsequent vendor security updates within the timelines required by CISA KEV/ED 21-03 guidance",
-        "If compromise is suspected, follow CISA ED 21-03 Appendix A steps (save configuration, factory reset, update, re-import configuration, reset related passwords, re-run integrity checks) before returning an appliance to production"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "http://web.nvd.nist.gov/vuln/detail/CVE-2021-22893",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-22893",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-22893/change-record?changeRecordedOn=04/28/2021T13:52:53.413-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-22890",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-22813",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-20293",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-0293/change-record?changeRecordedOn=07/29/2021T11:39:52.017-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2021-23993",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-23893",
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-23393",
-        "https://www.cisa.gov/news-events/directives/ed-21-03-mitigate-pulse-connect-secure-product-vulnerabilities-closed",
-        "https://www.ipa.go.jp/archive/security/security-alert/2021/alert20210421.html",
-        "https://cve.report/CVE-2021-22893",
+        "https://nvd.nist.gov/vuln/detail/cve-2021-22893",
         "https://www.cve.org/CVERecord?id=CVE-2021-22893",
+        "https://cve.report/CVE-2021-22893",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2021-22893/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2021-22893/",
         "https://kb.cert.org/vuls/id/213092",
-        "https://access.redhat.com/security/cve/cve-2021-22893",
+        "https://ctid.mitre.org/mappings/external/kev/attack-15.1/domain-enterprise/kev-02.13.2025/CVE-2021-22893/",
+        "https://cubepath.com/security/cve/CVE-2021-22893",
+        "https://avd.aquasec.com/nvd/2021/cve-2021-22893/",
+        "https://www.cvedetails.com/cve/CVE-2021-22893/",
+        "https://forums.ivanti.com/s/sfsites/c/sfc/servlet.shepherd/document/download/069UL0000080yKbYAI",
+        "https://forums.ivanti.com/s/article/KB25932?nocache=https%3A%2F%2Fforums.ivanti.com%2Fs%2Farticle%2FKB25932%3Flanguage%3Den_US",
+        "https://forums.ivanti.com/servlet/fileField?entityId=ka11B000000stHt&field=File_attachment__Body__s",
+        "https://forums.ivanti.com/servlet/fileField?entityId=ka14O0000009Fli&field=File_attachment__Body__s",
+        "https://www.cisa.gov/news-events/directives/ed-21-03-mitigate-pulse-connect-secure-product-vulnerabilities-closed",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-22893/change-record?changeRecordedOn=04/28/2021T13:52:53.413-0400",
+        "https://nhimg.org/faq/you-patch-mitigate-cve-2021-22893-ivanti-pulse-connect-secure-use-after-free/",
         "https://socradar.io/free-tools/cve-radar/CVE-2021-22893",
+        "https://csps.hitachi-solutions.co.jp/pulsesecure/info/oshirase139.html",
+        "https://www.tenable.com/plugins/nessus/148847",
         "https://www.cert.europa.eu/publications/security-advisories/2021-021/",
-        "https://www.ncsc.gov.ie/pdfs/PulseVPN_200421.pdf",
+        "https://forums.ivanti.com/s/article/KB-Security-Advisory-Ivanti-Connect-Secure-Ivanti-Policy-Secure-May-2024",
         "https://www.ivanti.com/blog/pulse-connect-secure-patch-availability-sa44784",
-        "https://www.ivanti.com/ja/blog/pulse-connect-secure-security-update",
-        "https://www.ivanti.com/ja/blog/pulse-connect-secure-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%8F%E3%83%83%E3%83%81%E3%81%AE%E3%81%93%E6%8F%90%E4%BE%9B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-sa44784",
-        "https://help.ivanti.com/ap/help/en_US/mc/2026/Content/Management_Center/Deployment_Group_Settings_Auditing.htm",
-        "https://www.tenable.com/plugins/nessus/148847"
+        "https://www.cisa.gov/news-events/news/pulse-connect-secure-product-vulnerabilities-and-mitigations"
       ],
       "schema_version": 2,
       "source_fingerprint": "ab7afffa119d3d52eea2e564131a02e391c87b3ee4f5f30a4a2801f8134b7de8",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2021-22893",
-        "https://kb.cert.org/vuls/id/213092",
-        "https://www.cisa.gov/news-events/directives/ed-21-03-mitigate-pulse-connect-secure-product-vulnerabilities-closed",
-        "https://www.ivanti.com/blog/pulse-connect-secure-patch-availability-sa44784",
-        "https://www.cert.europa.eu/publications/security-advisories/2021-021/"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The original Pulse Secure KB article SA44784 is listed by NVD as a broken link; current Ivanti pages redirect rather than reproduce the full advisory text.",
-        "CERT/CC lists affected 9.1 versions through 9.2R11.3 while CERT-EU and other summaries list through 9.1R11.3.",
-        "The rendered NVD detail page did not return CPE configuration content in this session.",
-        "The vendor integrity tool reboots the appliance and CERT/CC warns results may be unreliable on a compromised device.",
-        "Later PCS releases after 9.1R11.4 addressed additional CVEs; this enrichment does not assert those later versions as the CVE-2021-22893 fix."
+        "Authoritative sources have not yet been consulted to confirm affected versions, fixed versions, exposure conditions, and remediation."
       ],
-      "verification_steps": [
-        "Confirm in the Pulse Connect Secure administrative interface that the reported software version is 9.1R11.4 or a later vendor release that includes the SA44784 fixes",
-        "Use the vendor Pulse Connect Secure Integrity Checker / Integrity Assurance utility as documented by CISA and CERT/CC and review for hash mismatches or unexpected files, noting the documented reboot and that a compromised device may display misleading results",
-        "Enable unauthenticated-request logging and remote syslog as recommended by CERT/CC so future unauthenticated access attempts are recorded off-box"
-      ]
+      "verification_steps": []
     },
     "CVE-2021-22941": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -32175,6 +31986,50 @@
         "NVD establishes the affected range as versions less than 20261121.1943 but does not publish an inert verification procedure.",
         "No safe verification is supported by a returned authoritative source, so recipe_specificity is not_specific.",
         "This enrichment is supplemental and must not override source facts or a reviewed stable recipe."
+      ],
+      "verification_steps": []
+    },
+    "CVE-2026-142748": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [],
+      "generated_at": "2026-12-13T09:39:46Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+        "https://aws.amazon.com/security/security-bulletins/2026-212-aws/",
+        "https://beaconlab.us/en/publication/alert-2026-200-critical-vulnerability-in-net-framework-allows-unauthenticated-remote-code-execution-on-iis-with-asp-net/",
+        "https://vulnipulse.com/advisories/microsoft-cve-2026-142748",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-142748/",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-142748",
+        "https://www.ncsc.gov.ie/pdfs/2612100340_CVE-2026-142748.pdf",
+        "https://censys.com/advisory/cve-2026-142748/",
+        "https://support.contrastsecurity.com/hc/en-us/articles/56517182580884-Support-Bulletin-NemesIIS-CVE-2026-142748-What-You-Need-to-Know",
+        "https://www.cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748",
+        "https://msrc.microsoft.com/update-guide/ja-JP/vulnerability/CVE-2026-142747",
+        "https://www.cve.org/CVERecord?id=CVE-2026-142748",
+        "https://securityonline.info/cve-watchtower/cve-2026-142748/",
+        "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
+        "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/alerts/2026/01/26/cisa-adds-five-known-exploited-vulnerabilities-catalog",
+        "https://cisa.gov/kev",
+        "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+        "https://ismalicious.com/cve/CVE-2026-142748",
+        "https://support.microsoft.com/en-us/servicing/dotnetframework/microsoft-server/2022/2026/12/december-8-2026-5137287",
+        "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
+        "https://learn.microsoft.com/en-us/dotnet/framework/release-notes/2026/12-08-december-cumulative-update"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "9db8082812e80c5c43a09c27bc7ada5c609481866830bc2b1170978e2b734d14",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
