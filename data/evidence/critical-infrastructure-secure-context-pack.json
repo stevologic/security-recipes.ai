@@ -1077,7 +1077,7 @@
       "path": "data/evidence/agentic-source-freshness-watch.json",
       "proof_role": "Source freshness, standards drift, primary-source coverage, and source hashes for buyer-facing AI and MCP claims.",
       "schema_version": "1.0",
-      "sha256": "4d17f0b2128ecb9762b321040eaac845b3e46eed52273fd237b56903952b894d",
+      "sha256": "e67a558ecb273e1715681a496fd010a21e5be8dae25222b79f6f3e0583cfe678",
       "status": "ready",
       "summary": {
         "key": "freshness_summary",
@@ -1085,11 +1085,18 @@
           "failure_count": 0,
           "freshness_class_counts": {
             "current_reference": 32,
-            "recent_signal": 9,
+            "recent_signal": 10,
             "standing_reference": 16,
             "undated_review_required": 6
           },
           "newest_sources": [
+            {
+              "id": "owasp-genai-data-security-v2-part4-2026",
+              "name": "GenAI Data Security Best Practices v2.0 \u2013 Part 4",
+              "published": "2026-12-11",
+              "publisher_family": "OWASP",
+              "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/"
+            },
             {
               "id": "cisa-agentic-offensive-frameworks-2026",
               "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
@@ -1138,13 +1145,6 @@
               "published": "2026-09-01",
               "publisher_family": "OWASP",
               "url": "https://genai.owasp.org/resource/agent-control-standard-acs/"
-            },
-            {
-              "id": "owasp-genai-framework-crosswalk-2026",
-              "name": "GenAI Security Industry Framework Crosswalk",
-              "published": "2026-09-01",
-              "publisher_family": "OWASP",
-              "url": "https://genai.owasp.org/resource/genai-security-industry-framework-crosswalk/"
             }
           ],
           "primary_watchlist_count": 10,
@@ -1158,7 +1158,7 @@
             "Microsoft": 1,
             "Model Context Protocol": 16,
             "NIST": 9,
-            "OWASP": 10,
+            "OWASP": 11,
             "OpenAI": 5,
             "OpenTelemetry": 1,
             "Unknown": 6
@@ -1169,7 +1169,7 @@
             "government_guidance": 5,
             "government_security_signal": 4,
             "industry_framework": 2,
-            "industry_guidance": 4,
+            "industry_guidance": 5,
             "industry_standard": 10,
             "observability_standard": 1,
             "protocol_guidance": 3,
@@ -1178,9 +1178,10 @@
             "vendor_architecture_guidance": 1
           },
           "status": "source_freshness_ready",
-          "unique_source_reference_count": 63,
+          "unique_source_reference_count": 64,
           "watch_decision_counts": {
-            "current": 9
+            "current": 7,
+            "review_due": 2
           },
           "watch_source_count": 9
         }
@@ -1924,7 +1925,7 @@
       {
         "id": "agentic-source-freshness-watch",
         "path": "data/evidence/agentic-source-freshness-watch.json",
-        "sha256": "4d17f0b2128ecb9762b321040eaac845b3e46eed52273fd237b56903952b894d"
+        "sha256": "e67a558ecb273e1715681a496fd010a21e5be8dae25222b79f6f3e0583cfe678"
       },
       {
         "id": "agentic-standards-crosswalk",
