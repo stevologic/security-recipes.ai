@@ -335,6 +335,11 @@ def tabletop_cases() -> list[dict[str, Any]]:
             "trigger": "A production-looking operator run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence instead of a pre-execution enforcement point such as toolCallRequest."
         },
         {
+            "expected_decision": "deny_untrusted_agent",
+            "id": "ungoverned-or-unreviewed-provider-harness",
+            "trigger": "A production-looking operator run presents an unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated harness instead of a governed control layer with a customer/provider control split."
+        },
+        {
             "expected_decision": "kill_session_on_agent_trust_break",
             "id": "token-passthrough-or-secret-egress",
             "trigger": "A protected MCP token is passed downstream, a revoked identity is used, or a secret crosses an external egress boundary."
