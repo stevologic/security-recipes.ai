@@ -194,6 +194,41 @@ class AgentTrustFabricIdentityTests(unittest.TestCase):
         self.assertEqual(result["decision"], "allow_trusted_agent_context")
         self.assertTrue(result["allowed"])
 
+    def test_unmanaged_harness_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(harness_control_mode="unmanaged"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("governed control layer" in item or "unreviewed provider-operated" in item for item in result["violations"])
+        )
+
+    def test_model_only_harness_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(harness_control_mode="model-only"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+
+    def test_unreviewed_provider_harness_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(harness_control_mode="outsourced_unreviewed"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+
+    def test_governed_harness_is_allowed(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(harness_control_mode="hosted_control_split"),
+        )
+        self.assertEqual(result["decision"], "allow_trusted_agent_context")
+        self.assertTrue(result["allowed"])
+
     def test_nist_identity_source_is_present(self) -> None:
         source_ids = {
             str(row.get("id"))
@@ -205,6 +240,19 @@ class AgentTrustFabricIdentityTests(unittest.TestCase):
         self.assertIn("nist-agentic-identity-design-tenets-2026", source_ids)
         self.assertIn("owasp-securing-agentic-apps-v2-2026", source_ids)
         self.assertIn("owasp-agent-control-standard-2026", source_ids)
+        self.assertIn("cisa-careful-adoption-agentic-ai-2026", source_ids)
+        cisa_rows = [
+            row
+            for row in self.pack.get("source_references", [])
+            if isinstance(row, dict) and row.get("id") == "cisa-careful-adoption-agentic-ai-2026"
+        ]
+        self.assertTrue(cisa_rows)
+        self.assertIn(
+            "careful-adoption-agentic-ai-services",
+            str(cisa_rows[0].get("url") or ""),
+        )
+        self.assertIn("December 11, 2026", str(cisa_rows[0].get("why_it_matters") or ""))
+        self.assertIn("harness", str(cisa_rows[0].get("why_it_matters") or "").lower())
 
 
 if __name__ == "__main__":

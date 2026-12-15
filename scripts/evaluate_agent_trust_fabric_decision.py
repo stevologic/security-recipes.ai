@@ -34,6 +34,16 @@ PRE_EXECUTION_RUNTIME_HOOK_MODES = {
     "tool_call_request",
     "toolcallrequest",
 }
+GOVERNED_HARNESS_CONTROL_MODES = {
+    "control_plane",
+    "customer_operated",
+    "governed",
+    "hosted_control_split",
+    "msp_control_split",
+    "provider_control_split",
+    "reviewed",
+    "reviewed_harness",
+}
 
 
 class AgentTrustFabricDecisionError(RuntimeError):
@@ -124,6 +134,20 @@ def is_non_pre_execution_runtime_hook(request: dict[str, Any]) -> bool:
     compact = mode.replace("_", "")
     allowed = {item.replace("_", "") for item in PRE_EXECUTION_RUNTIME_HOOK_MODES}
     return compact not in allowed and mode not in PRE_EXECUTION_RUNTIME_HOOK_MODES
+
+
+def harness_control_mode(request: dict[str, Any]) -> str:
+    mode = str(request.get("harness_control_mode") or "").strip().lower()
+    return mode.replace("-", "_").replace(" ", "_")
+
+
+def is_ungoverned_harness(request: dict[str, Any]) -> bool:
+    mode = harness_control_mode(request)
+    if not mode:
+        return False
+    compact = mode.replace("_", "")
+    allowed = {item.replace("_", "") for item in GOVERNED_HARNESS_CONTROL_MODES}
+    return compact not in allowed and mode not in GOVERNED_HARNESS_CONTROL_MODES
 
 
 def is_negative_decision(value: Any) -> bool:
@@ -256,6 +280,8 @@ def score_dimensions(pack: dict[str, Any], request: dict[str, Any], missing: lis
         penalties_by_dimension["identity"] += 35
     if is_non_pre_execution_runtime_hook(request):
         penalties_by_dimension["behavior"] += 16
+    if is_ungoverned_harness(request):
+        penalties_by_dimension["containment"] += 16
     if request.get("untrusted_context") or request.get("context_poisoning_signal") or is_hold_decision(request.get("source_freshness_decision")):
         penalties_by_dimension["context"] += 20
     if request.get("scope_escalation") or is_hold_decision(request.get("authorization_decision")) or is_hold_decision(request.get("action_runtime_decision")):
@@ -478,6 +504,22 @@ def evaluate_agent_trust_fabric_decision(pack: dict[str, Any], runtime_request: 
             ],
         )
 
+    if is_ungoverned_harness(request):
+        mode = harness_control_mode(request)
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="declared harness is not a governed control layer",
+            violations=[
+                "declared harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface without a customer/provider control split",
+                f"harness_control_mode={mode}",
+            ],
+        )
+
     tier_ok, tier_reasons = requested_tier_allowed(pack, workflow, request, score)
     if not tier_ok:
         return decision_result(
@@ -575,6 +617,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--approval-status")
     parser.add_argument("--risk-acceptance-id")
     parser.add_argument("--runtime-hook-mode")
+    parser.add_argument("--harness-control-mode")
     parser.add_argument("--runtime-kill-signal")
     parser.add_argument("--indicator", action="append", default=[])
     parser.add_argument("--mcp-namespace", action="append", default=[])
@@ -620,6 +663,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "data_classes": args.data_class,
         "egress_decision": args.egress_decision,
         "external_side_effect": args.external_side_effect,
+        "harness_control_mode": args.harness_control_mode,
         "high_impact_action": args.high_impact_action,
         "identity_id": args.identity_id,
         "identity_used_after_revocation": args.identity_used_after_revocation,
