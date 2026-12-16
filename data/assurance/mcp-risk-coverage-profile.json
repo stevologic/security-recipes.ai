@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-11-12",
+  "last_reviewed": "2026-12-16",
   "intent": "Define the SecurityRecipes MCP and agentic-skill risk coverage profile: a machine-readable map from the current OWASP MCP Top 10 beta and OWASP Agentic Skills Top 10 into SecurityRecipes secure-context, MCP authorization, connector trust, agent skill, telemetry, incident response, and runtime action evidence.",
   "positioning": {
     "buyer": "AI Platform, Product Security, AppSec, Security Engineering, GRC, procurement security, model-risk, agent-host, and acquisition diligence teams",
     "category": "MCP and agentic-skill risk coverage for the secure context layer",
     "enterprise_promise": "SecurityRecipes can show, in one generated packet, how the most current MCP and agent-skill risk language maps to concrete controls, evidence paths, MCP tools, and hosted product wedges.",
-    "why_now": "MCP 2026-07-28 made the protocol stateless and required server/discover, while OWASP Agentic Skills Top 10 now treats untrusted external instructions as a first-class skill risk. Buyers need coverage across protocol/tool security and behavior-package security, including state-handle binding and referenced-document integrity."
+    "why_now": "MCP 2026-07-28 made the protocol stateless and required server/discover, while OWASP Agentic Skills Top 10 now treats untrusted external instructions as a first-class skill risk. CISA's November 30, 2026 AOF alert (revised December 15, 2026 with a SIGMA detection rule) records that SI-agent offensive frameworks raise intrusion speed and scale without new TTPs, so MCP telemetry that stays host-local, missing burst or disabled-tool detections, and unregistered servers are coverage gaps rather than residual noise. Buyers need coverage across protocol/tool security and behavior-package security, including state-handle binding and referenced-document integrity."
   },
   "source_references": [
     {
@@ -80,6 +80,15 @@
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations",
       "source_class": "protocol_guidance",
       "why_it_matters": "Normative token audience binding (RFC 8707), token theft, communication security, authorization-code protection (PKCE), mix-up and confused-deputy, open redirection, and Client ID Metadata Document security for incident triage of MCP token misuse."
+    },
+    {
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "publisher": "CISA and the Canadian Centre for Cyber Security",
+      "published": "2026-11-30",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "source_class": "government_guidance",
+      "why_it_matters": "November 30, 2026 CISA alert (revised December 15, 2026; SIGMA detection rule in CISA's Detection Rules repository): AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. MCP coverage that cannot offload tamper-protected telemetry, detect high-volume bursts, disabled security tools, or anomalous outbound traffic, or inventory unregistered servers leaves AOF-enabled tool abuse on triage-and-monitor when logs stay host-local."
     }
   ],
   "coverage_contract": {
@@ -441,7 +450,8 @@
         "mcp-security-best-practices-2026-07-28",
         "mcp-security-best-practices-2025",
         "owasp-genai-exploit-roundup-q3-2026",
-        "mcp-authorization-security-considerations-2026-07-28"
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "risks": [
         {
@@ -564,7 +574,7 @@
           "id": "MCP08",
           "title": "Lack of Audit and Telemetry",
           "risk_tier": "high",
-          "primary_attack_path": "Tool invocations, context changes, agent decisions, and egress events are not logged with enough structure for detection or response.",
+          "primary_attack_path": "Tool invocations, context changes, agent decisions, and egress events are not logged with enough structure for detection or response, including when logs remain host-local and high-volume bursts, disabled security tools, or anomalous outbound traffic consistent with AOF-enabled compromise go unseen.",
           "required_capability_ids": [
             "agentic-telemetry-contract",
             "agentic-soc-detection-pack",
@@ -573,15 +583,15 @@
             "agentic-measurement-probe-pack",
             "enterprise-trust-center-export"
           ],
-          "diligence_question": "Which trace fields let a buyer reconstruct an agent, model, MCP, context, policy, egress, approval, and verifier path?",
-          "evidence_expectation": "Telemetry, SOC, receipt, incident, measurement, and trust-center evidence defines trace attributes, metadata-only detections, redaction state, incident classes, replay cases, and buyer export fields.",
+          "diligence_question": "Which trace fields let a buyer reconstruct an agent, model, MCP, context, policy, egress, approval, and verifier path, including after host-local logs are tampered with during an AOF-enabled burst?",
+          "evidence_expectation": "Telemetry, SOC, receipt, incident, measurement, and trust-center evidence defines trace attributes, tamper-protected SIEM offload, burst and disabled-tool detections, metadata-only detections, redaction state, incident classes, replay cases, and buyer export fields.",
           "commercialization_hook": "Hosted SIEM/SOAR export and agent run evidence retention."
         },
         {
           "id": "MCP09",
           "title": "Shadow MCP Servers",
           "risk_tier": "high",
-          "primary_attack_path": "Unapproved local, remote, or experimental MCP servers run outside inventory and governance, including servers that never complete intake but advertise through server/discover.",
+          "primary_attack_path": "Unapproved local, remote, or experimental MCP servers run outside inventory and governance, including servers that never complete intake but advertise through server/discover, and AOF-driven tooling that stands up shadow connectors at speed.",
           "required_capability_ids": [
             "mcp-connector-intake-pack",
             "mcp-connector-trust-pack",
@@ -590,8 +600,8 @@
             "agentic-system-bom",
             "agentic-measurement-probe-pack"
           ],
-          "diligence_question": "What prevents unknown MCP servers, including unregistered server/discover advertisers, from becoming part of production agent workflows?",
-          "evidence_expectation": "Intake, trust, launch, SOC, BOM, and measurement evidence covers admission decisions, registry state, launch profiles, unregistered server/discover detections, component inventory, and drift probes.",
+          "diligence_question": "What prevents unknown MCP servers, including unregistered server/discover advertisers and AOF-speed unapproved connectors, from becoming part of production agent workflows?",
+          "evidence_expectation": "Intake, trust, launch, SOC, BOM, and measurement evidence covers admission decisions, registry state, launch profiles, unregistered server/discover detections, AOF burst signals against unknown servers, component inventory, and drift probes.",
           "commercialization_hook": "Hosted shadow MCP discovery, promotion workflows, and fleet drift alerts."
         },
         {
