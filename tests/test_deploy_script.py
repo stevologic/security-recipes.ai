@@ -378,6 +378,15 @@ class DeployScriptStaticTests(unittest.TestCase):
         self.assertIn(
             'SECURITY_RECIPES_GREEN_MCP_UPSTREAM="mcp-server-green"', deploy
         )
+        self.assertIn(
+            'MCP_UPSTREAM: "${SECURITY_RECIPES_DEV_MCP_UPSTREAM:-mcp-server}"',
+            compose,
+        )
+        self.assertIn("live_mcp_upstream()", deploy)
+        self.assertNotIn(
+            'SECURITY_RECIPES_DEV_MCP_UPSTREAM="mcp-server"',
+            deploy,
+        )
         self.assertIn("MCP_UPSTREAM=mcp-server", dockerfile)
         self.assertIn("NGINX_ENVSUBST_FILTER=^MCP_UPSTREAM$", dockerfile)
         self.assertIn(
@@ -1016,6 +1025,7 @@ class DeployScriptIntegrationTests(unittest.TestCase):
         self.green_health = self.repo / "green-health"
         self.dev_revision = self.repo / "dev-revision"
         self.dev_health = self.repo / "dev-health"
+        self.dev_mcp_upstream = self.repo / "dev-mcp-upstream"
         self.development_sha = self.repo / "development-sha"
         self.proxy_active = self.repo / "proxy-active"
         self.proxy_fallback = self.repo / "proxy-fallback"
@@ -1037,6 +1047,7 @@ class DeployScriptIntegrationTests(unittest.TestCase):
         self.green_health.write_text("1", encoding="utf-8")
         self.dev_revision.write_text("", encoding="utf-8")
         self.dev_health.write_text("0", encoding="utf-8")
+        self.dev_mcp_upstream.write_text("mcp-server-blue", encoding="utf-8")
         self.proxy_active.write_text("security-recipes", encoding="utf-8")
         self.proxy_fallback.write_text("security-recipes-green", encoding="utf-8")
         self.mcp_blue_image.write_text(
@@ -1122,6 +1133,13 @@ if [[ "${1:-}" == "inspect" ]]; then
     case "${@: -1}" in
       blue-id) printf 'MCP_UPSTREAM=%s\n' "${FAKE_BLUE_MCP_UPSTREAM:-mcp-server-blue}" ;;
       green-id) printf 'MCP_UPSTREAM=%s\n' "${FAKE_GREEN_MCP_UPSTREAM:-mcp-server-green}" ;;
+      dev-id)
+        if [[ -n "${FAKE_DEV_MCP_UPSTREAM:-}" && -f "${FAKE_DEV_MCP_UPSTREAM}" ]]; then
+          printf 'MCP_UPSTREAM=%s\n' "$(cat "$FAKE_DEV_MCP_UPSTREAM")"
+        else
+          printf 'MCP_UPSTREAM=%s\n' 'mcp-server-blue'
+        fi
+        ;;
     esac
     exit 0
   fi
@@ -1292,6 +1310,15 @@ case "${1:-}" in
           printf '%s' "$revision" > "$FAKE_GREEN_REVISION"
           printf '%s' "${FAKE_CANDIDATE_HEALTH:-1}" > "$FAKE_GREEN_HEALTH"
         else
+          if [[ "$active" == "security-recipes" ]]; then
+            expected="${FAKE_BLUE_MCP_UPSTREAM:-mcp-server-blue}"
+          else
+            expected="${FAKE_GREEN_MCP_UPSTREAM:-mcp-server-green}"
+          fi
+          [[ "${SECURITY_RECIPES_DEV_MCP_UPSTREAM:-}" == "$expected" ]] || exit 13
+          if [[ -n "${FAKE_DEV_MCP_UPSTREAM:-}" ]]; then
+            printf '%s' "$expected" > "$FAKE_DEV_MCP_UPSTREAM"
+          fi
           printf '%s' "$revision" > "$FAKE_DEV_REVISION"
           printf '%s' "${FAKE_CANDIDATE_HEALTH:-1}" > "$FAKE_DEV_HEALTH"
         fi
@@ -1636,6 +1663,7 @@ exit 0
                 "FAKE_GREEN_HEALTH": str(self.green_health),
                 "FAKE_DEV_REVISION": str(self.dev_revision),
                 "FAKE_DEV_HEALTH": str(self.dev_health),
+                "FAKE_DEV_MCP_UPSTREAM": str(self.dev_mcp_upstream),
                 "FAKE_DEVELOPMENT_SHA": str(self.development_sha),
                 "FAKE_PROXY_ACTIVE": str(self.proxy_active),
                 "FAKE_PROXY_FALLBACK": str(self.proxy_fallback),
@@ -2019,6 +2047,7 @@ exit 0
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Development site is serving", result.stdout)
         self.assertEqual(self.dev_revision.read_text(), "d" * 40)
+        self.assertEqual(self.dev_mcp_upstream.read_text(), "mcp-server-blue")
         commands = self.commands()
         self.assertTrue(
             any(
@@ -2028,6 +2057,81 @@ exit 0
             )
         )
         self.assertFalse(any(command.endswith(" security-recipes") for command in commands if "compose up" in command))
+        self.assert_no_outage()
+
+    def test_unchanged_development_repairs_a_singleton_mcp_upstream(self) -> None:
+        self.target_sha.write_text("a" * 40)
+        self.development_sha.write_text("d" * 40, encoding="utf-8")
+        self.dev_revision.write_text("d" * 40, encoding="utf-8")
+        self.dev_health.write_text("1", encoding="utf-8")
+        self.dev_mcp_upstream.write_text("mcp-server", encoding="utf-8")
+        self.ci_response.write_text(
+            json.dumps(
+                {
+                    "total_count": 2,
+                    "workflow_runs": [
+                        {
+                            "id": 11,
+                            "run_attempt": 1,
+                            "name": "Build",
+                            "head_branch": "development",
+                            "head_sha": "d" * 40,
+                            "event": "push",
+                            "path": ".github/workflows/build.yml",
+                            "status": "completed",
+                            "conclusion": "success",
+                            "html_url": "https://github.test/runs/11",
+                        },
+                        {
+                            "id": 12,
+                            "run_attempt": 1,
+                            "name": "CodeQL",
+                            "head_branch": "development",
+                            "head_sha": "d" * 40,
+                            "event": "dynamic",
+                            "path": "dynamic/github-code-scanning/codeql",
+                            "status": "completed",
+                            "conclusion": "success",
+                            "html_url": "https://github.test/runs/12",
+                        },
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        result = self.run_deploy()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("recreating to share live mcp-server-blue", result.stdout)
+        self.assertEqual(self.dev_mcp_upstream.read_text(), "mcp-server-blue")
+        self.assertTrue(
+            any(
+                "compose up -d --no-deps --force-recreate --no-build --pull never" in command
+                and command.endswith("security-recipes-dev")
+                for command in self.commands()
+            )
+        )
+        self.assert_no_outage()
+
+    def test_unchanged_development_keeps_a_live_mcp_upstream(self) -> None:
+        self.target_sha.write_text("a" * 40)
+        self.development_sha.write_text("d" * 40, encoding="utf-8")
+        self.dev_revision.write_text("d" * 40, encoding="utf-8")
+        self.dev_health.write_text("1", encoding="utf-8")
+        self.dev_mcp_upstream.write_text("mcp-server-blue", encoding="utf-8")
+
+        result = self.run_deploy()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Development site already serving", result.stdout)
+        self.assertEqual(self.dev_mcp_upstream.read_text(), "mcp-server-blue")
+        self.assertFalse(
+            any(
+                "compose up" in command and command.endswith("security-recipes-dev")
+                for command in self.commands()
+            )
+        )
         self.assert_no_outage()
 
     def test_unchanged_release_repairs_a_missing_traffic_report(self) -> None:
