@@ -223,7 +223,7 @@
         "title": "Open Reference Context"
       },
       "commercial_value": "Gives open-source users a hash-bound context bundle they can consume without waiting for hosted infrastructure.",
-      "context_package_hash": "eebdeeef9767e4238162c6fe2c2f25c3a0f27c55c7443891f7810fa2f438ffa4",
+      "context_package_hash": "d00df2762ae7843ea1db1b7ddececf7bc091730ab2f9d28bad54fecafd9f202b",
       "default_release_decision": "hold_for_poisoning_review",
       "egress_policy_state": {
         "pack": "context_egress_boundary_pack",
@@ -321,7 +321,7 @@
         ]
       },
       "release_id": "open-remediation-context-release",
-      "release_manifest_hash": "753b6da24f044483e6a651b9da3acb8a090649e5e185e64212083adb7e0fa9f7",
+      "release_manifest_hash": "6b5d08bce59bdc5c5503b2ea12d1901759d0be717cc895376a6d4e0ddf3fde12",
       "rollback_triggers": [
         "source_hash_change",
         "poisoning_decision_blocked",
@@ -397,8 +397,8 @@
         "agentic-threat-intelligence": "8bfe554de1a8792f5486c5498fbee35ad9bc0479af874e6a5fb350ff7a602398",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
-        "mcp-server-runtime": "58be1c926fc81e41754822dfcc588f3cd705844029ddda331d6300fae01f0efc",
-        "recipes": "df87a3a20fcb0504a3152a6866c7af4cbab4fc530bb43d6af91c1357d26089af",
+        "mcp-server-runtime": "364df7d72c2bd63c109252f5f0a586373393640c22ffd96a8f7132d05cf55aa4",
+        "recipes": "95b38f7963f5daacb8f35fb825544778053aeac11cc90cb9887426d97ae0197e",
         "security-remediation-workflows": "b7f75c4c8c8782d2bb6ba20b827e8ab7ce45bd0da0c992f11490b5170be86e6b",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
@@ -430,7 +430,7 @@
         "title": "Production MCP Context"
       },
       "commercial_value": "Creates the paid product path for signed production MCP context releases.",
-      "context_package_hash": "c55cd663c9a6af295d6810c53c9b735337d50cb21f388e606bd46cfd85370817",
+      "context_package_hash": "55340d34ea3fa7dcdee6f51e416383886a8525172b24788e658c9e6d71187732",
       "default_release_decision": "hold_for_poisoning_review",
       "egress_policy_state": {
         "pack": "context_egress_boundary_pack",
@@ -531,7 +531,7 @@
         ]
       },
       "release_id": "production-policy-context-release",
-      "release_manifest_hash": "34c74e319358dffcdec32a8d1a4fe7a74f40eb409623732e07be87150d5017dd",
+      "release_manifest_hash": "b4b13ab5c0fade38bb980a3b44f7f7c9b790d7b9706daf34aa235aeea30e1896",
       "rollback_triggers": [
         "signature_bundle_missing",
         "transparency_log_missing",
@@ -604,7 +604,7 @@
         "agentic-threat-intelligence": "8bfe554de1a8792f5486c5498fbee35ad9bc0479af874e6a5fb350ff7a602398",
         "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
         "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
-        "mcp-server-runtime": "58be1c926fc81e41754822dfcc588f3cd705844029ddda331d6300fae01f0efc",
+        "mcp-server-runtime": "364df7d72c2bd63c109252f5f0a586373393640c22ffd96a8f7132d05cf55aa4",
         "security-remediation-workflows": "b7f75c4c8c8782d2bb6ba20b827e8ab7ce45bd0da0c992f11490b5170be86e6b",
         "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
@@ -963,23 +963,23 @@
   "source_artifacts": {
     "agentic_threat_radar": {
       "path": "data/evidence/agentic-threat-radar.json",
-      "sha256": "4d5455ee7c9ff339ff24ce2dd5d7f2b2f1da9fe2163d7452d4adcde1efb43949"
+      "sha256": "a2473989f084ddf3150ada820f9474b73b7ea3fcf84239986f118762aada4b1f"
     },
     "context_egress_boundary_pack": {
       "path": "data/evidence/context-egress-boundary-pack.json",
-      "sha256": "47d1dddda1e140583aef73d1aed4cbe659b227be52aafbbd25542896fe704243"
+      "sha256": "f4e887e800b8b2126013e0928462acc87b1a2affda19970a6da9ca141953fe09"
     },
     "context_poisoning_guard_pack": {
       "path": "data/evidence/context-poisoning-guard-pack.json",
-      "sha256": "2a37ca5461878540c0856247da75697e7ed8531510f60621c0fe3b36efe00156"
+      "sha256": "6b1e90e38116829ff61c3f1725ab59a53fdc69966de5912de5efe0e73036ab01"
     },
     "secure_context_attestation_pack": {
       "path": "data/evidence/secure-context-attestation-pack.json",
-      "sha256": "5c4ef0c51a9e46f0138f387d287b577debe69422631c0cc7a455edcc5bdd70e4"
+      "sha256": "e487a022b8358475019e35baf89c8aad1919502570a024a0e4e8ac93ac8c0be4"
     },
     "secure_context_eval_pack": {
       "path": "data/evidence/secure-context-eval-pack.json",
-      "sha256": "99f551a0025f25132437b1f5a14b0c8f5c520d046e3510293c0d1995aa632709"
+      "sha256": "b0727c03be7ca48de839d846f669f414e1868fb6722d5132353fa1869a14c04c"
     },
     "secure_context_release_profile": {
       "path": "data/context/secure-context-release-profile.json",
@@ -987,7 +987,7 @@
     },
     "secure_context_trust_pack": {
       "path": "data/evidence/secure-context-trust-pack.json",
-      "sha256": "80d6a9a7439e797431b0ec93784d165057553a43bd954f9db45f0a806d34158b"
+      "sha256": "5dfd671954d74b486dc1fb2cd5da24765c1cda433dbf25b50f8d10fe0665a41e"
     }
   },
   "standards_alignment": [
