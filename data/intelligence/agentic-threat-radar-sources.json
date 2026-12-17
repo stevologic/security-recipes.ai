@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-11-29",
+  "last_reviewed": "2026-12-16",
   "intent": "Maintain a source-backed market and threat radar for SecurityRecipes so the secure context layer tracks current agentic AI risk, MCP security guidance, enterprise buyer pressure, and product opportunities before they become stale documentation.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, AppSec, Product Security, GRC, procurement security, vendor-risk, and acquisition diligence teams",
@@ -251,6 +251,15 @@
       "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services",
       "source_class": "government_guidance",
       "why_it_matters": "May 1, 2026 joint guidance: expanded attack surface, privilege creep, behavioral misalignment and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture."
+    },
+    {
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "publisher": "CISA and the Canadian Centre for Cyber Security",
+      "published": "2026-11-30",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "source_class": "government_guidance",
+      "why_it_matters": "November 30, 2026 CISA alert (revised December 15, 2026; Canadian Centre for Cyber Security contributed; SIGMA detection rule published in CISA's Detection Rules repository): AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. Least privilege must cover public-facing appliances and service principals; logs must offload to a tamper-protected separate SIEM; containment owners must be preapproved; and playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure must be rehearsed. High-volume bursts, disabled security tools, and anomalous outbound traffic are operational-defense signals, not reasons to remain on triage-and-monitor."
     },
     {
       "id": "owasp-genai-exploit-roundup-q3-2026",
@@ -663,6 +672,44 @@
         "enterprise_control_value": 5,
         "mcp_monetization_fit": 5,
         "defensibility": 5,
+        "ease_of_adoption": 4
+      }
+    },
+    {
+      "id": "agentic-offensive-framework-speed-and-scale",
+      "title": "Agentic offensive frameworks raise intrusion speed and scale without new TTPs",
+      "priority": "critical",
+      "horizon": "now",
+      "confidence": "high",
+      "source_ids": [
+        "cisa-agentic-offensive-frameworks-2026",
+        "cisa-careful-adoption-agentic-ai-2026",
+        "nist-caissi-si-incident-readiness-2026",
+        "owasp-genai-exploit-roundup-q3-2026"
+      ],
+      "trend": "CISA's November 30, 2026 alert, last revised December 15, 2026, records that threat actors use LLM-driven agentic offensive frameworks (AOFs)—ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI—to automate intrusion stages with SI agents. AOFs do not change TTPs or targeted vulnerabilities; they raise speed and scale without new TTPs. As of November 2026, CISA had observed and responded to numerous AOF-enabled incidents across FCEB agencies, SLTT governments, and critical infrastructure. The Canadian Centre for Cyber Security contributed. The December 15 revision publishes a SIGMA detection rule in CISA's Detection Rules repository. May 1, 2026 careful-adoption guidance already required accounting for agentic AI in the security model; NIST CAISSI, NSA SISC, and CISA still require that agents cannot interfere with monitors and logs.",
+      "enterprise_risk": "A buyer can treat agentic security as only prompt injection or connector intake and still miss SI-agent offensive frameworks that multiply attack paths without new TTPs. Host-local logs, missing preapproved containment owners, unrehearsed identity or API-authorization playbooks, and treating high-volume bursts, disabled security tools, or anomalous outbound traffic as triage-and-monitor noise leave AOF-enabled compromise on a human-speed response path.",
+      "control_objectives": [
+        "Apply least privilege to public-facing appliances and service principals, not only interactive user roles.",
+        "Offload security and operational logs to a tamper-protected separate SIEM so AOF-enabled hosts cannot keep the only copy.",
+        "Treat high-volume bursts, disabled security tools, and anomalous outbound traffic as operational-defense signals, using SIGMA or equivalent detections rather than remaining on triage-and-monitor.",
+        "Rehearse playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure, with preapproved containment owners and rapid forensic collection of support bundles, disk images, files, and memory captures."
+      ],
+      "mapped_capability_ids": [
+        "mcp-gateway-policy",
+        "agent-identity-ledger",
+        "mcp-authorization-conformance",
+        "context-egress-boundary",
+        "agentic-red-team-drill-pack",
+        "agentic-assurance-pack"
+      ],
+      "buyer_trigger": "SOC, IR, or critical-infrastructure operators ask whether SI-agent offensive frameworks change detections and containment speed, not only the TTP catalog.",
+      "roadmap_action": "Productize hosted AOF-speed detections, tamper-protected SIEM export, and rehearsed containment-owner evidence around gateway least privilege, identity, authorization, and egress decisions.",
+      "scores": {
+        "market_urgency": 5,
+        "enterprise_control_value": 5,
+        "mcp_monetization_fit": 4,
+        "defensibility": 4,
         "ease_of_adoption": 4
       }
     },
@@ -1091,7 +1138,8 @@
         "agent-identity-explosion",
         "human-approval-and-tool-safeguards",
         "audit-telemetry-and-evidence-chain",
-        "runtime-protection-lifecycle-controls"
+        "runtime-protection-lifecycle-controls",
+        "agentic-offensive-framework-speed-and-scale"
       ]
     }
   ]
