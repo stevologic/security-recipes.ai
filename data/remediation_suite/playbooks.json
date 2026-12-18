@@ -3044,7 +3044,7 @@
         {
           "label": "Decision",
           "title": "Map requirements to evidence",
-          "detail": "Link each relevant requirement to control behavior, source artifacts, hashes, owners, test results, and limitations. Treat unique short-lived credentials as insufficient when sub-agent grants are unattenuated, idle agents retain standing privilege, the reasoning model grants access, mandates are unsigned, or agents can write their own evidence."
+          "detail": "Link each relevant requirement to control behavior, source artifacts, hashes, owners, test results, and limitations. Treat unique short-lived credentials as insufficient when sub-agent grants are unattenuated, idle agents retain standing privilege, the reasoning model grants access, mandates are unsigned, or agents can write their own evidence. Treat CISA May 1 careful-adoption as insufficient when least privilege does not cover public-facing appliances and service principals, logs remain host-local, containment owners are not preapproved, or AOF-enabled public-facing, identity, API, and credential playbooks are unrehearsed."
         },
         {
           "label": "Action",
@@ -3241,7 +3241,7 @@
         {
           "label": "Decision",
           "title": "Corroborate relevance",
-          "detail": "Verify source quality, recency, independent support, applicability to inventoried components, and existing coverage. Treat OWASP's November 10, 2026 Securing Agentic Applications V2, ACS, MCP 2026-07-28 security best practices, NIST's August 27, 2026 agent identity guidance, and NCCoE's September 29, 2026 identity comments summary as current corroboration for lifecycle runtime protection, identity and access controls, supply-chain security, assurance testing, token passthrough, state-handle binding, confused-deputy consent, unique agent identities, and evolutionary reuse of OAuth, SPIFFE, and MCP instead of credential sharing or local user impersonation."
+          "detail": "Verify source quality, recency, independent support, applicability to inventoried components, and existing coverage. Treat CISA's November 30, 2026 Defending Against Malicious Use of Agentic Offensive Frameworks alert, last revised December 15, 2026 with a SIGMA detection rule, as current corroboration that ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs, so least privilege must cover public-facing appliances and service principals, logs must offload to a tamper-protected separate SIEM, containment owners must be preapproved, and high-volume bursts, disabled security tools, and anomalous outbound traffic are operational-defense signals rather than triage-and-monitor noise. Keep OWASP's November 10, 2026 Securing Agentic Applications V2, ACS, MCP 2026-07-28 security best practices, NIST's August 27, 2026 agent identity guidance, and NCCoE's September 29, 2026 identity comments summary as current corroboration for lifecycle runtime protection, identity and access controls, supply-chain security, assurance testing, token passthrough, state-handle binding, confused-deputy consent, unique agent identities, and evolutionary reuse of OAuth, SPIFFE, and MCP instead of credential sharing or local user impersonation."
         },
         {
           "label": "Action",
@@ -3306,7 +3306,7 @@
         {
           "label": "Decision",
           "title": "Assess trust breaks",
-          "detail": "Check missing, stale, contradictory, changed, overbroad, prohibited, anomalous, replayed, or compromised evidence, including shared human credentials, long-lived static tokens, unconstrained bearer tokens, local user-account impersonation, unattenuated sub-agent delegation, standing privilege, model-driven access grants, agent-writable evidence, and observe-only, post-execution, fail-open, documentation-only, or model-side runtime hooks."
+          "detail": "Check missing, stale, contradictory, changed, overbroad, prohibited, anomalous, replayed, or compromised evidence, including shared human credentials, long-lived static tokens, unconstrained bearer tokens, local user-account impersonation, unattenuated sub-agent delegation, standing privilege, model-driven access grants, agent-writable evidence, observe-only, post-execution, fail-open, documentation-only, or model-side runtime hooks, and unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated harnesses."
         },
         {
           "label": "Action",
@@ -3768,7 +3768,7 @@
         {
           "label": "Decision",
           "title": "Bind existing controls",
-          "detail": "Link registry, gateway, auth, context, egress, skill, telemetry, receipt, incident, eval, and owner evidence."
+          "detail": "Link registry, gateway, auth, context, egress, skill, telemetry, receipt, incident, eval, and owner evidence. Treat host-local MCP logs, missing burst or disabled-tool detections, and unregistered servers as uncovered AOF speed-and-scale gaps rather than residual noise."
         },
         {
           "label": "Action",

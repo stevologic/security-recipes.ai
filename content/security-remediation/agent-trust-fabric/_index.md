@@ -3,7 +3,7 @@ title: Agent Trust Fabric
 linkTitle: Agent Trust Fabric
 weight: 16
 date: 2026-05-05
-lastmod: 2026-11-30
+lastmod: 2026-12-15
 sidebar:
   exclude: true
 description: >
@@ -20,7 +20,7 @@ this agent run is trusted, needs step-up, is untrusted, or must be
 killed.
 {{< /callout >}}
 
-Rechecked source anchors on November 30, 2026 against [Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/) (published November 10, 2026), the [Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/), the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the current [security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), and NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems). The V2 resource page and ACS remain live. MCP `latest` still redirects to 2026-07-28. ACS requires an Observed Agent to pause at a pre-execution hook such as `toolCallRequest` and honor a Guardian disposition (`allow`, `deny`, `modify`, `ask`, or `defer`) before the tool is dispatched. A policy-pack hash with observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence is not that enforcement point. NIST still requires architectural separation of policy from reasoning and deterministic access decisions. This editorial pass does not claim human review of the pack.
+Rechecked source anchors on December 15, 2026 against CISA's [Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services) (published May 1, 2026; revision date December 11, 2026), [Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/), the [Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/), the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), and NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems). The CISA resource URL now canonicalizes at `/careful-adoption-agentic-ai-services` (the prior `/careful-adoption-agentic-si-services` path 301s). The December 11 revision defines the system's harness and integrates harness-specific considerations across the recommendations, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral case study that illustrates defense-in-depth. Unique credentials and a pre-execution hook are not enough when the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface. This editorial pass does not claim human review of the pack.
 
 ## The product bet
 
@@ -44,8 +44,10 @@ The **Agent Trust Fabric** composes six dimensions into that answer:
    telemetry can reconstruct the run.
 5. **Data boundary** - what the agent is sending or serving outside the
    trust boundary.
-6. **Containment** - whether kill switches, SOC detections, and hosted
-   MCP controls can stop the run when prevention fails.
+6. **Containment** - whether kill switches, SOC detections, hosted
+   MCP controls, and a governed harness can stop the run when
+   prevention fails, rather than an unmanaged, model-only,
+   prompt-only, or unreviewed provider-operated surface.
 
 That is the review-ready wedge: open knowledge creates adoption;
 the production MCP server becomes the control point that signs trust
@@ -350,6 +352,35 @@ python3 scripts/evaluate_agent_trust_fabric_decision.py \
   --expect-decision deny_untrusted_agent
 ```
 
+Evaluate an unmanaged harness:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-unmanaged-harness \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-harness \
+  --trust-event-id trust-evt-11 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-11 \
+  --receipt-id receipt-11 \
+  --source-freshness-decision current \
+  --approval-id approval-11 \
+  --approval-status approved \
+  --harness-control-mode unmanaged \
+  --expect-decision deny_untrusted_agent
+```
+
 ## What is inside
 
 | Section | Purpose |
@@ -478,9 +509,12 @@ The pack is anchored in current primary guidance:
 - [OWASP Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/)
   for Observed Agent hooks, Guardian dispositions, and
   `toolCallRequest` as a pre-execution enforcement point.
-- [CISA Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services)
+- [CISA Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services)
   for expanded attack surface, privilege creep, behavioral
-  misalignment, and obscure event records.
+  misalignment, obscure event records, the December 11, 2026 harness
+  definition, managed service providers as a security-critical
+  dependency, and defense-in-depth rather than a single containment
+  layer.
 - [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/)
   for token exposure, scope creep, tool poisoning, command execution,
   insufficient auth, shadow MCP servers, and over-sharing.

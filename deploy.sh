@@ -1383,6 +1383,21 @@ slot_mcp_upstream() {
     awk -F= '$1 == "MCP_UPSTREAM" { sub(/^[^=]*=/, ""); print; exit }'
 }
 
+# Staging shares the active production MCP so the 2 GB droplet does not run a
+# third catalog process. Fall back to the transitional singleton only while
+# the live slot has not yet migrated to a paired MCP.
+live_mcp_upstream() {
+  local upstream
+  upstream="$(slot_mcp_upstream "${ACTIVE_SERVICE}" 2>/dev/null || true)"
+  case "${upstream}" in
+    mcp-server-blue|mcp-server-green|mcp-server)
+      printf '%s' "${upstream}"
+      return 0
+      ;;
+  esac
+  mcp_service_for_slot "${ACTIVE_SERVICE}" 2>/dev/null || printf '%s' 'mcp-server'
+}
+
 mcp_service_revision() {
   local service="$1"
   local container_id
@@ -1833,6 +1848,7 @@ run_slot_compose() {
   local service="$1"
   local image="$2"
   local revision="$3"
+  local mcp_upstream
   shift 3
 
   case "${service}" in
@@ -1849,8 +1865,9 @@ run_slot_compose() {
         docker compose "$@"
       ;;
     "${DEV_SERVICE}")
+      mcp_upstream="$(live_mcp_upstream)"
       SECURITY_RECIPES_DEV_IMAGE="${image}" \
-      SECURITY_RECIPES_DEV_MCP_UPSTREAM="mcp-server" \
+      SECURITY_RECIPES_DEV_MCP_UPSTREAM="${mcp_upstream}" \
       SECURITY_RECIPES_IMAGE_REVISION="${revision}" \
         docker compose "$@"
       ;;
@@ -2334,8 +2351,14 @@ deploy_development_track() {
     return 1
   fi
   if [[ "${FORCE}" != "true" ]] && slot_serves_revision "${DEV_SERVICE}" "${target}"; then
-    log "Development site already serving ${target:0:12}."
-    return 0
+    local desired actual
+    desired="$(live_mcp_upstream)"
+    actual="$(slot_mcp_upstream "${DEV_SERVICE}" || true)"
+    if [[ "${actual}" == "${desired}" ]]; then
+      log "Development site already serving ${target:0:12}."
+      return 0
+    fi
+    log "Development site is on ${target:0:12} but MCP_UPSTREAM=${actual:-missing}; recreating to share live ${desired}."
   fi
 
   if [[ -z "${REPOSITORY}" ]]; then
