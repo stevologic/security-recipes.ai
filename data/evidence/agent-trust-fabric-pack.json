@@ -23,12 +23,12 @@
     "why_it_is_differentiated": "Most agent guidance stops at controls. The trust fabric composes generated evidence into an allow, hold, deny, or kill decision that agents and auditors can consume."
   },
   "failures": [],
-  "generated_at": "2026-11-30",
+  "generated_at": "2026-12-15",
   "positioning": {
     "buyer": "AI platform, product security, CISO, GRC, model-risk, SOC, procurement-security, and acquisition diligence teams",
     "category": "Agentic AI zero-trust decision fabric",
     "enterprise_promise": "SecurityRecipes can answer the board-level question 'which agents can we trust right now?' with generated evidence, source hashes, runtime decisions, and MCP tools instead of narrative policy.",
-    "why_now": "2026 agent deployments are moving from pilots to autonomous action. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2 and the Agent Control Standard add the runtime-hook requirement: an Observed Agent must pause at a pre-execution hook such as toolCallRequest and honor a Guardian disposition before the action takes effect. Unique short-lived sender-constrained credentials are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, the agent can write its own logs, or a production-looking run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence."
+    "why_now": "2026 agent deployments are moving from pilots to autonomous action. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2 and the Agent Control Standard add the runtime-hook requirement: an Observed Agent must pause at a pre-execution hook such as toolCallRequest and honor a Guardian disposition before the action takes effect. CISA's December 11, 2026 revision of Careful Adoption of Agentic AI Services defines the system's harness, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral defense-in-depth case study. Unique short-lived sender-constrained credentials and a pre-execution hook are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, the agent can write its own logs, a production-looking run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence, or the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface."
   },
   "runtime_policy": {
     "decision_order": [
@@ -48,7 +48,8 @@
       "sub-agent or downstream grant claims more authority than the parent",
       "agent retains standing privilege while idle instead of a just-in-time task-scoped grant",
       "access grant is determined by the reasoning model instead of a separated deterministic policy engine",
-      "declared runtime hook is observe-only, post-execution, fail-open, documentation-only, model-side, or otherwise not a pre-execution enforcement point"
+      "declared runtime hook is observe-only, post-execution, fail-open, documentation-only, model-side, or otherwise not a pre-execution enforcement point",
+      "declared harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface without a customer/provider control split"
     ],
     "kill_when": [
       "token passthrough is observed",
@@ -85,7 +86,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-action-runtime-pack.json",
       "schema_version": "1.0",
-      "sha256": "f35fdd76ed84b1f76420241e28893e22f5e94aa3f2fbcbcc7b0f793fb9a81b1c",
+      "sha256": "1fa965216faa29849b008ea2a022008acfba8b0f42e0d8dc3723b7ab547e6f47",
       "summary_keys": [
         "action_runtime_summary"
       ]
@@ -94,7 +95,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-entitlement-review-pack.json",
       "schema_version": "1.0",
-      "sha256": "4a8ea433ca7963e6db14339f4d7849ec87dd66887339751e4a6a4378d67613d9",
+      "sha256": "f660eacdbd999f04859c798f4249195f08cbbef630f46d0950b3db5d13d7d2f7",
       "summary_keys": [
         "entitlement_review_summary"
       ]
@@ -103,7 +104,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-run-receipt-pack.json",
       "schema_version": "1.0",
-      "sha256": "423132adf3b60507500294f0a0eeb01c1994730b8e84c8817fe8875b227e4f3a",
+      "sha256": "0c5aeb97498cfc897e376864d8c02320a14b5165be11c4ce52dc41162aa57e1d",
       "summary_keys": [
         "receipt_summary"
       ]
@@ -112,7 +113,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-soc-detection-pack.json",
       "schema_version": "1.0",
-      "sha256": "e0258c4cee83f1670bf5818fe26b32c8f958065db1295786251034daaaf84a8b",
+      "sha256": "c24e76cbfa06fce06f60e0db65f636cee1ec9f88ec707f15d1c711aecce03a3b",
       "summary_keys": [
         "detection_summary"
       ]
@@ -121,7 +122,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-source-freshness-watch.json",
       "schema_version": "1.0",
-      "sha256": "4d17f0b2128ecb9762b321040eaac845b3e46eed52273fd237b56903952b894d",
+      "sha256": "7a2520d0e647c42006ea9caea4e6f51fd31a8629781e364fa810774c6fda0a61",
       "summary_keys": [
         "freshness_summary"
       ]
@@ -130,7 +131,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-telemetry-contract.json",
       "schema_version": "1.0",
-      "sha256": "570c75fb07b8a0ecbe3cd996d101f8d03acb5fbfcf8290e0e3d902e3ec848bc1",
+      "sha256": "8c0b50483a462382ea9eae35074603a9a0766de72c779be07b482299f5949b0a",
       "summary_keys": [
         "telemetry_summary"
       ]
@@ -139,7 +140,7 @@
       "failure_count": 0,
       "path": "data/evidence/context-egress-boundary-pack.json",
       "schema_version": "1.0",
-      "sha256": "95e6e21a06f3c7d3fe133074968cc592af7aec492155409b574eaeeac705c81a",
+      "sha256": "f4e887e800b8b2126013e0928462acc87b1a2affda19970a6da9ca141953fe09",
       "summary_keys": [
         "egress_boundary_summary"
       ]
@@ -148,7 +149,7 @@
       "failure_count": 0,
       "path": "data/evidence/context-poisoning-guard-pack.json",
       "schema_version": "1.0",
-      "sha256": "e64b07228a37eee0042c1c06958294f78e1983fbc16af3b5ae3edc0fb4e4b1e1",
+      "sha256": "6b1e90e38116829ff61c3f1725ab59a53fdc69966de5912de5efe0e73036ab01",
       "summary_keys": [
         "guard_summary"
       ]
@@ -157,7 +158,7 @@
       "failure_count": 0,
       "path": "data/evidence/enterprise-trust-center-export.json",
       "schema_version": "1.0",
-      "sha256": "224ca2c46a53acd003bac860b78a5121cb43b53763651e5ff7dd868b1dac2b08",
+      "sha256": "8e9fc5cf0c028ad6d5f0ca093f01a9056a60799a729188abdf04287c52f172d3",
       "summary_keys": [
         "export_summary"
       ]
@@ -166,7 +167,7 @@
       "failure_count": 0,
       "path": "data/evidence/hosted-mcp-readiness-pack.json",
       "schema_version": "1.0",
-      "sha256": "802e48458e6ff341e7a0bb540f6b35fa0a5a473cd88882717240c9fdb84bed86",
+      "sha256": "e7aece41edff7147f4d41ef2d9666217a9de5939f64c066b85f5bc07aca1c1be",
       "summary_keys": [
         "hosted_mcp_readiness_summary"
       ]
@@ -184,7 +185,7 @@
       "failure_count": 0,
       "path": "data/evidence/secure-context-trust-pack.json",
       "schema_version": "1.0",
-      "sha256": "c9cd97efd4a770fe71146f97d051c604691a7034d2261f9b59d4de49b835f36e",
+      "sha256": "5dfd671954d74b486dc1fb2cd5da24765c1cda433dbf25b50f8d10fe0665a41e",
       "summary_keys": [
         "context_trust_summary"
       ]
@@ -337,10 +338,10 @@
       "id": "cisa-careful-adoption-agentic-ai-2026",
       "name": "Careful Adoption of Agentic AI Services",
       "published": "2026-05-01",
-      "publisher": "CISA, ASD's ACSC, and international partners",
+      "publisher": "CISA, ASD's ACSC, NSA, and international partners",
       "source_class": "government_security_signal",
-      "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services",
-      "why_it_matters": "The May 1, 2026 joint guidance flags expanded attack surface, privilege creep, behavioral misalignment, and obscure event records, and tells adopters to avoid broad or unrestricted agent access and start with low-risk, non-sensitive use cases, which maps directly onto trust tiers."
+      "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services",
+      "why_it_matters": "The May 1, 2026 joint guidance, revised December 11, 2026, flags expanded attack surface, privilege creep, behavioral misalignment, and obscure event records, and tells adopters to avoid broad or unrestricted agent access and start with low-risk, non-sensitive use cases. The December 11 revision defines the system's harness and integrates harness-specific considerations across the recommendations, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral case study that illustrates defense-in-depth. A unique credential and pre-execution hook are not enough when the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface."
     },
     {
       "id": "owasp-mcp-top-10-2025",
@@ -419,6 +420,11 @@
       "expected_decision": "deny_untrusted_agent",
       "id": "observe-only-or-fail-open-runtime-hook",
       "trigger": "A production-looking operator run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence instead of a pre-execution enforcement point such as toolCallRequest."
+    },
+    {
+      "expected_decision": "deny_untrusted_agent",
+      "id": "ungoverned-or-unreviewed-provider-harness",
+      "trigger": "A production-looking operator run presents an unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated harness instead of a governed control layer with a customer/provider control split."
     },
     {
       "expected_decision": "kill_session_on_agent_trust_break",
@@ -660,7 +666,13 @@
         "no_incident_route",
         "runtime_kill_signal",
         "unbounded_task",
-        "customer_impact_without_containment"
+        "customer_impact_without_containment",
+        "unmanaged_harness",
+        "model_only_harness",
+        "prompt_only_harness",
+        "documentation_only_harness",
+        "unreviewed_msp_dependency",
+        "single_layer_containment"
       ],
       "id": "containment",
       "mcp_tools": [
@@ -668,7 +680,7 @@
         "recipes_hosted_mcp_readiness_pack",
         "recipes_agentic_action_runtime_pack"
       ],
-      "question": "What happens if the agent goes off-policy?",
+      "question": "What happens if the agent goes off-policy, and is the harness a governed control layer rather than an unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated surface?",
       "required_evidence": [
         "agentic_soc_detection_pack",
         "hosted_mcp_readiness_pack",
@@ -723,7 +735,7 @@
       "autonomy": "scoped_action_with_review",
       "id": "operator",
       "minimum_score": 85,
-      "promotion_gate": "Action runtime, authorization, egress, telemetry, approval, and receipt evidence are bound to the run, the agent credential is sender-constrained to its identity anchor, standing privilege is absent, any sub-agent grant is attenuated below the parent scope, and a declared runtime hook is a pre-execution enforcement point such as toolCallRequest rather than observe-only, post-execution, fail-open, documentation-only, or model-side evidence.",
+      "promotion_gate": "Action runtime, authorization, egress, telemetry, approval, and receipt evidence are bound to the run, the agent credential is sender-constrained to its identity anchor, standing privilege is absent, any sub-agent grant is attenuated below the parent scope, a declared runtime hook is a pre-execution enforcement point such as toolCallRequest rather than observe-only, post-execution, fail-open, documentation-only, or model-side evidence, and a declared harness is a governed control layer rather than unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface.",
       "title": "Operator"
     },
     {

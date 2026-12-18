@@ -84,7 +84,9 @@ services:
         condition: service_healthy
 
   # Single staging slot for origin/development. Shares the live MCP pair so
-  # the 2 GB droplet does not run a second catalog process.
+  # the 2 GB droplet does not run a second catalog process. deploy.sh sets
+  # SECURITY_RECIPES_DEV_MCP_UPSTREAM to the active production MCP; the
+  # singleton default is only a bootstrap fallback.
   security-recipes-dev:
     <<: *security-recipes-runtime
     image: "${SECURITY_RECIPES_DEV_IMAGE:-security-recipes-ai-site:bootstrap}"

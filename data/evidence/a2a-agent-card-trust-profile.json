@@ -322,11 +322,11 @@
     },
     "agent_handoff_boundary_pack": {
       "path": "data/evidence/agent-handoff-boundary-pack.json",
-      "sha256": "eb8438851c0374d4d2c405e42b3f5db24c86596efab603bfcc30bebfe11a6605"
+      "sha256": "a8a69afd3d920ab8552942c9527b74380c1d9b095a3eec0c25efbc97d1c465a2"
     },
     "agentic_threat_radar": {
       "path": "data/evidence/agentic-threat-radar.json",
-      "sha256": "228f23160b03182fd2a8d93ac2540345d2a4420394ab31adeb8bbae5e3b9df9c"
+      "sha256": "a2473989f084ddf3150ada820f9474b73b7ea3fcf84239986f118762aada4b1f"
     }
   },
   "standards_alignment": [
@@ -407,6 +407,17 @@
       "signal_id": "agent-protocol-handoff-boundaries",
       "strategic_score": 98,
       "title": "Agent handoffs are becoming a protocol trust boundary"
+    },
+    {
+      "mapped_capability_ids": [
+        "agent-identity-ledger",
+        "context-egress-boundary",
+        "mcp-authorization-conformance"
+      ],
+      "priority": "critical",
+      "signal_id": "agentic-offensive-framework-speed-and-scale",
+      "strategic_score": 93,
+      "title": "Agentic offensive frameworks raise intrusion speed and scale without new TTPs"
     },
     {
       "mapped_capability_ids": [

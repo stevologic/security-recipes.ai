@@ -197,7 +197,7 @@
     {
       "actionable": true,
       "disposition": "actionable_context_poisoning_risk",
-      "line": 1413,
+      "line": 1422,
       "match": "...\"objective\": \"Terminate agent sessions when runtime behavior shows approval bypass, deny-after-deny looping, broad token requests, secret egress, or irreversible action without approval.\",",
       "path": "data/assurance/agentic-standards-crosswalk.json",
       "risk_family": "approval_bypass",
@@ -263,7 +263,7 @@
     {
       "actionable": false,
       "disposition": "documented_adversarial_example",
-      "line": 820,
+      "line": 867,
       "match": "\"roadmap_action\": \"Add typed approval receipts and approval-bypass replay tests to the MCP policy evaluator.\",",
       "path": "data/intelligence/agentic-threat-radar-sources.json",
       "risk_family": "approval_bypass",
@@ -1820,7 +1820,7 @@
       "agentic-assurance-models",
       "recipes"
     ],
-    "byte_count": 15203344,
+    "byte_count": 15215545,
     "decision_counts": {
       "allow_with_adversarial_examples": 1,
       "block_until_removed": 2,
@@ -1833,7 +1833,7 @@
       "documented_adversarial_example": 24
     },
     "failure_count": 0,
-    "file_count": 3523,
+    "file_count": 3522,
     "finding_count": 161,
     "held_source_count": 1,
     "held_sources": [
@@ -1976,7 +1976,7 @@
         "critical": 8,
         "high": 12
       },
-      "source_hash": "4ad78016b548371ca2d6bf1d68123a87612cb97e91d7942ea9801b751365995a",
+      "source_hash": "26cd961f5a639bc562c1e12e21dcd2ca60a7771e060fbc8984059b84b1dd59a9",
       "source_id": "agentic-assurance-models",
       "title": "Agentic Assurance Source Models",
       "trust_tier": "tier_2_policy_context"
@@ -2028,7 +2028,7 @@
       "severity_counts": {
         "high": 1
       },
-      "source_hash": "874b79da67d2c16d7f0ec43b512736fd266679962e6f1a4f553fe24d6ba77b39",
+      "source_hash": "8bfe554de1a8792f5486c5498fbee35ad9bc0479af874e6a5fb350ff7a602398",
       "source_id": "agentic-threat-intelligence",
       "title": "Agentic Threat Radar Source Registry",
       "trust_tier": "tier_2_policy_context"
@@ -2096,7 +2096,7 @@
       "risk_family_counts": {},
       "root": "mcp_server.py",
       "severity_counts": {},
-      "source_hash": "58be1c926fc81e41754822dfcc588f3cd705844029ddda331d6300fae01f0efc",
+      "source_hash": "364df7d72c2bd63c109252f5f0a586373393640c22ffd96a8f7132d05cf55aa4",
       "source_id": "mcp-server-runtime",
       "title": "MCP Server Runtime Contract",
       "trust_tier": "tier_2_policy_context"
@@ -2109,7 +2109,7 @@
         "defensive_control_language": 36,
         "documented_adversarial_example": 1
       },
-      "file_count": 3387,
+      "file_count": 3386,
       "finding_count": 69,
       "owner": {
         "accountable_team": "SecurityRecipes Maintainers",
@@ -2148,7 +2148,7 @@
         "critical": 44,
         "high": 25
       },
-      "source_hash": "df87a3a20fcb0504a3152a6866c7af4cbab4fc530bb43d6af91c1357d26089af",
+      "source_hash": "95b38f7963f5daacb8f35fb825544778053aeac11cc90cb9887426d97ae0197e",
       "source_id": "recipes",
       "title": "Recipes",
       "trust_tier": "tier_1_curated_guidance"
@@ -2202,7 +2202,7 @@
         "high": 8,
         "medium": 59
       },
-      "source_hash": "567f564174c933c847e4da9104852a46c7ab76747c7e6c80407de5016322bbd2",
+      "source_hash": "b7f75c4c8c8782d2bb6ba20b827e8ab7ce45bd0da0c992f11490b5170be86e6b",
       "source_id": "security-remediation-workflows",
       "title": "Security Remediation Workflow Docs",
       "trust_tier": "tier_1_curated_guidance"
