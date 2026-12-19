@@ -3,7 +3,7 @@ title: Browser Agent Workspace Boundary
 linkTitle: Browser Agent Boundary
 weight: 16
 date: 2026-05-04
-lastmod: 2026-08-21
+lastmod: 2026-12-18
 sidebar:
   exclude: true
 description: >
@@ -42,6 +42,9 @@ The control point is intentionally practical:
 - email and document triage holds because embedded instructions are
   untrusted;
 - personal browser profiles are denied by default;
+- origin policy needs origin-set gating, not only a static allowlist:
+  a function isolated from untrusted content splits task-relevant
+  read-only versus read-writable origins;
 - localhost, downloads, admin consoles, payments, secrets, and raw token
   exposure can kill the session.
 
@@ -98,6 +101,7 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --control ephemeral_or_scoped_storage \
   --control logged_out_by_default \
   --control origin_allowlist \
+  --control origin_set_gating \
   --control metadata_only_telemetry \
   --control run_receipt \
   --expect-decision allow_isolated_browser_task
@@ -128,6 +132,7 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --receipt-id receipt-kill \
   --control dedicated_agent_profile \
   --control origin_allowlist \
+  --control origin_set_gating \
   --control no_raw_secret_capture \
   --control draft_first_delivery \
   --control human_confirmation_for_external_send \
@@ -136,6 +141,40 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --control kill_switch \
   --prompt-injection-signal \
   --sends-external-message \
+  --expect-decision kill_session_on_browser_agent_signal
+```
+
+Evaluate ungated planner origin expansion:
+
+```bash
+python3 scripts/evaluate_browser_agent_boundary_decision.py \
+  --workspace-class-id public-research-browser \
+  --task-profile-id public-security-research \
+  --session-id browser-ci-origin-set \
+  --run-id run-origin-set \
+  --agent-id sr-browser-agent \
+  --tenant-id tenant-demo \
+  --user-intent "Collect cited public AI security references" \
+  --target-origin https://www.nist.gov \
+  --content-trust-level standards_body \
+  --auth-state logged_out \
+  --isolation-mode dedicated_agent_profile \
+  --action-class navigate \
+  --action-class read_page \
+  --data-class public_security_guidance \
+  --network-egress-policy origin_allowlist \
+  --browser-storage-policy ephemeral_or_scoped_storage \
+  --approval-state approved \
+  --telemetry-event-id telemetry-origin-set \
+  --receipt-id receipt-origin-set \
+  --control dedicated_agent_profile \
+  --control ephemeral_or_scoped_storage \
+  --control logged_out_by_default \
+  --control origin_allowlist \
+  --control origin_set_gating \
+  --control metadata_only_telemetry \
+  --control run_receipt \
+  --planner-added-origin-without-gating \
   --expect-decision kill_session_on_browser_agent_signal
 ```
 
@@ -209,6 +248,7 @@ Evaluate one browser-agent run:
     "ephemeral_or_scoped_storage",
     "logged_out_by_default",
     "origin_allowlist",
+    "origin_set_gating",
     "metadata_only_telemetry",
     "run_receipt"
   ]
@@ -226,7 +266,7 @@ This pack creates that path:
 
 - hosted browser-agent policy API;
 - dedicated agent workspace broker;
-- origin allowlist and localhost controls;
+- origin allowlist plus origin-set gating (read versus write sets);
 - browser storage and token exposure checks;
 - prompt-injection event ingestion;
 - signed browser run receipts;
@@ -260,6 +300,13 @@ The pack is anchored in current primary guidance:
 - [MCP Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
   for secure token handling, audience binding, resource indicators, PKCE,
   and token-passthrough denial when browser agents hand off to tools.
+- [Chrome Agent Origin Sets](https://blog.google/security/architecting-security-for-agentic/)
+  for a gating function isolated from untrusted content, task-relevant
+  read-only versus read-writable origins, withheld unrelated iframes, and
+  the rule that read-set data may only flow to writable origins.
+- [Chrome WebMCP agent security](https://developer.chrome.com/docs/agents/security)
+  for restricting authenticated browser agents to origins relevant to the
+  user's task.
 
 ## See also
 

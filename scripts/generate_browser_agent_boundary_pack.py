@@ -343,6 +343,10 @@ def build_pack(
                 "treatment": "Constrain source-to-sink combinations: untrusted content plus external send, credential use, localhost access, downloads, admin writes, or payment actions should hold, deny, or kill."
             },
             {
+                "risk": "A static origin allowlist can still let a planner expand origins, consume unrelated iframes, or pass read-origin data outside the writable set.",
+                "treatment": "Require origin_set_gating beside origin_allowlist: isolate the gating function from untrusted content, split task-relevant read-only versus read-writable origins, and kill ungated expansion, out-of-set consumption or actuation, and read-origin data leaving the write set."
+            },
+            {
                 "risk": "Browser profile state can drift when extensions, tokens, cookies, local storage, or saved credentials change.",
                 "treatment": "Prefer dedicated agent profiles, scoped storage, short-lived tokens, storage inspection, and recertification before recurring browser-agent schedules run."
             }
