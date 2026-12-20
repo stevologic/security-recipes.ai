@@ -30792,99 +30792,47 @@
       "verification_steps": []
     },
     "CVE-2026-10520": {
-      "business_risk": "Critical unauthenticated OS command injection (CWE-78) on Ivanti Sentry enabling root-level remote code execution; CVSS 10; added to CISA KEV on 2026-06-11 with a 2026-06-14 due date. Exploitation is described as possible when the appliance is unmanaged and endpoints are externally reachable.",
-      "claim_evidence": [
-        {
-          "claim": "Ivanti Sentry (CPE product standalone_sentry)",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10520"
-        },
-        {
-          "claim": "Affected configurations include standalone_sentry up to excluding 10.5.2, from 10.6.0 up to excluding 10.6.2, and 10.7.0; Ivanti lists 10.5.1, 10.6.1, 10.7.0 and prior as affected",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10520"
-        },
-        {
-          "claim": "Ivanti Sentry 10.5.1, 10.6.1, 10.7.0 and prior are affected",
-          "kind": "affected_version",
-          "source_url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Sentry-CVE-2026-10520-CVE-2026-10523"
-        },
-        {
-          "claim": "Unaffected/resolved versions R10.5.2, R10.6.2, and R10.7.1 (also listed as 10.5.2, 10.6.2, 10.7.1)",
-          "kind": "fixed_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10520"
-        },
-        {
-          "claim": "Resolved versions 10.5.2, 10.6.2 and 10.7.1",
-          "kind": "fixed_version",
-          "source_url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Sentry-CVE-2026-10520-CVE-2026-10523"
-        },
-        {
-          "claim": "Customers resolve the vulnerabilities by updating the appliance to one of the fixed versions; patches available via vendor download portal / NMDM Admin > Infrastructure > Sentry",
-          "kind": "remediation",
-          "source_url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Sentry-CVE-2026-10520-CVE-2026-10523"
-        }
-      ],
-      "exposure_conditions": [
-        "Sentry appliance in an unmanaged state with its endpoints externally reachable",
-        "Management interfaces accessible from untrusted networks",
-        "Absence of mTLS with EPMM or restricted HTTPS access through Neurons for MDM"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-17T13:16:40Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-20T09:44:46Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update Ivanti Sentry to a vendor-resolved version (10.5.2, 10.6.2, or 10.7.1) per the Ivanti security advisory",
-        "Apply mitigations in accordance with vendor instructions and CISA BOD 26-04, including evaluation of internet exposure of each asset",
-        "Follow applicable BOD 26-04 guidance for cloud services or discontinue use if mitigations are unavailable"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2026-10520",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-81017",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-89720",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-97420",
-        "https://patchtonight.com/cve/CVE-2026-10520/",
-        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-074/",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:ivanti:standalone_sentry:10.7.0:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:ivanti:endpoint_manager_mobile:11.4.0.0:*:*:*:*:*:*:*&resultType=records",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-10523",
+        "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Sentry-CVE-2026-10520-CVE-2026-10523",
+        "https://www.cve.org/CVERecord?id=CVE-2026-10520",
         "https://cve.report/CVE-2026-10520",
-        "https://beazley.security/alerts-advisories/critical-vulnerabilities-in-ivanti-sentry-epmm-cve-2026-6973-cve-2026-10727-cve-2026-10520-cve-2026-10523",
-        "https://www.securityweek.com/ivanti-sentry-exploitation-attempts-hitting-honeypots/",
-        "https://cipherssecurity.com/cve/CVE-2026-10520/",
-        "https://www.fortiguard.com/outbreak-alert/ivanti-sentry-os-command-injection",
-        "https://www.fortiguard.com/threat-signal-report/6472/ivanti-sentry-pre-authentication-rce",
-        "https://www.tenable.com/cve/CVE-2026-10520",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/alerts/2026/10/14/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-urges-patching-critical-vulnerability-beyondtrust-remote-support",
-        "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-288-02",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a",
-        "https://www.cisa.gov/news-events/alerts/2026/10/13/cisa-urges-patching-newly-exploited-vulnerability-ivanti-connect-secure",
-        "https://www.cisa.gov/news-events/bulletins/sb26-166",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-281-01",
-        "https://www.cisa.gov/news-events/alerts/2026/09/27/critical-zero-day-vulnerabilities-exploited-citrix-netscaler-adc-gateway",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Sentry-CVE-2026-10520-CVE-2026-10523"
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-074/",
+        "https://sploitus.com/cve/CVE-2026-10520",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-10520/",
+        "https://patchtonight.com/cve/CVE-2026-10520/",
+        "https://www.cisa.gov/news-events/alerts/2026/10/13/cisa-urges-patching-newly-exploited-vulnerabilities-ivanti-connect-secure",
+        "https://www.cisa.gov/news-events/alerts/2025/01/22/cisa-and-fbi-release-advisory-how-threat-actors-chained-vulnerabilities-ivanti-cloud-service",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-213a?ref=stratagem.no",
+        "https://www.cisa.gov/news-events/alerts/2025/01/08/ivanti-releases-security-updates-connect-secure-policy-secure-and-zta-gateways",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.theregister.com/patches/2026/06/10/ivanti-urges-sentry-users-to-patch-two-critical-bugs/5253428",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "00219995e539039a42721f88a4db5d4667c77e537e237a9beec6e2f425c9cef0",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-10520",
-        "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Sentry-CVE-2026-10520-CVE-2026-10523"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD and full Ivanti advisory pages did not return complete body content on fetch; facts rely on search-indexed snippets and the CISA KEV catalog/JSON",
-        "No vendor-published inert, non-command verification procedure beyond version confirmation was retrieved",
-        "CPE uses standalone_sentry while CISA/Ivanti refer to Sentry; branch coverage for all prior releases is taken from listed NVD/CPE and advisory tables without additional confirmation",
-        "Third-party reports of a specific management port were not used"
+        "Authoritative sources have not yet been retrieved."
       ],
-      "verification_steps": [
-        "Confirm the installed Sentry version is listed as resolved (10.5.2, 10.6.2, or 10.7.1) using the product administrative interface described by the vendor",
-        "Review whether management interfaces remain restricted from untrusted networks as stated in CISA KEV notes"
-      ]
+      "verification_steps": []
     },
     "CVE-2026-109618": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -33398,110 +33346,48 @@
       "verification_steps": []
     },
     "CVE-2026-20253": {
-      "business_risk": "Critical missing authentication (CWE-306) in Splunk Enterprise allows an unauthenticated, network-reachable user to create or truncate arbitrary files via a PostgreSQL sidecar endpoint (CVSS 9.8). Splunk reported limited exploitation, and CISA added the CVE to KEV on 2026-06-18 with a 2026-06-21 due date.",
-      "claim_evidence": [
-        {
-          "claim": "The affected product is Splunk Enterprise (splunkd).",
-          "kind": "affected_product",
-          "source_url": "https://advisory.splunk.com/advisories/SVD-2026-0603"
-        },
-        {
-          "claim": "Affected versions are Splunk Enterprise 10.2.0 to 10.2.3 and 10.0.0 to 10.0.6; 10.4, 9.4, and 9.3 are not affected.",
-          "kind": "affected_version",
-          "source_url": "https://advisory.splunk.com/advisories/SVD-2026-0603"
-        },
-        {
-          "claim": "An unauthenticated, network-reachable user can create or truncate arbitrary files because a PostgreSQL sidecar service endpoint lacks authentication controls.",
-          "kind": "exposure",
-          "source_url": "https://advisory.splunk.com/advisories/SVD-2026-0603"
-        },
-        {
-          "claim": "Splunk Cloud Platform is not affected; Postgres sidecars are not used in Splunk Cloud.",
-          "kind": "exposure",
-          "source_url": "https://advisory.splunk.com/advisories/SVD-2026-0603"
-        },
-        {
-          "claim": "Fixed versions are Splunk Enterprise 10.4.0, 10.2.4, and 10.0.7, or higher.",
-          "kind": "fixed_version",
-          "source_url": "https://advisory.splunk.com/advisories/SVD-2026-0603"
-        },
-        {
-          "claim": "Upgrade Splunk Enterprise to 10.4.0, 10.2.4, and 10.0.7, or higher.",
-          "kind": "remediation",
-          "source_url": "https://advisory.splunk.com/advisories/SVD-2026-0603"
-        },
-        {
-          "claim": "If upgrade cannot be performed immediately, mitigate by disabling the PostgreSQL sidecar service; do not apply that workaround if Edge Processor, OpAmp, or SPL2 data pipelines are used on the instance.",
-          "kind": "remediation",
-          "source_url": "https://advisory.splunk.com/advisories/SVD-2026-0603"
-        },
-        {
-          "claim": "The vendor published no detections for this vulnerability.",
-          "kind": "verification",
-          "source_url": "https://advisory.splunk.com/advisories/SVD-2026-0603"
-        }
-      ],
-      "exposure_conditions": [
-        "Splunk Enterprise 10.0.0 through 10.0.6 or 10.2.0 through 10.2.3 with the PostgreSQL sidecar service in use",
-        "Unauthenticated users who can reach the PostgreSQL sidecar service endpoint over the network",
-        "Splunk Enterprise 9.4 and earlier are not affected",
-        "Splunk Cloud Platform is not affected because Postgres sidecars are not used there",
-        "Vendor workaround of disabling the PostgreSQL sidecar removes impact but breaks Edge Processor, OpAmp, and SPL2 data pipelines"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-17T13:12:49Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-20T09:39:09Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade Splunk Enterprise to 10.0.7, 10.2.4, 10.4.0, or a later release listed as fixed in SVD-2026-0603.",
-        "If an immediate upgrade is not possible, disable the PostgreSQL sidecar service using the vendor-documented local server.conf postgres disable setting and restart Splunk Enterprise. Do not use this workaround on instances that require Edge Processor, OpAmp, or SPL2 data pipelines.",
-        "For KEV-covered environments, apply vendor mitigations in accordance with CISA BOD 26-04, evaluate each asset's internet exposure, and discontinue use if mitigations are unavailable."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-20253?ref=cvefinder.io",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-26017",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-98317",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-82710",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-81017",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-72317",
-        "https://cipherssecurity.com/cve/CVE-2026-20253/",
-        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-HET-KALARIYA-CVE-2026-20253",
-        "https://safe.security/resources/blog/cve-2026-20253-splunk-enterprise-10-x-unauthenticated-arbitrary-file-write-to-rce-via-postgresql-sidecar-recovery-endpoint/",
-        "https://blog.halosecurity.com/cve-2026-20253-splunk-enterprise-arbitrary-file-creation/",
-        "https://www.penligent.ai/hackinglabs/splunk-cve-2026-20253/",
         "https://advisory.splunk.com/advisories/SVD-2026-0603",
-        "https://www.sentinelone.com/vulnerability-database/cve-2026-20253/",
-        "https://fortiguard.fortinet.com/threat-signal-report/6470",
-        "https://www.cyber-defence.io/tools/cve/CVE-2026-20253",
-        "https://advisory.splunk.com/advisories?ref=onhexgroup.ir",
-        "https://advisory.splunk.com/advisories/SVD-2026-0801.html",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-urges-patching-critical-vulnerability-beyondtrust-remote-support",
+        "https://advisory.splunk.com/advisories/SVD-2026-1107",
+        "https://advisory.splunk.com/advisories/SVD-2026-0610",
+        "https://advisory.splunk.com/advisories/SVD-2026-1002",
+        "https://advisory.splunk.com/advisories/SVD-2026-0604",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-20253",
+        "https://www.cve.org/CVERecord?id=CVE-2026-20253&ref=blog.halosecurity.com",
+        "https://sploitus.com/exploit?id=KS:EXPLOITS-MULTI-HTTP-SPLUNK_CVE_2026_20253_RCE",
+        "https://avd.aquasec.com/nvd/2026/cve-2026-20253/",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://helix.ml/threat-watch/i/splunk-patches-140-flaws-across-enterprise-enterprise-security-and-soar-including-critical-rce-and-auth-bypass",
+        "https://www.splunk.com/en_us/product-security.html",
+        "https://jp.tenable.com/plugins/was/115266",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-20253/",
+        "https://www.cisa.gov/news-events/alerts/2026/06/18/cisa-adds-one-known-exploited-vulnerability-catalog",
+        "https://www.cisa.gov/news-events/bulletins/sb26-236",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cve.org/CVERecord?id=CVE-2026-20253"
+        "https://community.splunk.com/t5/Splunk-Enterprise/Is-Postgres-sidecar-loaded-on-demand/m-p/762415#M24441",
+        "https://www.tenable.com/plugins/nessus/320366",
+        "https://advisory.splunk.com/advisories/SVD-2025-0603"
       ],
       "schema_version": 2,
       "source_fingerprint": "706a99eaca21197ef77dfd54b7b57c3232e9e2ac6d78741aea3acab66fee10b8",
-      "source_urls": [
-        "https://advisory.splunk.com/advisories/SVD-2026-0603"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD HTML page could not be retrieved in this session; NVD search snippets match the vendor advisory description and version ranges.",
-        "The vendor lists Detections as None, so no authoritative positive or negative test procedure is published.",
-        "The advisory does not specify sidecar listen address, port, or default interface exposure beyond a network-reachable unauthenticated user.",
-        "Splunk PSIRT noted limited exploitation without detailing scope, indicators, or ransomware use (CISA lists ransomware use as Unknown)."
+        "Gathering authoritative sources before enrichment."
       ],
-      "verification_steps": [
-        "Confirm the installed Splunk Enterprise version against the SVD-2026-0603 product status table (fixed releases: 10.0.7, 10.2.4, 10.4.0 or higher).",
-        "If the workaround is used, confirm the documented PostgreSQL sidecar disable setting is present in local configuration and that Splunk Enterprise was restarted.",
-        "Do not send unauthenticated requests to sidecar or file-operation endpoints to test this vulnerability.",
-        "The vendor published no detections for this issue."
-      ]
+      "verification_steps": []
     },
     "CVE-2026-20349": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -34165,72 +34051,50 @@
       ]
     },
     "CVE-2026-25089": {
-      "business_risk": "Critical unauthenticated OS command injection (CWE-78, CVSS 3.1 9.8) in the FortiSandbox, FortiSandbox Cloud, and FortiSandbox PaaS web UI that may allow unauthorized command execution via crafted HTTP requests. CISA added the CVE to the KEV catalog on 2026-07-16 with a 2026-07-19 due date, forensic triage required under BOD 26-04, and unknown ransomware campaign use.",
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
-      "exposure_conditions": [
-        "Unauthenticated remote attacker",
-        "Specifically crafted HTTP requests against the WEB UI/GUI",
-        "Network-reachable FortiSandbox, FortiSandbox Cloud, or FortiSandbox PaaS management interface",
-        "Internet or untrusted-network exposure of the GUI (CISA requires stakeholders to evaluate each asset's internet exposure)"
-      ],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-17T13:15:04Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-20T09:42:06Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "FortiSandbox 5.0.0 through 5.0.5: upgrade to 5.0.6 or above",
-        "FortiSandbox 4.4.0 through 4.4.8: upgrade to 4.4.9 or above",
-        "FortiSandbox 4.2 all versions: migrate to a fixed release",
-        "FortiSandbox PaaS 5.0.4 through 5.0.5: upgrade to 5.0.6 or above",
-        "FortiSandbox Cloud 5.0.4 through 5.0.5: vendor states the issue was remediated in 5.0.6 (not released) and customers do not need to perform any action",
-        "Apply vendor mitigations in accordance with CISA KEV required action, BOD 26-04 prioritizing security updates based on risk, and CISA forensics triage requirements; follow BOD 26-04 cloud-service guidance or discontinue use if mitigations are unavailable"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/cve-2026-25089?ref=bordercybergroup.com",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-88789",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-89789",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-85089",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-31789",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-80789",
+        "https://serversecuritycenter.com/en/cve/CVE-2026-25089",
+        "https://www.cve.org/CVERecord?id=CVE-2026-25089",
+        "https://www.fortiguard.com/psirt/FG-IR-26-141",
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-073/",
+        "https://cve.report/CVE-2026-25089",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-25089/",
+        "https://dailysecurityreview.com/resources/fortinet-fortisandbox-cve-2026-25089-allows-unauthenticated-rce-2/",
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-25089",
+        "https://blacktree.nl/2026/07/16/cisa-confirmed-two-fortisandbox-exploits-a-third-was-reported-a-month-earlier/",
         "https://fortiguard.fortinet.com/psirt?product=FortiOS,FortiOS-6K7K,FortiSandbox&severity=5,4",
-        "https://fortiguard.fortinet.com/psirt/FG-IR-26-134",
-        "https://fortiguard.fortinet.com/known-exploited-threats",
+        "https://fortiguard.fortinet.com/psirt?page=2&date=&severity=&product=FortiOS-6K7K,FortiClientWindows,FortiMail,FortiAnalyzer,IPS%20Engine,FortiManager,FortiSIEM,FortiAnalyzer-BigData,FortiOS,FortiIsolator,FortiEDR,FortiWLM,FortiGuest&component=&discovered=&attack_type=&version=",
         "https://fortiguard.fortinet.com/psirt?product=FortiSandbox%2CMeru+Controller%2CFortiClientAndroid%2CFortiMail%2CFortiOS-6K7K%2CFortiDDoS-F%2CFortiCache%2CFortiSIEM%2CFortiOS&severity=1%2C4%2C2",
-        "https://fortiguard.fortinet.com/psirt?severity=3",
-        "https://fortiguard.fortinet.com/psirt?severity=4%2C2&product=FortiClientWindows%2CFortiProxy",
-        "https://fortiguard.fortinet.com/threat-signal-report/6470",
-        "https://fortiguard.fortinet.com/encyclopedia/ips/62510",
+        "https://fortiguard.fortinet.com/psirt/FG-IR-26-089",
         "https://fortiguard.fortinet.com/encyclopedia/endpoint-vuln/91052",
-        "https://fortiguard.fortinet.com/encyclopedia/endpoint-vuln/87654",
-        "https://labs.cloudsecurityalliance.org/research/csa-research-note-fortisandbox-triple-cve-exploitation-20260/",
-        "https://x.com/NCIIPC/status/2064978229698740232",
-        "https://gbhackers.com/fortinet-fortisandbox-vulnerability-2/",
-        "https://app.opencve.io/cve/CVE-2026-106170",
-        "https://cibersafety.com/en/critical-flaws-fortisiem-fortisandbox/",
-        "https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/886e2add-94cb-11f1-8c5a-8e4c95ff11ac/FortiSandbox-5.0.7-Administration_Guide.pdf",
-        "https://x.com/DailyDarkWeb/status/2110241718083932180",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print"
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-25289",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-24889",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=Fortinet&field_date_added_wrapper=year&field_cve=&sort_by=field_date_added&items_per_page=20&url=&f%255B0%255D=vendor_project%253A813",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/alerts/2026/06/18/cisa-urges-hardening-fortinet-devices-after-reports-credential-exposure"
       ],
       "schema_version": 2,
       "source_fingerprint": "59804f921a2da39fe981f0a456a7ebf93e98cb73f9fdc13f2527890195cf5ed4",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2026-25089?ref=bordercybergroup.com"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The Fortinet HTML advisory table omits FortiSandbox 4.2 while the vendor CSAF lists 4.2 all versions as known_affected with a migrate-to-fixed-release remediation",
-        "NVD describes FortiSandbox 4.2 all versions and lists affected 4.2.1 through 4.2.8 (CPE 4.2.0 through 4.2.8 inclusive) versus CSAF 4.2 all versions",
-        "No authoritative source provided an inert, product-specific procedure (such as a documented version-display location) to confirm the installed release",
-        "Fortinet advisory listed Known Exploited: No at June 2026 publication; CISA added the CVE to KEV on 2026-07-16",
-        "Direct fetch of the NVD detail page returned no content; NVD facts are taken from search-result excerpts of that page"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the running product and version against the vendor advisory solution table (unaffected or upgraded releases)",
-        "Evaluate whether the WEB UI/GUI is reachable from untrusted networks or the internet, as required by CISA KEV guidance for this CVE"
-      ]
+      "verification_steps": []
     },
     "CVE-2026-3055": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -34577,49 +34441,40 @@
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-17T13:10:57Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-20T09:37:09Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2026-35273",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-98173",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80973",
         "https://www.oracle.com/security-alerts/alert-cve-2026-35273.html",
-        "https://blogs.oracle.com/security/security-alert-cve-2026-35273-released",
-        "https://blogs.oracle.com/security/tag/cve-2026-35273",
-        "https://www.oracle.com/security-alerts/cve-2026-35273verbose.html",
-        "https://community.oracle.com/mosc/discussion/4600095/peopletools-patch-for-cve-2026-35273",
-        "https://docs.oracle.com/ja/cloud/paas/goldengate-service/ocigg/oracle-cloud-infrastructure-goldengate-versions.html",
-        "https://docs.oracle.com/en/cloud/paas/visual-builder/visualbuilder-manage-development-process/check-security-vulnerabilities-your-projects-npm-packages-dependencies.html",
-        "https://community.oracle.com/CustomerConnect/discussions/tagged/product-notice/p1",
-        "https://docs.oracle.com/en/database/oracle/apex/26.2/htmrn/new-features.html",
-        "https://www.oracle.com/security-alerts/cspusep2026.html",
         "https://www.cve.org/CVERecord?id=CVE-2026-35273",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-35273/",
         "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-072/",
+        "https://blog.ostorlab.co/oracle-peoplesoft-rce-cve-2026-35273.html",
+        "https://retaliatornation.io/vulnerabilities/cve-2026-35273",
         "https://cve.report/CVE-2026-35273",
-        "https://radar.offseq.com/threat/cve-2026-35273-vulnerability-in-the-peoplesoft-ent-9ad1390c",
-        "https://beazley.security/alerts-advisories/critical-vulnerability-in-oracle-peoplesoft-enterprise-peopletools-under-active-exploitation-cve-2026-35273",
-        "https://censys.com/advisory/cve-2026-35273/",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print"
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-JONATHAN1010-CVE-2026-35273",
+        "https://github.com/advisories/GHSA-25mw-359m-f6rj",
+        "https://blogs.oracle.com/security/security-alert-cve-2026-35273-released",
+        "https://www.oracle.com/security-alerts/cve-2026-35273verbose.html",
+        "https://community.oracle.com/mosc/discussion/4599522/peopletools-oracle-security-alert-cve-2026-35273",
+        "https://community.oracle.com/mosc/discussion/4600095/peopletools-patch-for-cve-2026-35273",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/bulletins/sb26-173",
+        "https://www.cisa.gov/news-events/bulletins/sb26-208",
+        "https://www.cisa.gov/news-events/bulletins/sb26-257",
+        "https://www.cisa.gov/news-events/bulletins/sb26-236"
       ],
       "schema_version": 2,
       "source_fingerprint": "4456741e137b13b3593b6fcc4602ac4ba58439451ee412e0dc502e69f1a9700f",
-      "source_urls": [
-        "https://www.oracle.com/security-alerts/alert-cve-2026-35273.html",
-        "https://www.oracle.com/security-alerts/cve-2026-35273verbose.html",
-        "https://blogs.oracle.com/security/security-alert-cve-2026-35273-released",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-35273",
-        "https://www.cve.org/CVERecord?id=CVE-2026-35273"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Oracle public advisory and CSAF list only affected versions 8.61 and 8.62; they do not publish a concrete patched PeopleTools patch-set version.",
-        "Detailed mitigation and installation steps are only in My Oracle Support document CPU187 and are not available in public vendor text.",
-        "No authoritative public inert verification procedure, version string, or configuration check was published.",
-        "NVD browse did not return page body; NVD facts are taken from search snippets that match Oracle and CISA.",
-        "Third-party exploitation endpoint reports were not used because they are not NVD, CNA, or vendor advisory sources."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -35224,190 +35079,97 @@
       "verification_steps": []
     },
     "CVE-2026-48558": {
-      "business_risk": "Critical authentication bypass (CISA KEV) in SimpleHelp OIDC flow that can let a remote unauthenticated attacker obtain a technician session and access managed endpoints when OIDC and group-authenticated logins are enabled.",
-      "claim_evidence": [
-        {
-          "claim": "SimpleHelp 5.5.15 and earlier and some 6.0 pre-release versions (before 6.0 RC2)",
-          "kind": "affected_version",
-          "source_url": "https://guides.simple-help.com/kb---security-vulnerabilities-05-2026"
-        },
-        {
-          "claim": "Vulnerable only when OIDC is enabled, a Technician Group uses that OIDC provider, and Allow group authenticated logins is enabled on the group",
-          "kind": "exposure",
-          "source_url": "https://simple-help.com/blogs/cve-2026-48558-what-you-need-to-know-about-the-simplehelp-oidc-authentication-bypass"
-        },
-        {
-          "claim": "SimpleHelp 5.5.16 and SimpleHelp 6.0 RC2 or later are not affected",
-          "kind": "fixed_version",
-          "source_url": "https://simple-help.com/blogs/cve-2026-48558-what-you-need-to-know-about-the-simplehelp-oidc-authentication-bypass"
-        },
-        {
-          "claim": "Review group-authenticated Technician accounts in Administration and search logs for New Anon configuration-save entries",
-          "kind": "verification",
-          "source_url": "https://simple-help.com/blogs/cve-2026-48558-what-you-need-to-know-about-the-simplehelp-oidc-authentication-bypass"
-        }
-      ],
-      "exposure_conditions": [
-        "OIDC authentication is enabled and at least one OIDC provider is configured",
-        "At least one Technician Group is associated with that OIDC provider",
-        "Allow group authenticated logins is enabled on that Technician Group",
-        "The SimpleHelp server is reachable from an IP permitted by technician login filters and authentication filters are satisfied"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-17T13:09:18Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-20T09:34:50Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade 5.5.x servers to SimpleHelp 5.5.16",
-        "Upgrade 6.0 pre-release servers to SimpleHelp 6.0 RC2 or later",
-        "If an immediate upgrade is not possible, restrict technician authentication to approved source IP addresses",
-        "Follow vendor security-update guidance and CISA BOD 26-04 for exposed assets"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2026-48558",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-48558",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-89558",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-89858",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-48858",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-55858",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-97558",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-90058",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80558",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-43158",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:simple-help:simplehelp:5.4.4:*:*:*:*:*:*:*&resultType=records",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-93582",
+        "https://simple-help.com/security/simplehelp-security-update-2026-05",
         "https://guides.simple-help.com/kb---security-vulnerabilities-05-2026",
-        "https://simple-help.com/blog",
         "https://simple-help.com/blogs/cve-2026-48558-what-you-need-to-know-about-the-simplehelp-oidc-authentication-bypass",
-        "https://simple-help.com/blogs/http-headers-are-doing-more-work-than-you-think",
-        "http://simple-help.com/media/static/jwrapper/jwutils/JWOsType.html",
-        "https://simple-help.com/kb---delays-in-connecting-to-remote-access-services-after-updating",
-        "https://simple-help.com/kb---launching-simplehelp-on-linux-produces-a-libjvmso-error",
-        "https://simple-help.com/blogs/the-powershell-script-that-worked-everywhere----except-where-it-mattered",
-        "https://simple-help.com/kb---cloning-the-remote-access-service",
-        "https://simple-help.com/whats-new-in-simplehelp-60",
-        "https://its.ny.gov/2026-061",
+        "https://simple-help.com/blog",
+        "https://simple-help.com/blogs/security-product-interference-and-update-anxiety-in-simplehelp",
         "https://www.cve.org/CVERecord?id=CVE-2026-48558",
-        "https://beazley.security/alerts-advisories/critical-authentication-bypass-in-simplehelp-cve-2026-48558",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print"
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-48558/",
+        "https://howtofix.guide/simplehelp-cve-2026-48558-oidc-bypass/",
+        "https://github.com/J4ck3LSyN-Gen2/CVE-2026-48558",
+        "https://www.tenable.com/plugins/nessus/333310",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-163a",
+        "https://www.cisa.gov/news-events/alerts/2025/06/12/cisa-releases-cybersecurity-advisory-simplehelp-rmm-vulnerability",
+        "https://www.cisa.gov/sites/default/files/2025-06/aa25-163a-ransomware-simplehelp-rmm-compromise.pdf",
+        "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-57727",
+        "https://simple-help.com/release-news"
       ],
       "schema_version": 2,
       "source_fingerprint": "fcb3fcfe37fc849adf8fad22285f36113f3a9016e44c2095975544b7ba34af44",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-48558",
-        "https://guides.simple-help.com/kb---security-vulnerabilities-05-2026",
-        "https://simple-help.com/blogs/cve-2026-48558-what-you-need-to-know-about-the-simplehelp-oidc-authentication-bypass"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD HTML detail page did not return body content in this session",
-        "Exact 6.0 pre-release build identifiers other than RC2 are not fully enumerated on retrieved vendor pages",
-        "Log file locations vary by operating system and install path"
+        "pending authoritative source review"
       ],
-      "verification_steps": [
-        "Confirm the running SimpleHelp version is 5.5.16 or 6.0 RC2 or later in the product administration interface",
-        "In Administration, Technicians, use the gear control to show group-authenticated users and review for unrecognized names or emails",
-        "Review server logs for configuration-save entries indicating New Anon technician registration"
-      ]
+      "verification_steps": []
     },
     "CVE-2026-48907": {
-      "business_risk": "Critical improper access control in the Joomla Content Editor (JCE) extension can let unauthenticated users create editor profiles and upload/execute PHP, enabling full site takeover. CISA lists it as known exploited (KEV added 2026-06-16). CNA CVSS 4.0 is 10.0 CRITICAL. Vendor states updating closes the entry point but does not remove a prior compromise.",
-      "claim_evidence": [
-        {
-          "claim": "Affected product is the JCE editor extension for Joomla (CNA/NVD: Joomla Content Editor (JCE) extension for Joomla / joomlacontenteditor.net; CISA: Widget Factory Joomla Content Editor).",
-          "kind": "affected_product",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2026-48907"
-        },
-        {
-          "claim": "CNA product status: affected at 1.0.0-2.9.99.4 (default status unaffected).",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2026-48907"
-        },
-        {
-          "claim": "NVD lists Joomla Content Editor (JCE) extension for Joomla affected 1.0.0-2.9.99.4 and CPE up to (excluding) 2.9.99.5.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/cve-2026-48907"
-        },
-        {
-          "claim": "Unauthenticated users can create/upload new editor profiles, ultimately resulting in PHP code upload and execution (CWE-284).",
-          "kind": "exposure",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2026-48907"
-        },
-        {
-          "claim": "Free patch package for JCE 2.7.x to 2.9.x backports CVE-2026-48907 fixes for sites that cannot run the current release; it does not include 2.9.99.6 hardening; install via Joomla Installer after backup/test.",
-          "kind": "remediation",
-          "source_url": "https://www.joomlacontenteditor.net/downloads/editor/security-patch/security-patch-for-jce-2-7-x-to-2-9-x"
-        }
-      ],
-      "exposure_conditions": [
-        "Joomla site with the JCE editor extension installed",
-        "JCE versions reported affected as 1.0.0 through 2.9.99.4 (all versions prior to 2.9.99.5)",
-        "No authentication required: unauthenticated users can upload/create editor profiles",
-        "Network-accessible site; vendor states lack of public registration does not make a site safe",
-        "CISA KEV: known exploited in the wild"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-17T13:18:39Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-20T09:47:12Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update JCE to 2.9.99.5 or later using the Joomla Updater or the vendor download; the CVE is patched in 2.9.99.5",
-        "Vendor recommended current release at advisory time: JCE Pro 2.9.99.9 (later releases add hardening beyond the CVE fix, starting 2.9.99.6)",
-        "If the site cannot run current JCE (older PHP or Joomla), install the vendor free security-patch package for JCE 2.7.x to 2.9.x; it patches this CVE only and does not include 2.9.99.6+ hardening",
-        "Back up and test the stopgap patch on a copy before a live install; vendor provides it as-is with no warranty",
-        "If unable to update or apply the patch, uninstall JCE",
-        "If compromise is suspected, patch first so the attack cannot be reinstated, then remove unexpected profiles and uploaded files, change administrator/database/hosting credentials, and run a server-side malware scan"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://avd.aquasec.com/nvd/2026/cve-2026-48907/",
-        "https://www.cyber-defence.io/tools/cve/CVE-2026-48907",
-        "https://tridentstack.com/cve/CVE-2026-48907",
-        "https://sploitus.com/cve/CVE-2026-48907",
-        "https://knoxsystems.com/cve-database/cve-2026-48907",
-        "https://github.com/sec0x/CVE-2026-48907",
-        "https://www.bitsight.com/groma-explorer/cve-2026-48907",
-        "https://en.findby.co.kr/search/48907?page=10",
-        "https://cve.report/CVE-2026-48907",
-        "https://www.gov.br/cisc/pt-br/alertas-de-ciberseguranca/rce-pre-autenticado-no-jce-pro-cve-2026-48907",
-        "https://www.upguard.com/vulnerabilities/cve-2026-48907",
-        "https://github.com/ywh-jfellus/CVE-2026-48907/blob/main/poc.py",
-        "https://github.com/0xgh057r3c0n/CVE-2026-48907/blob/main/CVE-2026-48907.yaml",
-        "https://cvefeed.io/vuln/detail/CVE-2026-48907",
-        "https://github.com/ywh-jfellus/CVE-2026-48907",
         "https://nvd.nist.gov/vuln/detail/cve-2026-48907",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-89407",
-        "https://www.joomlacontenteditor.net/downloads/editor/security-patch/security-patch-for-jce-2-7-x-to-2-9-x",
-        "https://www.joomlacontenteditor.net/news?start=10",
+        "https://www.cve.org/CVERecord?id=CVE-2026-48907",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-48907/",
+        "https://nacsa.gov.my/advisory12.php",
+        "https://cve.report/CVE-2026-48907",
+        "https://app.opencve.io/cve/CVE-2026-48907",
+        "https://secalerts.co/vulnerability/CVE-2026-48907",
+        "https://tridentstack.com/cve/CVE-2026-48907",
+        "https://ismalicious.com/cve/CVE-2026-48907",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-48907/",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://www.joomlacontenteditor.net/news/jce-security-update-and-a-free-patch-for-older-sites",
+        "https://www.joomlacontenteditor.net/news/jce-3-0-8-and-2-9-99-17-released-security-update",
+        "https://www.joomlacontenteditor.net/news/jce-3-0-7-and-2-9-99-16-released-security-update",
         "https://www.joomlacontenteditor.net/news/jce-pro-2-9-99-7-released",
-        "https://joomlacontenteditor.net/support/changelog/editor",
-        "https://www.cve.org/CVERecord?id=CVE-2026-48907"
+        "https://mysites.guru/blog/jce-3-0-7-security-update/",
+        "https://www.joomlacontenteditor.net/support/changelog/editor",
+        "https://www.joomlacontenteditor.net/support/changelog/editor/30x",
+        "https://www.joomlacontenteditor.net/support/changelog/aia",
+        "https://www.cisa.gov/news-events/bulletins/sb26-152",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "f6f4727ef8682035afd039bc13f63a8c64ff686588e6bd021bdc95ba51875445",
       "source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2026-48907",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-48907",
-        "https://www.joomlacontenteditor.net/downloads/editor/security-patch/security-patch-for-jce-2-7-x-to-2-9-x"
+        "https://www.joomlacontenteditor.net/news/jce-security-update-and-a-free-patch-for-older-sites",
+        "https://www.joomlacontenteditor.net/support/changelog/editor"
       ],
-      "status": "complete",
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD HTML could not be retrieved in this session (JavaScript-only page); NVD facts used are from the NVD search snippet plus CNA/CVE.org",
-        "CNA encodes affected versions as the single string 1.0.0-2.9.99.4 rather than a structured range",
-        "Vendor says JCE 2.6.x does not appear affected in a default configuration but that this is not independently verified; 2.6.x remains unsupported",
-        "Vendor release notes discuss JCE Pro while CNA/NVD name the JCE editor extension; changelog records the CVE fix under JCE Editor 2.x 2.9.99.5",
-        "Stopgap patch does not include later hardening; remaining residual risk on unpatched platforms is not fully specified"
+        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
       ],
-      "verification_steps": [
-        "Confirm the installed JCE version is 2.9.99.5 or later in Joomla extension management",
-        "In Components -> JCE Editor -> Editor Profiles, look for unexpected profiles (meaningless auto-generated names, unusual order) and profiles that permit PHP or other script uploads in Permitted File Extensions",
-        "Review web server access logs for unauthenticated requests to the vendor-identified JCE profile import task",
-        "Inspect images, media, and tmp folders for unexpected PHP files or filenames containing php; those folders should not normally contain PHP",
-        "Treat unexpected profiles, import-task log hits, or planted PHP files as possible prior compromise; updating does not clean an already compromised site"
-      ]
+      "verification_steps": []
     },
     "CVE-2026-48939": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -37246,100 +37008,47 @@
       "verification_steps": []
     },
     "CVE-2026-8452": {
-      "business_risk": "CISA KEV-listed memory-buffer flaw in customer-managed NetScaler ADC and NetScaler Gateway. Vendor and NVD describe unauthenticated network impact as unpredictable or erroneous behavior and denial of service when the appliance is a Gateway or AAA virtual server. CISA requires applying vendor mitigations on a short KEV due date; ransomware campaign use is unknown.",
-      "claim_evidence": [
-        {
-          "claim": "Affected products are NetScaler ADC and NetScaler Gateway.",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8452"
-        },
-        {
-          "claim": "NetScaler ADC is affected on 14.1 before 72.61, 13.1 before 63.18, 14.1 FIPS before 72.61, and 13.1 FIPS and NDcPP before 37.272; NetScaler Gateway is affected on 14.1 before 72.61 and 13.1 before 63.18.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8452"
-        },
-        {
-          "claim": "Supported affected versions include NetScaler ADC and Gateway 14.1 before 14.1-72.61, 13.1 before 13.1-63.18, NetScaler ADC FIPS before 14.1-72.61 FIPS, and NetScaler ADC FIPS and NDcPP before 13.1-37.272; Secure Private Access Hybrid NetScaler instances are also affected.",
-          "kind": "affected_version",
-          "source_url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696604"
-        },
-        {
-          "claim": "The memory overflow can lead to unpredictable or erroneous behavior and denial of service if the appliance is configured as a Gateway (SSL VPN, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server.",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8452"
-        },
-        {
-          "claim": "Customers should install NetScaler ADC and NetScaler Gateway 14.1-72.61 and later releases.",
-          "kind": "fixed_version",
-          "source_url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696604"
-        }
-      ],
-      "exposure_conditions": [
-        "Customer-managed NetScaler ADC or NetScaler Gateway (including Secure Private Access Hybrid using NetScaler instances) on an affected build.",
-        "Appliance configured as a Gateway (SSL VPN, ICA Proxy, CVPN, RDP Proxy) or as an AAA virtual server.",
-        "Citrix-managed cloud services and Citrix-managed Adaptive Authentication are stated as already updated by Citrix and not a customer-action exposure."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-16T14:36:55Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-20T09:32:40Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade customer-managed NetScaler ADC and NetScaler Gateway 14.1 to 14.1-72.61 or later.",
-        "Upgrade customer-managed NetScaler ADC and NetScaler Gateway 13.1 to 13.1-63.18 or later.",
-        "Upgrade NetScaler ADC 14.1 FIPS to 14.1-72.61 FIPS or later.",
-        "Upgrade NetScaler ADC 13.1 FIPS and NDcPP to 13.1-37.272 or later.",
-        "Upgrade affected Secure Private Access Hybrid NetScaler instances to the same recommended builds.",
-        "Apply vendor mitigations in accordance with CISA KEV required action and BOD 26-04 internet-exposure and patching guidance. Citrix states there are no workarounds; upgrading is the prescribed path."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-8452",
-        "https://www.cve.org/cverecord?id=CVE-2026-8452",
-        "https://avd.aquasec.com/nvd/2026/cve-2026-8452/",
-        "https://securityonline.info/cve-watchtower/cve-2026-8452/",
-        "https://www.ervik.as/cves/CVE-2026-8452",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-8452",
-        "https://www.cyber-defence.io/tools/cve/CVE-2026-8452",
-        "https://cipherssecurity.com/cve/CVE-2026-8452/",
-        "https://blog.gridinsoft.com/cve-2026-8452-citrix-netscaler-exploited/",
-        "https://ismalicious.com/cve/CVE-2026-8452",
-        "https://www.penligent.ai/hackinglabs/cve-2026-8452/",
-        "https://github.com/advisories/ghsa-r7wg-r5wj-c765",
-        "https://www.ionix.io/threat-center/cve-2026-8452/",
-        "https://www.rapid7.com/db/vulnerabilities/cve-2026-8452/",
-        "https://cyberupdates365.com/citrix-netscaler-cve-2026-8452-rce/",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-84502",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80852",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-85216",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-74510",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:citrix:netscaler_application_delivery_controller:12.1-55.302:*:*:*:fips:*:*:*&resultType=records",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-8451",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-84452",
+        "https://www.cve.org/CVERecord?id=CVE-2026-8452",
+        "https://www.greenbone.net/en/blog/citrix-netscaler-ctx696604-vulnerabilities/",
         "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696604",
-        "https://support.citrix.com/external/article/CTX696710/microsoft-security-update-validation-rep.html",
-        "https://support.citrix.com/external/article/CTX691478/security-bulletins-for-xenserver.html",
-        "https://support.citrix.com/external/article/CTX696836/xenserver-security-update-for-multiple-i.html",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print"
+        "https://cve.report/CVE-2026-8452",
+        "https://app.opencve.io/cve/CVE-2026-8452",
+        "https://deceptioncheck.ai/blog/cve-2026-8452-citrix-netscaler-preauth-rce.html",
+        "https://blog.sekurity.de/blog/insekurity-week-cw35-2026-citrix-netscaler-saml/",
+        "https://blog.openvpn.net/cve-2026-8452-citrix-netscaler-exploited",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://cisa.gov/kev",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?page=100",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=iOS&sort_by=field_date_added&items_per_page=20",
+        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:citrix:netscaler_application_delivery_controller:12.1-55.304:*:*:*:ndcpp:*:*:*&resultType=records",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-8452/"
       ],
       "schema_version": 2,
       "source_fingerprint": "36b62eee4852596dc0377f6f450c5ae30853d6ba833a1189aabfc91de33be57d",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-8452",
-        "https://www.cve.org/cverecord?id=CVE-2026-8452",
-        "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696604"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The full Citrix CTX696604 HTML page did not load in retrieval; affected versions, exposure, and upgrade targets are taken from NVD, the CVE/CNA record, CISA KEV, Citrix search excerpts of CTX696604, and the Citrix Community security-update post.",
-        "Vendor and CISA describe denial of service and unpredictable behavior; this enrichment does not treat unofficial RCE write-ups as source facts.",
-        "CISA lists ransomware campaign use as unknown and forensic triage required as No on the KEV catalog entry.",
-        "Later NetScaler bulletins publish newer builds for other CVEs; this CVE’s documented first fixed builds remain 14.1-72.61, 13.1-63.18, 14.1-72.61 FIPS, and 13.1-37.272."
+        "Authoritative sources for CVE-2026-8452 have not yet been consulted. Searching NVD, CISA, and the Citrix advisory before making any claims."
       ],
-      "verification_steps": [
-        "Confirm whether each instance is customer-managed NetScaler ADC/Gateway (or SPA Hybrid) versus Citrix-managed cloud or Adaptive Authentication.",
-        "Compare the installed branch and build with the vendor/NVD affected ranges and the corresponding fixed builds.",
-        "Review configuration for Gateway (SSL VPN, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server presence, as described in Citrix guidance (AAA vserver or Gateway VPN vserver).",
-        "After upgrade, confirm the running build is at or later than the fixed build for that product family."
-      ]
+      "verification_steps": []
     },
     "CVE-2026-84869": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
