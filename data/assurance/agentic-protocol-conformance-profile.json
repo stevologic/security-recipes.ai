@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-08",
+  "last_reviewed": "2026-12-20",
   "intent": "Create a buyer-grade protocol conformance layer for SecurityRecipes so MCP, A2A, agent identity, prompt-injection, and standards drift are translated into generated evidence, deterministic runtime decisions, and MCP-readable diligence artifacts.",
   "positioning": {
     "buyer": "AI platform, product security, AppSec, GRC, procurement security, and acquisition diligence teams",
@@ -41,6 +41,8 @@
       "log_level_requested",
       "roots_method",
       "roots_treated_as_access_control",
+      "transport",
+      "legacy_http_sse_transport",
       "agent_card_signed",
       "extended_card_authenticated",
       "protocol_version_observed",
@@ -170,7 +172,16 @@
       "published": "2026-07-28",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
       "source_class": "protocol_specification",
-      "why_it_matters": "The 2026-07-28 deprecated-features registry lists Roots, Sampling, and Logging (SEP-2577) with tool-parameter or resource-URI, provider-API, and stderr or OpenTelemetry migration paths and earliest removal on or after 2027-07-28. includeContext thisServer and allServers are separately deprecated (SEP-2596) and follow Sampling's removal window."
+      "why_it_matters": "The 2026-07-28 deprecated-features registry lists Roots, Sampling, and Logging (SEP-2577) with tool-parameter or resource-URI, provider-API, and stderr or OpenTelemetry migration paths and earliest removal on or after 2027-07-28. includeContext thisServer and allServers and HTTP+SSE transport are separately deprecated (SEP-2596): includeContext follows Sampling's removal window, and HTTP+SSE migrates to Streamable HTTP with earliest removal three months after SEP-2596 reaches Final. No features have been removed under this policy yet."
+    },
+    {
+      "id": "mcp-transports-2026-07-28",
+      "name": "MCP Transports (2026-07-28 current revision)",
+      "publisher": "Model Context Protocol",
+      "published": "2026-07-28",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+      "source_class": "protocol_specification",
+      "why_it_matters": "MCP 2026-07-28 standard transport bindings are stdio and Streamable HTTP. HTTP+SSE is not a current standard binding. Streamable HTTP may still return a request-scoped SSE stream for a POST reply; that is not the deprecated HTTP+SSE transport."
     },
     {
       "id": "mcp-spec-changelog-2026-07-28",
@@ -348,12 +359,13 @@
         "mcp-logging-2026-07-28",
         "mcp-roots-2026-07-28",
         "mcp-deprecated-features-2026-07-28",
+        "mcp-transports-2026-07-28",
         "mcp-spec-changelog-2026-07-28",
         "mcp-tool-annotations-2026-03-16",
         "mcp-spec-changelog-2025-11-25",
         "openai-agent-prompt-injection-2026"
       ],
-      "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
+      "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, HTTP+SSE transport deprecation with Streamable HTTP migration, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
       "conformance_checks": [
         {
           "id": "mcp-trusted-tool-annotations",
@@ -487,6 +499,26 @@
           ],
           "fail_closed_decision": "deny_untrusted_protocol_surface",
           "buyer_question": "Can SecurityRecipes hold roots/list and removed notifications/roots/list_changed as protocol drift and deny a grant that treats filesystem roots as an access-control lock?"
+        },
+        {
+          "id": "mcp-http-sse-transport-deprecation",
+          "title": "MCP HTTP+SSE Transport Deprecation Conformance",
+          "requirement": "MCP 2026-07-28 deprecates the HTTP+SSE transport (SEP-2596). New implementations SHOULD NOT adopt it. Existing hosts SHOULD migrate to Streamable HTTP. The current standard bindings are stdio and Streamable HTTP. A request-scoped SSE reply on Streamable HTTP is not the deprecated HTTP+SSE transport. Earliest removal is three months after SEP-2596 reaches Final; the registry still lists HTTP+SSE as Deprecated, not Removed.",
+          "source_pack_keys": [
+            "mcp_tool_risk_contract",
+            "mcp_tool_surface_drift_pack"
+          ],
+          "evidence_paths": [
+            "data/evidence/mcp-tool-risk-contract.json",
+            "data/evidence/mcp-tool-surface-drift-pack.json",
+            "data/evidence/agentic-protocol-conformance-pack.json"
+          ],
+          "required_runtime_attributes": [
+            "transport",
+            "legacy_http_sse_transport"
+          ],
+          "fail_closed_decision": "hold_for_protocol_drift_review",
+          "buyer_question": "Can SecurityRecipes hold an MCP grant that still uses the deprecated HTTP+SSE transport instead of Streamable HTTP or stdio?"
         },
         {
           "id": "mcp-private-untrusted-exfiltration-triangle",

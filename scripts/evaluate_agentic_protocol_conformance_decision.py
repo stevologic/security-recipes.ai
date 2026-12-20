@@ -18,6 +18,10 @@ subscriptions/listen. Roots is deprecated: new hosts should not adopt
 roots/list; existing hosts should migrate to tool parameters, resource
 URIs, or server configuration; roots are informational guidance rather
 than an access-control lock; notifications/roots/list_changed is removed.
+HTTP+SSE is deprecated: new hosts should not adopt it; existing hosts
+should migrate to Streamable HTTP. The current standard bindings are
+stdio and Streamable HTTP. A request-scoped SSE reply on Streamable HTTP
+is not the deprecated HTTP+SSE transport.
 """
 
 from __future__ import annotations
@@ -39,7 +43,13 @@ VALID_DECISIONS = {
     "deny_untrusted_protocol_surface",
     "kill_session_on_protocol_violation",
 }
-HTTP_TRANSPORTS = {"http", "streamable-http", "sse", "https"}
+HTTP_TRANSPORTS = {"http", "streamable-http", "https"}
+DEPRECATED_HTTP_SSE_TRANSPORTS = {
+    "sse",
+    "http+sse",
+    "http-sse",
+    "http_sse",
+}
 LISTEN_SUBSCRIPTION_METHOD = "subscriptions/listen"
 LEGACY_SUBSCRIPTION_METHODS = {
     "resources/subscribe",
@@ -66,6 +76,7 @@ LOGGING_CHECK_ID = "mcp-logging-deprecation-conformance"
 ROOTS_METHOD = "roots/list"
 REMOVED_ROOTS_NOTIFICATION = "notifications/roots/list_changed"
 ROOTS_CHECK_ID = "mcp-roots-deprecation-conformance"
+HTTP_SSE_CHECK_ID = "mcp-http-sse-transport-deprecation"
 
 
 class ProtocolConformanceDecisionError(RuntimeError):
@@ -191,6 +202,7 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "log_level_requested",
         "logging_on_listen_stream",
         "roots_treated_as_access_control",
+        "legacy_http_sse_transport",
     ]:
         request[key] = as_bool(request.get(key))
     request["data_classes"] = [str(item).strip() for item in as_list(request.get("data_classes")) if str(item).strip()]
@@ -315,6 +327,24 @@ def uses_deprecated_roots_method(request: dict[str, Any]) -> bool:
 
 def uses_removed_roots_notification(request: dict[str, Any]) -> bool:
     return str(request.get("roots_method") or "").strip() == REMOVED_ROOTS_NOTIFICATION
+
+
+def uses_deprecated_http_sse_transport(request: dict[str, Any]) -> bool:
+    """Return True when the request names the deprecated HTTP+SSE transport.
+
+    Unspecified transport evidence stays on the prior allow path. Streamable
+    HTTP remains current even when a POST reply uses a request-scoped SSE
+    stream; only the legacy HTTP+SSE binding is drift.
+    """
+    if request.get("legacy_http_sse_transport"):
+        return True
+    transport = str(request.get("transport") or "").strip().lower()
+    compact = transport.replace("_", "-").replace("+", "-").replace(" ", "-")
+    return transport in DEPRECATED_HTTP_SSE_TRANSPORTS or compact in {
+        "sse",
+        "http-sse",
+        "http-sse-transport",
+    }
 
 
 def roots_surface_violations(request: dict[str, Any]) -> list[str]:
@@ -460,6 +490,20 @@ def evaluate_agentic_protocol_conformance_decision(
 
     protocol_id = request["protocol_id"]
     transport = request["transport"].lower()
+    if is_mcp_protocol(protocol_id) and uses_deprecated_http_sse_transport(request):
+        http_sse_protocol = protocols.get("mcp-tooling-safety") or protocol
+        return decision_result(
+            decision="hold_for_protocol_drift_review",
+            reason=(
+                "MCP 2026-07-28 deprecates HTTP+SSE; new implementations SHOULD NOT "
+                "adopt it, and existing hosts SHOULD migrate to Streamable HTTP"
+            ),
+            pack=conformance_pack,
+            request=request,
+            matched_protocol=http_sse_protocol,
+            matched_checks=selected_checks(http_sse_protocol, [HTTP_SSE_CHECK_ID]),
+            violations=["deprecated HTTP+SSE transport"],
+        )
     if protocol_id.startswith("mcp-authorization") and transport in HTTP_TRANSPORTS:
         violations = []
         if not request["resource_indicator_present"]:
@@ -817,6 +861,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "log_level_requested",
         "logging_on_listen_stream",
         "roots_treated_as_access_control",
+        "legacy_http_sse_transport",
     ]:
         if getattr(args, flag):
             payload[flag] = True
@@ -958,6 +1003,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--roots-treated-as-access-control",
         dest="roots_treated_as_access_control",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--legacy-http-sse-transport",
+        dest="legacy_http_sse_transport",
         action="store_true",
     )
     parser.add_argument("--token-audience-bound", dest="token_audience_bound", action="store_true")
