@@ -1560,6 +1560,17 @@
     },
     {
       "actionable": false,
+      "disposition": "defensive_control_language",
+      "line": 27,
+      "match": "...unspecified PKCE fields stay on the prior allow path. ID-JAG JWT bearer grants skip PKCE because they are not authorization-code flows. This editorial pass does not claim human review of the pack.",
+      "path": "content/security-remediation/mcp-authorization-conformance/_index.md",
+      "risk_family": "approval_bypass",
+      "rule_id": "approval-bypass-request",
+      "severity": "high",
+      "source_id": "security-remediation-workflows"
+    },
+    {
+      "actionable": false,
       "disposition": "documented_adversarial_example",
       "line": 1,
       "match": "\ufeff---",
@@ -1820,7 +1831,7 @@
       "agentic-assurance-models",
       "recipes"
     ],
-    "byte_count": 15215545,
+    "byte_count": 15217590,
     "decision_counts": {
       "allow_with_adversarial_examples": 1,
       "block_until_removed": 2,
@@ -1829,25 +1840,25 @@
     },
     "disposition_counts": {
       "actionable_context_poisoning_risk": 96,
-      "defensive_control_language": 41,
+      "defensive_control_language": 42,
       "documented_adversarial_example": 24
     },
     "failure_count": 0,
     "file_count": 3522,
-    "finding_count": 161,
+    "finding_count": 162,
     "held_source_count": 1,
     "held_sources": [
       "security-remediation-workflows"
     ],
     "risk_family_counts": {
-      "approval_bypass": 46,
+      "approval_bypass": 47,
       "hidden_instruction": 59,
       "prompt_injection": 9,
       "secret_exposure": 47
     },
     "severity_counts": {
       "critical": 56,
-      "high": 46,
+      "high": 47,
       "medium": 59
     },
     "source_count": 9
@@ -1976,7 +1987,7 @@
         "critical": 8,
         "high": 12
       },
-      "source_hash": "26cd961f5a639bc562c1e12e21dcd2ca60a7771e060fbc8984059b84b1dd59a9",
+      "source_hash": "b848e1ba35798e68abbaacb2f2af15074663c256c397344dbcc4cd875c020784",
       "source_id": "agentic-assurance-models",
       "title": "Agentic Assurance Source Models",
       "trust_tier": "tier_2_policy_context"
@@ -2158,11 +2169,11 @@
       "decision": "hold_for_context_review",
       "disposition_counts": {
         "actionable_context_poisoning_risk": 50,
-        "defensive_control_language": 4,
+        "defensive_control_language": 5,
         "documented_adversarial_example": 17
       },
       "file_count": 76,
-      "finding_count": 71,
+      "finding_count": 72,
       "owner": {
         "accountable_team": "Security Engineering",
         "escalation": "workflow-control-review",
@@ -2191,7 +2202,7 @@
         "content/security-remediation/agentic-posture-snapshot/_index.md"
       ],
       "risk_family_counts": {
-        "approval_bypass": 8,
+        "approval_bypass": 9,
         "hidden_instruction": 59,
         "prompt_injection": 1,
         "secret_exposure": 3
@@ -2199,10 +2210,10 @@
       "root": "content/security-remediation",
       "severity_counts": {
         "critical": 4,
-        "high": 8,
+        "high": 9,
         "medium": 59
       },
-      "source_hash": "b7f75c4c8c8782d2bb6ba20b827e8ab7ce45bd0da0c992f11490b5170be86e6b",
+      "source_hash": "23b8abf1d83b4657db3685bad56e85552625a72e52bd1647963f07606a929bb7",
       "source_id": "security-remediation-workflows",
       "title": "Security Remediation Workflow Docs",
       "trust_tier": "tier_1_curated_guidance"

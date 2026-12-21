@@ -201,6 +201,7 @@ def registered_rows(connector_trust_pack: dict[str, Any], profile: dict[str, Any
                     "rfc9207_iss_validation",
                     "oauth_metadata_ssrf",
                     "oauth_authorization_url_validation",
+                    "pkce",
                     "scope_challenge_handling",
                     "step_up_authorization",
                     "enterprise_managed_authorization"
@@ -299,6 +300,7 @@ def candidate_rows(
                     "rfc9207_iss_validation",
                     "oauth_metadata_ssrf",
                     "oauth_authorization_url_validation",
+                    "pkce",
                     "scope_challenge_handling",
                     "step_up_authorization",
                     "enterprise_managed_authorization"

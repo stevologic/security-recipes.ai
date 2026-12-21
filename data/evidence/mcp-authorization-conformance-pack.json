@@ -47,7 +47,9 @@
       "scope_catalog_hash",
       "scope_challenge_policy_hash",
       "step_up_authorization_policy",
-      "token_confirmation_method"
+      "token_confirmation_method",
+      "code_challenge_methods_supported",
+      "pkce_method"
     ],
     "prohibited_scope_terms": [
       "private_key",
@@ -91,7 +93,9 @@
       "enterprise_managed_authorization_required",
       "enterprise_managed_authorization_client_declared",
       "authorization_grant_type",
-      "id_jag_audience"
+      "id_jag_audience",
+      "code_challenge_methods_supported",
+      "pkce_method"
     ],
     "valid_runtime_decisions": [
       "allow_authorized_mcp_request",
@@ -102,6 +106,7 @@
       "deny_unbound_token",
       "deny_unconstrained_bearer_token",
       "deny_interactive_enterprise_authorization",
+      "deny_pkce_unsupported",
       "deny_authorization_issuer_mismatch",
       "deny_oauth_metadata_ssrf",
       "deny_unsafe_authorization_url",
@@ -165,6 +170,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -204,6 +210,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -251,6 +258,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -291,6 +299,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -356,7 +365,7 @@
     },
     {
       "applies_to": "authorization_code_flow",
-      "control_reason": "PKCE binds authorization-code flows to the client that initiated the grant.",
+      "control_reason": "MCP 2026-07-28 authorization security considerations require clients to implement PKCE, use S256 when technically capable, and refuse to proceed when OAuth or OpenID Connect discovery metadata omits code_challenge_methods_supported. A grant that never verified PKCE support is an authorization-code interception path, not a complete HTTP MCP authorization.",
       "evidence_key": "pkce_method",
       "id": "pkce",
       "severity": "high"
@@ -457,7 +466,7 @@
     "board_level_claim": "SecurityRecipes can verify the authorization boundary around MCP tool use before an agent acts.",
     "default_questions_answered": [
       "Which MCP connectors have enough gateway evidence to be used today?",
-      "Which candidate MCP servers fail resource, audience, PKCE, RFC 9207 issuer, OAuth metadata SSRF, unsafe authorization URL schemes, unconstrained bearer presentation, interactive enterprise authorization, token-passthrough, or private-network checks?",
+      "Which candidate MCP servers fail resource, audience, PKCE (including missing code_challenge_methods_supported or a non-S256 method), RFC 9207 issuer, OAuth metadata SSRF, unsafe authorization URL schemes, unconstrained bearer presentation, interactive enterprise authorization, token-passthrough, or private-network checks?",
       "When a server requires enterprise-managed authorization, did the client declare the extension and redeem an ID-JAG instead of interactive per-server consent?",
       "Which workflow namespaces are exposed to authorization scope drift?",
       "What runtime attributes must appear in a run receipt before an MCP tool call is trusted?",
@@ -467,8 +476,8 @@
     "sales_motion": "Lead with open conformance rules, then sell hosted MCP authorization discovery, live metadata checks, fleet-wide scope-drift detection, and signed run-level authorization receipts."
   },
   "failures": [],
-  "generated_at": "2026-12-02",
-  "intent": "Define the SecurityRecipes MCP authorization conformance model so agent hosts, MCP gateways, IAM teams, and enterprise buyers can verify latest MCP authorization requirements: resource-bound tokens, token audience validation, PKCE, protected-resource metadata discovery, client ID metadata documents, RFC 9207 authorization-response issuer validation against mix-up, credentials bound to the issuing authorization server, SSRF-safe OAuth metadata fetches, authorization-URL scheme allowlisting, sender-constrained presentation instead of unconstrained bearer replay, enterprise-managed authorization via ID-JAG instead of interactive per-server consent, authoritative scope challenges, step-up authorization, token-passthrough denial, scope minimization, consent, state-handle binding, and audit evidence before agents use MCP tools.",
+  "generated_at": "2026-12-21",
+  "intent": "Define the SecurityRecipes MCP authorization conformance model so agent hosts, MCP gateways, IAM teams, and enterprise buyers can verify latest MCP authorization requirements: resource-bound tokens, token audience validation, PKCE that is advertised as code_challenge_methods_supported and uses S256, protected-resource metadata discovery, client ID metadata documents, RFC 9207 authorization-response issuer validation against mix-up, credentials bound to the issuing authorization server, SSRF-safe OAuth metadata fetches, authorization-URL scheme allowlisting, sender-constrained presentation instead of unconstrained bearer replay, enterprise-managed authorization via ID-JAG instead of interactive per-server consent, authoritative scope challenges, step-up authorization, token-passthrough denial, scope minimization, consent, state-handle binding, and audit evidence before agents use MCP tools.",
   "positioning": {
     "buyer": "AI Platform, IAM, Product Security, GRC, procurement security, and enterprise architecture teams",
     "category": "MCP authorization conformance and scope-drift control",
@@ -497,6 +506,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -515,7 +525,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "advisories.vulnerability",
       "owner": {
@@ -554,7 +566,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "Vulnerability Advisory Feed",
@@ -584,6 +598,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -602,7 +617,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "chain.simulation",
       "owner": {
@@ -641,7 +658,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "pilot",
       "title": "Chain Simulation Reader",
@@ -671,6 +690,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -689,7 +709,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "ci.runs",
       "owner": {
@@ -728,7 +750,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "CI Run Reader",
@@ -759,6 +783,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -777,7 +802,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "findings.sast",
       "owner": {
@@ -816,7 +843,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "SAST Finding Intake",
@@ -846,6 +875,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -864,7 +894,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "findings.sde",
       "owner": {
@@ -903,7 +935,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "Sensitive Data Finding Intake",
@@ -934,6 +968,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -952,7 +987,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "images.golden",
       "owner": {
@@ -991,7 +1028,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "Golden Image Catalog",
@@ -1021,6 +1060,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1039,7 +1079,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "incidents.security",
       "owner": {
@@ -1078,7 +1120,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "Security Incident Workspace",
@@ -1109,6 +1153,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1127,7 +1172,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "inventory.artifacts",
       "owner": {
@@ -1166,7 +1213,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "Artifact Inventory",
@@ -1197,6 +1246,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1215,7 +1265,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "payments.findings",
       "owner": {
@@ -1254,7 +1306,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "pilot",
       "title": "Payment Security Findings",
@@ -1284,6 +1338,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1302,7 +1357,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "payments.simulation",
       "owner": {
@@ -1341,7 +1398,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "pilot",
       "title": "Payment Simulation Reader",
@@ -1372,6 +1431,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1390,7 +1450,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "protocol.findings",
       "owner": {
@@ -1429,7 +1491,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "pilot",
       "title": "Protocol Security Findings",
@@ -1459,6 +1523,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1477,7 +1542,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "recipes.defaults",
       "owner": {
@@ -1516,7 +1583,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "Approved Vulnerable-Defaults Recipes",
@@ -1547,6 +1616,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1565,7 +1635,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "registries.quarantine",
       "owner": {
@@ -1604,7 +1676,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "pilot",
       "title": "Registry Quarantine Controller",
@@ -1634,6 +1708,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1652,7 +1727,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "repo.contents",
       "owner": {
@@ -1691,7 +1768,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "Repository Contents",
@@ -1722,6 +1801,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1740,7 +1820,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "sbom.inventory",
       "owner": {
@@ -1779,7 +1861,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "SBOM Inventory",
@@ -1809,6 +1893,7 @@
         "rfc9207_iss_validation",
         "oauth_metadata_ssrf",
         "oauth_authorization_url_validation",
+        "pkce",
         "scope_challenge_handling",
         "step_up_authorization",
         "enterprise_managed_authorization"
@@ -1827,7 +1912,9 @@
         "scope_catalog_hash",
         "scope_challenge_policy_hash",
         "step_up_authorization_policy",
-        "token_confirmation_method"
+        "token_confirmation_method",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "namespace": "tickets.security",
       "owner": {
@@ -1866,7 +1953,9 @@
         "enterprise_managed_authorization_required",
         "enterprise_managed_authorization_client_declared",
         "authorization_grant_type",
-        "id_jag_audience"
+        "id_jag_audience",
+        "code_challenge_methods_supported",
+        "pkce_method"
       ],
       "status": "production",
       "title": "Security Ticket Workspace",
@@ -1881,7 +1970,7 @@
   "source_artifacts": {
     "mcp_authorization_conformance_profile": {
       "path": "data/assurance/mcp-authorization-conformance-profile.json",
-      "sha256": "6337ff96bd0a2de51a2c07e5c7a63951b0ba0b281423da5423375ddc419ef071"
+      "sha256": "1d01dae68e8f0e899485d1806d241490c26887b423cf9e41032da8ddaff9f210"
     },
     "mcp_connector_intake_candidates": {
       "path": "data/mcp/connector-intake-candidates.json",
@@ -1906,7 +1995,7 @@
   },
   "standards_alignment": [
     {
-      "coverage": "Current public MCP authorization revision: OAuth authorization for HTTP MCP servers, resource indicators, protected-resource metadata discovery, authorization-server metadata discovery, OAuth client ID metadata documents, PKCE, HTTPS, bearer-token validation, token audience checks, RFC 9207 iss mix-up checks, credentials keyed to the issuing authorization server, deprecated Dynamic Client Registration, scope challenges, and step-up authorization. Per-user authorization-code consent remains the default HTTP path; enterprise IdP policy uses the separate Enterprise-Managed Authorization extension.",
+      "coverage": "Current public MCP authorization revision: OAuth authorization for HTTP MCP servers, resource indicators, protected-resource metadata discovery, authorization-server metadata discovery, OAuth client ID metadata documents, PKCE, HTTPS, bearer-token validation, token audience checks, RFC 9207 iss mix-up checks, credentials keyed to the issuing authorization server, deprecated Dynamic Client Registration, scope challenges, and step-up authorization. Per-user authorization-code consent remains the default HTTP path; enterprise IdP policy uses the separate Enterprise-Managed Authorization extension. Clients MUST implement PKCE and MUST refuse to proceed when authorization-server metadata omits code_challenge_methods_supported.",
       "id": "mcp-authorization-2026-07-28",
       "name": "Model Context Protocol Authorization",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
@@ -1927,7 +2016,7 @@
       "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
     },
     {
-      "coverage": "Normative 2026-07-28 authorization security text split out of the main authorization page: token audience binding and validation, token theft, communication security, authorization code protection (PKCE), mix-up attacks, open redirection, Client ID Metadata Document security, localhost redirect URI risks, confused deputy, and access token privilege restriction.",
+      "coverage": "Normative 2026-07-28 authorization security text split out of the main authorization page: token audience binding and validation, token theft, communication security, authorization code protection (PKCE), mix-up attacks, open redirection, Client ID Metadata Document security, localhost redirect URI risks, confused deputy, and access token privilege restriction. Clients MUST implement PKCE, MUST use S256 when technically capable, and MUST refuse to proceed when OAuth or OpenID Connect discovery metadata omits code_challenge_methods_supported.",
       "id": "mcp-authorization-security-considerations-2026-07-28",
       "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"

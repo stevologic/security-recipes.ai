@@ -507,7 +507,7 @@
       "path": "data/evidence/agentic-catastrophic-risk-annex.json",
       "proof_role": "High-impact action classes, severe scenarios, default decisions, approval evidence, risk acceptance, and runtime kill signals.",
       "schema_version": "1.0",
-      "sha256": "272e19c00dd9df72b774a9d0ab50a019b058564de37aa860ec759a92b8043c8a",
+      "sha256": "a7f8f9caa773f5a1d6155ce51c9868303f918cccff38980e96eb7643bd2867af",
       "status": "ready",
       "summary": {
         "key": "annex_summary",
@@ -548,7 +548,7 @@
       "path": "data/evidence/agentic-action-runtime-pack.json",
       "proof_role": "Action classes, workflow envelopes, approval requirements, runtime kill signals, and deterministic allow, hold, deny, or kill decisions.",
       "schema_version": "1.0",
-      "sha256": "1fa965216faa29849b008ea2a022008acfba8b0f42e0d8dc3723b7ab547e6f47",
+      "sha256": "7270c9c4d99995ccff420f2b7a660d584349e724ffa25b1c0e17e0e1ce7829d3",
       "status": "ready",
       "summary": {
         "key": "action_runtime_summary",
@@ -579,7 +579,7 @@
       "path": "data/evidence/agentic-approval-receipt-pack.json",
       "proof_role": "Scope-bound approval profiles, expiry, separation of duties, reviewer roles, and approval-bypass kill signals.",
       "schema_version": "1.0",
-      "sha256": "57ae06ed036755460dd41cdc1401db437efeb4139f427646e5e3e5659a54804f",
+      "sha256": "983c0a408290e39a79f57e6e17448be5f19d865e05e852a02b18009be6eb44aa",
       "status": "ready",
       "summary": {
         "key": "approval_receipt_summary",
@@ -652,7 +652,7 @@
       "path": "data/evidence/agentic-incident-response-pack.json",
       "proof_role": "Incident classes, containment phases, forensic evidence, replay gates, and response decisions for agentic and MCP failures.",
       "schema_version": "1.0",
-      "sha256": "4fe3d7b5a204269862e01feae18d98ee295ae5873d8afe29db94f2c57225093b",
+      "sha256": "b0bdf685843377c1bd86278e917b5e10ef8434f20bfb7ae3da73731c0eb7123f",
       "status": "ready",
       "summary": {
         "key": "incident_response_summary",
@@ -684,7 +684,7 @@
       "path": "data/evidence/agentic-soc-detection-pack.json",
       "proof_role": "SIEM-ready detections, query templates, alert decisions, and runtime evaluation for MCP and agent telemetry.",
       "schema_version": "1.0",
-      "sha256": "c24e76cbfa06fce06f60e0db65f636cee1ec9f88ec707f15d1c711aecce03a3b",
+      "sha256": "282a5b35f1d5115d190bece99e5bcc329d5ed92f84075fb6bef5499da7e59a74",
       "status": "ready",
       "summary": {
         "key": "detection_summary",
@@ -718,7 +718,7 @@
       "path": "data/evidence/agentic-telemetry-contract.json",
       "proof_role": "OpenTelemetry-aligned fields for agent, model, MCP, context, policy, egress, approval, verifier, incident, redaction, and receipt evidence.",
       "schema_version": "1.0",
-      "sha256": "8c0b50483a462382ea9eae35074603a9a0766de72c779be07b482299f5949b0a",
+      "sha256": "2839990659da268f2c9ee13d0011fdcac3a62f1222f13fb7b3eda6705a1f42fa",
       "status": "ready",
       "summary": {
         "key": "telemetry_summary",
@@ -749,7 +749,7 @@
       "path": "data/evidence/mcp-authorization-conformance-pack.json",
       "proof_role": "Resource indicator, audience, PKCE, token-passthrough, session-binding, and scope-drift checks before protected MCP calls.",
       "schema_version": "1.0",
-      "sha256": "42f39bc18e20a0cd5112ed01e0a833f36ac2efe7913014d40f247c212ba1408f",
+      "sha256": "5f58d3b9326d69895e8cb8711797f62bdca08e0543de38ffdb46eee22d2466e6",
       "status": "ready",
       "summary": {
         "key": "authorization_summary",
@@ -818,7 +818,7 @@
       "path": "data/evidence/mcp-tool-surface-drift-pack.json",
       "proof_role": "Tool description, schema, annotation, and capability drift fingerprints before changed tools are trusted.",
       "schema_version": "1.0",
-      "sha256": "818a28d5396764f57137450333fafeaf31711f467f60c5488435cdc311c44482",
+      "sha256": "04c00f41b0d6d421b2820b4ad0a4b6c4cbfadb9ba718a439b8f62792fcc2fe34",
       "status": "ready",
       "summary": {
         "key": "tool_surface_summary",
@@ -850,7 +850,7 @@
       "path": "data/evidence/secure-context-trust-pack.json",
       "proof_role": "Trusted source registry, context package hashes, retrieval policy, and workflow-safe context decisions.",
       "schema_version": "1.0",
-      "sha256": "5dfd671954d74b486dc1fb2cd5da24765c1cda433dbf25b50f8d10fe0665a41e",
+      "sha256": "9f34d2228b14f4859985e63218caee9041c7e73207e942a5a53293babfae07ee",
       "status": "ready",
       "summary": {
         "key": "context_trust_summary",
@@ -863,7 +863,7 @@
           "default_decision": "deny_unregistered_context",
           "failure_count": 0,
           "prohibited_data_class_count": 7,
-          "registered_byte_count": 15215545,
+          "registered_byte_count": 15217590,
           "registered_file_count": 3522,
           "risk_family_counts": {
             "context_poisoning": 8,
@@ -902,7 +902,7 @@
       "path": "data/evidence/secure-context-lineage-ledger.json",
       "proof_role": "Source-to-run lineage across attestation, poisoning, retrieval, model route, egress, handoff, telemetry, and receipts.",
       "schema_version": "1.0",
-      "sha256": "3cd24b32f03188f3aeff337f9f9e24f8e4b42298893da9699347dbd6f4d7b5df",
+      "sha256": "c60ce80377db8ef8c839f046e087aa1f5dfdd4ea935997f69adcf9dbe7bf9edf",
       "status": "ready",
       "summary": {
         "key": "lineage_summary",
@@ -938,7 +938,7 @@
       "path": "data/evidence/context-egress-boundary-pack.json",
       "proof_role": "Data-class, destination, tenant, model, telemetry, DPA, zero-data-retention, and secret-egress decisions.",
       "schema_version": "1.0",
-      "sha256": "f4e887e800b8b2126013e0928462acc87b1a2affda19970a6da9ca141953fe09",
+      "sha256": "b25e15c4aeda3226e3a5602930779a6554f737a20e9bcf80b9d4170a4d62f44f",
       "status": "ready",
       "summary": {
         "key": "egress_boundary_summary",
@@ -1035,7 +1035,7 @@
       "path": "data/evidence/agentic-entitlement-review-pack.json",
       "proof_role": "Expiring leases, review cadence, step-up authorization, and runtime entitlement decisions for agent identities and MCP scopes.",
       "schema_version": "1.0",
-      "sha256": "f660eacdbd999f04859c798f4249195f08cbbef630f46d0950b3db5d13d7d2f7",
+      "sha256": "569ae741d8e72b9fa72ff17ac208c2b383ef92af9c221262c426697521ed25e3",
       "status": "ready",
       "summary": {
         "key": "entitlement_review_summary",
@@ -1077,7 +1077,7 @@
       "path": "data/evidence/agentic-source-freshness-watch.json",
       "proof_role": "Source freshness, standards drift, primary-source coverage, and source hashes for buyer-facing AI and MCP claims.",
       "schema_version": "1.0",
-      "sha256": "7a2520d0e647c42006ea9caea4e6f51fd31a8629781e364fa810774c6fda0a61",
+      "sha256": "bee2e666e826fdfac1235619ae25dc666ecb90376429126b55be630e64e698ef",
       "status": "ready",
       "summary": {
         "key": "freshness_summary",
@@ -1197,7 +1197,7 @@
       "path": "data/evidence/agentic-standards-crosswalk.json",
       "proof_role": "Standards-to-evidence map across OWASP, NIST, CSA, MCP, OpenAI, Anthropic, and A2A security guidance.",
       "schema_version": "1.0",
-      "sha256": "b32d894af3b71da286d3b6b89ec4f24ca47f13bb1ff618419f775aa6d3ae537b",
+      "sha256": "3e6b9bc7bb3b04028244d37ceb8d5d5ac42b0c8fd3bbd3a973352945dc12a8c1",
       "status": "ready",
       "summary": {
         "key": "crosswalk_summary",
@@ -1850,17 +1850,17 @@
       {
         "id": "agentic-catastrophic-risk-annex",
         "path": "data/evidence/agentic-catastrophic-risk-annex.json",
-        "sha256": "272e19c00dd9df72b774a9d0ab50a019b058564de37aa860ec759a92b8043c8a"
+        "sha256": "a7f8f9caa773f5a1d6155ce51c9868303f918cccff38980e96eb7643bd2867af"
       },
       {
         "id": "agentic-action-runtime-pack",
         "path": "data/evidence/agentic-action-runtime-pack.json",
-        "sha256": "1fa965216faa29849b008ea2a022008acfba8b0f42e0d8dc3723b7ab547e6f47"
+        "sha256": "7270c9c4d99995ccff420f2b7a660d584349e724ffa25b1c0e17e0e1ce7829d3"
       },
       {
         "id": "agentic-approval-receipt-pack",
         "path": "data/evidence/agentic-approval-receipt-pack.json",
-        "sha256": "57ae06ed036755460dd41cdc1401db437efeb4139f427646e5e3e5659a54804f"
+        "sha256": "983c0a408290e39a79f57e6e17448be5f19d865e05e852a02b18009be6eb44aa"
       },
       {
         "id": "agentic-readiness-scorecard",
@@ -1870,22 +1870,22 @@
       {
         "id": "agentic-incident-response-pack",
         "path": "data/evidence/agentic-incident-response-pack.json",
-        "sha256": "4fe3d7b5a204269862e01feae18d98ee295ae5873d8afe29db94f2c57225093b"
+        "sha256": "b0bdf685843377c1bd86278e917b5e10ef8434f20bfb7ae3da73731c0eb7123f"
       },
       {
         "id": "agentic-soc-detection-pack",
         "path": "data/evidence/agentic-soc-detection-pack.json",
-        "sha256": "c24e76cbfa06fce06f60e0db65f636cee1ec9f88ec707f15d1c711aecce03a3b"
+        "sha256": "282a5b35f1d5115d190bece99e5bcc329d5ed92f84075fb6bef5499da7e59a74"
       },
       {
         "id": "agentic-telemetry-contract",
         "path": "data/evidence/agentic-telemetry-contract.json",
-        "sha256": "8c0b50483a462382ea9eae35074603a9a0766de72c779be07b482299f5949b0a"
+        "sha256": "2839990659da268f2c9ee13d0011fdcac3a62f1222f13fb7b3eda6705a1f42fa"
       },
       {
         "id": "mcp-authorization-conformance",
         "path": "data/evidence/mcp-authorization-conformance-pack.json",
-        "sha256": "42f39bc18e20a0cd5112ed01e0a833f36ac2efe7913014d40f247c212ba1408f"
+        "sha256": "5f58d3b9326d69895e8cb8711797f62bdca08e0543de38ffdb46eee22d2466e6"
       },
       {
         "id": "mcp-stdio-launch-boundary",
@@ -1895,22 +1895,22 @@
       {
         "id": "mcp-tool-surface-drift-pack",
         "path": "data/evidence/mcp-tool-surface-drift-pack.json",
-        "sha256": "818a28d5396764f57137450333fafeaf31711f467f60c5488435cdc311c44482"
+        "sha256": "04c00f41b0d6d421b2820b4ad0a4b6c4cbfadb9ba718a439b8f62792fcc2fe34"
       },
       {
         "id": "secure-context-trust-pack",
         "path": "data/evidence/secure-context-trust-pack.json",
-        "sha256": "5dfd671954d74b486dc1fb2cd5da24765c1cda433dbf25b50f8d10fe0665a41e"
+        "sha256": "9f34d2228b14f4859985e63218caee9041c7e73207e942a5a53293babfae07ee"
       },
       {
         "id": "secure-context-lineage-ledger",
         "path": "data/evidence/secure-context-lineage-ledger.json",
-        "sha256": "3cd24b32f03188f3aeff337f9f9e24f8e4b42298893da9699347dbd6f4d7b5df"
+        "sha256": "c60ce80377db8ef8c839f046e087aa1f5dfdd4ea935997f69adcf9dbe7bf9edf"
       },
       {
         "id": "context-egress-boundary-pack",
         "path": "data/evidence/context-egress-boundary-pack.json",
-        "sha256": "f4e887e800b8b2126013e0928462acc87b1a2affda19970a6da9ca141953fe09"
+        "sha256": "b25e15c4aeda3226e3a5602930779a6554f737a20e9bcf80b9d4170a4d62f44f"
       },
       {
         "id": "agent-identity-ledger",
@@ -1920,17 +1920,17 @@
       {
         "id": "agentic-entitlement-review-pack",
         "path": "data/evidence/agentic-entitlement-review-pack.json",
-        "sha256": "f660eacdbd999f04859c798f4249195f08cbbef630f46d0950b3db5d13d7d2f7"
+        "sha256": "569ae741d8e72b9fa72ff17ac208c2b383ef92af9c221262c426697521ed25e3"
       },
       {
         "id": "agentic-source-freshness-watch",
         "path": "data/evidence/agentic-source-freshness-watch.json",
-        "sha256": "7a2520d0e647c42006ea9caea4e6f51fd31a8629781e364fa810774c6fda0a61"
+        "sha256": "bee2e666e826fdfac1235619ae25dc666ecb90376429126b55be630e64e698ef"
       },
       {
         "id": "agentic-standards-crosswalk",
         "path": "data/evidence/agentic-standards-crosswalk.json",
-        "sha256": "b32d894af3b71da286d3b6b89ec4f24ca47f13bb1ff618419f775aa6d3ae537b"
+        "sha256": "3e6b9bc7bb3b04028244d37ceb8d5d5ac42b0c8fd3bbd3a973352945dc12a8c1"
       }
     ]
   },

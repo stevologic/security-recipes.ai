@@ -3,14 +3,15 @@ title: MCP Authorization Conformance
 linkTitle: MCP Authorization Conformance
 weight: 10
 date: 2026-05-02
-lastmod: 2026-12-02
+lastmod: 2026-12-21
 toc: true
 description: >
   Generate an MCP authorization conformance pack for resource-bound tokens,
-  audience validation, PKCE, RFC 9207 issuer mix-up checks, SSRF-safe OAuth
-  metadata fetches, authorization-URL scheme allowlisting, sender-constrained
-  presentation, enterprise-managed ID-JAG grants, client metadata, scope
-  challenges, and step-up authorization.
+  audience validation, PKCE that is advertised as code_challenge_methods_supported
+  and uses S256, RFC 9207 issuer mix-up checks, SSRF-safe OAuth metadata fetches,
+  authorization-URL scheme allowlisting, sender-constrained presentation,
+  enterprise-managed ID-JAG grants, client metadata, scope challenges, and
+  step-up authorization.
 sidebar:
   exclude: true
 breadcrumb_parent: /agentic-security/
@@ -23,7 +24,7 @@ resource the token was minted for, which scopes were granted, and whether
 the tool call stayed inside the workflow.
 {{< /callout >}}
 
-Rechecked source anchors against the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the current [security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), the stable [Enterprise-Managed Authorization](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization) extension, NIST's [August 27, 2026 agent identity guidance](https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation), and NIST NCCoE's [September 29, 2026 comments summary](https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html) on December 2, 2026. MCP `latest` still redirects to 2026-07-28. The 2026-07-28 SSRF rule for OAuth metadata and Client ID Metadata Document fetches still stands: server-side clients **MUST** treat those URLs as SSRF-capable, **SHOULD** require HTTPS, and **SHOULD** block private, loopback, and link-local destinations as recommended by [RFC 9728 Section 7.7](https://www.rfc-editor.org/rfc/rfc9728.html#section-7.7). Clients **MUST** only allow `http://` and `https://` authorization URLs, **MUST** reject `javascript:`, `data:`, `file:`, `vbscript:`, and other dangerous schemes, and may use `http://` only for loopback during local development. NCCoE, drawing on more than 600 comments, says sender-constrained credentials (OAuth DPoP or mTLS using SPIFFE or WIMSE identities) are essential to reduce bearer-token replay, and that ephemeral credentials should be bound to a stable identity anchor via proof-of-possession. MCP 2026-07-28 still issues audience-bound bearer tokens; this pack treats explicit unconstrained bearer presentation as an enterprise deny. The Enterprise-Managed Authorization extension (`io.modelcontextprotocol/enterprise-managed-authorization`) became stable on June 18, 2026: when a server requires it, the client must declare the extension, redeem an Identity Assertion JWT Authorization Grant (ID-JAG) with the JWT bearer grant, bind `id_jag_audience` to the MCP authorization-server issuer, and **MUST NOT** redirect the user through the MCP authorization-server authorization endpoint. Unspecified authorization endpoints, confirmation methods, and enterprise-managed evidence stay on the prior allow path because the extension is opt-in and never active by default. This editorial pass does not claim human review of the pack.
+Rechecked source anchors against the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the current [authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) page, the [authorization security considerations](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations), the current [security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), and the stable [Enterprise-Managed Authorization](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization) extension on December 21, 2026. MCP `latest` still redirects to 2026-07-28. The 2026-07-28 authorization security considerations still require clients to implement PKCE, use `S256` when technically capable, and **MUST** refuse to proceed when OAuth 2.0 Authorization Server Metadata or OpenID Connect Discovery omits `code_challenge_methods_supported`. A production-looking HTTP MCP grant can present resource-bound, audience-bound, CIMD-validated tokens and still be an authorization-code interception path if the client never verified PKCE support. Explicit missing-PKCE evidence is now `deny_pkce_unsupported`; unspecified PKCE fields stay on the prior allow path. ID-JAG JWT bearer grants skip PKCE because they are not authorization-code flows. This editorial pass does not claim human review of the pack.
 
 ## The product bet
 
@@ -50,6 +51,8 @@ enough if MCP authorization is loose. A production reviewer will ask:
 - If the server requires enterprise-managed authorization, did the
   client declare `io.modelcontextprotocol/enterprise-managed-authorization`
   and redeem an ID-JAG instead of interactive per-server consent?
+- Did the authorization server advertise `code_challenge_methods_supported`,
+  and did the client verify PKCE and use `S256` before redeeming a code?
 - Did the client satisfy an authoritative `WWW-Authenticate` scope challenge?
 - Is a typed step-up authorization receipt present for approval-required access?
 - Can the gateway prove consent, session binding, and audit correlation?
@@ -291,6 +294,40 @@ python3 scripts/evaluate_mcp_authorization_decision.py \
   --expect-decision deny_interactive_enterprise_authorization
 ```
 
+Reject a grant whose authorization server never advertised PKCE
+support:
+
+```bash
+python3 scripts/evaluate_mcp_authorization_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --connector-id repository-contents \
+  --namespace repo.contents \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --run-id ci-pkce-unsupported \
+  --client-id https://agent.security-recipes.ai/client-metadata/codex.json \
+  --client-metadata-document-url https://agent.security-recipes.ai/client-metadata/codex.json \
+  --client-metadata-document-validated \
+  --authorization-server-discovery-method www_authenticate \
+  --protected-resource-metadata-url https://mcp.security-recipes.ai/.well-known/oauth-protected-resource \
+  --requested-access-mode write_branch \
+  --resource-indicator https://mcp.security-recipes.ai/mcp \
+  --token-audience https://mcp.security-recipes.ai/mcp \
+  --token-issuer https://auth.security-recipes.ai \
+  --expected-authorization-issuer https://auth.security-recipes.ai \
+  --authorization-response-iss https://auth.security-recipes.ai \
+  --authorization-response-iss-parameter-supported \
+  --token-expires-at 2099-01-01T00:15:00Z \
+  --token-scope repo.contents:write_branch \
+  --scope-challenge repo.contents:write_branch \
+  --consent-record-id consent-ci \
+  --session-id session-ci \
+  --correlation-id corr-ci \
+  --gateway-policy-hash sha256:ci-policy \
+  --pkce-method plain \
+  --pkce-unverified \
+  --expect-decision deny_pkce_unsupported
+```
+
 ## Decision model
 
 | Decision | Meaning |
@@ -303,6 +340,7 @@ python3 scripts/evaluate_mcp_authorization_decision.py \
 | `deny_unbound_token` | The token is missing the expected resource indicator or audience binding. |
 | `deny_unconstrained_bearer_token` | The token is an unconstrained bearer secret instead of a sender-constrained credential (OAuth DPoP or mTLS) bound to the agent identity anchor. |
 | `deny_interactive_enterprise_authorization` | The server requires enterprise-managed authorization, but the client used interactive per-server consent, omitted the extension declaration, or presented an ID-JAG whose audience is not the MCP authorization-server issuer. |
+| `deny_pkce_unsupported` | Authorization-server metadata omitted `code_challenge_methods_supported`, the client did not verify PKCE before the grant, or the client used a method other than `S256`. |
 | `deny_authorization_issuer_mismatch` | The authorization-response `iss` or token issuer does not match the recorded authorization-server issuer. |
 | `deny_oauth_metadata_ssrf` | A protected-resource, authorization-server, or Client ID Metadata Document URL is HTTP or points at a private, loopback, or link-local destination. |
 | `deny_unsafe_authorization_url` | The authorization endpoint uses a scheme other than `https://`, or `http://` on a non-loopback host, including `javascript:`, `data:`, `file:`, or `vbscript:`. |
@@ -370,8 +408,11 @@ This feature follows current primary guidance:
   `http://` loopback only; reject `javascript:`, `data:`, `file:`,
   `vbscript:`), session safety, scope minimization, and audit trails.
 - [MCP Authorization Security Considerations (2026-07-28)](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations)
-  for token audience binding, PKCE, mix-up and confused-deputy, open
-  redirection, and Client ID Metadata Document security.
+  for token audience binding, PKCE that **MUST** be advertised as
+  `code_challenge_methods_supported` and **MUST** use `S256` when
+  technically capable, mix-up and confused-deputy, open redirection, and
+  Client ID Metadata Document security. Clients **MUST** refuse to
+  proceed when that metadata field is absent.
 - [NIST: Design Tenets for Agent Identity Management Systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems)
   for cryptographically verifiable agent identities, attenuated
   sub-agent delegation, zero standing privilege, and independent
@@ -408,7 +449,7 @@ a hosted MCP authorization scanner:
 - diff resource indicators, audiences, scopes, and redirect policy,
 - alert on scope challenge drift and token-passthrough regressions,
 - enforce step-up authorization receipts for approval-required calls,
-- replay confused-deputy, issuer mix-up, metadata-SSRF, unbound-token, unconstrained-bearer, and interactive enterprise-authorization tests,
+- replay confused-deputy, issuer mix-up, missing-PKCE, metadata-SSRF, unbound-token, unconstrained-bearer, and interactive enterprise-authorization tests,
 - attach signed authorization receipts to agent run receipts,
 - export fleet-wide evidence for AI platform review and procurement.
 

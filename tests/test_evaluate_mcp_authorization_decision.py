@@ -11,6 +11,7 @@ from scripts.evaluate_mcp_authorization_decision import (
     is_blocked_oauth_metadata_destination,
     is_loopback_authorization_host,
     oauth_metadata_ssrf_violations,
+    pkce_support_violations,
     rfc9207_issuer_violations,
     unconstrained_bearer_token_violations,
 )
@@ -495,6 +496,100 @@ class EnterpriseManagedAuthorizationTests(unittest.TestCase):
                     "authorization_grant_type": "authorization_code",
                 }
             )
+        )
+
+
+class PKCESupportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+
+    def test_unspecified_pkce_evidence_stays_on_prior_allow_path(self) -> None:
+        result = evaluate_mcp_authorization_decision(self.pack, _http_request())
+        self.assertEqual(result["decision"], "allow_authorized_mcp_request")
+        self.assertTrue(result["allowed"])
+
+    def test_s256_metadata_allows_authorized_request(self) -> None:
+        result = evaluate_mcp_authorization_decision(
+            self.pack,
+            _http_request(
+                code_challenge_methods_supported=["S256"],
+                pkce_method="S256",
+                pkce_verified=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "allow_authorized_mcp_request")
+        self.assertTrue(result["allowed"])
+
+    def test_missing_code_challenge_methods_supported_is_denied(self) -> None:
+        result = evaluate_mcp_authorization_decision(
+            self.pack,
+            _http_request(code_challenge_methods_supported=[]),
+        )
+        self.assertEqual(result["decision"], "deny_pkce_unsupported")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("code_challenge_methods_supported is absent" in item for item in result["violations"])
+        )
+
+    def test_plain_pkce_method_is_denied(self) -> None:
+        result = evaluate_mcp_authorization_decision(
+            self.pack,
+            _http_request(
+                code_challenge_methods_supported=["S256", "plain"],
+                pkce_method="plain",
+            ),
+        )
+        self.assertEqual(result["decision"], "deny_pkce_unsupported")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(any("S256" in item for item in result["violations"]))
+
+    def test_unverified_pkce_is_denied(self) -> None:
+        result = evaluate_mcp_authorization_decision(
+            self.pack,
+            _http_request(pkce_verified=False),
+        )
+        self.assertEqual(result["decision"], "deny_pkce_unsupported")
+        self.assertTrue(
+            any("not verified before authorization" in item for item in result["violations"])
+        )
+
+    def test_jwt_bearer_grant_skips_pkce(self) -> None:
+        result = evaluate_mcp_authorization_decision(
+            self.pack,
+            _http_request(
+                authorization_grant_type="urn:ietf:params:oauth:grant-type:jwt-bearer",
+                code_challenge_methods_supported=[],
+            ),
+        )
+        self.assertEqual(result["decision"], "allow_authorized_mcp_request")
+        self.assertTrue(result["allowed"])
+
+    def test_helper_denies_explicit_pkce_failures_only(self) -> None:
+        self.assertEqual(pkce_support_violations({}), [])
+        self.assertEqual(
+            pkce_support_violations(
+                {
+                    "code_challenge_methods_supported": ["S256"],
+                    "pkce_method": "S256",
+                    "pkce_verified": True,
+                }
+            ),
+            [],
+        )
+        self.assertTrue(
+            pkce_support_violations({"code_challenge_methods_supported": []})
+        )
+        self.assertTrue(pkce_support_violations({"pkce_method": "plain"}))
+        self.assertTrue(pkce_support_violations({"pkce_verified": False}))
+        self.assertEqual(
+            pkce_support_violations(
+                {
+                    "authorization_grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+                    "code_challenge_methods_supported": [],
+                }
+            ),
+            [],
         )
 
 
