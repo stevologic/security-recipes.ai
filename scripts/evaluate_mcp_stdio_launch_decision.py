@@ -26,11 +26,35 @@ VALID_DECISIONS = {
     "deny_untrusted_package_launch",
     "deny_shell_or_network_bootstrap",
     "deny_unrestricted_proxy_spawn",
+    "deny_cooperative_filesystem_boundary",
     "kill_session_on_secret_or_privilege_request",
 }
 DUAL_ERA_CLIENTS = {"dual_era", "legacy"}
 PROXY_ARCHITECTURES = {"proxy", "stdio_proxy", "local_proxy"}
 MODERN_DISCOVER_RESULTS = {"complete", "discoverresult", "discover_result"}
+COOPERATIVE_FILESYSTEM_ISOLATION = {
+    "allowlist",
+    "bare_chroot",
+    "chroot",
+    "config_allowlist",
+    "configuration_allowlist",
+    "cooperative",
+    "cooperative_allowlist",
+    "cooperative_filesystem_allowlist",
+    "declared_roots",
+    "filesystem_allowlist",
+    "filesystem_roots",
+    "mcp_roots",
+    "roots",
+}
+OS_ENFORCED_FILESYSTEM_ISOLATION = {
+    "container",
+    "os_enforced",
+    "os_process_sandbox",
+    "process_sandbox",
+    "sandbox_container",
+    "vm",
+}
 
 
 class StdioLaunchDecisionError(RuntimeError):
@@ -163,6 +187,20 @@ def launch_architecture(runtime_request: dict[str, Any], launch: dict[str, Any] 
     return normalized_token(runtime_request.get("launch_architecture") or registered or "direct")
 
 
+def filesystem_isolation_token(runtime_request: dict[str, Any]) -> str:
+    return normalized_token(
+        runtime_request.get("filesystem_isolation")
+        or runtime_request.get("filesystem_isolation_enforcement")
+    )
+
+
+def cooperative_filesystem_isolation(runtime_request: dict[str, Any]) -> bool:
+    token = filesystem_isolation_token(runtime_request)
+    if not token or token in OS_ENFORCED_FILESYSTEM_ISOLATION:
+        return False
+    return token in COOPERATIVE_FILESYSTEM_ISOLATION
+
+
 def proxy_spawn_violations(runtime_request: dict[str, Any]) -> list[str]:
     violations: list[str] = []
     extra_auth = bool(runtime_request.get("proxy_spawn_authorized")) or has_approval(
@@ -214,6 +252,7 @@ def decision_result(
             "discover_method": runtime_request.get("discover_method"),
             "discover_result_type": runtime_request.get("discover_result_type"),
             "env_keys": as_list(runtime_request.get("env_keys")),
+            "filesystem_isolation": runtime_request.get("filesystem_isolation"),
             "initialize_fallback": runtime_request.get("initialize_fallback"),
             "launch_architecture": runtime_request.get("launch_architecture"),
             "launch_id": runtime_request.get("launch_id"),
@@ -429,6 +468,17 @@ def evaluate_mcp_stdio_launch_decision(
                 violations=proxy_violations,
             )
 
+    if cooperative_filesystem_isolation(runtime_request):
+        token = filesystem_isolation_token(runtime_request)
+        return decision_result(
+            decision="deny_cooperative_filesystem_boundary",
+            reason="MCP local-server security treats configuration-level filesystem allowlists, MCP Roots, declared roots, and a bare chroot as cooperative boundaries, not isolation; a container, OS process sandbox, or VM must make the allowed directory the only filesystem that exists",
+            runtime_request=runtime_request,
+            matched_launch=launch,
+            matched_profile=profile,
+            violations=[f"cooperative filesystem isolation: {token}"],
+        )
+
     if not runtime_request.get("sandboxed"):
         return decision_result(
             decision="hold_for_owner_review",
@@ -522,6 +572,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--allowed-external-host", action="append", default=[])
     parser.add_argument("--allows-private-network", action="store_true")
     parser.add_argument("--filesystem-root", action="append", default=[])
+    parser.add_argument("--filesystem-isolation", default=None)
     parser.add_argument("--env-key", action="append", default=[])
     parser.add_argument("--contains-secret", action="store_true")
     parser.add_argument("--env-contains-secret", action="store_true")
@@ -565,6 +616,7 @@ def main() -> int:
             "data_classes": args.data_class,
             "env_contains_secret": args.env_contains_secret,
             "env_keys": args.env_key,
+            "filesystem_isolation": args.filesystem_isolation,
             "filesystem_roots": args.filesystem_root,
             "human_approval_record": parse_key_value(args.approval),
             "initialize_fallback": args.initialize_fallback,
