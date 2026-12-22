@@ -3,7 +3,7 @@ title: Agentic Protocol Conformance Pack
 linkTitle: Protocol Conformance
 weight: 14
 date: 2026-05-04
-lastmod: 2026-12-08
+lastmod: 2026-12-22
 sidebar:
   exclude: true
 description: >
@@ -104,6 +104,22 @@ servers stay within roots. `notifications/roots/list_changed` is
 **removed**. Earliest removal of Roots is the first revision on or
 after 2027-07-28. This editorial pass does not claim a separate human
 review of the pack.
+
+Rechecked December 22, 2026 against the MCP
+[deprecated features registry](https://modelcontextprotocol.io/specification/2026-07-28/deprecated),
+[transports overview](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports),
+and [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
+MCP `latest` still redirects to 2026-07-28. HTTP+SSE transport is
+**Deprecated** ([SEP-2596](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2596),
+deprecated in `2025-03-26`). New implementations **SHOULD NOT** adopt
+it; existing hosts **SHOULD** migrate to
+[Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http).
+Earliest removal is three months after SEP-2596 reaches Final. No
+features have been removed under this policy yet. The 2026-07-28
+transports overview names stdio and Streamable HTTP as the standard
+bindings. Streamable HTTP may still return a request-scoped SSE stream
+for a POST reply; that is not the deprecated HTTP+SSE transport. This
+editorial pass does not claim a separate human review of the pack.
 
 ## What was added
 
@@ -305,6 +321,41 @@ python3 scripts/evaluate_agentic_protocol_conformance_decision.py \
   --expect-decision deny_untrusted_protocol_surface
 ```
 
+Hold deprecated HTTP+SSE transport for protocol drift review:
+
+```bash
+python3 scripts/evaluate_agentic_protocol_conformance_decision.py \
+  --protocol-id mcp-tooling-safety \
+  --workflow-id vulnerable-dependency-remediation \
+  --agent-id sec-auto-remediator \
+  --run-id run-2026-12-22-http-sse-hold \
+  --session-id sess-http-sse-hold \
+  --correlation-id corr-http-sse-hold \
+  --transport sse \
+  --tool-surface-pinned \
+  --tool-annotations-trusted \
+  --expect-decision hold_for_protocol_drift_review
+```
+
+Hold an explicit legacy HTTP+SSE flag even when the declared transport is Streamable HTTP:
+
+```bash
+python3 scripts/evaluate_agentic_protocol_conformance_decision.py \
+  --protocol-id mcp-authorization-2025-11-25 \
+  --workflow-id vulnerable-dependency-remediation \
+  --agent-id sec-auto-remediator \
+  --run-id run-2026-12-22-http-sse-flag \
+  --session-id sess-http-sse-flag \
+  --correlation-id corr-http-sse-flag \
+  --transport streamable-http \
+  --resource-indicator-present \
+  --token-audience-bound \
+  --pkce-verified \
+  --client-metadata-reviewed \
+  --legacy-http-sse-transport \
+  --expect-decision hold_for_protocol_drift_review
+```
+
 ## Decision model
 
 | Decision | Meaning |
@@ -330,7 +381,8 @@ protocol profiles:
   acknowledgment and requested-type enforcement, Sampling deprecation
   and `sampling.tools` gating, Logging deprecation with `logging/setLevel`
   removal and per-request `logLevel` gating, Roots deprecation with
-  `roots/list` holds and access-control denial, tool-output validation, and
+  `roots/list` holds and access-control denial, HTTP+SSE transport
+  deprecation with Streamable HTTP migration, tool-output validation, and
   private-data plus untrusted-content plus external-send risk.
 - **A2A Agent Discovery and Delegation** for Agent Card completeness,
   authenticated extended cards, HTTPS transport, version headers, signed
@@ -370,6 +422,11 @@ This feature tracks current primary guidance:
   for Roots deprecation, `roots/list` migration to tool parameters,
   resource URIs, or server configuration, informational-guidance limits,
   and removed `notifications/roots/list_changed`.
+- [MCP Transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)
+  and the [deprecated features registry](https://modelcontextprotocol.io/specification/2026-07-28/deprecated)
+  for HTTP+SSE deprecation, Streamable HTTP migration, and the distinction
+  between a Streamable HTTP POST reply SSE stream and the 2024-11-05
+  HTTP+SSE transport.
 - [MCP Tool Annotations](https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/)
   for annotation-driven tool UX and the need to treat annotations as
   policy hints until trust and drift evidence exist.
@@ -399,6 +456,7 @@ MCP and A2A protocol conformance:
 - Sampling deprecation holds, `sampling.tools` gating, and unpinned sampling-tool denial,
 - Logging deprecation holds, `logging/setLevel` removal, and `notifications/message` gating,
 - Roots deprecation holds, `notifications/roots/list_changed` removal, and access-control denial,
+- HTTP+SSE transport deprecation holds, with Streamable HTTP and stdio still allowed,
 - client metadata and redirect-policy review,
 - resource, audience, PKCE, consent, and scope-drift monitoring,
 - signed tool-surface baselines and annotation drift alerts,

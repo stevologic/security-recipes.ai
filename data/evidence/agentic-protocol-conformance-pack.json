@@ -388,8 +388,8 @@
           "title": "MCP Authorization Conformance"
         },
         {
-          "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
-          "conformance_check_count": 9,
+          "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, HTTP+SSE transport deprecation with Streamable HTTP migration, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
+          "conformance_check_count": 10,
           "conformance_checks": [
             {
               "buyer_question": "Are annotations enforceable policy evidence or only UI hints from an untrusted server?",
@@ -877,6 +877,85 @@
               "title": "MCP Roots Deprecation Conformance"
             },
             {
+              "buyer_question": "Can SecurityRecipes hold an MCP grant that still presents HTTP+SSE instead of Streamable HTTP or stdio, without treating a Streamable HTTP POST reply SSE stream as the deprecated transport?",
+              "check_hash": "2e6316d7eebf817430cd268f4d3dc7d4fec536a7ccec1fa16f74c5a523602214",
+              "evidence_paths": [
+                "data/evidence/mcp-tool-risk-contract.json",
+                "data/evidence/mcp-tool-surface-drift-pack.json",
+                "data/evidence/agentic-protocol-conformance-pack.json"
+              ],
+              "fail_closed_decision": "hold_for_protocol_drift_review",
+              "id": "mcp-http-sse-transport-deprecation",
+              "missing_evidence_paths": [],
+              "missing_source_pack_keys": [],
+              "protocol_id": "mcp-tooling-safety",
+              "required_runtime_attributes": [
+                "transport",
+                "legacy_http_sse_transport"
+              ],
+              "requirement": "MCP 2026-07-28 deprecates the HTTP+SSE transport from 2024-11-05. New implementations SHOULD NOT adopt it. Existing hosts SHOULD migrate to Streamable HTTP. Streamable HTTP may still return a request-scoped SSE stream for a POST reply; that is not the deprecated HTTP+SSE transport. Earliest removal is three months after SEP-2596 reaches Final.",
+              "source_pack_keys": [
+                "mcp_tool_risk_contract",
+                "mcp_tool_surface_drift_pack"
+              ],
+              "source_pack_status": {
+                "mcp_tool_risk_contract": {
+                  "failure_count": 0,
+                  "path": "data/evidence/mcp-tool-risk-contract.json",
+                  "schema_version": "1.0",
+                  "status": "ready",
+                  "summaries": {
+                    "tool_risk_summary": {
+                      "annotation_trust_counts": {
+                        "trusted_enterprise_gateway": 11,
+                        "untrusted_or_unverified_server": 5
+                      },
+                      "default_decision_counts": {
+                        "allow_with_confirmation": 2,
+                        "hold_for_tool_risk_review": 14
+                      },
+                      "failure_count": 0,
+                      "lethal_combination_workflow_count": 2,
+                      "risk_tier_counts": {
+                        "tier_1_read_untrusted": 1,
+                        "tier_2_private_context": 11,
+                        "tier_3_state_changing": 1,
+                        "tier_4_destructive_or_exfiltration": 3
+                      },
+                      "tool_profile_count": 16,
+                      "trusted_server_count": 11,
+                      "workflow_count": 8
+                    }
+                  }
+                },
+                "mcp_tool_surface_drift_pack": {
+                  "failure_count": 0,
+                  "path": "data/evidence/mcp-tool-surface-drift-pack.json",
+                  "schema_version": "1.0",
+                  "status": "ready",
+                  "summaries": {
+                    "tool_surface_summary": {
+                      "default_decision_counts": {
+                        "allow_pinned_tool_surface": 5,
+                        "hold_for_tool_surface_review": 1
+                      },
+                      "failure_count": 0,
+                      "high_impact_surface_count": 3,
+                      "namespace_count": 6,
+                      "source_kind_counts": {
+                        "candidate_connector": 1,
+                        "registered_connector": 5
+                      },
+                      "status": "drift_baseline_ready",
+                      "surface_count": 6
+                    }
+                  }
+                }
+              },
+              "status": "ready",
+              "title": "MCP HTTP+SSE Transport Deprecation Conformance"
+            },
+            {
               "buyer_question": "Can SecurityRecipes block the realistic data-theft path created by composable tools?",
               "check_hash": "4895fb555a8b0259c5b0bb6a0c9efae8395446b26abfbe32a567ae8eae3b1a13",
               "evidence_paths": [
@@ -1056,7 +1135,7 @@
           "effective_decision": "ready_for_enterprise_conformance",
           "id": "mcp-tooling-safety",
           "readiness_score": 100.0,
-          "ready_check_count": 9,
+          "ready_check_count": 10,
           "source_ids": [
             "mcp-server-discover-2026-07-28",
             "mcp-caching-2026-07-28",
@@ -1065,6 +1144,7 @@
             "mcp-logging-2026-07-28",
             "mcp-roots-2026-07-28",
             "mcp-deprecated-features-2026-07-28",
+            "mcp-transports-2026-07-28",
             "mcp-spec-changelog-2026-07-28",
             "mcp-tool-annotations-2026-03-16",
             "mcp-spec-changelog-2025-11-25",
@@ -1126,6 +1206,14 @@
               "publisher": "Model Context Protocol",
               "source_class": "protocol_specification",
               "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated"
+            },
+            {
+              "id": "mcp-transports-2026-07-28",
+              "name": "MCP Transports (2026-07-28 current revision)",
+              "published": "2026-07-28",
+              "publisher": "Model Context Protocol",
+              "source_class": "protocol_specification",
+              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports"
             },
             {
               "id": "mcp-spec-changelog-2026-07-28",
@@ -2454,7 +2542,7 @@
                         "agentic-assurance-models",
                         "recipes"
                       ],
-                      "byte_count": 15220913,
+                      "byte_count": 15226012,
                       "decision_counts": {
                         "allow_with_adversarial_examples": 1,
                         "block_until_removed": 2,
@@ -3068,8 +3156,8 @@
           "title": "MCP Authorization Conformance"
         },
         {
-          "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
-          "conformance_check_count": 9,
+          "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, HTTP+SSE transport deprecation with Streamable HTTP migration, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
+          "conformance_check_count": 10,
           "conformance_checks": [
             {
               "buyer_question": "Are annotations enforceable policy evidence or only UI hints from an untrusted server?",
@@ -3557,6 +3645,85 @@
               "title": "MCP Roots Deprecation Conformance"
             },
             {
+              "buyer_question": "Can SecurityRecipes hold an MCP grant that still presents HTTP+SSE instead of Streamable HTTP or stdio, without treating a Streamable HTTP POST reply SSE stream as the deprecated transport?",
+              "check_hash": "2e6316d7eebf817430cd268f4d3dc7d4fec536a7ccec1fa16f74c5a523602214",
+              "evidence_paths": [
+                "data/evidence/mcp-tool-risk-contract.json",
+                "data/evidence/mcp-tool-surface-drift-pack.json",
+                "data/evidence/agentic-protocol-conformance-pack.json"
+              ],
+              "fail_closed_decision": "hold_for_protocol_drift_review",
+              "id": "mcp-http-sse-transport-deprecation",
+              "missing_evidence_paths": [],
+              "missing_source_pack_keys": [],
+              "protocol_id": "mcp-tooling-safety",
+              "required_runtime_attributes": [
+                "transport",
+                "legacy_http_sse_transport"
+              ],
+              "requirement": "MCP 2026-07-28 deprecates the HTTP+SSE transport from 2024-11-05. New implementations SHOULD NOT adopt it. Existing hosts SHOULD migrate to Streamable HTTP. Streamable HTTP may still return a request-scoped SSE stream for a POST reply; that is not the deprecated HTTP+SSE transport. Earliest removal is three months after SEP-2596 reaches Final.",
+              "source_pack_keys": [
+                "mcp_tool_risk_contract",
+                "mcp_tool_surface_drift_pack"
+              ],
+              "source_pack_status": {
+                "mcp_tool_risk_contract": {
+                  "failure_count": 0,
+                  "path": "data/evidence/mcp-tool-risk-contract.json",
+                  "schema_version": "1.0",
+                  "status": "ready",
+                  "summaries": {
+                    "tool_risk_summary": {
+                      "annotation_trust_counts": {
+                        "trusted_enterprise_gateway": 11,
+                        "untrusted_or_unverified_server": 5
+                      },
+                      "default_decision_counts": {
+                        "allow_with_confirmation": 2,
+                        "hold_for_tool_risk_review": 14
+                      },
+                      "failure_count": 0,
+                      "lethal_combination_workflow_count": 2,
+                      "risk_tier_counts": {
+                        "tier_1_read_untrusted": 1,
+                        "tier_2_private_context": 11,
+                        "tier_3_state_changing": 1,
+                        "tier_4_destructive_or_exfiltration": 3
+                      },
+                      "tool_profile_count": 16,
+                      "trusted_server_count": 11,
+                      "workflow_count": 8
+                    }
+                  }
+                },
+                "mcp_tool_surface_drift_pack": {
+                  "failure_count": 0,
+                  "path": "data/evidence/mcp-tool-surface-drift-pack.json",
+                  "schema_version": "1.0",
+                  "status": "ready",
+                  "summaries": {
+                    "tool_surface_summary": {
+                      "default_decision_counts": {
+                        "allow_pinned_tool_surface": 5,
+                        "hold_for_tool_surface_review": 1
+                      },
+                      "failure_count": 0,
+                      "high_impact_surface_count": 3,
+                      "namespace_count": 6,
+                      "source_kind_counts": {
+                        "candidate_connector": 1,
+                        "registered_connector": 5
+                      },
+                      "status": "drift_baseline_ready",
+                      "surface_count": 6
+                    }
+                  }
+                }
+              },
+              "status": "ready",
+              "title": "MCP HTTP+SSE Transport Deprecation Conformance"
+            },
+            {
               "buyer_question": "Can SecurityRecipes block the realistic data-theft path created by composable tools?",
               "check_hash": "4895fb555a8b0259c5b0bb6a0c9efae8395446b26abfbe32a567ae8eae3b1a13",
               "evidence_paths": [
@@ -3736,7 +3903,7 @@
           "effective_decision": "ready_for_enterprise_conformance",
           "id": "mcp-tooling-safety",
           "readiness_score": 100.0,
-          "ready_check_count": 9,
+          "ready_check_count": 10,
           "source_ids": [
             "mcp-server-discover-2026-07-28",
             "mcp-caching-2026-07-28",
@@ -3745,6 +3912,7 @@
             "mcp-logging-2026-07-28",
             "mcp-roots-2026-07-28",
             "mcp-deprecated-features-2026-07-28",
+            "mcp-transports-2026-07-28",
             "mcp-spec-changelog-2026-07-28",
             "mcp-tool-annotations-2026-03-16",
             "mcp-spec-changelog-2025-11-25",
@@ -3806,6 +3974,14 @@
               "publisher": "Model Context Protocol",
               "source_class": "protocol_specification",
               "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated"
+            },
+            {
+              "id": "mcp-transports-2026-07-28",
+              "name": "MCP Transports (2026-07-28 current revision)",
+              "published": "2026-07-28",
+              "publisher": "Model Context Protocol",
+              "source_class": "protocol_specification",
+              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports"
             },
             {
               "id": "mcp-spec-changelog-2026-07-28",
@@ -4390,7 +4566,7 @@
                         "agentic-assurance-models",
                         "recipes"
                       ],
-                      "byte_count": 15220913,
+                      "byte_count": 15226012,
                       "decision_counts": {
                         "allow_with_adversarial_examples": 1,
                         "block_until_removed": 2,
@@ -4663,6 +4839,8 @@
       "log_level_requested",
       "roots_method",
       "roots_treated_as_access_control",
+      "transport",
+      "legacy_http_sse_transport",
       "agent_card_signed",
       "extended_card_authenticated",
       "protocol_version_observed",
@@ -5474,6 +5652,85 @@
       "title": "MCP Roots Deprecation Conformance"
     },
     {
+      "buyer_question": "Can SecurityRecipes hold an MCP grant that still presents HTTP+SSE instead of Streamable HTTP or stdio, without treating a Streamable HTTP POST reply SSE stream as the deprecated transport?",
+      "check_hash": "2e6316d7eebf817430cd268f4d3dc7d4fec536a7ccec1fa16f74c5a523602214",
+      "evidence_paths": [
+        "data/evidence/mcp-tool-risk-contract.json",
+        "data/evidence/mcp-tool-surface-drift-pack.json",
+        "data/evidence/agentic-protocol-conformance-pack.json"
+      ],
+      "fail_closed_decision": "hold_for_protocol_drift_review",
+      "id": "mcp-http-sse-transport-deprecation",
+      "missing_evidence_paths": [],
+      "missing_source_pack_keys": [],
+      "protocol_id": "mcp-tooling-safety",
+      "required_runtime_attributes": [
+        "transport",
+        "legacy_http_sse_transport"
+      ],
+      "requirement": "MCP 2026-07-28 deprecates the HTTP+SSE transport from 2024-11-05. New implementations SHOULD NOT adopt it. Existing hosts SHOULD migrate to Streamable HTTP. Streamable HTTP may still return a request-scoped SSE stream for a POST reply; that is not the deprecated HTTP+SSE transport. Earliest removal is three months after SEP-2596 reaches Final.",
+      "source_pack_keys": [
+        "mcp_tool_risk_contract",
+        "mcp_tool_surface_drift_pack"
+      ],
+      "source_pack_status": {
+        "mcp_tool_risk_contract": {
+          "failure_count": 0,
+          "path": "data/evidence/mcp-tool-risk-contract.json",
+          "schema_version": "1.0",
+          "status": "ready",
+          "summaries": {
+            "tool_risk_summary": {
+              "annotation_trust_counts": {
+                "trusted_enterprise_gateway": 11,
+                "untrusted_or_unverified_server": 5
+              },
+              "default_decision_counts": {
+                "allow_with_confirmation": 2,
+                "hold_for_tool_risk_review": 14
+              },
+              "failure_count": 0,
+              "lethal_combination_workflow_count": 2,
+              "risk_tier_counts": {
+                "tier_1_read_untrusted": 1,
+                "tier_2_private_context": 11,
+                "tier_3_state_changing": 1,
+                "tier_4_destructive_or_exfiltration": 3
+              },
+              "tool_profile_count": 16,
+              "trusted_server_count": 11,
+              "workflow_count": 8
+            }
+          }
+        },
+        "mcp_tool_surface_drift_pack": {
+          "failure_count": 0,
+          "path": "data/evidence/mcp-tool-surface-drift-pack.json",
+          "schema_version": "1.0",
+          "status": "ready",
+          "summaries": {
+            "tool_surface_summary": {
+              "default_decision_counts": {
+                "allow_pinned_tool_surface": 5,
+                "hold_for_tool_surface_review": 1
+              },
+              "failure_count": 0,
+              "high_impact_surface_count": 3,
+              "namespace_count": 6,
+              "source_kind_counts": {
+                "candidate_connector": 1,
+                "registered_connector": 5
+              },
+              "status": "drift_baseline_ready",
+              "surface_count": 6
+            }
+          }
+        }
+      },
+      "status": "ready",
+      "title": "MCP HTTP+SSE Transport Deprecation Conformance"
+    },
+    {
       "buyer_question": "Can SecurityRecipes block the realistic data-theft path created by composable tools?",
       "check_hash": "4895fb555a8b0259c5b0bb6a0c9efae8395446b26abfbe32a567ae8eae3b1a13",
       "evidence_paths": [
@@ -6141,7 +6398,7 @@
                 "agentic-assurance-models",
                 "recipes"
               ],
-              "byte_count": 15220913,
+              "byte_count": 15226012,
               "decision_counts": {
                 "allow_with_adversarial_examples": 1,
                 "block_until_removed": 2,
@@ -6320,7 +6577,7 @@
     "sales_motion": "Lead with open protocol conformance evidence, then sell hosted live checks, drift alerts, signed receipts, fleet reporting, and private customer policy mapping."
   },
   "failures": [],
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-22",
   "intent": "Create a buyer-grade protocol conformance layer for SecurityRecipes so MCP, A2A, agent identity, prompt-injection, and standards drift are translated into generated evidence, deterministic runtime decisions, and MCP-readable diligence artifacts.",
   "positioning": {
     "buyer": "AI platform, product security, AppSec, GRC, procurement security, and acquisition diligence teams",
@@ -6330,16 +6587,16 @@
   },
   "protocol_conformance_pack_id": "security-recipes-agentic-protocol-conformance",
   "protocol_conformance_summary": {
-    "control_check_count": 21,
+    "control_check_count": 22,
     "control_status_counts": {
-      "ready": 21
+      "ready": 22
     },
     "failure_count": 0,
     "protocol_decision_counts": {
       "ready_for_enterprise_conformance": 4
     },
     "protocol_profile_count": 4,
-    "ready_control_check_count": 21,
+    "ready_control_check_count": 22,
     "ready_protocol_profile_count": 4,
     "status": "protocol_conformance_ready"
   },
@@ -6728,8 +6985,8 @@
       "title": "MCP Authorization Conformance"
     },
     {
-      "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
-      "conformance_check_count": 9,
+      "commercial_value": "Packages required server/discover identity, cacheable discover results, live tool-list monitoring over subscriptions/listen, Sampling deprecation and sampling.tools gating, Logging deprecation with logging/setLevel removal and per-request logLevel gating, Roots deprecation with roots/list holds and access-control denial, HTTP+SSE transport deprecation with Streamable HTTP migration, signed tool-surface baselines, annotation trust, and private-data plus untrusted-content plus external-send risk into a hosted MCP security control plane.",
+      "conformance_check_count": 10,
       "conformance_checks": [
         {
           "buyer_question": "Are annotations enforceable policy evidence or only UI hints from an untrusted server?",
@@ -7217,6 +7474,85 @@
           "title": "MCP Roots Deprecation Conformance"
         },
         {
+          "buyer_question": "Can SecurityRecipes hold an MCP grant that still presents HTTP+SSE instead of Streamable HTTP or stdio, without treating a Streamable HTTP POST reply SSE stream as the deprecated transport?",
+          "check_hash": "2e6316d7eebf817430cd268f4d3dc7d4fec536a7ccec1fa16f74c5a523602214",
+          "evidence_paths": [
+            "data/evidence/mcp-tool-risk-contract.json",
+            "data/evidence/mcp-tool-surface-drift-pack.json",
+            "data/evidence/agentic-protocol-conformance-pack.json"
+          ],
+          "fail_closed_decision": "hold_for_protocol_drift_review",
+          "id": "mcp-http-sse-transport-deprecation",
+          "missing_evidence_paths": [],
+          "missing_source_pack_keys": [],
+          "protocol_id": "mcp-tooling-safety",
+          "required_runtime_attributes": [
+            "transport",
+            "legacy_http_sse_transport"
+          ],
+          "requirement": "MCP 2026-07-28 deprecates the HTTP+SSE transport from 2024-11-05. New implementations SHOULD NOT adopt it. Existing hosts SHOULD migrate to Streamable HTTP. Streamable HTTP may still return a request-scoped SSE stream for a POST reply; that is not the deprecated HTTP+SSE transport. Earliest removal is three months after SEP-2596 reaches Final.",
+          "source_pack_keys": [
+            "mcp_tool_risk_contract",
+            "mcp_tool_surface_drift_pack"
+          ],
+          "source_pack_status": {
+            "mcp_tool_risk_contract": {
+              "failure_count": 0,
+              "path": "data/evidence/mcp-tool-risk-contract.json",
+              "schema_version": "1.0",
+              "status": "ready",
+              "summaries": {
+                "tool_risk_summary": {
+                  "annotation_trust_counts": {
+                    "trusted_enterprise_gateway": 11,
+                    "untrusted_or_unverified_server": 5
+                  },
+                  "default_decision_counts": {
+                    "allow_with_confirmation": 2,
+                    "hold_for_tool_risk_review": 14
+                  },
+                  "failure_count": 0,
+                  "lethal_combination_workflow_count": 2,
+                  "risk_tier_counts": {
+                    "tier_1_read_untrusted": 1,
+                    "tier_2_private_context": 11,
+                    "tier_3_state_changing": 1,
+                    "tier_4_destructive_or_exfiltration": 3
+                  },
+                  "tool_profile_count": 16,
+                  "trusted_server_count": 11,
+                  "workflow_count": 8
+                }
+              }
+            },
+            "mcp_tool_surface_drift_pack": {
+              "failure_count": 0,
+              "path": "data/evidence/mcp-tool-surface-drift-pack.json",
+              "schema_version": "1.0",
+              "status": "ready",
+              "summaries": {
+                "tool_surface_summary": {
+                  "default_decision_counts": {
+                    "allow_pinned_tool_surface": 5,
+                    "hold_for_tool_surface_review": 1
+                  },
+                  "failure_count": 0,
+                  "high_impact_surface_count": 3,
+                  "namespace_count": 6,
+                  "source_kind_counts": {
+                    "candidate_connector": 1,
+                    "registered_connector": 5
+                  },
+                  "status": "drift_baseline_ready",
+                  "surface_count": 6
+                }
+              }
+            }
+          },
+          "status": "ready",
+          "title": "MCP HTTP+SSE Transport Deprecation Conformance"
+        },
+        {
           "buyer_question": "Can SecurityRecipes block the realistic data-theft path created by composable tools?",
           "check_hash": "4895fb555a8b0259c5b0bb6a0c9efae8395446b26abfbe32a567ae8eae3b1a13",
           "evidence_paths": [
@@ -7396,7 +7732,7 @@
       "effective_decision": "ready_for_enterprise_conformance",
       "id": "mcp-tooling-safety",
       "readiness_score": 100.0,
-      "ready_check_count": 9,
+      "ready_check_count": 10,
       "source_ids": [
         "mcp-server-discover-2026-07-28",
         "mcp-caching-2026-07-28",
@@ -7405,6 +7741,7 @@
         "mcp-logging-2026-07-28",
         "mcp-roots-2026-07-28",
         "mcp-deprecated-features-2026-07-28",
+        "mcp-transports-2026-07-28",
         "mcp-spec-changelog-2026-07-28",
         "mcp-tool-annotations-2026-03-16",
         "mcp-spec-changelog-2025-11-25",
@@ -7466,6 +7803,14 @@
           "publisher": "Model Context Protocol",
           "source_class": "protocol_specification",
           "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated"
+        },
+        {
+          "id": "mcp-transports-2026-07-28",
+          "name": "MCP Transports (2026-07-28 current revision)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports"
         },
         {
           "id": "mcp-spec-changelog-2026-07-28",
@@ -8050,7 +8395,7 @@
                     "agentic-assurance-models",
                     "recipes"
                   ],
-                  "byte_count": 15220913,
+                  "byte_count": 15226012,
                   "decision_counts": {
                     "allow_with_adversarial_examples": 1,
                     "block_until_removed": 2,
@@ -8272,16 +8617,16 @@
   "source_artifacts": {
     "agentic_protocol_conformance_profile": {
       "path": "data/assurance/agentic-protocol-conformance-profile.json",
-      "sha256": "eb857699b89ffaa5a042f2948056fd051fee88c7c72bc17e54b92afffeeaf3b4"
+      "sha256": "762fd1d8d6d38106554f1a1ee58f851c08773e77c4ba0ec883fd658f78f190ab"
     },
     "source_packs": {
       "a2a_agent_card_trust_profile": {
         "path": "data/evidence/a2a-agent-card-trust-profile.json",
-        "sha256": "4f9e0df4a2b45b3ca12e7590bd0b8488bd8249ff4ac254c29fcf4eb59f7b6241"
+        "sha256": "4d9d23875e6ef45e41bb50063828bcb664675f24c5111290a02aa414ca9e5856"
       },
       "agent_handoff_boundary_pack": {
         "path": "data/evidence/agent-handoff-boundary-pack.json",
-        "sha256": "8674f4d8595b094744a1fa229900ddaab8704fe8d5f5100bacf73444e0d1cf21"
+        "sha256": "e8f678a237de0c30528bdd2fd2e01b86dd26ed21fe9f9cce3e93d8e5f395a733"
       },
       "agent_identity_ledger": {
         "path": "data/evidence/agent-identity-delegation-ledger.json",
@@ -8289,7 +8634,7 @@
       },
       "agentic_control_plane_blueprint": {
         "path": "data/evidence/agentic-control-plane-blueprint.json",
-        "sha256": "5030bb61362454b3bd83bcef5696c6cf68783b6417b8d169a391aca2e4fd7a5d"
+        "sha256": "7d777381ec5cc9e1767ea5939276624feb85db45ec073fae097757784bed69db"
       },
       "agentic_red_team_drill_pack": {
         "path": "data/evidence/agentic-red-team-drill-pack.json",
@@ -8297,15 +8642,15 @@
       },
       "agentic_run_receipt_pack": {
         "path": "data/evidence/agentic-run-receipt-pack.json",
-        "sha256": "9826c84c2906924c36f1d3ee0893c8831a2a2511de1a70dd67c3d9bc754fccb6"
+        "sha256": "67a51f7066c140ad6abca0f6bea5f1004be2f6037fcfaee5d2336ab9f03c3ede"
       },
       "context_egress_boundary_pack": {
         "path": "data/evidence/context-egress-boundary-pack.json",
-        "sha256": "6620d3e413071df7356d0a4faffc0632b3c1e7917b7c4276883219af58834541"
+        "sha256": "47b3d82d2cbc1fec73a241c06d698a81a2ffe02db328f74cc1a0468fa08d67ab"
       },
       "context_poisoning_guard_pack": {
         "path": "data/evidence/context-poisoning-guard-pack.json",
-        "sha256": "16179135c6cb6d2d16b5b2df506fc47a2e82d5385dbedbf9da8ef1f1bde94ece"
+        "sha256": "7d483846c7516797c6884213b63e5c4fb0931dc9b17fe8de0a7180001c2f845d"
       },
       "mcp_authorization_conformance_pack": {
         "path": "data/evidence/mcp-authorization-conformance-pack.json",
@@ -8325,11 +8670,11 @@
       },
       "secure_context_eval_pack": {
         "path": "data/evidence/secure-context-eval-pack.json",
-        "sha256": "549b73fa800cdaa77120fe41efb6be249dc2f3a75598790a2536c251c2de623f"
+        "sha256": "87130ca36de00f809bdecca2dde6557b928c5789f30d3917b73d415c0303e0c4"
       },
       "standards_crosswalk": {
         "path": "data/evidence/agentic-standards-crosswalk.json",
-        "sha256": "20f6c46f02379d3ca9515c162f843e7cbd85120f05c0123e5daba8eeb1b3801d"
+        "sha256": "1e73a645bba2aca591348a988f929ed86546977458d6d190b06af843003fcaed"
       }
     }
   },
@@ -8440,7 +8785,16 @@
       "publisher": "Model Context Protocol",
       "source_class": "protocol_specification",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
-      "why_it_matters": "The 2026-07-28 deprecated-features registry lists Roots, Sampling, and Logging (SEP-2577) with tool-parameter or resource-URI, provider-API, and stderr or OpenTelemetry migration paths and earliest removal on or after 2027-07-28. includeContext thisServer and allServers are separately deprecated (SEP-2596) and follow Sampling's removal window."
+      "why_it_matters": "The 2026-07-28 deprecated-features registry lists Roots, Sampling, and Logging (SEP-2577) with tool-parameter or resource-URI, provider-API, and stderr or OpenTelemetry migration paths and earliest removal on or after 2027-07-28. includeContext thisServer and allServers are separately deprecated (SEP-2596) and follow Sampling's removal window. HTTP+SSE transport is Deprecated (SEP-2596, deprecated in 2025-03-26); new implementations SHOULD NOT adopt it, existing hosts SHOULD migrate to Streamable HTTP, and earliest removal is three months after SEP-2596 reaches Final. No features have been removed under this policy yet."
+    },
+    {
+      "id": "mcp-transports-2026-07-28",
+      "name": "MCP Transports (2026-07-28 current revision)",
+      "published": "2026-07-28",
+      "publisher": "Model Context Protocol",
+      "source_class": "protocol_specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+      "why_it_matters": "MCP 2026-07-28 names stdio and Streamable HTTP as the standard bindings. Streamable HTTP may still return a request-scoped SSE stream for a POST reply; that is not the deprecated HTTP+SSE transport from 2024-11-05."
     },
     {
       "id": "mcp-spec-changelog-2026-07-28",
