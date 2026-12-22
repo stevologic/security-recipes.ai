@@ -19548,50 +19548,6 @@
       ],
       "verification_steps": []
     },
-    "CVE-2024-3157": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [],
-      "generated_at": "2026-12-18T09:35:57Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:google:chrome:22.0.1229.57:*:*:*:*:*:*:*",
-        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
-        "https://nvd.nist.gov/nvd.cfm?cvename=CVE-2024-3156",
-        "https://nvd.nist.gov/general/nvd-dashboard",
-        "https://nvd.nist.gov/",
-        "https://beyondmachines.net/event_details/cisa-reports-active-exploitation-of-google-chrome-sandbox-escape-flaw-8-c-5-q-r/gD2P6Ple2L",
-        "https://hetmehta.com/radar/cve/CVE-2024-3157/",
-        "https://biscomputer.com/security-advisory-cve-2024-3157/",
-        "https://cubepath.com/security/cve/CVE-2024-3157",
-        "https://www.immunitysec.com/vulnerabilities/cve-2024-3157/",
-        "https://chromereleases.googleblog.com/search/label/Stable%20updates?updated-max=2024-04-02T13:59:00-07:00&max-results=1&start=436&by-date=false",
-        "https://chromereleases.googleblog.com/search/label/Chrome%20for%20Android?max-results=56",
-        "https://chromereleases.googleblog.com/search/label/Desktop%20Update?updated-max=2024-07-16T13:37:00-07:00&max-results=20&start=479&by-date=false",
-        "https://chromereleases.googleblog.com/search/label/Beta%20updates?max-results=100",
-        "https://chromereleases.googleblog.com/search?q=V8+Sandbox&updated-max=2026-10-09T16:46:00-07:00&max-results=20&start=1&by-date=false",
-        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
-        "https://www.cvedetails.com/cve/CVE-2024-3157/",
-        "https://cvefeed.io/vuln/detail/CVE-2024-3157",
-        "https://chromereleases.googleblog.com/search/label/Desktop%20Update?updated-max=2024-04-12T10:58:00-07:00&max-results=5&start=325&by-date=false",
-        "https://chromereleases.googleblog.com/search/label/Stable%20updates%2BDesktop%20Update?updated-max=2024-05-09T13:46:00-07:00&max-results=20&start=58&by-date=false",
-        "https://chromereleases.googleblog.com/search/label/Desktop%20Update?updated-max=2024-04-02T13:42:00-07:00&max-results=20&start=531&by-date=false",
-        "https://chromereleases.googleblog.com/search/label/ChromeOS?updated-max=2024-03-26T16:24:00-07:00&max-results=20&start=20&by-date=false",
-        "https://nvd.nist.gov/vuln/detail/cve-2024-31507"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "3e00f5da040fba18b04b8be3c413204b73680d929e3f51b1e34249a511ff7d49",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
     "CVE-2024-32113": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -19842,108 +19798,6 @@
         "Authoritative sources have not yet been consulted."
       ],
       "verification_steps": []
-    },
-    "CVE-2024-36971": {
-      "business_risk": "CVE-2024-36971 is a Linux kernel use-after-free in destination-cache handling, tracked by CISA as an exploited Android kernel remote code execution issue. NVD scores it 7.8 High with a local vector, low privileges, and high confidentiality, integrity, and availability impact. Compromise can affect Android devices and other products that ship the affected kernel component; ransomware use is listed as unknown.",
-      "claim_evidence": [
-        {
-          "claim": "The affected product is the Linux kernel networking destination-cache code, specifically __dst_negative_advice(), and Android lists the same CVE in its Kernel component.",
-          "kind": "affected_product",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-36971"
-        },
-        {
-          "claim": "NVD vulnerable ranges are Linux kernel 4.6 up to but excluding 4.19.316, 4.20 up to but excluding 5.4.278, 5.5 up to but excluding 5.10.219, 5.11 up to but excluding 5.15.161, 5.16 up to but excluding 6.1.94, 6.2 up to but excluding 6.6.34, and 6.7 up to but excluding 6.9.4.",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-36971/change-record?changeRecordedOn=08/08/2024T10:49:52.617-0400"
-        },
-        {
-          "claim": "Kernel.org CNA status lists unaffected ranges starting at 4.19.316, 5.4.278, 5.10.219, 5.15.161, 6.1.94, 6.6.34, 6.9.4, and 6.10.",
-          "kind": "fixed_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-36971"
-        },
-        {
-          "claim": "Failure to clear sk->dst_cache under the required RCU order can cause a use-after-free, and the bug became visible using UDP sockets.",
-          "kind": "exposure",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-36971"
-        },
-        {
-          "claim": "The Android kernel issue could lead to remote code execution with System execution privileges needed and is rated High.",
-          "kind": "exposure",
-          "source_url": "https://source.android.com/docs/security/bulletin/2024-08-01"
-        },
-        {
-          "claim": "Android security patch level 2024-08-05 or later addresses all issues in the August 2024 bulletin, including kernel CVE-2024-36971.",
-          "kind": "remediation",
-          "source_url": "https://source.android.com/docs/security/bulletin/2024-08-01"
-        },
-        {
-          "claim": "Android remediation can be checked by confirming the device security patch level using the method referenced in the August 2024 bulletin; 2024-08-05 or later covers the bulletin issues.",
-          "kind": "verification",
-          "source_url": "https://source.android.com/docs/security/bulletin/2024-08-01"
-        }
-      ],
-      "exposure_conditions": [
-        "Linux kernel builds from 4.6 up to, but not including, the first fixed release in each affected stable series are vulnerable.",
-        "The defect is in kernel networking destination-cache negative advice and became visible with UDP sockets after the blamed commit; it is not limited to a single userspace application.",
-        "Android devices that have not reached security patch level 2024-08-05 remain exposed to the kernel issue listed in the August 2024 bulletin.",
-        "CISA records active exploitation and states the flaw resides in the Linux kernel and can affect products other than Android, so vendor-specific kernels and appliances using this component may also be exposed."
-      ],
-      "gaps": [],
-      "generated_at": "2026-11-18T16:02:59Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Update Linux kernels to a CNA-unaffected release: 4.19.316 or later in the 4.19 series, 5.4.278 or later in 5.4, 5.10.219 or later in 5.10, 5.15.161 or later in 5.15, 6.1.94 or later in 6.1, 6.6.34 or later in 6.6, 6.9.4 or later in 6.9, or 6.10 or later.",
-        "Prefer a vendor-supported kernel update that includes the upstream fix. The kernel CVE team recommends updating to a current stable release and does not recommend cherry-picking the individual commit.",
-        "On Android, install a vendor update whose security patch level is 2024-08-05 or later.",
-        "Where a vendor fix is unavailable, follow CISA guidance to apply the vendor's mitigations or discontinue use of the affected product."
-      ],
-      "retrieved_source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2024-36971",
-        "https://cve.yack.one/cve/CVE-2024-36971",
-        "https://www.cvedetails.com/cve/CVE-2024-36971/",
-        "https://docs.bell-sw.com/security/cves/CVE-2024-36971/",
-        "https://linux.oracle.com/cve/CVE-2024-36971.html",
-        "https://cubepath.com/security/cve/CVE-2024-36971",
-        "https://radar.offseq.com/threat/cve-2024-36971-net-fix-dstnegativeadvice-race-in-linux-kernel-7f2e1040e7186c4c",
-        "https://www.suse.com/security/cve/CVE-2024-36971.html",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2024-36971",
-        "https://exploit-intel.com/vuln/CVE-2024-36971",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-36971",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-36971/change-record?changeRecordedOn=08/08/2024T10:49:52.617-0400",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-211-07",
-        "https://nvd.nist.gov/vuln/detail/cve-2024-36991",
-        "https://www.cisa.gov/news-events/news/urgent-need-memory-safety-software-products",
-        "https://source.android.com/docs/security/bulletin/2026/2026-11-01",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.immunitysec.com/vulnerabilities/cve-2024-36971/",
-        "https://secalerts.co/vulnerability/CVE-2024-36971",
-        "https://osv.dev/vulnerability/ASB-A-343727534",
-        "https://thecyberthrone.in/2024/08/07/google-fixes-android-zeroday-vulnerability-cve-2024-36971/",
-        "https://brandefense.io/security-news/critical-zero-day-kernel-vulnerability-actively-exploited-in-android-devices/",
-        "https://source.android.com/docs/security/bulletin/2024-08-01"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "be91847322cbcdbd39aabb5b20357f124b43b8aa76550edc5305199e08d327c2",
-      "source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2024-36971",
-        "https://nvd.nist.gov/vuln/detail/CVE-2024-36971/change-record?changeRecordedOn=08/08/2024T10:49:52.617-0400",
-        "https://source.android.com/docs/security/bulletin/2024-08-01"
-      ],
-      "status": "complete",
-      "uncertainty": [
-        "NVD and the kernel CNA describe a local use-after-free race, while the Android bulletin and CISA describe remote code execution. Sources do not specify the remote trigger conditions.",
-        "The initial kernel announcement listed only the 6.10-rc2 fix and said backports could follow; later CNA and NVD records list the stable fixed versions used here.",
-        "Distribution and appliance package versions were not confirmed from a successfully retrieved vendor advisory in this pass, including Debian.",
-        "CISA lists ransomware campaign use as unknown."
-      ],
-      "verification_steps": [
-        "On Android, confirm the device security patch level is 2024-08-05 or later using the vendor or Google method referenced by the August 2024 Android Security Bulletin. A level of only 2024-08-01 does not cover this kernel issue.",
-        "On Linux, compare the installed kernel with the CNA unaffected ranges above and confirm the vendor advisory or changelog maps that build to the upstream fix. Do not treat a matching upstream version string alone as proof for a vendor-forked kernel.",
-        "Do not use crash absence, traffic generation, or exploit testing as verification."
-      ]
     },
     "CVE-2024-37079": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -27280,29 +27134,6 @@
         "Review vendor documentation to determine whether kernel TLS is enabled or in use"
       ]
     },
-    "CVE-2025-39964": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [],
-      "generated_at": "2026-11-15T16:39:25Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [],
-      "schema_version": 2,
-      "source_fingerprint": "c5c065830ae65a39e305bb7f42d09106fe6cc70a455d0cf71b408c0df4d4d227",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "KEV listing confirms known exploitation of the Linux kernel issue, but the returned sources do not identify a specific campaign, affected configuration beyond local AF_ALG socket use, or a verified non-invasive test procedure.",
-        "Siemens product advisories are referenced but were not fully retrieved here, so fixed firmware versions for SIMATIC/SIPLUS CPUs should be confirmed from the vendor advisory before treating those products as remediated.",
-        "Fixed version claims are taken from the supplied NVD-derived record and kernel commit references; distribution-specific package versions may differ and were not independently enumerated.",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
-      ],
-      "verification_steps": []
-    },
     "CVE-2025-40536": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -31546,18 +31377,38 @@
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-19T16:45:57Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-22T09:48:41Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
-      "retrieved_source_urls": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-1281",
+        "https://www.cve.org/CVERecord?id=CVE-2026-1281",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-1281/",
+        "https://app.opencve.io/cve/CVE-2026-1281",
+        "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340?language=en_US",
+        "https://digital.nhs.uk/cyber-alerts/2026/cc-4742",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-1281/",
+        "https://hub.ivanti.com/s/article/Analysis-Guidance-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340",
+        "https://www.cvedetails.com/cve/CVE-2026-1281/",
+        "https://www.triskelelabs.com/resources/ivanti-epmm-pre-auth-rces-cve-2026-1281-cve-2026-1340",
+        "https://forums.ivanti.com/s/question/0D5UL00001DONJd0AP/failed-to-install-in-house-app?language=en_US",
+        "https://forums.ivanti.com/s/sfsites/c/sfc/servlet.shepherd/document/download/069UL0000080yKbYAI",
+        "https://www.cisa.gov/news-events/alerts/2026/10/13/cisa-urges-patching-newly-exploited-vulnerabilities-ivanti-connect-secure",
+        "https://www.cisa.gov/news-events/analysis-reports/ar25-261a",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-213a?ref=stratagem.no",
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-009/",
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-JONATHAN1010-CVE-2026-1281",
+        "https://sploitus.com/exploit?id=60D5ABB8-3672-51AE-9C71-2A480CB7D77F"
+      ],
       "schema_version": 2,
       "source_fingerprint": "3d2810aff934c4de95af9d5448f1cb1577186407380cb70ff65c7d70a3ebff02",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Authoritative NVD, CNA, vendor, and CISA ources have not yet been retrieved."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -31953,119 +31804,47 @@
       "verification_steps": []
     },
     "CVE-2026-1340": {
-      "business_risk": "Critical unauthenticated remote code execution (CVSS 9.8) in Ivanti Endpoint Manager Mobile, a mobile device management platform. The vulnerability is in CISA KEV with known exploitation, enabling arbitrary code execution on the appliance, access to administrator/user/device data, and potential further impact. Internet-facing deployments present elevated risk.",
-      "claim_evidence": [
-        {
-          "claim": "Ivanti Endpoint Manager Mobile (EPMM)",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1340"
-        },
-        {
-          "claim": "Up to (including) 12.7.0.0",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1340"
-        },
-        {
-          "claim": "12.5.0.0 and prior, 12.6.0.0 and prior, 12.7.0.0 and prior",
-          "kind": "affected_version",
-          "source_url": "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340?language=en_US"
-        },
-        {
-          "claim": "A code injection allowing unauthenticated remote code execution",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1340"
-        },
-        {
-          "claim": "Affects the In-House Application Distribution and Android File Transfer Configuration features; check internet-accessible instances",
-          "kind": "exposure",
-          "source_url": "https://hub.ivanti.com/s/article/Analysis-Guidance-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340"
-        },
-        {
-          "claim": "Unaffected at 12.x.1.x RPM and 12.x.0.x RPM",
-          "kind": "fixed_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2026-1340"
-        },
-        {
-          "claim": "12.6.1.1, 12.7.0.1 and 12.8.0.1 contain the fixes",
-          "kind": "fixed_version",
-          "source_url": "https://hub.ivanti.com/s/article/May-2026-Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-Multiple-CVEs"
-        },
-        {
-          "claim": "Update to 12.6.1.1, 12.7.0.1 or 12.8.0.1; these versions also contain the fix so the January RPM is no longer required",
-          "kind": "remediation",
-          "source_url": "https://hub.ivanti.com/s/article/May-2026-Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-Multiple-CVEs"
-        },
-        {
-          "claim": "Apache access logs record attempted and successful exploitation; consult the analysis guidance before performing analysis and after applying patches",
-          "kind": "verification",
-          "source_url": "https://hub.ivanti.com/s/article/Analysis-Guidance-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340"
-        }
-      ],
-      "exposure_conditions": [
-        "Unauthenticated network access to an affected Ivanti Endpoint Manager Mobile instance",
-        "Internet-accessible EPMM appliances",
-        "Presence of In-House Application Distribution or Android File Transfer Configuration features"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-19T16:45:48Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-22T09:46:39Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the applicable vendor RPM security update (12.x.0.x RPM or 12.x.1.x RPM) per the Ivanti security advisory.",
-        "Alternatively upgrade to Ivanti Endpoint Manager Mobile 12.6.1.1, 12.7.0.1, or 12.8.0.1, which include the fixes and remove the need for the earlier RPM.",
-        "Follow CISA KEV required action: apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use if mitigations are unavailable.",
-        "Check internet-accessible instances for signs of compromise and apply any final vendor mitigations."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2026-1340",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-64034",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-14340",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-31790",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-97940",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-49400@https:/github.com/octobercms/october/security/advisories/GHSA-2ff2-mx52-q8wp@https:/dailycve.com/october-cms-incomplete-scheme-validation-phar-deserialization-cve-2026-49400-low-dc-sep2026-2376/",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-23410",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-53040",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-43410",
-        "https://www.cve.org/CVERecord?id=CVE-2026-1340",
-        "https://hub.ivanti.com/s/article/May-2026-Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-Multiple-CVEs",
+        "https://cve.report/CVE-2026-1340.pdf",
         "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340?language=en_US",
-        "https://digital.nhs.uk/cyber-alerts/2026/cc-4742",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-1340/",
+        "https://threatprotect.qualys.com/2026/04/09/cisa-added-ivanti-epmm-vulnerability-to-its-known-exploited-vulnerabilities-catalog-cve-2026-1340/",
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-1340",
+        "https://cve.now/CVE-2026-1340",
+        "https://beazley.security/alerts-advisories/critical-vulnerabilities-in-ivanti-epmm-under-active-exploitation-cve-2026-1281-cve-2026-1340",
+        "https://www.cvedetails.com/cve/CVE-2026-1340/",
         "https://hub.ivanti.com/s/article/Analysis-Guidance-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://forums.ivanti.com/s/article/Security-Advisory-Endpoint-Manager-Mobile-EPMM-10-2025-Multiple-CVEs",
+        "https://forums.ivanti.com/s/question/0D5UL00000yDS370AG/security-vulnerabilities-in-ivanti-endpoint-manager?language=en_US",
+        "https://forums.ivanti.com/s/question/0D7UL000006D9DJ0A0/why-does-ivanti-not-mitigate-zero-days-within-few-days?language=fr",
+        "https://forums.ivanti.com/s/sfsites/c/sfc/servlet.shepherd/document/download/069UL0000080yKbYAI",
+        "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM",
+        "https://hub.ivanti.com/s/article/May-2026-Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-Multiple-CVEs",
         "https://www.triskelelabs.com/resources/ivanti-epmm-pre-auth-rces-cve-2026-1281-cve-2026-1340",
-        "https://socradar.io/free-tools/cve-radar/CVE-2026-1340",
-        "https://cipherssecurity.com/cve/CVE-2026-6973/",
-        "https://www.securityweek.com/ivanti-patches-exploited-epmm-zero-days/",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/alerts/2026/10/14/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-urges-patching-critical-vulnerability-beyondtrust-remote-support",
-        "https://www.cisa.gov/news-events/bulletins/sb26-257",
-        "https://cisa.gov/kev"
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "1eecf520d6082b6167a1bb28e3c29fd959dda6a468b7720d61f0e1c2607c92f2",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-1340",
-        "https://www.cve.org/CVERecord?id=CVE-2026-1340",
-        "https://forums.ivanti.com/s/article/Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340?language=en_US",
-        "https://hub.ivanti.com/s/article/May-2026-Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-Multiple-CVEs",
-        "https://hub.ivanti.com/s/article/Analysis-Guidance-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Vendor affected-version tables in available excerpts appear truncated; NVD reports known affected configurations up to and including 12.7.0.0.",
-        "RPM patches are branch-specific (0.x versus 1.x); exact applicability requires matching against vendor documentation.",
-        "Complete step-by-step install, detection-script, and High Availability notes reside in vendor KBs that were not fully retrieved.",
-        "May 2026 releases address this CVE together with additional issues."
+        "Gathering authoritative sources."
       ],
-      "verification_steps": [
-        "Consult the Ivanti analysis guidance for this CVE pair to review access logs for indicators of attempted or successful exploitation.",
-        "Confirm the installed version or applied RPM against the unaffected or resolved versions listed in the vendor advisory.",
-        "Assess all internet-accessible EPMM deployments for potential compromise as directed in CISA KEV additional notes."
-      ]
+      "verification_steps": []
     },
     "CVE-2026-134624": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -32297,51 +32076,6 @@
       "status": "insufficient_evidence",
       "uncertainty": [
         "Evidence gathering is incomplete until authoritative sources are checked."
-      ],
-      "verification_steps": []
-    },
-    "CVE-2026-142383": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-12-18T09:39:07Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:fortinet:fortiweb:8.0.3:*:*:*:*:*:*:*",
-        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
-        "https://www.cve.org/CVERecord?id=CVE-2026-142383",
-        "https://www.fortiguard.com/psirt/FG-IR-26-280",
-        "https://cve.report/CVE-2026-142383",
-        "https://www.immunitysec.com/vulnerabilities/cve-2026-142383/",
-        "https://helix.ml/threat-watch/i/fortiweb-path-traversal-auth-bypass-actively-exploited-to-create-rogue-admin-accounts-cve-2026-142383",
-        "https://censys.com/advisory/cve-2026-142383/",
-        "https://www.epifive.com/blog/fortiweb-cve-2026-142383-admin-bypass-patch",
-        "https://securityonline.info/cve-watchtower/cve-2026-142383/",
-        "https://www.tuskira.ai/advisories/cve-2026-142383",
-        "https://fortiguard.fortinet.com/psirt?product=FortiAP-U,FortiWeb",
-        "https://fortiguard.fortinet.com/updates/websecurity?version=0.00429",
-        "https://fortiguard.fortinet.com/psirt/FG-IR-26-089",
-        "https://fortiguard.fortinet.com/encyclopedia/ips/60482",
-        "https://fortiguard.fortinet.com/psirt?page=2&date=&severity=1,4,2&product=FortiSandbox,Meru%20Controller,FortiClientAndroid,FortiMail,FortiOS-6K7K,FortiDDoS-F,FortiCache,FortiSIEM,FortiOS&component=&version=",
-        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=Fortinet&field_date_added_wrapper=year&field_cve=&sort_by=field_date_added&items_per_page=20&url=",
-        "https://www.cisa.gov/news-events/alerts/2025/11/14/fortinet-releases-security-advisory-relative-path-traversal-vulnerability-affecting-fortiweb",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "0c7f9eb0e3c79c4f92a94ff781ee3a7d1adc01cfdacd868d40f65c91b5e4297e",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "Authoritative sources have not yet been consulted."
       ],
       "verification_steps": []
     },
@@ -32805,116 +32539,47 @@
       ]
     },
     "CVE-2026-1731": {
-      "business_risk": "Critical pre-authentication OS command injection in BeyondTrust Remote Support and Privileged Remote Access (CVSS v4 9.9, CWE-78). Unauthenticated remote attackers can execute operating system commands as the site user, enabling appliance compromise, unauthorized access, data exfiltration, and disruption of privileged remote-access services. CISA lists the CVE in KEV with known ransomware campaign use.",
-      "claim_evidence": [
-        {
-          "claim": "Affected products are BeyondTrust Remote Support (RS) and Privileged Remote Access (PRA).",
-          "kind": "affected_product",
-          "source_url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02"
-        },
-        {
-          "claim": "Remote Support 25.3.1 and prior is affected.",
-          "kind": "affected_version",
-          "source_url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02"
-        },
-        {
-          "claim": "Privileged Remote Access 24.3.4 and prior is affected.",
-          "kind": "affected_version",
-          "source_url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02"
-        },
-        {
-          "claim": "The issue is a critical pre-authentication remote code execution vulnerability that may be triggered through specially crafted client requests, allowing an unauthenticated remote attacker to execute operating system commands in the context of the site user.",
-          "kind": "exposure",
-          "source_url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02"
-        },
-        {
-          "claim": "Observed exploitation activity has been limited to internet-facing, self-hosted environments where the patch had not been applied before February 9, 2026.",
-          "kind": "exposure",
-          "source_url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02"
-        },
-        {
-          "claim": "Remote Support remediation is Patch BT26-02-RS for v21.3-25.3.1, or Remote Support 25.3.2 and greater.",
-          "kind": "fixed_version",
-          "source_url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02"
-        },
-        {
-          "claim": "Privileged Remote Access remediation is Patch BT26-02-PRA for v22.1-24.X, or Privileged Remote Access 25.1 and greater; mitigation text also states upgrade to 25.1.1 or newer.",
-          "kind": "fixed_version",
-          "source_url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02"
-        },
-        {
-          "claim": "A patch was applied to all Remote Support SaaS and Privileged Remote Access SaaS customers as of February 2, 2026. Self-hosted customers should manually apply the patch in the /appliance interface if not subscribed to automatic updates; RS older than 21.3 or PRA older than 22.1 must upgrade before the patch can be applied.",
-          "kind": "remediation",
-          "source_url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02"
-        }
-      ],
-      "exposure_conditions": [
-        "Self-hosted BeyondTrust Remote Support 25.3.1 and prior, or Privileged Remote Access 24.3.4 and prior.",
-        "Unauthenticated remote network access; no user interaction required.",
-        "Trigger is specially crafted client requests that can execute OS commands in the site-user context.",
-        "Highest observed risk on internet-facing self-hosted appliances that remained unpatched before 2026-02-09.",
-        "BeyondTrust-hosted SaaS instances were patched as of 2026-02-02 and are not in the self-hosted unpatched exposure set described by the vendor."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-19T16:42:56Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-22T09:44:24Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "For BeyondTrust-hosted Remote Support and Privileged Remote Access SaaS, treat the issue as already remediated as of 2026-02-02; no further patch action is described.",
-        "For self-hosted instances not using automatic updates, apply the vendor patch from the /appliance interface: BT26-02-RS for Remote Support 21.3 through 25.3.1, or BT26-02-PRA for Privileged Remote Access 22.1 through 24.X.",
-        "Remote Support older than 21.3, or Privileged Remote Access older than 22.1, must be upgraded to a version that can receive the patch before the patch can be applied.",
-        "Alternatively upgrade Remote Support to 25.3.2 or greater, or Privileged Remote Access to 25.1 or greater (advisory prose also states PRA 25.1.1 or newer).",
-        "Self-hosted customers with internet-exposed instances still unpatched as of 2026-02-09 should apply the update immediately and open a Severity 1 ticket with BeyondTrust support citing BT26-02.",
-        "Follow CISA KEV required action: apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use if mitigations are unavailable."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2026-1731?trk=article-ssr-frontend-pulse_little-text-block",
         "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02",
-        "https://trustportal.beyondtrust.com/",
-        "https://assets.beyondtrust.com/assets/documents/Microsoft-Vulnerabilities-Report-2026.pdf",
-        "https://www.beyondtrust.com/trust-center/security-advisories",
-        "https://www.beyondtrust.com/brand",
-        "https://www.beyondtrust.com/webinars/ai-agents-among-us-identify-understand-control-every-ai-agent-action",
-        "https://www.beyondtrust.com/blog/entry/aws-account-access-manager-identity-security-insights",
-        "https://www.beyondtrust.com/products/ai-agent-security",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a",
-        "https://www.cisa.gov/news-events/alerts/2026/10/13/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-urges-patching-critical-vulnerability-beyondtrust-remote-support",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-04",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-286-01",
-        "https://www.cisa.gov/news-events/bulletins/sb26-250",
-        "https://www.cisa.gov/news-events/alerts/2026/09/27/critical-zero-day-vulnerabilities-exploited-citrix-netscaler-adc-gateway",
-        "https://www.cisa.gov/news-events/bulletins/sb26-033",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-281-01",
-        "https://beekeepers.beyondtrust.com/general-51/beyondtrust-security-advisory-bt26-02-remote-support-privileged-remote-access-7908",
+        "https://www.cve.org/CVERecord?id=CVE-2026-1731",
         "https://digital.nhs.uk/cyber-alerts/2026/cc-4743",
-        "https://www.cisa.gov/news-events/alerts/2026/02/13/cisa-adds-one-known-exploited-vulnerability-catalog",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        "https://support.huntress.io/hc/en-us/articles/50872714296339-2026-April-BeyondTrust-Bomgar-Remote-Support-Software-Exploitation",
+        "https://cyber.gc.ca/en/alerts-advisories/al26-003-vulnerability-affecting-beyondtrust-cve-2026-1731",
+        "https://threatprotect.qualys.com/2026/02/16/cisa-added-beyondtrust-vulnerability-to-its-known-exploited-vulnerabilities-catalog-cve-2026-1731/",
+        "https://www.tenable.com/plugins/nessus/298511",
+        "https://www.ctrlaltnod.com/news/beyondtrust-critical-rce-alert-cve-2026-1731/",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-1731/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-1731/",
+        "https://docs.beyondtrust.com/rs/changelog/remote-support-25-3-2-release-notes",
+        "https://docs.beyondtrust.com/pra/changelog/privileged-remote-access-23-2-7-release-notes",
+        "https://beekeepers.beyondtrust.com/general-51/beyondtrust-security-advisory-bt26-02-remote-support-privileged-remote-access-7908",
+        "https://trustportal.beyondtrust.com/",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17311",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-17351",
+        "https://safeguard.sh/resources/blog/cve-2026-1731-beyondtrust-remote-support-rs-and-privileged-remote-access-pra-kev",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "3727466baf198d064d204440a6894844d71139e5d62ad63c5890a33bdd6d8a9b",
-      "source_urls": [
-        "https://www.beyondtrust.com/trust-center/security-advisories/bt26-02",
-        "https://www.cisa.gov/news-events/alerts/2026/02/13/cisa-adds-one-known-exploited-vulnerability-catalog"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page could not be fully retrieved in this session, so CPE bounds were not independently re-verified beyond search snippets and vendor/CISA text.",
-        "The same vendor advisory lists Privileged Remote Access fixed as 25.1 and greater in the table and 25.1.1 or newer in mitigation prose.",
-        "Customer Knowledge Base article KB0023293 was not publicly retrievable.",
-        "Sources do not publish a concrete inert indicator-of-compromise checklist or exact UI field names proving patch presence.",
-        "Lower-bound upgrade paths for RS before 21.3 and PRA before 22.1 are stated but not detailed as a full upgrade procedure."
+        "Gathering authoritative vendor and NVD sources before enrichment."
       ],
-      "verification_steps": [
-        "In the product /appliance administrative interface, compare the installed product and version to the vendor affected-version and fixed-version tables; do not use exploit requests or payloads.",
-        "Confirm whether the deployment is BeyondTrust-hosted SaaS (vendor states already patched as of 2026-02-02) or self-hosted, and whether the automatic update service is enabled.",
-        "If a named patch is installed, confirm the presence of BT26-02-RS or BT26-02-PRA against vendor patch guidance rather than attempting to reproduce the vulnerability.",
-        "For internet-accessible affected products, follow the vendor and CISA guidance to assess exposure and engage BeyondTrust support for compromise review; do not run offensive tests."
-      ]
+      "verification_steps": []
     },
     "CVE-2026-19490": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -33068,194 +32733,82 @@
       ]
     },
     "CVE-2026-20079": {
-      "business_risk": "Critical (CVSS 3.1 10.0) authentication bypass in Cisco Secure Firewall Management Center that lets an unauthenticated remote attacker obtain root on the management plane. Cisco confirmed active exploitation in August 2026; CISA added it to KEV on 2026-09-09 with a 2026-09-12 due date and BOD 26-04 forensic triage. Scope is changed, so compromise of FMC can affect managed firewall policy and devices. Ransomware campaign use is unknown.",
-      "claim_evidence": [
-        {
-          "claim": "Cisco has confirmed that this vulnerability does not affect Firewall Device Manager (FDM), Secure Firewall Adaptive Security Appliance (ASA) Software, Secure Firewall Threat Defense (FTD) Software, or Security Cloud Control (SCC), formerly Defense Orchestrator.",
-          "kind": "affected_product",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-onprem-fmc-authbypass-5JPp45V2.html"
-        },
-        {
-          "claim": "If the FMC management interface does not have public internet access, the attack surface associated with this vulnerability is reduced.",
-          "kind": "exposure",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-onprem-fmc-authbypass-5JPp45V2.html"
-        },
-        {
-          "claim": "Cisco has released software updates that address this vulnerability and states there are no workarounds; customers should upgrade to an appropriate fixed software release.",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-onprem-fmc-authbypass-5JPp45V2.html"
-        },
-        {
-          "claim": "Cisco provides the Cisco Software Checker to identify whether a specific software release is affected and the earliest release that fixes the vulnerability.",
-          "kind": "verification",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-onprem-fmc-authbypass-5JPp45V2.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Cisco Secure FMC Software web interface is reachable by an unauthenticated remote attacker.",
-        "The vulnerability affects Cisco Secure FMC Software and Cisco SCC Firewall Management regardless of device configuration.",
-        "Cisco states the attack surface is reduced if the FMC management interface does not have public internet access.",
-        "Cisco SCC Firewall Management is SaaS; Cisco has already deployed the fix and no customer action is required for that offering."
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-18T13:44:18Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-22T09:39:23Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade on-premises Cisco Secure FMC Software to a first fixed release documented by Cisco for the applicable train: 7.0.10 (7.0 and earlier), 7.2.12, 7.4.8, 7.6.6, 7.7.13, 10.0.2, or 10.1.0.",
-        "Use the Cisco Software Checker to identify the correct fixed release for the installed version.",
-        "There are no workarounds; Cisco recommends the listed hardening releases over prior hotfixes.",
-        "For Cisco SCC Firewall Management, take no customer action; Cisco has deployed the fix.",
-        "Follow CISA KEV required action and BOD 26-04 guidance, including forensic triage for applicable internet-exposed assets.",
-        "If compromise is suspected, contact Cisco TAC; hardening releases prevent future exploitation and may not remediate existing compromise."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://cipherssecurity.com/cve/CVE-2026-20079/",
-        "https://cisomarketplace.com/blog/cisco-fmc-cve-2026-20079-pre-auth-root-rce-under",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-20079",
-        "https://avd.aquasec.com/nvd/2026/cve-2026-20079/",
-        "https://nhimg.org/glossary/cve-2026-20079-cisco-firewall-management-center-authentication-bypass-using/",
-        "https://socradar.io/free-tools/cve-radar/CVE-2026-20079",
-        "https://www.bleepingcomputer.com/tag/cve-2026-20079/",
-        "https://sploitus.com/cve/CVE-2026-20079",
-        "https://www.cyber-defence.io/tools/cve/CVE-2026-20079",
-        "https://securityonline.info/cve-watchtower/cve-2026-20079/",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-20079",
-        "https://x.com/DFIR_Radar/status/2107668262817280138",
-        "https://cvetodo.com/cve/CVE-2026-20079",
-        "https://www.decryptiondigest.com/blog/cisco-fmc-cve-2026-20079-pre-auth-root-rce-patch",
-        "https://cvereports.com/reports/CVE-2026-20079",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-20079,%20CVE-2026-20131",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-80979",
         "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-onprem-fmc-authbypass-5JPp45V2.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2026/cisco-sa-onprem-fmc-authbypass-5JPp45V2.html",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2026/cisco-sa-onprem-fmc-authbypass-5JPp45V2.pdf",
-        "https://www.cisco.com/c/ja_jp/support/docs/csa/2026/cisco-sa-iec6400-Pem5uQ7v.pdf",
-        "https://www.cisco.com/c/en/us/td/docs/security/secure-access/changelog/cisco-secure-access-documentation-changes/g_october-2026.html",
-        "https://www.cisco.com/c/en/us/support/field-notices/index.html",
-        "https://www.cisa.gov/news-events/alerts/2026/09/09/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        "https://www.cve.org/CVERecord?id=CVE-2026-20079",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-20079?ref=jark.me",
+        "https://www.cyberonesol.com/news/cisco-fmc-cve-2026-20079-active-exploitation/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-20079/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-20079/",
+        "https://labs.beazley.security/advisories/BSL-A1204",
+        "https://www.scyscan.com/news/cisco-confirms-cve-2026-20079-secure-fmc-flaw-exploited-in-attacks/",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-20079/",
+        "https://www.rescana.com/post/cisco-secure-fmc-cve-2026-20079-kev",
+        "https://sec.cloudapps.cisco.com/security/center/viewErp.x?alertId=ERP-75736&vs_f=Cisco+Event+Responses%26vs_cat%3DSecurity+Intelligence%26vs_type%3DRSS%26vs_p%3DCisco+Event+Response%3A+March+2026+Cisco+Secure+Firewall+ASA%2C+Secure+FMC%2C+and+Secure+FTD+Software+Security+Advisory+Bundled+Publication%26vs_k%3D1",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc-object-bypass-fTH8tDjq",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc-static-cred-BET3Cjh?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Firewall%20Management%20Center%20Software%20Static%20Credential%20Vulnerability%26vs_k=1",
+        "https://sec.cloudapps.cisco.com/security/center/viewErp.x?alertId=ERP-75298&vs_f=Cisco+Event+Responses%26vs_cat%3DSecurity+Intelligence%26vs_type%3DRSS%26vs_p%3DCisco+Event+Response%3A+May+2024+Cisco+ASA%2C+FMC%2C+and+FTD+Software+Security+Advisory+Bundled+Publication%26vs_k%3D1",
+        "https://sec.cloudapps.cisco.com/security/center/resources/forensic_guides/iosxe_wlc_forensic_guide.html",
+        "https://sec.cloudapps.cisco.com/security/center/resources/detection_guide_for_continued_attacks"
       ],
       "schema_version": 2,
       "source_fingerprint": "72774f688cde2b800b26d16b1720ff73e37a4c98ce05707c53d2b049cf772257",
-      "source_urls": [
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-onprem-fmc-authbypass-5JPp45V2.html",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-20079",
-        "https://www.cisa.gov/news-events/alerts/2026/09/09/cisa-adds-four-known-exploited-vulnerabilities-catalog"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "NVD HTML content was not retrieved in this session; product, exposure, fixed releases, and remediation are taken from the Cisco advisory and CISA KEV.",
-        "Cisco documents first-fixed releases by train; trains or patch levels not listed in the advisory table should be confirmed with the Cisco Software Checker rather than assumed.",
-        "Prior hotfixes existed; Cisco now recommends the hardening releases in the 2026-09-16 advisory update.",
-        "Vendor compromise indicators require TAC engagement and are not reproduced here."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Identify the installed Cisco Secure FMC software release and confirm it matches a first-fixed release in the Cisco advisory using the Cisco Software Checker.",
-        "Confirm whether the FMC management interface is reachable from untrusted or public networks, noting Cisco’s statement that lack of public internet access reduces attack surface.",
-        "For internet-exposed or federal assets, follow CISA BOD 26-04 forensic triage requirements in addition to version confirmation."
-      ]
+      "verification_steps": []
     },
     "CVE-2026-20127": {
-      "business_risk": "Critical CVSS 3.1 score 10.0 authentication bypass (CWE-287) in Cisco Catalyst SD-WAN control and management components, listed in the CISA KEV catalog, allowing an unauthenticated remote attacker to obtain high-privileged non-root access and then manipulate SD-WAN fabric configuration via NETCONF.",
-      "claim_evidence": [
-        {
-          "claim": "The vulnerability affects Cisco Catalyst SD-WAN Controller (formerly SD-WAN vSmart), Cisco Catalyst SD-WAN Manager (formerly SD-WAN vManage), and Cisco Catalyst SD-WAN Validator (formerly SD-WAN vBond).",
-          "kind": "affected_product",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html"
-        },
-        {
-          "claim": "The vulnerability exists because the peering authentication mechanism is not working properly and can be exploited by an unauthenticated remote attacker sending crafted requests; it affects the listed products regardless of device configuration, including on-prem and Cisco-hosted SD-WAN Cloud deployments.",
-          "kind": "exposure",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html"
-        },
-        {
-          "claim": "First fixed Cisco Catalyst SD-WAN releases are 20.9.8.2 (20.9 train), 20.12.5.3 and 20.12.6.1 (20.12 train), 20.15.4.2 (20.13–20.15 trains), and 20.18.2.1 (20.16–20.18 trains); releases earlier than 20.9 should migrate to a fixed supported release.",
-          "kind": "fixed_version",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html"
-        },
-        {
-          "claim": "Cisco has released software updates that address the vulnerability; there are no workarounds; customers should upgrade to a first-fixed release, and temporary mitigations include restricting ports 22 and 830 to known controller IPs.",
-          "kind": "remediation",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html"
-        },
-        {
-          "claim": "Audit auth.log for Accepted publickey for vmanage-admin from unknown or unauthorized IP addresses and compare those IPs to configured System IPs; validate control-connection peering events (especially vmanage peers) against expected inventory, timestamps, and public IPs.",
-          "kind": "verification",
-          "source_url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Cisco Catalyst SD-WAN Controller (formerly vSmart), Cisco Catalyst SD-WAN Manager (formerly vManage), and Cisco Catalyst SD-WAN Validator (formerly vBond) on affected software",
-        "Affects listed products regardless of device configuration",
-        "Affects on-premises deployments and Cisco Hosted SD-WAN Cloud variants (including Cisco-managed and FedRAMP)",
-        "Unauthenticated remote attacker can send crafted requests to the peering authentication mechanism",
-        "Internet-exposed controllers or reachable control-plane/peering services increase exposure"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-19T16:38:49Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-22T09:40:18Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade Cisco Catalyst SD-WAN control components to a first-fixed release documented by Cisco (20.9.8.2 for the 20.9 train; 20.12.5.3 or 20.12.6.1 for the 20.12 train; 20.15.4.2 for 20.13–20.15 trains; 20.18.2.1 for 20.16–20.18 trains; migrate trains earlier than 20.9 to a supported fixed release)",
-        "There are no workarounds that address this vulnerability; treat network restrictions as temporary until the upgrade is complete",
-        "While planning the upgrade, restrict access to ports 22 and 830 to known controller and required host IP addresses and follow Cisco firewall-port guidance for Catalyst SD-WAN deployments",
-        "Federal civilian agencies should follow CISA Emergency Directive 26-03: inventory in-scope systems, collect logs and artifacts, apply vendor updates, hunt, and harden",
-        "If root or control-plane compromise is identified, rebuild vManage, vSmart, and vBond from patched images and migrate edges to the new infrastructure"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-infodis-SPuJBDCe?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Catalyst%20SD-WAN%20Manager%20Information%20Disclosure%20Vulnerability%26vs_k=1",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
+        "https://sec.cloudapps.cisco.com/security/center/publicationService.x?criteria=exact&cves=&keyword=&last_published_date=&limit=20&offset=0&publicationTypeIDs=1",
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmp-bypass-HHUVujdn",
+        "https://sec.cloudapps.cisco.com/security/center/publicationService.x?limit=50",
         "https://nvd.nist.gov/vuln/detail/cve-2026-20127",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-102716",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-90327",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-apic-UOXWtfh",
-        "https://sec.cloudapps.cisco.com/security/center/publicationService.x?limit=20",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-inj-2bLVGmhX",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20190821-frpwr-td-info",
         "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html",
-        "https://github.com/sfewer-r7/CVE-2026-20127",
-        "https://1898advisories.burnsmcd.com/actively-exploited-authentication-bypass-in-cisco-catalyst-sd-wan-manager",
-        "https://digital.nhs.uk/cyber-alerts/2026/cc-4748",
-        "https://nhimg.org/glossary/cve-2026-20127-cisco-catalyst-sd-wan-controller-manager-authentication-bypass/",
-        "https://labs.beazley.security/advisories/BSL-A1157",
-        "https://www.rapid7.com/blog/post/ra-cve-2026-20127-analysis/",
-        "https://socradar.io/free-tools/cve-radar/CVE-2026-20127",
-        "https://threatfrontier.com/articles/cisco-sd-wan-manager-cve-2026-76504-hex-encoding-auth-bypass",
-        "https://www.scyscan.com/cve-2026-20127/cisco-catalyst-sd-wan-controller-and-manager-authentication-bypass-vulnerability/",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-281-01",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-urges-patching-critical-vulnerability-beyondtrust-remote-support",
+        "https://www.cve.org/CVERecord?id=CVE-2026-20127",
+        "https://avd.aquasec.com/nvd/2026/cve-2026-20127/",
+        "https://exys.swiss/discover/cve-feed/CVE-2026-20127",
         "https://www.cisa.gov/news-events/directives/v1-ed-26-03-mitigate-vulnerabilities-cisco-sd-wan-systems",
+        "https://www.cisa.gov/news-events/alerts/2026/02/25/cisa-and-partners-release-guidance-ongoing-global-exploitation-cisco-sd-wan-systems",
         "https://www.cisa.gov/news-events/directives/supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems",
-        "https://www.cve.org/CVERecord?id=CVE-2026-20127"
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-20127/",
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-019/",
+        "https://www.cisa.gov/news-events/news/immediate-action-required-cisa-issues-emergency-directive-secure-cisco-sd-wan-systems"
       ],
       "schema_version": 2,
       "source_fingerprint": "8c0ff299bd986c07b0772b3fe5e8b5eebf9787519fe3518f73f60a216e365d51",
-      "source_urls": [
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-20127",
-        "https://www.cve.org/CVERecord?id=CVE-2026-20127",
-        "https://www.cisa.gov/news-events/directives/supplemental-direction-ed-26-03-hunt-and-hardening-guidance-cisco-sd-wan-systems"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page did not return full structured CPE content in this session, so affected-version coverage relies primarily on the Cisco advisory fixed-release table and the CVE record’s enumerated affected builds",
-        "Trains earlier than 20.9 are directed only to migrate to a supported fixed release rather than a single patch version",
-        "Cisco-hosted deployments may already have vendor guardrails that on-premises operators must implement themselves",
-        "KEV ransomware-campaign use is listed as Unknown"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Review authentication logs for Accepted publickey for vmanage-admin from IP addresses that are not documented System IPs in the Manager inventory",
-        "Manually validate control-connection peering events, especially vmanage peer types, against expected timestamps, public IPs, system IPs, and authorized device roles",
-        "Compare observed peer-system-ip and public-ip values to the authorized inventory; unexpected or unrecognized sources should be treated as potential unauthorized peering",
-        "If compromise is suspected, open a Cisco TAC case and provide vendor-requested diagnostic data from each control component",
-        "Follow CISA hunt-and-hardening guidance for additional log and inventory review; do not perform unauthenticated probing of production peering services"
-      ]
+      "verification_steps": []
     },
     "CVE-2026-20131": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -33700,73 +33253,48 @@
       "verification_steps": []
     },
     "CVE-2026-22769": {
-      "business_risk": "Critical CVSS 3.1 score 10.0 (AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H). Unauthenticated remote use of a hard-coded credential can yield unauthorized access to the underlying operating system and root-level persistence. Dell reported limited active exploitation. CISA lists the CVE in the Known Exploited Vulnerabilities catalog (added 2026-02-18, due 2026-02-21) with ransomware campaign use unknown.",
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
-      "exposure_conditions": [
-        "Dell RecoverPoint for Virtual Machines on versions identified as affected (5.3 SP4 P1; 6.0, 6.0 SP1, 6.0 SP1 P1, 6.0 SP1 P2, 6.0 SP2, 6.0 SP2 P1, 6.0 SP3, and 6.0 SP3 P1; plus 5.3 SP4, 5.3 SP3, 5.3 SP2 and potentially earlier 5.3 releases) prior to 6.0.3.1 HF1",
-        "Unauthenticated remote attacker who knows the hard-coded credential",
-        "Appliances reachable over the network; vendor states the product should be deployed only on a trusted, access-controlled internal network with firewalls and segmentation and is not intended for untrusted or public networks"
-      ],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-19T16:40:49Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-22T09:42:14Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Follow Dell DSA-2026-079: upgrade RecoverPoint for Virtual Machines to 6.0.3.1 HF1",
-        "Alternatively apply the vendor remediation documented in Dell KB article 000426742 (remediation script for DSA-2026-079) on each RecoverPoint Appliance",
-        "For 5.3 SP4 P1, first migrate to 6.0 SP3, then upgrade to 6.0.3.1 HF1 or apply the vendor remediation script",
-        "For 5.3 SP4, 5.3 SP3, 5.3 SP2, and potentially earlier versions, upgrade to 5.3 SP4 P1 or a 6.x version, then apply the remediations above",
-        "Re-apply the vendor script after reimaging an appliance at 6.0 SP3 P1 or older, or when adding new appliances at those versions",
-        "Keep RecoverPoint for Virtual Machines on a trusted internal network with appropriate firewalls and segmentation",
-        "CISA required action: apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use if mitigations are unavailable"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-22769",
         "https://www.cve.org/CVERecord?id=CVE-2026-22769",
-        "https://nhimg.org/glossary/cve-2026-22769-dell-recoverpoint-virtual-machines-rp4vms-use-hard-coded/",
-        "https://cipherssecurity.com/cve/CVE-2026-22769/",
-        "https://avd.aquasec.com/nvd/2026/cve-2026-22769/",
-        "https://www.cyber-defence.io/tools/cve/CVE-2026-22769",
-        "https://nflo.tech/knowledge-base/2026-02-18-cve-2026-22769-en/",
-        "https://cvefeed.io/vuln/detail/CVE-2026-22769",
-        "https://socradar.io/free-tools/cve-radar/CVE-2026-22769",
-        "https://www.cvedetails.com/cve/CVE-2026-22769/",
-        "https://cvetodo.com/cve/CVE-2026-22769",
-        "https://purple-ops.io/blog/cve-2026-22769-dell-recoverpoint-2",
-        "https://sploitus.com/cve/CVE-2026-22769",
-        "https://cvepremium.circl.lu/vuln/cve-2026-22769",
-        "https://www.tenable.com/cve/CVE-2026-22769",
-        "https://osv.dev/vulnerability/CVE-2026-22769",
-        "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe:2.3:a:mozilla:firefox:10.0.10:*:*:*:esr:*:*:*&resultType=records",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-2279",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-23209",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-89469",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-23469",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-22769/",
+        "https://asec.ahnlab.com/en/92658/",
+        "https://app.opencve.io/cve/CVE-2026-22769",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-22769/",
+        "https://cubepath.com/security/cve/CVE-2026-22769",
+        "https://wnesecurity.com/cve-2026-22769/",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-22709",
         "https://www.dell.com/support/kbdoc/en-gb/000426773/dsa-2026-079",
-        "https://www.dell.com/support/kbdoc/pl-pl/000426773/dsa-2026-079?lang=",
-        "https://www.dell.com/support/kbdoc/es-ht/000426742",
-        "https://www.dell.com/en-rs/dt/corporate/newsroom/announcements.htm"
+        "https://www.dell.com/support/kbdoc/en-pg/000426742/recoverpoint-for-vms-apply-the-remediation-script-for-dsa",
+        "https://www.dell.com/support/kbdoc/en-us/000430179/recoverpoint-for-vms-plug-in-shows-errors-following-upgrade-or-remediation-of-dsa-2026-079",
+        "https://www.dell.com/support/product-details/zh-tw/product/recoverpoint-for-virtual-machines/resources/articles",
+        "https://www.dell.com/support/product-details/es-ht/product/recoverpoint-for-virtual-machines/resources/articles",
+        "https://www.dell.com/support/kbdoc/en-ee/000426773/dsa-2026-079",
+        "https://www.dell.com/support/product-details/es-es/product/product-security-information/resources/articles",
+        "https://www.dell.com/support/kbdoc/zh-cn/000452197/dsa-2026-195?ref=emcadvisory_000452197_Medium_",
+        "https://tweakers.net/nieuws/244840/hardcoded-inloggegevens-in-dell-software-geven-roottoegang-tot-vmware-omgevingen.html",
+        "https://www.guru3d.com/story/dell-warns-of-recoverpoint-for-vms-zeroday-exploited-since-mid2024/",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "b74cd5cff845fe101e299d8761400bdf7deda5a9d0071d2b13debacc766cc125",
-      "source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2026-22769"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Direct NVD HTML for CVE-2026-22769 could not be retrieved in this session; facts are taken from the Dell CNA advisory, CVE.org record snippet, CISA KEV catalog, and Dell remediation KB",
-        "Dell states 5.3 SP4, 5.3 SP3, 5.3 SP2 and potentially earlier RecoverPoint for Virtual Machines versions are also impacted, without a fully enumerated older range",
-        "The advisory text names RecoverPoint Classic as not affected under a different CVE identifier (CVE-2026-22796); Classic exclusion for CVE-2026-22769 is therefore not independently restated here",
-        "No vendor source documents a standalone, non-invasive pre-remediation version-check UI path independent of applying the upgrade or script",
-        "Script success is indicated only by the documented console message; the script itself is not a substitute for upgrade to 6.0.3.1 HF1"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "After upgrade, confirm the product is 6.0.3.1 HF1 using Dell product documentation, support inventory, or the product’s own version reporting; do not use authentication, credential, or remote-access tests",
-        "If the vendor remediation script was used, the Dell KB documents successful completion as the console message: Deployment completed successfully. Please note that Server may take a few minutes to reflect the changes. Contact Dell support if a different message appears",
-        "Treat script application as a mitigation that must be repeated after reimage or new old-version appliance deployment"
-      ]
+      "verification_steps": []
     },
     "CVE-2026-23760": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -34201,43 +33729,41 @@
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-18T13:39:53Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-21T09:54:05Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://cipherssecurity.com/cve/CVE-2026-33634/",
+        "https://avd.aquasec.com/nvd/2026/cve-2026-33634/",
+        "https://startwithidentity.com/cves/cve-2026-33634/",
         "https://www.suse.com/security/cve/CVE-2026-33634.html",
-        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-33634/",
-        "https://socradar.io/free-tools/cve-radar/CVE-2026-33634",
-        "https://scout.docker.com/vulnerabilities/id/CVE-2026-33634",
-        "https://nhimg.org/community/nhi-breaches/checkmarx-supply-chain-compromise-what-it-means-for-ci-cd-teams/",
-        "https://sploitus.com/cve/CVE-2026-33634",
-        "https://www.cyber-defence.io/tools/cve/CVE-2026-33634",
-        "https://synscan.net/vuln/cve-2026-33634",
-        "https://www.cvedetails.com/cve/CVE-2026-33634/",
-        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-33634",
         "https://cvetodo.com/cve/CVE-2026-33634",
-        "https://www.tenable.com/cve/CVE-2026-33634",
-        "https://www.sentinelone.com/vulnerability-database/cve-2026-33634/",
-        "https://cve.akaoma.com/cve-2026-33634",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-33634/change-record?changeRecordedOn=03/23/2026T18:16:31.290-0400",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-33634",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-33633",
-        "https://github.com/ugurrates/teampcp-supply-chain-attack",
-        "https://github.com/advisories/GHSA-69fq-xp46-6x23",
-        "https://github.com/dfs333/trivysupplychainanalysis",
-        "https://github.com/kennethwolters/dspy-lite/issues/3",
-        "https://github.com/DependencyTrack/dependency-track/discussions/5978",
-        "https://advisories.gitlab.com/golang/github.com/aquasecurity/trivy/GHSA-69fq-xp46-6x23/"
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-33634/",
+        "https://securityonline.info/cve-watchtower/cve-2026-33634/",
+        "https://app.opencve.io/cve/CVE-2026-33634",
+        "https://asec.ahnlab.com/en/93110/",
+        "https://socradar.io/free-tools/cve-radar/CVE-2026-33634",
+        "https://feedly.com/cve/CVE-2026-33634",
+        "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23",
+        "https://github.com/aquasecurity/trivy/discussions/10425",
+        "https://github.com/aquasecurity/trivy/security/advisories",
+        "https://github.com/aquasecurity/trivy/security",
+        "https://www.cve.org/CVERecord?id=CVE-2026-33634&trk=article-ssr-frontend-pulse_little-text-block",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-33634/",
+        "https://cubepath.com/security/cve/CVE-2026-33634",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/bulletins/sb26-180",
+        "https://github.com/advisories?query=LiteLLM+sort%3Apublished-desc",
+        "https://github.com/advisories/GHSA-69fq-xp46-6x23"
       ],
       "schema_version": 2,
       "source_fingerprint": "6bb114c9eb80ea35028c77a001863e73c7ba44a0fdbc5ec34fa2a533ccb7eec1",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Authoritative pages have not yet been opened; version, exposure, and remediation claims are only from search snippets and must be confirmed on NVD/CNA/vendor pages"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -34332,18 +33858,43 @@
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-18T13:32:51Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-21T09:46:06Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
-      "retrieved_source_urls": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-34909",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:ui:unifi_cloud_gateway_ultra_firmware:5.1.15:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-54401/change-record?changeRecordedOn=07/02/2026T11:17:03.730-0400",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://help.cloudunifi.com/security/advisories/unifi-os-server-bulletin-064/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-34908/",
+        "https://cve.circl.lu/known-exploited-vulnerabilities-catalog/bf6acc59-fb29-4fa8-8d1c-f32c78f9f8f3",
+        "https://cubepath.com/security/cve/CVE-2026-34908",
+        "https://beazley.security/alerts-advisories/critical-vulnerability-in-ubiquiti-network-application-under-active-exploitation-cve-2026-34908-cve-2026--34909-cve-2026-34910",
+        "https://community.ui.com/user/erlwes/deed40a6-f5df-411c-8dc1-671439da142a",
+        "https://community.ui.com/questions/ff3c490c-fd1d-4946-b59b-4125081ffbc5",
+        "https://community.ui.com/t5/UniFi-Updates-Blog/FIRMWARE-3-8-6-6650-for-UAP-USW-has-been-released/ba-p/2016366",
+        "https://community.ui.com/user/f4b55f35-56c3-429f-8f8e-d12853646dee",
+        "https://community.ui.com/user/T-Paul/6ae669f9-077e-4a2c-80c3-38695de11ed2",
+        "https://www.cisa.gov/news-events/alerts/2026/06/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
+        "https://cisa.gov/kev",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/bulletins/sb26-236",
+        "https://community.ui.com/releases?category=UniFi%2520Access%2520Point",
+        "https://uisp.community.ui.com/releases",
+        "https://www.cve.org/CVERecord?id=CVE-2026-34908",
+        "https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi"
+      ],
       "schema_version": 2,
       "source_fingerprint": "71a54f3ee56a6fdf472976209ff96d4213b4679a9a8d561f7d9956445680961c",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Authoritative NVD, CNA, and vendor pages have not been retrieved yet."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -34354,85 +33905,91 @@
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-18T13:32:42Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-21T09:44:10Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
-      "retrieved_source_urls": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-34909",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-54403/change-record?changeRecordedOn=07/02/2026T11:17:03.947-0400",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:ui:unifi_cloud_gateway_ultra_firmware:5.1.15:*:*:*:*:*:*:*",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://help.cloudunifi.com/security/advisories/unifi-os-server-bulletin-064/",
+        "https://cve.now/CVE-2026-34909",
+        "https://www.cve.org/CVERecord?id=CVE-2026-34909",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-34909/",
+        "https://community.ui.com/user/erlwes/deed40a6-f5df-411c-8dc1-671439da142a",
+        "https://community.ui.com/questions/ff3c490c-fd1d-4946-b59b-4125081ffbc5",
+        "https://community.ui.com/user/f4b55f35-56c3-429f-8f8e-d12853646dee",
+        "https://community.ui.com/releases/Security-Advisory-Bulletin-054-054/3033f0b7-aca6-4d70-8c51-d3e706bd0ca7",
+        "https://community.ui.com/releases/EdgeMAX-EdgeSwitch-1-11-0/8b84659e-8193-4b2d-b905-cb1ceb06097b",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-09",
+        "https://cisa.gov/kev",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog",
+        "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+        "https://community.ui.com/releases?category=UniFi%2520Access%2520Point",
+        "https://web.archive.org/web/20261023200954/https:/cve.circl.lu/search?vendor=curl&product=&assigner=&date_sort=published&sort_order=desc&page=1&page_size=100&ft_q=&fulltext=0&apply_sort=0&sort_sources=cvelistv5",
+        "https://asec.ahnlab.com/en/94301/"
+      ],
       "schema_version": 2,
       "source_fingerprint": "73c6060f4f89bc72587a623a9700d3a3b2e4af4492153f7a98137f9b92a508d0",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Authoritative NVD, vendor advisory, and CISA pages have not been retrieved yet."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
     "CVE-2026-34910": {
-      "business_risk": "Critical improper input validation in Ubiquiti UniFi OS can allow a network-reachable actor to perform command injection on affected UniFi OS appliances and UniFi OS Server. CISA lists CVE-2026-34910 as a Known Exploited Vulnerability, so unpatched, reachable UniFi OS systems present an urgent compromise risk to the network functions those devices provide.",
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
-      "exposure_conditions": [
-        "A UniFi OS product listed in Ubiquiti Security Advisory Bulletin 064 is running an affected version.",
-        "A malicious actor has access to the network, as stated by the vendor and CISA.",
-        "Internet-exposed or otherwise broadly reachable UniFi OS management surfaces increase priority under CISA KEV/BOD 26-04 guidance."
-      ],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-18T13:32:32Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-21T09:42:20Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the product-specific UniFi OS updates published in Ubiquiti Security Advisory Bulletin 064.",
-        "Update UniFi OS Server to version 5.0.8 or later.",
-        "Update UCG-Industrial; UDM, UDM-Pro, UDM-SE, UDM-Pro-Max, EFG, UDW, UDR, UDR7, Express 7, UNVR, UNVR-Pro, UNVR-Instant, ENVR, UCG-Ultra, UCG-Max, and UCG-Fiber; UDR-5G, ENVR-Core, UCKP, UCK, and UCK-Enterprise; and UNVR-G2 and UNVR-G2-Pro to version 5.1.12 or later.",
-        "Update UNAS-2, UNAS-4, UNAS-Pro, UNAS-Pro-4, and UNAS-Pro-8 to version 5.1.10 or later.",
-        "Update UDM-Beast to version 5.1.11 or later.",
-        "Follow CISA KEV required action: apply vendor mitigations and evaluate each asset's internet exposure under BOD 26-04."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
+        "https://cert.gov.vu/images/publications/2026/Advisory_152_Ubiquiti%20UniFi%20OS%20Improper%20Input%20Validation%20Vulnerability.pdf",
         "https://www.cve.org/CVERecord?id=CVE-2026-34910",
-        "https://avd.aquasec.com/nvd/2026/cve-2026-34910/",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-34910/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-34910/",
+        "https://cve.circl.lu/known-exploited-vulnerabilities-catalog/b28469e8-1616-44bc-9f0d-1f41e7a86177",
+        "https://secalerts.co/vulnerability/CVE-2026-34910",
         "https://knoxsystems.com/cve-database/cve-2026-34910",
-        "https://howtofix.guide/unifi-os-cve-2026-34910-root-rce-chain/",
-        "https://www.ithome.com.tw/tags/cve-2026-34910",
-        "https://www.rainforest.tech/en/cves/CVE-2026-34910",
-        "https://www.tenable.com/cve/CVE-2026-34910/cpes",
-        "https://www.cyber-defence.io/tools/cve/CVE-2026-34910",
-        "https://cve.yack.one/cve/CVE-2026-34910",
-        "https://socradar.io/free-tools/cve-radar/CVE-2026-34910",
         "https://www.upguard.com/vulnerabilities/cve-2026-34910",
-        "https://www.tenable.com/cve/CVE-2026-34910",
-        "https://senserva.com/cve/CVE-2026-34910.html",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2026-34910",
-        "https://github.com/Boreas37/CVE-2026-34910-PoC",
+        "https://cipherssecurity.com/cve/CVE-2026-34910/",
+        "https://beazley.security/alerts-advisories/critical-vulnerability-in-ubiquiti-network-application-under-active-exploitation-cve-2026-34908-cve-2026--34909-cve-2026-34910",
+        "https://community.ui.com/user/erlwes/deed40a6-f5df-411c-8dc1-671439da142a",
+        "https://community.ui.com/questions/ff3c490c-fd1d-4946-b59b-4125081ffbc5",
+        "https://community.ui.com/t5/UniFi-Updates-Blog/UniFi-Network-Controller-5-10-24-Stable-has-been-released/ba-p/2790242",
+        "https://community.ui.com/user/f4b55f35-56c3-429f-8f8e-d12853646dee",
+        "https://community.ui.com/releases/EdgeMAX-EdgeSwitch-1-11-0/8b84659e-8193-4b2d-b905-cb1ceb06097b",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-34909",
+        "https://nvd.nist.gov/general/nvd-dashboard",
         "https://nvd.nist.gov/vuln/detail/cve-2026-3490",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80910",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-89710",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-23010",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-23410",
-        "https://community.ui.com/releases?security-updates",
-        "https://community.ui.com/questions/Severe-2-4-GHz-Latency-and-Packet-Loss-on-Both-UK-Ultra-APs---5-GHz-Works-Normally/330fb703-e5ea-4c1f-8474-f5750aa76504",
-        "https://community.ui.com/questions/CAT6a-for-10G-F-UTP-S-UTP-or-does-it-even-matter/c77f88bc-4321-4cd5-96b0-0b516c8c9bdf",
-        "https://community.ui.com/user/EmergingThreats/85738e93-ca30-4e23-bbf5-57e8b8058bac"
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://help.cloudunifi.com/security/advisories/unifi-os-server-bulletin-064/",
+        "https://asec.ahnlab.com/en/94301/",
+        "https://www.mcnc.org/cybersecurity-alerts/critical-ubiquiti-discloses-max-severity-vulnerabilities-in-unifi-os-advisory-064/",
+        "https://www.cisa.gov/news-events/alerts/2026/06/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "68951509d8de18b7cb1fd9879210a45e62f066b4b9e0aab1ea1518275b74df64",
-      "source_urls": [
-        "https://www.cve.org/CVERecord?id=CVE-2026-34910"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page for CVE-2026-34910 could not be retrieved, so NVD CPE mappings were not independently confirmed.",
-        "The HackerOne CVE record describes several affected ranges as from 0 before a fixed version, while the vendor advisory lists more specific 'version X and earlier' trains; do not assume versions between those statements without the vendor list.",
-        "Authoritative sources do not publish an inert, product-UI verification procedure beyond applying and confirming the listed fixed versions.",
-        "Authoritative sources do not document exploit mechanics, file paths, or configuration values for this CVE."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "After updating, confirm the UniFi OS version reported by each product is at or above the product-specific fixed version listed in Security Advisory Bulletin 064."
-      ]
+      "verification_steps": []
     },
     "CVE-2026-35273": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -34822,20 +34379,43 @@
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-18T13:30:21Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-21T09:40:41Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
-      "retrieved_source_urls": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-45247?ref=aiblog.0x996.dev",
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-066/",
+        "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-JONATHAN1010-CVE-2026-45247",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-45247/",
+        "https://sansec.io/research/mirasvit-cache-warmer-object-injection",
+        "https://www.securityweek.com/mirasvit-vulnerability-exploited-to-execute-code-on-magento-servers/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-45247/",
+        "https://cipherssecurity.com/cve/CVE-2026-45247/",
+        "https://secalerts.co/vulnerability/CVE-2026-45247",
+        "https://www.vulncheck.com/advisories/mirasvit-cache-warmer-for-magento-php-object-injection",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-45447",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-45067",
+        "https://mirasvit.com/magento-2-extensions/full-page-cache-warmer.html",
+        "https://mirasvit.com/best-magento-2-full-page-cache-warmer.html",
+        "https://mirasvit.com/manual/magento-2-full-page-cache-warmer/changelog/",
+        "https://mirasvit.com/docs/module-cache-warmer/current/p",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://cisa.gov/kev",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
+        "https://www.cisa.gov/news-events/bulletins/sb26-152",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-45247/"
+      ],
       "schema_version": 2,
       "source_fingerprint": "5bfedebeae7beedf3dcf39554b9deaa6a223a35031390a56ab1d4f7c59a605da",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Exact Magento edition/version combinations beyond the module itself are not fully enumerated in NVD CPE",
-        "Vendor changelog page content should be confirmed live as third-party writeups may paraphrase gadget-chain details",
-        "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -34929,85 +34509,50 @@
       "verification_steps": []
     },
     "CVE-2026-46817": {
-      "business_risk": "Critical unauthenticated remote compromise of the Oracle Payments File Transmission component can result in full takeover of Oracle Payments (CVSS 3.1 9.8). The vulnerability is listed in CISA KEV with a short remediation window and forensic-triage requirements under BOD 26-04.",
-      "claim_evidence": [
-        {
-          "claim": "Vulnerability in the Oracle Payments product of Oracle E-Business Suite (component: File Transmission)",
-          "kind": "affected_product",
-          "source_url": "https://www.oracle.com/security-alerts/cspumay2026verbose.html"
-        },
-        {
-          "claim": "Supported versions that are affected are 12.2.3-12.2.15",
-          "kind": "affected_version",
-          "source_url": "https://www.oracle.com/security-alerts/cspumay2026verbose.html"
-        },
-        {
-          "claim": "Oracle Corporation Oracle Payments Affected 12.2.3 <=12.2.15",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46817"
-        },
-        {
-          "claim": "Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Payments. Successful attacks of this vulnerability can result in takeover of Oracle Payments",
-          "kind": "exposure",
-          "source_url": "https://www.oracle.com/security-alerts/cspumay2026verbose.html"
-        }
-      ],
-      "exposure_conditions": [
-        "Unauthenticated attacker with network access via HTTP to the Oracle Payments File Transmission component",
-        "Oracle E-Business Suite / Oracle Payments versions 12.2.3 through 12.2.15"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-18T13:30:04Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-21T09:38:56Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the Oracle May 2026 Critical Security Patch Update for Oracle E-Business Suite (versions 12.2.3-12.2.15) using the vendor Patch Availability Document",
-        "Follow CISA KEV required action: apply mitigations in accordance with vendor instructions and BOD 26-04, including evaluation of internet exposure; discontinue use if mitigations are unavailable"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2026-46817",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-46817",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-87018",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-81017",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-46017",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-82417",
+        "https://www.cve.org/CVERecord?id=CVE-2026-46817",
+        "https://digital.nhs.uk/cyber-alerts/2026/cc-4803",
+        "https://cve.report/CVE-2026-46817",
+        "https://avd.aquasec.com/nvd/2026/cve-2026-46817/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-46817/",
+        "https://cubepath.com/security/cve/CVE-2026-46817",
+        "https://www.helpnetsecurity.com/2026/06/30/oracle-payments-cve-2026-46817-exploitation/",
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-46817",
+        "https://cipherssecurity.com/cve/CVE-2026-46817/",
+        "https://www.oracle.com/security-alerts/cspumay2026.html",
         "https://www.oracle.com/security-alerts/cspumay2026verbose.html",
-        "https://docs.oracle.com/pls/topic/lookup?ctx=en/cloud/paas/visual-builder/visualbuilder-whats-new&id=VBMDP-GUID-78303AE1-01F7-420E-B991-C185AE9CA54D",
-        "https://docs.oracle.com/iaas/releasenotes/",
-        "https://docs.oracle.com/iaas/releasenotes/services/mysql-database/",
-        "https://linux.oracle.com/cve/CVE-2025-46817.html",
-        "https://docs.oracle.com/ja/cloud/paas/goldengate-service/ocigg/oracle-cloud-infrastructure-goldengate-versions.html",
-        "https://community.oracle.com/CustomerConnect/discussions/tagged/product-notice/p1",
-        "https://docs.oracle.com/en/cloud/paas/application-integration/whats-new/release-26_10-september-2026.html",
-        "https://docs.oracle.com/iaas/releasenotes/services/conteng",
-        "https://docs.oracle.com/en/cloud/paas/visual-builder/visualbuilder-manage-development-process/check-security-vulnerabilities-your-projects-npm-packages-dependencies.html",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-083-03",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-urges-patching-critical-vulnerability-beyondtrust-remote-support",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-04",
-        "https://www.cisa.gov/news-events/bulletins/sb26-236",
-        "https://www.cisa.gov/news-events/alerts/2026/09/27/critical-zero-day-vulnerabilities-exploited-citrix-netscaler-adc-gateway",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-281-01"
+        "https://blogs.oracle.com/mysql/mysql-four-part-version-numbers-introducing-the-update-component",
+        "https://blogs.oracle.com/ebstech/critical-security-patch-update-for-dec-2026-now-available",
+        "https://www.oracle.com/security-alerts/cspujun2026.html",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-46317",
+        "https://www.upguard.com/vulnerabilities/cve-2026-46817",
+        "https://beazley.security/alerts-advisories/critical-vulnerability-in-oracle-payments-product-under-active-exploitation-cve-2026-46817",
+        "https://app.opencve.io/cve/CVE-2026-46817",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/resources-tools/resources/kev-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "093311a43715f17adc25584e631c45435a1a4218b116e0fde6aea8e9b62dcf22",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-46817",
-        "https://www.oracle.com/security-alerts/cspumay2026verbose.html"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Public advisories do not publish a successor product version number that is unaffected; the fix is the May 2026 CSPU applied to 12.2.3-12.2.15",
-        "Detailed patch IDs, installation steps, and verification procedures are in Oracle My Oracle Support (not public)",
-        "No inert, publicly documented file- or command-level verification procedure is provided by NVD, Oracle, or CISA"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed Oracle E-Business Suite / Oracle Payments version falls in the vendor-stated affected range and that the May 2026 CSPU has been applied per Oracle patch documentation"
-      ]
+      "verification_steps": []
     },
     "CVE-2026-48282": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -35299,46 +34844,6 @@
         "For CISA-covered environments, complete BOD 26-04 forensics triage required by the KEV entry rather than relying on exploit-style confirmation."
       ]
     },
-    "CVE-2026-50522": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [],
-      "generated_at": "2026-10-30T22:54:59Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-50522",
-        "https://www.cve.org/CVERecord?id=CVE-2026-50522",
-        "https://www.cisa.gov/news-events/alerts/2026/07/14/cisa-urges-sharepoint-hardening-after-new-exploitations",
-        "https://digital.nhs.uk/cyber-alerts/2026/cc-4818",
-        "https://cipherssecurity.com/cve/CVE-2026-50522/",
-        "https://helix.ml/threat-watch/i/microsoft-sharepoint-cve-2026-50522",
-        "https://cert.europa.eu/publications/security-advisories/2026-009/",
-        "https://nhimg.org/glossary/cve-2026-50522-microsoft-sharepoint-deserialization-untrusted-data-vulnerability/",
-        "https://www.upguard.com/vulnerabilities/cve-2026-50522",
-        "https://socradar.io/free-tools/cve-radar/CVE-2026-50522",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-25122",
-        "https://nvd.nist.gov/products/cpe/detail/01A7093F-0794-4062-B1B5-9459DE981704",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-90222",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-98622",
-        "https://cvepremium.circl.lu/known-exploited-vulnerabilities-catalog/458e5cd6-7ba6-42b3-bbae-4d23b6c1a104",
-        "https://raxis.com/blog/we-went-on-a-sharepoint-expedition-and-heres-what-we-found/",
-        "https://support.microsoft.com/en-us/servicing/office/update/2026/5002882",
-        "https://support.microsoft.com/en-us/servicing/office/update/2026/5002883",
-        "https://support.microsoft.com/en-us/servicing/office/update/2026/5002891"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "7cf45cb7c753dfaaf13997c9a45225358089471425e1c1de8fb04f1097848611",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
     "CVE-2026-50751": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -35540,51 +35045,6 @@
       ],
       "verification_steps": []
     },
-    "CVE-2026-55040": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [],
-      "generated_at": "2026-11-03T17:20:28Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-55040",
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-55040",
-        "https://cipherssecurity.com/cve/CVE-2026-55040/",
-        "https://www.cyber.gc.ca/en/alerts-advisories/al26-017-critical-vulnerabilities-impacting-microsoft-sharepoint-server-cve-2026-56164-cve-2026-55040-cve-2026-58644",
-        "https://cve.report/CVE-2026-55040",
-        "https://labs.beazley.security/advisories/BSL-A1190",
-        "https://www.cybersecuritydive.com/news/researchers-warn-about-chained-sharepoint-sequence/828726/",
-        "https://helix.ml/threat-watch/i/microsoft-sharepoint-cve-2026-55040",
-        "https://blog.halosecurity.com/cve-2026-55040-sharepoint-authentication-bypass/",
-        "https://socradar.io/free-tools/cve-radar/CVE-2026-55040",
-        "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2026-55011",
-        "https://nvd.nist.gov/products/cpe/detail/43FEE66F-8A69-4DFC-98AD-5566ABFE82DE",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-99040",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-25940",
-        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-89540",
-        "https://support.microsoft.com/en-us/servicing/office/update/2026/5002882",
-        "https://www.microsoft.com/en-us/download/details.aspx?id=108730",
-        "https://support.microsoft.com/de-de/servicing/office/hotfix/august/5002893",
-        "https://support.microsoft.com/nb-no/servicing/office/update/2026/5002882",
-        "https://support.microsoft.com/fr-fr/servicing/office/update/2026/5002882",
-        "https://support.microsoft.com/es-es/servicing/office/hotfix/august/5002893",
-        "https://support.microsoft.com/en-us/servicing/office/update/sharepoint/description-of-the-security-update-for-sharepoint-server-2019-march-10-2026-kb5002845",
-        "https://support.microsoft.com/en-us/servicing/office/hotfix/sharepoint/description-of-the-security-update-for-sharepoint-enterprise-server-2016-december-10-2024-kb5002659",
-        "https://www.cisa.gov/news-events/alerts/2026/07/14/cisa-urges-sharepoint-hardening-after-new-exploitations"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "c81115bd67a60cdf28959b5c9faebf2c3c812c959f11362bde3286b7cada2f60",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "Evidence collection has not started."
-      ],
-      "verification_steps": []
-    },
     "CVE-2026-56155": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -35727,94 +35187,6 @@
         "Vendor changelog entries after 3.6.0 also mention additional security work, including media-manager upload authorization in 3.6.3, which the CNA does not map to this CVE",
         "A vendor-forum user reported that Dropbox links for older-branch patched packages were no longer valid",
         "No authoritative NVD, CNA, vendor, or CISA source provided an inert, non-destructive verification procedure"
-      ],
-      "verification_steps": []
-    },
-    "CVE-2026-58072": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-12-19T09:35:46Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2026-58072",
-        "https://zerodaywire.com/article/veeam-vspc-cve-2026-58072-58073-cyber-centre-exploitation-report",
-        "https://www.toller.io/cves/CVE-2026-58072",
-        "https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities",
-        "https://cloudnews.tech/veeam-service-provider-console-cve-2026-58072-58073-exploited-msp/",
-        "https://www.redtigersecurity.com/advisory/veeam-service-provider-console-exploited",
-        "https://nflo.tech/knowledge-base/2026-12-16-cve-2026-58072-en/",
-        "https://hetmehta.com/radar/cve/CVE-2026-58072/",
-        "https://keyrook.com/news/veeam-service-provider-console-flaws-exploited/",
-        "https://www.kbytechnologies.com/news-security/veeam-spc-cve-2026-58072-cve-2026-58073-exploited-upgrade-to-9-3-0-35057",
-        "https://www.veeam.com/kb4893",
-        "https://www.veeam.com/kb4856",
-        "https://forums.veeam.com/viewtopic.php?f=2&t=105015&view=print",
-        "https://helpcenter.veeam.com/rn/veeam_backup_13_0_3_release_notes.html",
-        "https://community.veeam.com/vug-italy-84/risolte-vulnerabillita-in-vbr-12-3-2-e-v13-1-14145",
-        "https://cve.report/CVE-2026-58072",
-        "https://securityonline.info/cve-watchtower/cve-2026-58072/",
-        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/bulletins/sb26-222",
-        "https://cisa.gov/kev"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "e0bf9997e9ab4024d2f94c149701d1f2c84bfd06475df1072aba35bdf27593e7",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
-    "CVE-2026-58073": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-12-18T09:43:35Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-58073",
-        "https://www.n-able.com/blog/reported-exploitation-of-unpatched-veeam-service-provider-console-servers-heres-what-to-know",
-        "https://www.veeam.com/kb4893",
-        "https://www.tuskira.ai/advisories/cve-2026-58073",
-        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-58073/",
-        "https://blog.ostorlab.co/veeam-service-provider-console-rce-cve-2026-58073.html",
-        "https://www.toller.io/cves/CVE-2026-58073",
-        "https://keyrook.com/news/veeam-service-provider-console-flaws-exploited/",
-        "https://biscomputer.com/security-advisory-veeam-backup-replication-two-critical-flaws-under-active-exploitation/",
-        "https://cve.report/CVE-2026-58073",
-        "https://www.veeam.com/kb4858",
-        "https://helpcenter.veeam.com/rn/veeam_backup_13_0_3_release_notes.html",
-        "https://forums.veeam.com/viewtopic.php?f=2&t=103819&start=0",
-        "https://community.veeam.com/vug-italy-84/risolte-vulnerabillita-in-vbr-12-3-2-e-v13-1-14145",
-        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
-        "https://nvd.nist.gov/general/nvd-dashboard",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/bulletins/sb26-222",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://cisa.gov/kev",
-        "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "d010de789c64e70801b42d5aed0561997996e5504390086ec64272994f95f3ce",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -36564,49 +35936,6 @@
       ],
       "verification_steps": []
     },
-    "CVE-2026-76466": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-11-22T09:42:01Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-exwy-hardening-FhcqBVcs",
-        "https://sec.cloudapps.cisco.com/security/center/publicationService.x?limit=50",
-        "https://sec.cloudapps.cisco.com/security/center/publicationService.x?criteria=exact&cves=&keyword=&last_published_date=&limit=20&offset=0&publicationTypeIDs=1",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-expw-escalation-3bkz77bD",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-vcs-static-cred-hr7EWZ8t.html",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-76466",
-        "https://blog.ostorlab.co/cisco-expressway-root-rce-cve-2026-76466.html",
-        "https://www.cybaverse.co.uk/threats/cisco-expressway-cve-2026-76466",
-        "https://cyberexperts.com/2026-10-22-cisco-expressway-unified-cm/",
-        "https://smartscope.blog/en/blog/cisco-expressway-cve-2026-76466-added-cisa-kev-2026/",
-        "https://www.rescana.com/post/cisco-expressway-cve-2026-76466-unified-communications-hardening-october-2026",
-        "https://www.immunitysec.com/vulnerabilities/cve-2026-76466/",
-        "https://cve.circl.lu/vuln/cisco-sa-vcs-static-cred-hr7ewz8t",
-        "https://x.com/CCBalert/status/2123778715150610859",
-        "https://vulnerability.circl.lu/vuln/cisco-sa-vcs-static-cred-hr7ewz8t",
-        "https://x.com/TheHour2359/status/2124110326069129608",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:envoyproxy:envoy:1.37.0:*:*:*:*:*:*:*",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:artifex:mupdf:1.10:*:*:*:*:iphone_os:*:*",
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "5dab6f8854fb3ecbc3c9bbaafd68ca571c162f5895905e304cc1c7bc25baaa5b",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
     "CVE-2026-76504": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
@@ -36698,49 +36027,43 @@
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-17T13:20:51Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-21T09:37:41Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2026-8037",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-83777",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80837",
-        "https://community.progress.com/s/question/0D5Pb00004OPy64KAD/release-notice-loadmaster-operating-system-lmos-ga-and-ltsf-security-updates",
-        "https://community.progress.com/s/article/MOVEit-WAF-Critical-Security-Bulletin-June-2026-CVE-2026-8037-CVE-2026-33691",
-        "https://community.progress.com/s/profile/related/0054Q00000FNmDqQAL/OwnedContentDocuments",
-        "https://community.progress.com/s/article/Product-Alert-Bulletin-October-2023-CHEF-Inspec-CVE-2023-42658",
-        "https://community.progress.com/s/article/Segmentation-Faults-in-MarkLogic-Server-12-1-0-Triggered-by-Heavy-XDQP-Connection-Restart-Activity",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a",
-        "https://www.cisa.gov/news-events/bulletins/sb26-215",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-urges-patching-critical-vulnerability-beyondtrust-remote-support",
+        "https://www.cve.org/CVERecord?id=CVE-2026-8037",
         "https://community.progress.com/s/article/LoadMaster-Critical-Security-Bulletin-June-2026-CVE-2026-8037-CVE-2026-33691",
-        "https://asec.ahnlab.com/en/94948/",
+        "https://ncsc.gov.ie/pdfs/2606160511_CVE-2026-8037.pdf",
+        "https://cve.report/CVE-2026-8037",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2026-8037/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-8037/",
         "https://app.opencve.io/cve/CVE-2026-8037",
         "https://www.securityweek.com/cisa-urges-immediate-patching-of-exploited-progress-loadmaster-vulnerability/",
-        "https://cve.report/CVE-2026-8037",
-        "https://www.zerodayinitiative.com/advisories/ZDI-26-646/",
-        "https://safeguard.sh/resources/blog/cve-2026-8037-progress-loadmaster-kev",
-        "https://vulnerability.circl.lu/vuln/CVE-2026-8037",
-        "https://knoxsystems.com/cve-database/cve-2026-8037",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        "https://cve.circl.lu/search?vendor=progress&product=moveit_web_application_firewall",
+        "https://cubepath.com/security/cve/CVE-2026-8037",
+        "https://community.progress.com/s/question/0D5Pb00004OPy64KAD/release-notice-loadmaster-operating-system-lmos-ga-and-ltsf-security-updates",
+        "https://community.progress.com/s/article/MOVEit-Transfer-Critical-Security-Bulletin-June-2026",
+        "https://community.progress.com/s/article/PHP2Shell-CVE-2026-109618-and-CVE-2026-109619",
+        "https://community.progress.com/s/article/WhatsUp-Gold-Security-Bulletin-August-2026",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-80337",
+        "https://nvd.nist.gov/general/nvd-dashboard",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-80837",
+        "https://dailysecurityreview.com/resources/cisa-adds-exploited-kemp-loadmaster-command-injection-to-kev/",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-8037/",
+        "https://www.paubox.com/blog/cisa-confirms-active-exploitation-of-critical-loadmaster-vulnerability",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://community.progress.com/s/article/MOVEit-WAF-Critical-Security-Bulletin-June-2026-CVE-2026-8037-CVE-2026-33691",
+        "https://community.progress.com/s/question/0D5Pb00004OMJ9cKAH/release-notice-connection-manager-for-objectscale-72632-security-update"
       ],
       "schema_version": 2,
       "source_fingerprint": "dd02dacf43f5c9c3c06410fae7b8a099f1d7328be9bad38e90c84ead2dd1790a",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/cve-2026-8037",
-        "https://community.progress.com/s/article/LoadMaster-Critical-Security-Bulletin-June-2026-CVE-2026-8037-CVE-2026-33691",
-        "https://community.progress.com/s/question/0D5Pb00004OPy64KAD/release-notice-loadmaster-operating-system-lmos-ga-and-ltsf-security-updates",
-        "https://community.progress.com/s/article/MOVEit-WAF-Critical-Security-Bulletin-June-2026-CVE-2026-8037-CVE-2026-33691"
-      ],
+      "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD and Progress Community advisory pages could not be retrieved (rendering/CSS issues); details rely on search excerpts",
-        "Minor discrepancies in reported starting affected versions across NVD CPE, CNA listings, and vendor bulletin excerpts (e.g., 7.2.55.0 vs. 7.2.60.0 vs. 7.2.54.17/older)",
-        "No explicit inert, non-destructive version-check procedure (such as a documented UI path) was present in retrieved source text"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -37301,51 +36624,6 @@
       ],
       "schema_version": 2,
       "source_fingerprint": "040c902d45505d5892beddfe8fb470d30803281c474eb5168d7110e03f586698",
-      "source_urls": [],
-      "status": "insufficient_evidence",
-      "uncertainty": [
-        "The available sources were insufficient for CVE-specific remediation guidance."
-      ],
-      "verification_steps": []
-    },
-    "CVE-2026-86934": {
-      "business_risk": "No additional source-verified CVE-specific business impact was established.",
-      "claim_evidence": [],
-      "exposure_conditions": [],
-      "gaps": [
-        "generic_ecosystem"
-      ],
-      "generated_at": "2026-12-18T09:41:47Z",
-      "model": "grok-4.7",
-      "prompt_version": "2026-07-14.2",
-      "recipe_specificity": "not_specific",
-      "remediation_steps": [],
-      "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-86934",
-        "https://www.cve.org/CVERecord?id=CVE-2026-86934",
-        "https://app.opencve.io/cve/CVE-2026-86934",
-        "https://biscomputer.com/security-advisory-cve-2026-86934/",
-        "https://cve.report/CVE-2026-86934",
-        "https://www.immunitysec.com/vulnerabilities/cve-2026-86934/",
-        "https://labs.beazley.security/advisories/BSL-A1267",
-        "https://secalerts.co/vulnerability/CVE-2026-86934",
-        "https://www.openadvisories.org/vuln/CVE-2026-86934",
-        "https://cubepath.com/security/cve/CVE-2026-86934",
-        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:a:claris:filemaker_server:26.0.1:*:*:*:*:*:*:*",
-        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
-        "https://nvd.nist.gov/general/nvd-dashboard",
-        "https://nvd.nist.gov/",
-        "https://support.claris.com/s/answerview?nocache=https%3A%2F%2Fsupport.claris.com%2Fs%2Fanswerview%3Fanum%3D000049218%26language%3Den_US",
-        "https://support.claris.com/s/article/Authentication-Bypass-in-FileMaker-Server-CVE-2026-113967?language=ja",
-        "https://support.claris.com/s/article/Authorization-Bypass-in-FileMaker-Server-for-Windows",
-        "https://support.claris.com/s/answerview?nocache=https%3A%2F%2Fsupport.claris.com%2Fs%2Fanswerview%3Fanum%3D000035873%26language%3Den_US",
-        "https://support.claris.com/s/article/Preventing-access-to-your-FileMaker-Pro-solution-1503692929185",
-        "https://www.cisa.gov/news-events/bulletins/sb26-257",
-        "https://www.cisa.gov/news-events/bulletins/sb26-271",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-86926"
-      ],
-      "schema_version": 2,
-      "source_fingerprint": "35818d282d819b932d57ff2852239de5faf1edd91299bf52745e5093cbb66b4f",
       "source_urls": [],
       "status": "insufficient_evidence",
       "uncertainty": [
