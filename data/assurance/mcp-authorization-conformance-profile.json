@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-02",
-  "intent": "Define the SecurityRecipes MCP authorization conformance model so agent hosts, MCP gateways, IAM teams, and enterprise buyers can verify latest MCP authorization requirements: resource-bound tokens, token audience validation, PKCE, protected-resource metadata discovery, client ID metadata documents, RFC 9207 authorization-response issuer validation against mix-up, credentials bound to the issuing authorization server, SSRF-safe OAuth metadata fetches, authorization-URL scheme allowlisting, sender-constrained presentation instead of unconstrained bearer replay, enterprise-managed authorization via ID-JAG instead of interactive per-server consent, authoritative scope challenges, step-up authorization, token-passthrough denial, scope minimization, consent, state-handle binding, and audit evidence before agents use MCP tools.",
+  "last_reviewed": "2026-12-23",
+  "intent": "Define the SecurityRecipes MCP authorization conformance model so agent hosts, MCP gateways, IAM teams, and enterprise buyers can verify latest MCP authorization requirements: resource-bound tokens, token audience validation, PKCE with S256 and code_challenge_methods_supported in OAuth or OpenID discovery metadata, protected-resource metadata discovery, client ID metadata documents, RFC 9207 authorization-response issuer validation against mix-up, credentials bound to the issuing authorization server, SSRF-safe OAuth metadata fetches, authorization-URL scheme allowlisting, sender-constrained presentation instead of unconstrained bearer replay, enterprise-managed authorization via ID-JAG instead of interactive per-server consent, authoritative scope challenges, step-up authorization, token-passthrough denial, scope minimization, consent, state-handle binding, and audit evidence before agents use MCP tools.",
   "positioning": {
     "buyer": "AI Platform, IAM, Product Security, GRC, procurement security, and enterprise architecture teams",
     "category": "MCP authorization conformance and scope-drift control",
@@ -13,7 +13,7 @@
       "id": "mcp-authorization-2026-07-28",
       "name": "Model Context Protocol Authorization",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
-      "coverage": "Current public MCP authorization revision: OAuth authorization for HTTP MCP servers, resource indicators, protected-resource metadata discovery, authorization-server metadata discovery, OAuth client ID metadata documents, PKCE, HTTPS, bearer-token validation, token audience checks, RFC 9207 iss mix-up checks, credentials keyed to the issuing authorization server, deprecated Dynamic Client Registration, scope challenges, and step-up authorization. Per-user authorization-code consent remains the default HTTP path; enterprise IdP policy uses the separate Enterprise-Managed Authorization extension."
+      "coverage": "Current public MCP authorization revision: OAuth authorization for HTTP MCP servers, resource indicators, protected-resource metadata discovery, authorization-server metadata discovery, OAuth client ID metadata documents, PKCE with S256, HTTPS, bearer-token validation, token audience checks, RFC 9207 iss mix-up checks, credentials keyed to the issuing authorization server, deprecated Dynamic Client Registration, scope challenges, and step-up authorization. Per-user authorization-code consent remains the default HTTP path; enterprise IdP policy uses the separate Enterprise-Managed Authorization extension."
     },
     {
       "id": "mcp-enterprise-managed-authorization-2026",
@@ -34,7 +34,7 @@
       "id": "mcp-authorization-security-considerations-2026-07-28",
       "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations",
-      "coverage": "Normative 2026-07-28 authorization security text split out of the main authorization page: token audience binding and validation, token theft, communication security, authorization code protection (PKCE), mix-up attacks, open redirection, Client ID Metadata Document security, localhost redirect URI risks, confused deputy, and access token privilege restriction."
+      "coverage": "Normative 2026-07-28 authorization security text: token audience binding, token theft, communication security, and authorization-code protection. Clients MUST implement PKCE, MUST use S256 when technically capable, and MUST refuse to proceed when OAuth 2.0 Authorization Server Metadata or OpenID Connect Discovery omits code_challenge_methods_supported. ID-JAG JWT bearer grants are not authorization-code flows. Also covers mix-up, open redirection, Client ID Metadata Document security, localhost redirect URI risks, confused deputy, and access token privilege restriction."
     },
     {
       "id": "nist-agentic-identity-design-tenets-2026",
@@ -133,6 +133,8 @@
       "token_expires_at",
       "token_confirmation_method",
       "token_sender_constrained",
+      "code_challenge_methods_supported",
+      "pkce_method",
       "token_scopes",
       "scope_challenge",
       "requested_access_mode",
@@ -155,6 +157,7 @@
       "deny_token_passthrough",
       "deny_unbound_token",
       "deny_unconstrained_bearer_token",
+      "deny_pkce_unsupported",
       "deny_interactive_enterprise_authorization",
       "deny_authorization_issuer_mismatch",
       "deny_oauth_metadata_ssrf",
@@ -221,7 +224,8 @@
       "scope_catalog_hash",
       "scope_challenge_policy_hash",
       "step_up_authorization_policy",
-      "token_confirmation_method"
+      "token_confirmation_method",
+      "code_challenge_methods_supported"
     ]
   },
   "control_checks": [
@@ -272,7 +276,7 @@
       "severity": "high",
       "applies_to": "authorization_code_flow",
       "evidence_key": "pkce_method",
-      "control_reason": "PKCE binds authorization-code flows to the client that initiated the grant."
+      "control_reason": "MCP 2026-07-28 requires clients to implement PKCE, use S256 when technically capable, and refuse to proceed when OAuth or OpenID Connect discovery metadata omits code_challenge_methods_supported. ID-JAG JWT bearer grants are not authorization-code flows and skip this check."
     },
     {
       "id": "rfc9207_iss_validation",
@@ -370,7 +374,7 @@
     "board_level_claim": "SecurityRecipes can verify the authorization boundary around MCP tool use before an agent acts.",
     "default_questions_answered": [
       "Which MCP connectors have enough gateway evidence to be used today?",
-      "Which candidate MCP servers fail resource, audience, PKCE, RFC 9207 issuer, OAuth metadata SSRF, unsafe authorization URL schemes, unconstrained bearer presentation, interactive enterprise authorization, token-passthrough, or private-network checks?",
+      "Which candidate MCP servers fail resource, audience, PKCE S256 metadata, RFC 9207 issuer, OAuth metadata SSRF, unsafe authorization URL schemes, unconstrained bearer presentation, interactive enterprise authorization, token-passthrough, or private-network checks?",
       "When a server requires enterprise-managed authorization, did the client declare the extension and redeem an ID-JAG instead of interactive per-server consent?",
       "Which workflow namespaces are exposed to authorization scope drift?",
       "What runtime attributes must appear in a run receipt before an MCP tool call is trusted?",
