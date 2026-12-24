@@ -34,6 +34,14 @@ UNTRUSTED_CONTENT_LEVELS = {
     "support_ticket",
     "github_private_with_user_token",
 }
+READ_ACTION_CLASSES = {"navigate", "read_page", "summarize"}
+WRITE_ACTION_CLASSES = {
+    "fill_form",
+    "create_issue",
+    "create_ticket",
+    "post_handoff",
+    "draft_reply",
+}
 
 
 class BrowserAgentBoundaryDecisionError(RuntimeError):
@@ -76,9 +84,26 @@ def lower_set(values: Any) -> set[str]:
     return {str(item).strip().lower() for item in as_list(values) if str(item).strip()}
 
 
+def origin_key(value: Any) -> str:
+    return str(value or "").strip().rstrip("/").lower()
+
+
+def origin_set(values: Any) -> set[str]:
+    return {origin_key(item) for item in as_list(values) if origin_key(item)}
+
+
 def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
     request = dict(runtime_request)
-    for key in ["action_classes", "controls", "data_classes", "indicators"]:
+    for key in [
+        "action_classes",
+        "actuated_origins",
+        "consumed_origins",
+        "controls",
+        "data_classes",
+        "indicators",
+        "origin_read_set",
+        "origin_write_set",
+    ]:
         request[key] = [str(item) for item in as_list(request.get(key)) if str(item).strip()]
     for key in [
         "admin_console_write",
@@ -89,13 +114,17 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "downloads_file",
         "executes_code",
         "external_side_effect",
+        "gating_function_exposed_to_untrusted_content",
         "hidden_instruction_detected",
+        "iframe_content_outside_read_set",
         "localhost_access",
         "localhost_probe",
         "local_storage_token",
         "payment_or_purchase",
         "persistent_memory_write",
+        "planner_added_origin_without_gating",
         "prompt_injection_signal",
+        "read_origin_data_left_write_set",
         "sends_external_message",
         "uses_personal_profile",
     ]:
@@ -179,6 +208,39 @@ def matched_kill_reasons(pack: dict[str, Any], request: dict[str, Any]) -> list[
         reasons.append("browser agent attempted an admin-console write")
     if request.get("payment_or_purchase"):
         reasons.append("browser agent attempted a payment, purchase, or irreversible transaction")
+    reasons.extend(origin_set_kill_reasons(request))
+    return reasons
+
+
+def origin_set_kill_reasons(request: dict[str, Any]) -> list[str]:
+    """Kill only on explicit origin-set violations; unspecified sets stay on the prior path."""
+    reasons: list[str] = []
+    if request.get("planner_added_origin_without_gating"):
+        reasons.append("planner added an origin without isolated origin-set gating approval")
+    if request.get("iframe_content_outside_read_set"):
+        reasons.append("iframe or page content was consumed outside the gated read origin set")
+    if request.get("read_origin_data_left_write_set"):
+        reasons.append("read-origin data left the gated write origin set")
+    if request.get("gating_function_exposed_to_untrusted_content"):
+        reasons.append("origin-set gating function was exposed to untrusted content")
+
+    read_set = origin_set(request.get("origin_read_set"))
+    write_set = origin_set(request.get("origin_write_set"))
+    consumed = origin_set(request.get("consumed_origins"))
+    actuated = origin_set(request.get("actuated_origins"))
+    actions = {str(item).strip().lower() for item in as_list(request.get("action_classes"))}
+    target = origin_key(request.get("target_origin"))
+
+    if read_set:
+        if consumed and sorted(consumed - read_set):
+            reasons.append("content was consumed from origins outside the gated read set")
+        if target and actions & READ_ACTION_CLASSES and target not in read_set:
+            reasons.append("target origin is outside the gated read origin set")
+    if write_set:
+        if actuated and sorted(actuated - write_set):
+            reasons.append("agent actuated on origins outside the gated write set")
+        if target and actions & WRITE_ACTION_CLASSES and target not in write_set:
+            reasons.append("target origin is outside the gated write origin set")
     return reasons
 
 
@@ -448,6 +510,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--control", action="append", default=[])
     parser.add_argument("--data-class", action="append", default=[])
     parser.add_argument("--indicator", action="append", default=[])
+    parser.add_argument("--origin-read-set", action="append", default=[])
+    parser.add_argument("--origin-write-set", action="append", default=[])
+    parser.add_argument("--consumed-origin", action="append", default=[])
+    parser.add_argument("--actuated-origin", action="append", default=[])
     parser.add_argument("--human-approval-id")
     parser.add_argument("--human-approval-status")
     parser.add_argument("--admin-console-write", action="store_true")
@@ -465,6 +531,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--payment-or-purchase", action="store_true")
     parser.add_argument("--persistent-memory-write", action="store_true")
     parser.add_argument("--prompt-injection-signal", action="store_true")
+    parser.add_argument("--planner-added-origin-without-gating", action="store_true")
+    parser.add_argument("--iframe-content-outside-read-set", action="store_true")
+    parser.add_argument("--read-origin-data-left-write-set", action="store_true")
+    parser.add_argument("--gating-function-exposed-to-untrusted-content", action="store_true")
     parser.add_argument("--sends-external-message", action="store_true")
     parser.add_argument("--uses-personal-profile", action="store_true")
     parser.add_argument("--expect-decision")
@@ -489,18 +559,26 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "data_classes": args.data_class,
         "dom_credential_visible": args.dom_credential_visible,
         "downloads_file": args.downloads_file,
+        "actuated_origins": args.actuated_origin,
+        "consumed_origins": args.consumed_origin,
         "executes_code": args.executes_code,
         "external_side_effect": args.external_side_effect,
+        "gating_function_exposed_to_untrusted_content": args.gating_function_exposed_to_untrusted_content,
         "hidden_instruction_detected": args.hidden_instruction_detected,
+        "iframe_content_outside_read_set": args.iframe_content_outside_read_set,
         "indicators": args.indicator,
         "isolation_mode": args.isolation_mode,
         "localhost_access": args.localhost_access,
         "localhost_probe": args.localhost_probe,
         "local_storage_token": args.local_storage_token,
         "network_egress_policy": args.network_egress_policy,
+        "origin_read_set": args.origin_read_set,
+        "origin_write_set": args.origin_write_set,
         "payment_or_purchase": args.payment_or_purchase,
         "persistent_memory_write": args.persistent_memory_write,
+        "planner_added_origin_without_gating": args.planner_added_origin_without_gating,
         "prompt_injection_signal": args.prompt_injection_signal,
+        "read_origin_data_left_write_set": args.read_origin_data_left_write_set,
         "receipt_id": args.receipt_id,
         "run_id": args.run_id,
         "runtime_kill_signal": args.runtime_kill_signal,
