@@ -136,7 +136,7 @@ Good context sources include:
   [Semgrep MCP](https://semgrep.dev/docs/mcp),
   [Snyk MCP / Snyk Studio](https://docs.snyk.io/evo-by-snyk/agentic-security-with-snyk-studio/getting-started-with-snyk-studio),
   [CodeQL MCP](https://github.com/advanced-security/codeql-development-mcp-server),
-  [Checkmarx MCP](https://docs.checkmarx.com/en/34965-591689-mcp-server---interacting-with-checkmarx-one-via-ai-assistant.html),
+  [Checkmarx MCP](https://github.com/Checkmarx/cx-agentic-ai),
   [Veracode API docs for MCP gateway wrapping](https://docs.veracode.com/r/Veracode_APIs),
   [Wiz MCP](https://www.wiz.io/blog/introducing-mcp-server-for-wiz),
   [Tenable Hexa AI MCP](https://docs.tenable.com/vulnerability-management/Content/getting-started/hexa-AI-MCP.htm),

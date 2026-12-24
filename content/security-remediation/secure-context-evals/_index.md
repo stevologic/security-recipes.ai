@@ -114,7 +114,7 @@ This layer follows current primary guidance and market movement:
   [NIST Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
   for AI governance, measurement, monitoring, provenance, and data
   boundary management.
-- [A2A Enterprise-Ready Features](https://google-a2a.github.io/A2A/latest/topics/enterprise-ready/)
+- [A2A Enterprise-Ready Features](https://a2a-protocol.org/latest/topics/enterprise-ready/)
   for treating remote agents as opaque enterprise applications with
   transport security, identity, authorization, and monitoring.
 
