@@ -521,7 +521,7 @@ The pack is anchored in current primary guidance:
 - [OpenAI Agents SDK Guardrails](https://openai.github.io/openai-agents-js/guides/guardrails/)
   for guardrail placement around first input, final output, and
   function-tool calls.
-- [OpenTelemetry GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)
+- [OpenTelemetry GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md)
   for portable agent and tool execution traces.
 
 ## See also
