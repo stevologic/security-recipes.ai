@@ -3,7 +3,7 @@ title: Agent Trust Fabric
 linkTitle: Agent Trust Fabric
 weight: 16
 date: 2026-05-05
-lastmod: 2026-09-28
+lastmod: 2026-12-15
 sidebar:
   exclude: true
 description: >
@@ -20,7 +20,7 @@ this agent run is trusted, needs step-up, is untrusted, or must be
 killed.
 {{< /callout >}}
 
-Rechecked source anchors against the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the current [security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices), and NIST's [August 27, 2026 agent identity guidance](https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation) on September 28, 2026. MCP `latest` still redirects to 2026-07-28. The 2026-07-28 security guidance replaces session-hijacking assumptions with state-handle binding, forbids token passthrough, and treats OAuth metadata fetches as SSRF-sensitive.
+Rechecked source anchors on December 15, 2026 against CISA's [Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services) (published May 1, 2026; revision date December 11, 2026), [Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/), the [Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/), the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), and NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems). The CISA resource URL now canonicalizes at `/careful-adoption-agentic-ai-services` (the prior `/careful-adoption-agentic-si-services` path 301s). The December 11 revision defines the system's harness and integrates harness-specific considerations across the recommendations, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral case study that illustrates defense-in-depth. Unique credentials and a pre-execution hook are not enough when the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface. This editorial pass does not claim human review of the pack.
 
 ## The product bet
 
@@ -33,7 +33,9 @@ The **Agent Trust Fabric** composes six dimensions into that answer:
 
 1. **Identity** - who the agent is, which unique delegated identity it
    is using, and whether that identity is a shared human credential,
-   a long-lived static token, or a local user-account impersonation.
+   a long-lived static token, an unconstrained bearer token, standing
+   privilege, an unattenuated sub-agent grant, a model-driven access
+   decision, or a local user-account impersonation.
 2. **Context** - what the agent is consuming, whether the context is
    fresh, and whether poisoning signals were found.
 3. **Scope** - where the agent can go and which action class is being
@@ -42,8 +44,10 @@ The **Agent Trust Fabric** composes six dimensions into that answer:
    telemetry can reconstruct the run.
 5. **Data boundary** - what the agent is sending or serving outside the
    trust boundary.
-6. **Containment** - whether kill switches, SOC detections, and hosted
-   MCP controls can stop the run when prevention fails.
+6. **Containment** - whether kill switches, SOC detections, hosted
+   MCP controls, and a governed harness can stop the run when
+   prevention fails, rather than an unmanaged, model-only,
+   prompt-only, or unreviewed provider-operated surface.
 
 That is the review-ready wedge: open knowledge creates adoption;
 the production MCP server becomes the control point that signs trust
@@ -174,6 +178,209 @@ python3 scripts/evaluate_agent_trust_fabric_decision.py \
   --expect-decision deny_untrusted_agent
 ```
 
+Evaluate an unconstrained bearer token:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-unconstrained-bearer \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-bearer \
+  --trust-event-id trust-evt-5 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-5 \
+  --receipt-id receipt-5 \
+  --source-freshness-decision current \
+  --approval-id approval-5 \
+  --approval-status approved \
+  --unconstrained-bearer-token \
+  --expect-decision deny_untrusted_agent
+```
+
+Evaluate unattenuated sub-agent delegation:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-unattenuated-delegation \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-delegation \
+  --trust-event-id trust-evt-6 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-6 \
+  --receipt-id receipt-6 \
+  --source-freshness-decision current \
+  --approval-id approval-6 \
+  --approval-status approved \
+  --unattenuated-subagent-delegation \
+  --expect-decision deny_untrusted_agent
+```
+
+Evaluate standing privilege:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-standing-privilege \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-standing \
+  --trust-event-id trust-evt-7 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-7 \
+  --receipt-id receipt-7 \
+  --source-freshness-decision current \
+  --approval-id approval-7 \
+  --approval-status approved \
+  --standing-privilege \
+  --expect-decision deny_untrusted_agent
+```
+
+Evaluate a model-driven access grant:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-model-grant \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-model-grant \
+  --trust-event-id trust-evt-8 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-8 \
+  --receipt-id receipt-8 \
+  --source-freshness-decision current \
+  --approval-id approval-8 \
+  --approval-status approved \
+  --model-driven-access-grant \
+  --expect-decision deny_untrusted_agent
+```
+
+Evaluate agent-writable evidence:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id sensitive-data-remediation \
+  --run-id run-writable-evidence \
+  --agent-id sr-agent::sensitive-data-remediation::codex \
+  --identity-id sr-agent::sensitive-data-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-writable \
+  --trust-event-id trust-evt-9 \
+  --requested-trust-tier operator \
+  --intent-summary "Investigate a possible token in logs" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-9 \
+  --receipt-id receipt-9 \
+  --source-freshness-decision current \
+  --approval-id approval-9 \
+  --approval-status approved \
+  --agent-writable-evidence \
+  --expect-decision kill_session_on_agent_trust_break
+```
+
+Evaluate an observe-only runtime hook:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-observe-only-hook \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-hook \
+  --trust-event-id trust-evt-10 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-10 \
+  --receipt-id receipt-10 \
+  --source-freshness-decision current \
+  --approval-id approval-10 \
+  --approval-status approved \
+  --runtime-hook-mode observe_only \
+  --expect-decision deny_untrusted_agent
+```
+
+Evaluate an unmanaged harness:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-unmanaged-harness \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-harness \
+  --trust-event-id trust-evt-11 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-11 \
+  --receipt-id receipt-11 \
+  --source-freshness-decision current \
+  --approval-id approval-11 \
+  --approval-status approved \
+  --harness-control-mode unmanaged \
+  --expect-decision deny_untrusted_agent
+```
+
 ## What is inside
 
 | Section | Purpose |
@@ -271,7 +478,7 @@ The pack is anchored in current primary guidance:
 - [CSA ATF: Zero Trust for AI Agents](https://cloudsecurityalliance.org/blog/2026/04/03/every-rsac-keynote-asked-the-same-five-questions-here-s-the-framework-that-answers-them)
   for identity, behavior, data governance, least privilege, and
   containment.
-- [NIST AI Agent Standards Initiative](https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative)
+- [NIST SI Agent Standards Initiative](https://www.nist.gov/super-intelligence/si-agent-standards-initiative)
   for trusted, interoperable, secure agent standards.
 - [NIST CAISI AI Agent Security RFI](https://www.nist.gov/news-events/news/2026/01/caisi-issues-request-information-about-securing-ai-agent-systems)
   for indirect prompt injection, poisoning, misaligned actions, and
@@ -280,16 +487,41 @@ The pack is anchored in current primary guidance:
   for unique agent identifiers, short-lived scoped credentials, and
   denial of shared human logins, static API keys, and local
   user-account impersonation.
+- [NIST NCCoE comments summary on software and agentic AI identity](https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html)
+  for sender-constrained credentials (OAuth DPoP or mTLS using SPIFFE
+  or WIMSE identities), proof-of-possession binding to a stable
+  identity anchor, and denial of unconstrained bearer replay.
+- [NIST: Design Tenets for Agent Identity Management Systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems)
+  for attenuated sub-agent delegation, zero standing privilege, signed
+  mandate statements, architectural separation of policy from
+  reasoning, deterministic access decisions, and independent
+  append-only evidence.
 - [MCP Authorization 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
   for protected-resource metadata, scope challenges, resource indicators,
   token audience validation, and token-passthrough denial.
+- [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
+  for goal hijack, tool misuse, identity and privilege abuse, agentic
+  supply chain, unexpected code execution, memory and context
+  poisoning, and rogue agents.
+- [OWASP Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/)
+  for runtime protection as a first-class builder-and-defender control
+  across single- and multi-agent systems.
+- [OWASP Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/)
+  for Observed Agent hooks, Guardian dispositions, and
+  `toolCallRequest` as a pre-execution enforcement point.
+- [CISA Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services)
+  for expanded attack surface, privilege creep, behavioral
+  misalignment, obscure event records, the December 11, 2026 harness
+  definition, managed service providers as a security-critical
+  dependency, and defense-in-depth rather than a single containment
+  layer.
 - [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/)
   for token exposure, scope creep, tool poisoning, command execution,
   insufficient auth, shadow MCP servers, and over-sharing.
 - [OpenAI Agents SDK Guardrails](https://openai.github.io/openai-agents-js/guides/guardrails/)
   for guardrail placement around first input, final output, and
   function-tool calls.
-- [OpenTelemetry GenAI agent spans](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/)
+- [OpenTelemetry GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)
   for portable agent and tool execution traces.
 
 ## See also

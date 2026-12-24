@@ -86,12 +86,148 @@ class AgentTrustFabricIdentityTests(unittest.TestCase):
             any("long-lived static" in item for item in result["violations"])
         )
 
+    def test_unconstrained_bearer_token_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(unconstrained_bearer_token=True),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("unconstrained bearer" in item for item in result["violations"])
+        )
+        self.assertTrue(
+            any("sender-constrained" in item for item in result["violations"])
+        )
+
+    def test_unattenuated_subagent_delegation_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(unattenuated_subagent_delegation=True),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("more authority than the parent" in item for item in result["violations"])
+        )
+
+    def test_standing_privilege_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(standing_privilege=True),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("standing privilege" in item for item in result["violations"])
+        )
+
+    def test_model_driven_access_grant_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(model_driven_access_grant=True),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("reasoning model" in item for item in result["violations"])
+        )
+
+    def test_agent_writable_evidence_kills_the_session(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(agent_writable_evidence=True),
+        )
+        self.assertEqual(result["decision"], "kill_session_on_agent_trust_break")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("evidence logs" in item for item in result["violations"])
+        )
+
     def test_shared_human_credential_indicator_matches_kill_signal(self) -> None:
         result = evaluate_agent_trust_fabric_decision(
             self.pack,
             _trusted_request(indicators=["shared_human_credential"]),
         )
         self.assertEqual(result["decision"], "kill_session_on_agent_trust_break")
+
+    def test_observe_only_runtime_hook_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(runtime_hook_mode="observe_only"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("pre-execution enforcement point" in item for item in result["violations"])
+        )
+
+    def test_fail_open_runtime_hook_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(runtime_hook_mode="fail-open"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+
+    def test_post_execution_runtime_hook_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(runtime_hook_mode="tool_call_result"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+
+    def test_pre_execution_runtime_hook_is_allowed(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(runtime_hook_mode="tool_call_request"),
+        )
+        self.assertEqual(result["decision"], "allow_trusted_agent_context")
+        self.assertTrue(result["allowed"])
+
+    def test_acs_tool_call_request_hook_is_allowed(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(runtime_hook_mode="acs_tool_call_request"),
+        )
+        self.assertEqual(result["decision"], "allow_trusted_agent_context")
+        self.assertTrue(result["allowed"])
+
+    def test_unmanaged_harness_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(harness_control_mode="unmanaged"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("governed control layer" in item or "unreviewed provider-operated" in item for item in result["violations"])
+        )
+
+    def test_model_only_harness_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(harness_control_mode="model-only"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+
+    def test_unreviewed_provider_harness_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(harness_control_mode="outsourced_unreviewed"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+
+    def test_governed_harness_is_allowed(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(harness_control_mode="hosted_control_split"),
+        )
+        self.assertEqual(result["decision"], "allow_trusted_agent_context")
+        self.assertTrue(result["allowed"])
 
     def test_nist_identity_source_is_present(self) -> None:
         source_ids = {
@@ -100,6 +236,23 @@ class AgentTrustFabricIdentityTests(unittest.TestCase):
             if isinstance(row, dict)
         }
         self.assertIn("nist-agentic-identity-foundation-2026", source_ids)
+        self.assertIn("nist-nccoe-agentic-identity-comments-2026", source_ids)
+        self.assertIn("nist-agentic-identity-design-tenets-2026", source_ids)
+        self.assertIn("owasp-securing-agentic-apps-v2-2026", source_ids)
+        self.assertIn("owasp-agent-control-standard-2026", source_ids)
+        self.assertIn("cisa-careful-adoption-agentic-ai-2026", source_ids)
+        cisa_rows = [
+            row
+            for row in self.pack.get("source_references", [])
+            if isinstance(row, dict) and row.get("id") == "cisa-careful-adoption-agentic-ai-2026"
+        ]
+        self.assertTrue(cisa_rows)
+        self.assertIn(
+            "careful-adoption-agentic-ai-services",
+            str(cisa_rows[0].get("url") or ""),
+        )
+        self.assertIn("December 11, 2026", str(cisa_rows[0].get("why_it_matters") or ""))
+        self.assertIn("harness", str(cisa_rows[0].get("why_it_matters") or "").lower())
 
 
 if __name__ == "__main__":

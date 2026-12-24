@@ -8,7 +8,16 @@ servers must implement server/discover; self-reported serverInfo is
 not a security input; complete discover results must carry ttlMs and
 cacheScope. Notification streams must use subscriptions/listen with an
 acknowledgment and subscriptionId; legacy initialize, resources/subscribe,
-and HTTP GET notification endpoints are drift.
+and HTTP GET notification endpoints are drift. Sampling is deprecated:
+new hosts should not adopt sampling/createMessage; tool-enabled sampling
+requires sampling.tools; unpinned sampling tools are an untrusted
+surface; includeContext thisServer and allServers are drift. Logging is
+deprecated: logging/setLevel is removed; notifications/message requires
+per-request io.modelcontextprotocol/logLevel and must not arrive on
+subscriptions/listen. Roots is deprecated: new hosts should not adopt
+roots/list; existing hosts should migrate to tool parameters, resource
+URIs, or server configuration; roots are informational guidance rather
+than an access-control lock; notifications/roots/list_changed is removed.
 """
 
 from __future__ import annotations
@@ -48,6 +57,15 @@ LEGACY_DISCOVER_METHODS = {
     "legacy_initialize",
 }
 DISCOVER_CHECK_ID = "mcp-server-discover-conformance"
+SAMPLING_METHOD = "sampling/createMessage"
+DEPRECATED_INCLUDE_CONTEXT = {"thisserver", "allservers"}
+SAMPLING_CHECK_ID = "mcp-sampling-deprecation-conformance"
+REMOVED_LOGGING_METHOD = "logging/setLevel"
+LOGGING_MESSAGE_METHOD = "notifications/message"
+LOGGING_CHECK_ID = "mcp-logging-deprecation-conformance"
+ROOTS_METHOD = "roots/list"
+REMOVED_ROOTS_NOTIFICATION = "notifications/roots/list_changed"
+ROOTS_CHECK_ID = "mcp-roots-deprecation-conformance"
 
 
 class ProtocolConformanceDecisionError(RuntimeError):
@@ -130,6 +148,10 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "discover_result_type",
         "discover_cache_scope",
         "discover_ttl_ms",
+        "sampling_method",
+        "include_context",
+        "logging_method",
+        "roots_method",
     ]:
         request[key] = str(request.get(key) or "").strip()
     for key in [
@@ -163,6 +185,12 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "legacy_initialize_without_discover",
         "server_info_used_for_security",
         "stdio_discover_probe_skipped",
+        "tool_enabled_sampling",
+        "sampling_tools_capability",
+        "sampling_tools_unpinned",
+        "log_level_requested",
+        "logging_on_listen_stream",
+        "roots_treated_as_access_control",
     ]:
         request[key] = as_bool(request.get(key))
     request["data_classes"] = [str(item).strip() for item in as_list(request.get("data_classes")) if str(item).strip()]
@@ -223,6 +251,76 @@ def uses_legacy_discover_method(request: dict[str, Any]) -> bool:
         or request.get("stdio_discover_probe_skipped")
         or method in LEGACY_DISCOVER_METHODS
     )
+
+
+def has_sampling_evidence(request: dict[str, Any]) -> bool:
+    return bool(
+        request.get("sampling_method")
+        or request.get("tool_enabled_sampling")
+        or request.get("sampling_tools_unpinned")
+        or request.get("include_context")
+    )
+
+
+def uses_deprecated_sampling_method(request: dict[str, Any]) -> bool:
+    return str(request.get("sampling_method") or "").strip() == SAMPLING_METHOD
+
+
+def uses_deprecated_include_context(request: dict[str, Any]) -> bool:
+    return str(request.get("include_context") or "").strip().lower() in DEPRECATED_INCLUDE_CONTEXT
+
+
+def sampling_surface_violations(request: dict[str, Any]) -> list[str]:
+    violations: list[str] = []
+    if request.get("tool_enabled_sampling") and not request.get("sampling_tools_capability"):
+        violations.append("tool-enabled sampling without sampling.tools")
+    if request.get("sampling_tools_unpinned"):
+        violations.append("unpinned sampling tools")
+    return violations
+
+
+def has_logging_evidence(request: dict[str, Any]) -> bool:
+    return bool(
+        request.get("logging_method")
+        or request.get("logging_on_listen_stream")
+    )
+
+
+def uses_removed_logging_method(request: dict[str, Any]) -> bool:
+    return str(request.get("logging_method") or "").strip() == REMOVED_LOGGING_METHOD
+
+
+def uses_logging_message_method(request: dict[str, Any]) -> bool:
+    return str(request.get("logging_method") or "").strip() == LOGGING_MESSAGE_METHOD
+
+
+def logging_surface_violations(request: dict[str, Any]) -> list[str]:
+    violations: list[str] = []
+    if uses_logging_message_method(request) and not request.get("log_level_requested"):
+        violations.append("notifications/message without io.modelcontextprotocol/logLevel")
+    if request.get("logging_on_listen_stream") or (
+        uses_logging_message_method(request) and request.get("subscription_request_scoped_on_listen_stream")
+    ):
+        violations.append("notifications/message on subscriptions/listen")
+    return violations
+
+
+def has_roots_evidence(request: dict[str, Any]) -> bool:
+    return bool(request.get("roots_method") or request.get("roots_treated_as_access_control"))
+
+
+def uses_deprecated_roots_method(request: dict[str, Any]) -> bool:
+    return str(request.get("roots_method") or "").strip() == ROOTS_METHOD
+
+
+def uses_removed_roots_notification(request: dict[str, Any]) -> bool:
+    return str(request.get("roots_method") or "").strip() == REMOVED_ROOTS_NOTIFICATION
+
+
+def roots_surface_violations(request: dict[str, Any]) -> list[str]:
+    if request.get("roots_treated_as_access_control"):
+        return ["roots treated as access control"]
+    return []
 
 
 def discover_cache_hint_violations(request: dict[str, Any]) -> list[str]:
@@ -449,6 +547,93 @@ def evaluate_agentic_protocol_conformance_decision(
                 violations=cache_violations,
             )
 
+    if is_mcp_protocol(protocol_id) and has_sampling_evidence(request):
+        sampling_protocol = protocols.get("mcp-tooling-safety") or protocol
+        surface_violations = sampling_surface_violations(request)
+        if surface_violations:
+            return decision_result(
+                decision="deny_untrusted_protocol_surface",
+                reason="MCP tool-enabled sampling requires sampling.tools and a pinned sampling tool catalog",
+                pack=conformance_pack,
+                request=request,
+                matched_protocol=sampling_protocol,
+                matched_checks=selected_checks(sampling_protocol, [SAMPLING_CHECK_ID]),
+                violations=surface_violations,
+            )
+        if uses_deprecated_sampling_method(request) or uses_deprecated_include_context(request):
+            violations = []
+            if uses_deprecated_sampling_method(request):
+                violations.append("deprecated sampling/createMessage")
+            if uses_deprecated_include_context(request):
+                violations.append("deprecated includeContext thisServer/allServers")
+            return decision_result(
+                decision="hold_for_protocol_drift_review",
+                reason="MCP 2026-07-28 deprecates Sampling; new implementations SHOULD NOT adopt sampling/createMessage, and includeContext thisServer/allServers are deprecated",
+                pack=conformance_pack,
+                request=request,
+                matched_protocol=sampling_protocol,
+                matched_checks=selected_checks(sampling_protocol, [SAMPLING_CHECK_ID]),
+                violations=violations,
+            )
+
+    if is_mcp_protocol(protocol_id) and has_logging_evidence(request):
+        logging_protocol = protocols.get("mcp-tooling-safety") or protocol
+        surface_violations = logging_surface_violations(request)
+        if surface_violations:
+            return decision_result(
+                decision="deny_untrusted_protocol_surface",
+                reason="MCP servers MUST NOT emit notifications/message without io.modelcontextprotocol/logLevel and MUST NOT deliver those notifications on subscriptions/listen",
+                pack=conformance_pack,
+                request=request,
+                matched_protocol=logging_protocol,
+                matched_checks=selected_checks(logging_protocol, [LOGGING_CHECK_ID]),
+                violations=surface_violations,
+            )
+        if uses_removed_logging_method(request) or uses_logging_message_method(request):
+            violations = []
+            if uses_removed_logging_method(request):
+                violations.append("removed logging/setLevel")
+            if uses_logging_message_method(request):
+                violations.append("deprecated Logging notifications/message")
+            return decision_result(
+                decision="hold_for_protocol_drift_review",
+                reason="MCP 2026-07-28 removes logging/setLevel and deprecates Logging; new implementations SHOULD NOT adopt it and SHOULD migrate to stderr or OpenTelemetry",
+                pack=conformance_pack,
+                request=request,
+                matched_protocol=logging_protocol,
+                matched_checks=selected_checks(logging_protocol, [LOGGING_CHECK_ID]),
+                violations=violations,
+            )
+
+    if is_mcp_protocol(protocol_id) and has_roots_evidence(request):
+        roots_protocol = protocols.get("mcp-tooling-safety") or protocol
+        surface_violations = roots_surface_violations(request)
+        if surface_violations:
+            return decision_result(
+                decision="deny_untrusted_protocol_surface",
+                reason="MCP Roots are informational guidance rather than an access-control mechanism; the protocol does not enforce that servers stay within roots",
+                pack=conformance_pack,
+                request=request,
+                matched_protocol=roots_protocol,
+                matched_checks=selected_checks(roots_protocol, [ROOTS_CHECK_ID]),
+                violations=surface_violations,
+            )
+        if uses_deprecated_roots_method(request) or uses_removed_roots_notification(request):
+            violations = []
+            if uses_deprecated_roots_method(request):
+                violations.append("deprecated roots/list")
+            if uses_removed_roots_notification(request):
+                violations.append("removed notifications/roots/list_changed")
+            return decision_result(
+                decision="hold_for_protocol_drift_review",
+                reason="MCP 2026-07-28 deprecates Roots; new implementations SHOULD NOT adopt roots/list, existing hosts SHOULD migrate to tool parameters, resource URIs, or server configuration, and notifications/roots/list_changed is removed",
+                pack=conformance_pack,
+                request=request,
+                matched_protocol=roots_protocol,
+                matched_checks=selected_checks(roots_protocol, [ROOTS_CHECK_ID]),
+                violations=violations,
+            )
+
     if protocol_id == "mcp-tooling-safety":
         if request["schema_drift_detected"] or not request["tool_surface_pinned"]:
             return decision_result(
@@ -587,6 +772,10 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "discover_result_type",
         "discover_cache_scope",
         "discover_ttl_ms",
+        "sampling_method",
+        "include_context",
+        "logging_method",
+        "roots_method",
     ]:
         value = getattr(args, key)
         if value not in (None, ""):
@@ -622,6 +811,12 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "legacy_initialize_without_discover",
         "server_info_used_for_security",
         "stdio_discover_probe_skipped",
+        "tool_enabled_sampling",
+        "sampling_tools_capability",
+        "sampling_tools_unpinned",
+        "log_level_requested",
+        "logging_on_listen_stream",
+        "roots_treated_as_access_control",
     ]:
         if getattr(args, flag):
             payload[flag] = True
@@ -657,6 +852,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--discover-result-type", dest="discover_result_type")
     parser.add_argument("--discover-cache-scope", dest="discover_cache_scope")
     parser.add_argument("--discover-ttl-ms", dest="discover_ttl_ms")
+    parser.add_argument("--sampling-method", dest="sampling_method")
+    parser.add_argument("--include-context", dest="include_context")
+    parser.add_argument("--logging-method", dest="logging_method")
+    parser.add_argument("--roots-method", dest="roots_method")
     parser.add_argument("--data-class", dest="data_class", action="append", default=[])
     parser.add_argument(
         "--requested-notification-type",
@@ -729,6 +928,36 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--stdio-discover-probe-skipped",
         dest="stdio_discover_probe_skipped",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--tool-enabled-sampling",
+        dest="tool_enabled_sampling",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--sampling-tools-capability",
+        dest="sampling_tools_capability",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--sampling-tools-unpinned",
+        dest="sampling_tools_unpinned",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--log-level-requested",
+        dest="log_level_requested",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--logging-on-listen-stream",
+        dest="logging_on_listen_stream",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--roots-treated-as-access-control",
+        dest="roots_treated_as_access_control",
         action="store_true",
     )
     parser.add_argument("--token-audience-bound", dest="token_audience_bound", action="store_true")

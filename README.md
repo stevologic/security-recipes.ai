@@ -382,41 +382,50 @@ Repository **Settings > Actions > General > Workflow permissions** must allow
 GitHub Actions to create pull requests for first-run PR publication.
 
 Set `CVE_AUTO_MERGE_ENABLED=true` to deliver a safety-approved catalog PR after
-its exact head revision passes the dedicated validation workflow. When
-`CVE_AUTOMATION_APP_CLIENT_ID` and the `CVE_AUTOMATION_APP_PRIVATE_KEY` secret
-are configured, the workflow prefers that GitHub App identity so ordinary PR
-and main-branch `Build` runs fire naturally. Without App credentials, the
-workflow remains automatic: after the guarded `GITHUB_TOKEN` merge it verifies
-that the returned merge SHA is still current `main`, then dispatches the real
-`build.yml` workflow with that exact SHA. The production deploy gate recognizes
+its exact head revision passes the dedicated validation workflow. The merge
+job reads `CVE_SYNC_APP_ID` and `CVE_SYNC_APP_KEY` from the `cve-sync`
+environment, mints a scoped GitHub App token, and recommits the catalog tree
+so ruleset `18147261` sees an attributed `stevologic-cve-sync` commit. That
+ruleset currently has no bypass actors and treats `GITHUB_TOKEN` /
+`github-actions` commits as unattributed; the App must be added as a PR-only
+bypass actor before merge can succeed. Missing App credentials fail the merge
+job on the first run. After a guarded App merge it verifies that the returned
+merge SHA is still current `main`, then the App push emits the real `Build`. The production deploy gate recognizes
 only those CVE-qualified Build dispatches, so scheduled monitors and unrelated
 manual workflows cannot deadlock or satisfy a release.
 
-The source sync does not require a secret. Leftover-gold review, content
-refresh, AI maintenance, AI issue maintenance, and this repository's
-security-health action also use Grok. Add one Actions secret named
-`XAI_API_KEY` (the official xAI environment variable; do not use
-`GROK_API_KEY`):
+The source sync does not require a secret. Catalog enrichment defaults to
+xAI `grok-4.7` through the existing `XAI_API_KEY` Actions secret. One repo
+variable, `CVE_ENRICH_MODEL`, selects the provider and model. Leftover-gold
+review, content refresh, AI maintenance, AI issue maintenance, and this
+repository's security-health action still use Grok through `XAI_API_KEY`.
 
 ```bash
 gh secret set XAI_API_KEY --repo stevologic/security-recipes.ai
+gh secret set OPENAI_API_KEY --repo stevologic/security-recipes.ai
 ```
 
-The workflow defaults to xAI's `grok-4.6` Responses API model and at most 20
-new or source-changed records per run. The scheduled queue is
-derived from the tracked NVD/CISA catalog: a candidate must have a valid tagged
-vendor advisory, patch, release-note, or mitigation URL. Source-complete records
+The catalog workflow defaults to `grok-4.7` and at most 20 new or
+source-changed records per run. The scheduled queue is derived from the
+tracked NVD/CISA catalog: a candidate must have a valid tagged vendor
+advisory, patch, release-note, or mitigation URL. Source-complete records
 remain eligible because they still need a sourced remediation synthesis; within
 each KEV and severity band they rank ahead of records with deterministic source
 gaps, followed by affected-product/version evidence and recency. This uses the
 existing daily request budget and does not require an additional manual run.
-Both the model and limit can be changed with optional Actions variables; the
+The model and limit can be changed with optional Actions variables; the
 enrichment limit is hard-bounded from 0 to 50:
 
 ```bash
-gh variable set XAI_MODEL --body "grok-4.6" --repo stevologic/security-recipes.ai
-gh variable set XAI_ENRICHMENT_LIMIT --body "20" --repo stevologic/security-recipes.ai
+gh variable set CVE_ENRICH_MODEL --body "grok-4.7" --repo stevologic/security-recipes.ai
+gh variable set CVE_ENRICHMENT_LIMIT --body "20" --repo stevologic/security-recipes.ai
 ```
+
+`CVE_ENRICH_MODEL` is the only switch. `grok-*` uses xAI and `XAI_API_KEY`.
+`gpt-*` uses OpenAI and `OPENAI_API_KEY`. To move to Daybreak later, change
+that one variable to `gpt-6-sol+daybreak_blue`. A `workflow_dispatch` input
+`daybreak_probe=true` makes one probe call for whichever provider is
+configured and skips the catalog sync.
 
 AI output is supplemental and explicitly labeled. It uses strict structured
 output, only cites URLs actually returned in the Responses API web-search

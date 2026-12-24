@@ -825,27 +825,27 @@
   "source_artifacts": {
     "agentic_incident_response_pack": {
       "path": "data/evidence/agentic-incident-response-pack.json",
-      "sha256": "4dda92df564192c94ed9a721798c85cd88d1fb7288d16e38da77cc33ed1c671b"
+      "sha256": "7a2af1e1d574c050c131cf084382d5aa2d8d2aa416ef3dd706609a8385e04d16"
     },
     "agentic_red_team_replay_harness": {
       "path": "data/evidence/agentic-red-team-replay-harness.json",
-      "sha256": "095aea02930169273d3cfe6732af625f48f0c016a49cb26651a834ff5e2354d9"
+      "sha256": "c77314ee4a3b7b857559e1fe0ecae72be3efcf5347f83ca8f7e3ed3c38bde089"
     },
     "agentic_soc_detection_profile": {
       "path": "data/assurance/agentic-soc-detection-profile.json",
-      "sha256": "37d396c7037e2a9eaf1db7e5f00e2cdb4b7f3062bce8b65bb957db425e753e00"
+      "sha256": "f22d30a525845cc8cfd76630cf02e1c9958a4b027b233292e6461763e22c9f22"
     },
     "agentic_telemetry_contract": {
       "path": "data/evidence/agentic-telemetry-contract.json",
-      "sha256": "74892636369bcd6d9dda447498efa223b77998cdba0cc1adbf20b3b47e3fc9a1"
+      "sha256": "e9fcc56e02a52e3329cc9847f63eaeab230844baf30a42bded905954064ed4a8"
     },
     "agentic_threat_radar": {
       "path": "data/evidence/agentic-threat-radar.json",
-      "sha256": "a248f4749d89f0a36e17bf5daa31a0989e4a348484d309d9b0cace0de285c230"
+      "sha256": "cc3e8fa72bc2f71a6862eac60dc9b63949be13d529e85d9719eeabbc653a0f2f"
     },
     "workflow_manifest": {
       "path": "data/control-plane/workflow-manifests.json",
-      "sha256": "22f45f06fee190b602ac27f300c94d72ab38646f76a1ad2e4f80923a3a444ceb"
+      "sha256": "1845eb54f369a8f454cbc22111bb1c679ac58803f23d8d7d2d15e0f8fb687b9c"
     }
   },
   "standards_alignment": [
@@ -853,13 +853,13 @@
       "coverage": "Uses provider-neutral GenAI, model, tool, and retrieval attributes as the event fabric for SOC-ready agent detections.",
       "id": "opentelemetry-genai-semconv",
       "name": "OpenTelemetry Semantic Conventions for Generative AI Systems",
-      "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md"
     },
     {
       "coverage": "Anchors MCP JSON-RPC request ids, method names, tool calls, protocol version, and transport evidence. mcp.session.id remains an optional collector field when present; it is not protocol-authoritative after MCP 2026-07-28 removed protocol-level sessions.",
       "id": "opentelemetry-mcp-semconv",
       "name": "OpenTelemetry Semantic Conventions for Model Context Protocol",
-      "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/"
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md"
     },
     {
       "coverage": "Current public MCP revision. Maps confused deputy, token passthrough, SSRF including Client ID Metadata Document fetches, state handle hijacking, local server compromise, OAuth URL validation, mix-up attacks, and scope minimization into deployable SOC detections.",
@@ -871,7 +871,7 @@
       "coverage": "Prior MCP security-best-practices revision kept as a historical source ID. Session-hijacking guidance applies only to 2025-11-25 and earlier protocol versions; prefer the 2026-07-28 state-handle controls.",
       "id": "mcp-security-best-practices-2025-06-18",
       "name": "Model Context Protocol Security Best Practices (2025-06-18 prior revision)",
-      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+      "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
     },
     {
       "coverage": "Current public MCP revision. Form-mode and URL-mode elicitation delivered through InputRequiredResult, opaque requestState on retry, sensitive-data restrictions, URL safety, identity binding, and separation of external OAuth from MCP authorization.",

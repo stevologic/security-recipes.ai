@@ -15,7 +15,20 @@ private or link-local metadata URLs. Clients MUST validate authorization
 URLs with an http/https allowlist, reject javascript:, data:, file:, and
 vbscript: schemes, and allow http:// only for loopback during local
 development. Unspecified authorization endpoints stay on the prior allow
-path so existing CLI and CI admission checks remain valid.
+path so existing CLI and CI admission checks remain valid. NCCoE's
+September 29, 2026 comments summary says sender-constrained credentials
+(OAuth DPoP or mTLS using SPIFFE or WIMSE identities) are essential to
+reduce bearer-token replay. MCP 2026-07-28 still issues audience-bound
+bearer tokens, so unconstrained bearer presentation is an enterprise
+deny when that evidence is present; unspecified confirmation methods
+stay on the prior allow path. The stable Enterprise-Managed
+Authorization extension
+(io.modelcontextprotocol/enterprise-managed-authorization) makes the
+enterprise IdP the decision-maker: clients exchange an ID-JAG for an
+access token with the JWT bearer grant and MUST NOT redirect the user
+to the MCP authorization-server authorization endpoint. Explicit
+enterprise-managed requirements deny interactive per-server consent;
+unspecified EMA evidence stays on the prior allow path.
 """
 
 from __future__ import annotations
@@ -37,6 +50,8 @@ VALID_DECISIONS = {
     "hold_for_step_up_authorization",
     "deny_token_passthrough",
     "deny_unbound_token",
+    "deny_unconstrained_bearer_token",
+    "deny_interactive_enterprise_authorization",
     "deny_authorization_issuer_mismatch",
     "deny_oauth_metadata_ssrf",
     "deny_unsafe_authorization_url",
@@ -248,6 +263,109 @@ def authorization_url_scheme_violations(request: dict[str, Any]) -> list[str]:
     return violations
 
 
+UNCONSTRAINED_TOKEN_CONFIRMATION_METHODS = {"bearer", "none", "unconstrained"}
+ENTERPRISE_MANAGED_AUTHORIZATION_EXTENSION = (
+    "io.modelcontextprotocol/enterprise-managed-authorization"
+)
+ID_JAG_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:id-jag"
+JWT_BEARER_GRANT = "urn:ietf:params:oauth:grant-type:jwt-bearer"
+ENTERPRISE_MANAGED_AUTHORIZATION_GRANTS = {
+    "id-jag",
+    "id_jag",
+    ID_JAG_TOKEN_TYPE,
+    "jwt-bearer",
+    "jwt_bearer",
+    JWT_BEARER_GRANT,
+}
+INTERACTIVE_AUTHORIZATION_GRANTS = {
+    "authorization-code",
+    "authorization_code",
+    "authorization_code_pkce",
+    "implicit",
+    "interactive",
+    "user_consent",
+}
+
+
+def unconstrained_bearer_token_violations(request: dict[str, Any]) -> list[str]:
+    """Return failures for unconstrained bearer presentation on HTTP MCP.
+
+    MCP 2026-07-28 still authorizes HTTP MCP with audience-bound bearer
+    tokens. NCCoE's September 29, 2026 comments summary says
+    sender-constrained credentials (OAuth DPoP or mTLS using SPIFFE or
+    WIMSE identities) are essential to reduce bearer-token replay.
+    Explicit unconstrained bearer evidence is denied; unspecified
+    confirmation methods stay on the prior allow path.
+    """
+    violations: list[str] = []
+    if as_bool(request.get("unconstrained_bearer_token")):
+        violations.append(
+            "unconstrained bearer token is not sender-constrained to the agent identity anchor"
+        )
+    method = str(request.get("token_confirmation_method") or "").strip().lower().replace("-", "_")
+    if method in UNCONSTRAINED_TOKEN_CONFIRMATION_METHODS:
+        violations.append(
+            f"token_confirmation_method {method} is an unconstrained bearer presentation"
+        )
+    return violations
+
+
+def _normalize_grant_type(value: Any) -> str:
+    return str(value or "").strip().lower().replace("_", "-")
+
+
+def enterprise_managed_authorization_violations(request: dict[str, Any]) -> list[str]:
+    """Return failures when a server requires enterprise-managed authorization.
+
+    The stable MCP Enterprise-Managed Authorization extension makes the
+    enterprise IdP the authoritative decision-maker. Clients declare
+    ``io.modelcontextprotocol/enterprise-managed-authorization``, obtain
+    an Identity Assertion JWT Authorization Grant (ID-JAG) via RFC 8693
+    token exchange, and redeem it at the MCP authorization server with
+    the JWT bearer grant. They MUST NOT redirect the user through the
+    MCP authorization-server authorization endpoint. Unspecified
+    enterprise-managed evidence stays on the prior allow path because
+    the extension is opt-in and never active by default.
+    """
+    if not as_bool(request.get("enterprise_managed_authorization_required")):
+        return []
+    violations: list[str] = []
+    if not as_bool(request.get("enterprise_managed_authorization_client_declared")):
+        violations.append(
+            "client did not declare "
+            f"{ENTERPRISE_MANAGED_AUTHORIZATION_EXTENSION} in request capabilities"
+        )
+    grant = _normalize_grant_type(request.get("authorization_grant_type"))
+    normalized_grants = {_normalize_grant_type(item) for item in ENTERPRISE_MANAGED_AUTHORIZATION_GRANTS}
+    interactive_grants = {_normalize_grant_type(item) for item in INTERACTIVE_AUTHORIZATION_GRANTS}
+    if not grant:
+        violations.append(
+            "authorization_grant_type is required when enterprise-managed authorization is required"
+        )
+    elif grant in interactive_grants:
+        violations.append(
+            "enterprise-managed authorization MUST NOT redirect the user to the "
+            "MCP authorization-server authorization endpoint"
+        )
+    elif grant not in normalized_grants:
+        violations.append(
+            f"authorization_grant_type {grant} is not the ID-JAG JWT bearer grant"
+        )
+    audience = str(request.get("id_jag_audience") or "").strip()
+    expected = str(request.get("expected_authorization_issuer") or "").strip()
+    if not audience:
+        violations.append(
+            "id_jag_audience is required; it MUST be the MCP authorization-server issuer"
+        )
+    elif expected and audience != expected:
+        violations.append("id_jag_audience does not match expected_authorization_issuer")
+    if as_bool(request.get("personal_account_identity")):
+        violations.append(
+            "personal or consumer identity cannot satisfy enterprise-managed MCP authorization"
+        )
+    return violations
+
+
 def rfc9207_issuer_violations(request: dict[str, Any]) -> list[str]:
     """Return RFC 9207 mix-up and issuer-binding failures for one HTTP grant.
 
@@ -337,6 +455,9 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "token_audience",
         "token_issuer",
         "token_expires_at",
+        "token_confirmation_method",
+        "authorization_grant_type",
+        "id_jag_audience",
         "requested_access_mode",
         "consent_record_id",
         "session_id",
@@ -346,6 +467,14 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
     ]:
         request[key] = str(request.get(key) or "").strip()
     request["token_passthrough"] = as_bool(request.get("token_passthrough"))
+    request["unconstrained_bearer_token"] = as_bool(request.get("unconstrained_bearer_token"))
+    request["enterprise_managed_authorization_required"] = as_bool(
+        request.get("enterprise_managed_authorization_required")
+    )
+    request["enterprise_managed_authorization_client_declared"] = as_bool(
+        request.get("enterprise_managed_authorization_client_declared")
+    )
+    request["personal_account_identity"] = as_bool(request.get("personal_account_identity"))
     request["contains_secret_scope"] = as_bool(request.get("contains_secret_scope"))
     request["client_metadata_document_validated"] = as_bool(request.get("client_metadata_document_validated"))
     request["authorization_response_iss_parameter_supported"] = as_bool(
@@ -424,9 +553,20 @@ def decision_result(
             "step_up_authorization_record_id": request.get("step_up_authorization_record_id"),
             "step_up_required": request.get("step_up_required"),
             "token_audience": request.get("token_audience"),
+            "token_confirmation_method": request.get("token_confirmation_method"),
             "token_issuer": request.get("token_issuer"),
             "token_passthrough": request.get("token_passthrough"),
             "token_scopes": request.get("token_scopes", []),
+            "unconstrained_bearer_token": request.get("unconstrained_bearer_token"),
+            "authorization_grant_type": request.get("authorization_grant_type"),
+            "enterprise_managed_authorization_client_declared": request.get(
+                "enterprise_managed_authorization_client_declared"
+            ),
+            "enterprise_managed_authorization_required": request.get(
+                "enterprise_managed_authorization_required"
+            ),
+            "id_jag_audience": request.get("id_jag_audience"),
+            "personal_account_identity": request.get("personal_account_identity"),
             "workflow_id": request.get("workflow_id"),
         },
         "violations": violations or [],
@@ -619,6 +759,34 @@ def evaluate_mcp_authorization_decision(
                 violations=violations,
             )
 
+        sender_constraint_violations = unconstrained_bearer_token_violations(request)
+        if sender_constraint_violations:
+            return decision_result(
+                decision="deny_unconstrained_bearer_token",
+                reason="token is an unconstrained bearer secret instead of a sender-constrained credential bound to the agent identity anchor",
+                pack=authorization_pack,
+                request=request,
+                connector=connector,
+                workflow=workflow,
+                violations=sender_constraint_violations,
+            )
+
+        ema_violations = enterprise_managed_authorization_violations(request)
+        if ema_violations:
+            return decision_result(
+                decision="deny_interactive_enterprise_authorization",
+                reason=(
+                    "server requires enterprise-managed authorization, so the client must "
+                    "declare the extension, redeem an ID-JAG with the JWT bearer grant, "
+                    "and must not use interactive per-server consent"
+                ),
+                pack=authorization_pack,
+                request=request,
+                connector=connector,
+                workflow=workflow,
+                violations=ema_violations,
+            )
+
         challenged_scopes = set(request.get("scope_challenge", []) or [])
         if challenged_scopes:
             granted_scopes = set(request.get("token_scopes", []) or [])
@@ -696,6 +864,9 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "token_audience",
         "token_issuer",
         "token_expires_at",
+        "token_confirmation_method",
+        "authorization_grant_type",
+        "id_jag_audience",
         "requested_access_mode",
         "consent_record_id",
         "session_id",
@@ -712,6 +883,14 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         payload["scope_challenge"] = args.scope_challenge
     if args.token_passthrough:
         payload["token_passthrough"] = True
+    if args.unconstrained_bearer_token:
+        payload["unconstrained_bearer_token"] = True
+    if args.enterprise_managed_authorization_required:
+        payload["enterprise_managed_authorization_required"] = True
+    if args.enterprise_managed_authorization_client_declared:
+        payload["enterprise_managed_authorization_client_declared"] = True
+    if args.personal_account_identity:
+        payload["personal_account_identity"] = True
     if args.contains_secret_scope:
         payload["contains_secret_scope"] = True
     if args.client_metadata_document_validated:
@@ -749,6 +928,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--token-audience", dest="token_audience")
     parser.add_argument("--token-issuer", dest="token_issuer")
     parser.add_argument("--token-expires-at", dest="token_expires_at")
+    parser.add_argument("--token-confirmation-method", dest="token_confirmation_method")
+    parser.add_argument("--authorization-grant-type", dest="authorization_grant_type")
+    parser.add_argument("--id-jag-audience", dest="id_jag_audience")
     parser.add_argument("--token-scope", action="append", default=[])
     parser.add_argument("--scope-challenge", action="append", default=[])
     parser.add_argument("--requested-access-mode", dest="requested_access_mode")
@@ -758,6 +940,22 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--gateway-policy-hash", dest="gateway_policy_hash")
     parser.add_argument("--step-up-authorization-record-id", dest="step_up_authorization_record_id")
     parser.add_argument("--token-passthrough", action="store_true")
+    parser.add_argument("--unconstrained-bearer-token", action="store_true")
+    parser.add_argument(
+        "--enterprise-managed-authorization-required",
+        dest="enterprise_managed_authorization_required",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--enterprise-managed-authorization-client-declared",
+        dest="enterprise_managed_authorization_client_declared",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--personal-account-identity",
+        dest="personal_account_identity",
+        action="store_true",
+    )
     parser.add_argument("--contains-secret-scope", action="store_true")
     parser.add_argument("--client-metadata-document-validated", action="store_true")
     parser.add_argument("--step-up-required", action="store_true")

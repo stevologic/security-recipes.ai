@@ -286,5 +286,260 @@ class AgenticProtocolConformanceDiscoverTests(unittest.TestCase):
         self.assertIn("mcp-server-discover-conformance", check_ids)
 
 
+class AgenticProtocolConformanceSamplingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+
+    def test_unspecified_sampling_evidence_still_allows_authorization(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack, _authorization_request()
+        )
+        self.assertEqual(result["decision"], "allow_with_protocol_receipt")
+        self.assertTrue(result["allowed"])
+
+    def test_create_message_is_held_for_drift_review(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(sampling_method="sampling/createMessage"),
+        )
+        self.assertEqual(result["decision"], "hold_for_protocol_drift_review")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("deprecated sampling/createMessage" in item for item in result["violations"])
+        )
+
+    def test_deprecated_include_context_is_held_for_drift_review(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _authorization_request(include_context="thisServer"),
+        )
+        self.assertEqual(result["decision"], "hold_for_protocol_drift_review")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("deprecated includeContext thisServer/allServers" in item for item in result["violations"])
+        )
+
+    def test_include_context_none_without_sampling_method_is_allowed(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _authorization_request(include_context="none"),
+        )
+        self.assertEqual(result["decision"], "allow_with_protocol_receipt")
+        self.assertTrue(result["allowed"])
+
+    def test_tool_enabled_sampling_without_capability_is_denied(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(
+                sampling_method="sampling/createMessage",
+                tool_enabled_sampling=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_protocol_surface")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("tool-enabled sampling without sampling.tools" in item for item in result["violations"])
+        )
+
+    def test_tool_enabled_sampling_with_capability_is_held_for_deprecation(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(
+                sampling_method="sampling/createMessage",
+                tool_enabled_sampling=True,
+                sampling_tools_capability=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "hold_for_protocol_drift_review")
+        self.assertFalse(result["allowed"])
+
+    def test_unpinned_sampling_tools_are_denied(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(
+                sampling_method="sampling/createMessage",
+                tool_enabled_sampling=True,
+                sampling_tools_capability=True,
+                sampling_tools_unpinned=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_protocol_surface")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("unpinned sampling tools" in item for item in result["violations"])
+        )
+
+    def test_sampling_sources_are_present(self) -> None:
+        source_ids = {
+            str(row.get("id"))
+            for row in self.pack.get("source_references", [])
+            if isinstance(row, dict)
+        }
+        self.assertIn("mcp-sampling-2026-07-28", source_ids)
+        self.assertIn("mcp-deprecated-features-2026-07-28", source_ids)
+        self.assertIn("mcp-spec-changelog-2026-07-28", source_ids)
+        check_ids = {
+            str(check.get("id"))
+            for protocol in self.pack.get("protocol_profiles", [])
+            if isinstance(protocol, dict)
+            for check in protocol.get("conformance_checks", [])
+            if isinstance(check, dict)
+        }
+        self.assertIn("mcp-sampling-deprecation-conformance", check_ids)
+
+
+class AgenticProtocolConformanceLoggingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+
+    def test_unspecified_logging_evidence_still_allows_authorization(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack, _authorization_request()
+        )
+        self.assertEqual(result["decision"], "allow_with_protocol_receipt")
+        self.assertTrue(result["allowed"])
+
+    def test_set_level_is_held_for_drift_review(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(logging_method="logging/setLevel"),
+        )
+        self.assertEqual(result["decision"], "hold_for_protocol_drift_review")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("removed logging/setLevel" in item for item in result["violations"])
+        )
+
+    def test_message_without_log_level_is_denied(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(logging_method="notifications/message"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_protocol_surface")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any(
+                "notifications/message without io.modelcontextprotocol/logLevel" in item
+                for item in result["violations"]
+            )
+        )
+
+    def test_message_with_log_level_is_held_for_deprecation(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(
+                logging_method="notifications/message",
+                log_level_requested=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "hold_for_protocol_drift_review")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("deprecated Logging notifications/message" in item for item in result["violations"])
+        )
+
+    def test_message_on_listen_stream_is_denied(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(
+                logging_method="notifications/message",
+                log_level_requested=True,
+                logging_on_listen_stream=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_protocol_surface")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("notifications/message on subscriptions/listen" in item for item in result["violations"])
+        )
+
+    def test_logging_sources_are_present(self) -> None:
+        source_ids = {
+            str(row.get("id"))
+            for row in self.pack.get("source_references", [])
+            if isinstance(row, dict)
+        }
+        self.assertIn("mcp-logging-2026-07-28", source_ids)
+        self.assertIn("mcp-deprecated-features-2026-07-28", source_ids)
+        self.assertIn("mcp-spec-changelog-2026-07-28", source_ids)
+        check_ids = {
+            str(check.get("id"))
+            for protocol in self.pack.get("protocol_profiles", [])
+            if isinstance(protocol, dict)
+            for check in protocol.get("conformance_checks", [])
+            if isinstance(check, dict)
+        }
+        self.assertIn("mcp-logging-deprecation-conformance", check_ids)
+
+
+class AgenticProtocolConformanceRootsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+
+    def test_unspecified_roots_evidence_still_allows_authorization(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack, _authorization_request()
+        )
+        self.assertEqual(result["decision"], "allow_with_protocol_receipt")
+        self.assertTrue(result["allowed"])
+
+    def test_list_roots_is_held_for_drift_review(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(roots_method="roots/list"),
+        )
+        self.assertEqual(result["decision"], "hold_for_protocol_drift_review")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("deprecated roots/list" in item for item in result["violations"])
+        )
+
+    def test_list_changed_notification_is_held_for_drift_review(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(roots_method="notifications/roots/list_changed"),
+        )
+        self.assertEqual(result["decision"], "hold_for_protocol_drift_review")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("removed notifications/roots/list_changed" in item for item in result["violations"])
+        )
+
+    def test_roots_treated_as_access_control_are_denied(self) -> None:
+        result = evaluate_agentic_protocol_conformance_decision(
+            self.pack,
+            _tooling_request(
+                roots_method="roots/list",
+                roots_treated_as_access_control=True,
+            ),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_protocol_surface")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("roots treated as access control" in item for item in result["violations"])
+        )
+
+    def test_roots_sources_are_present(self) -> None:
+        source_ids = {
+            str(row.get("id"))
+            for row in self.pack.get("source_references", [])
+            if isinstance(row, dict)
+        }
+        self.assertIn("mcp-roots-2026-07-28", source_ids)
+        self.assertIn("mcp-deprecated-features-2026-07-28", source_ids)
+        self.assertIn("mcp-spec-changelog-2026-07-28", source_ids)
+        check_ids = {
+            str(check.get("id"))
+            for protocol in self.pack.get("protocol_profiles", [])
+            if isinstance(protocol, dict)
+            for check in protocol.get("conformance_checks", [])
+            if isinstance(check, dict)
+        }
+        self.assertIn("mcp-roots-deprecation-conformance", check_ids)
+
+
 if __name__ == "__main__":
     unittest.main()

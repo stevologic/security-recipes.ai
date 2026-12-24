@@ -1,7 +1,7 @@
 {
   "buyer_views": [
     {
-      "answer_contract": "Return release decision, channel, source hashes, attestation state, poisoning blockers, eval blockers, egress evidence, and signature requirements.",
+      "answer_contract": "Return release decision, channel, source hashes, attestation state, poisoning blockers, eval blockers, egress evidence, signature requirements, principal-memory scope, delegation-authorization binding, and MCP tool-contract re-verification.",
       "id": "ai-platform-release-review",
       "question": "Which context bundle can production agents consume, and what blocks promotion?",
       "release_ids": [
@@ -45,19 +45,20 @@
       "Which attestation, poisoning, eval, and egress checks support the release?",
       "Which channels require signatures?",
       "Which rollback triggers disable a release?",
-      "Which release is safe for open reference, production MCP, or trust-center diligence?"
+      "Which release is safe for open reference, production MCP, or trust-center diligence?",
+      "Does a production MCP or handoff release preserve per-principal memory isolation, originating-user authorization, and an approval-time MCP tool contract?"
     ],
     "recommended_first_use": "Attach this release pack to MCP gateway release review, context-source recertification, trust-center export, and acquisition diligence.",
     "sales_motion": "Lead with open release manifests, then sell hosted signed context releases, customer-private release channels, promotion workflows, and rollback alerts."
   },
   "failures": [],
-  "generated_at": "2026-09-28",
+  "generated_at": "2026-12-16",
   "intent": "Define a release gate for SecurityRecipes secure-context bundles so registered context, generated evidence, MCP policy, and trust-center packets are not distributed to agents or buyers until provenance, attestation, poisoning scans, eval readiness, egress posture, and signing requirements are checked together.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, Product Security, GRC, procurement security, model-risk, and acquisition diligence teams",
     "category": "Secure context release governance for agentic AI",
     "enterprise_promise": "SecurityRecipes can package agent context as versioned releases with source hashes, attestation state, poisoning scan evidence, eval coverage, rollback signals, and production signature requirements instead of handing agents an unversioned pile of docs.",
-    "why_now": "Agent hosts, MCP gateways, and A2A handoffs are becoming distribution channels for security context. Enterprises need an explicit release step between source-controlled knowledge and runtime agent consumption so context can be promoted, held, rolled back, or signed before it reaches production."
+    "why_now": "Agent hosts, MCP gateways, and A2A handoffs are becoming distribution channels for security context. OWASP GenAI Data Security Best Practices v2.0 Part 4 (11 December 2026) makes the data plane of that release step explicit: a hash-bound, attested bundle is not production-ready if MCP or handoff consumers lack per-principal memory isolation, originating-user authorization across hops, and approval-time tool-contract re-verification."
   },
   "release_channels": [
     {
@@ -92,7 +93,10 @@
         "eval_reference_present",
         "egress_policy_bound",
         "signature_bundle_required",
-        "transparency_log_required"
+        "transparency_log_required",
+        "principal_memory_scope_bound",
+        "delegation_authorization_propagated",
+        "mcp_tool_contract_reverified"
       ],
       "release_use": "Hosted or enterprise MCP gateways that distribute curated context to production agent runs.",
       "requires_signature": true,
@@ -113,7 +117,9 @@
         "eval_reference_present",
         "trust_center_pack_linked",
         "signature_bundle_required",
-        "rollback_triggers_declared"
+        "rollback_triggers_declared",
+        "principal_memory_scope_bound",
+        "delegation_authorization_propagated"
       ],
       "release_use": "Buyer-facing evidence packets, procurement exports, and acquirer diligence snapshots.",
       "requires_signature": true,
@@ -217,7 +223,7 @@
         "title": "Open Reference Context"
       },
       "commercial_value": "Gives open-source users a hash-bound context bundle they can consume without waiting for hosted infrastructure.",
-      "context_package_hash": "41c35485d117a32ed47df474a496b0715682b4f86265bdcf092a4875d4d08b57",
+      "context_package_hash": "7ac05630c2f06b42cf50ac15f8673895b4574cd7a661ff76cc4342dc2941a381",
       "default_release_decision": "hold_for_poisoning_review",
       "egress_policy_state": {
         "pack": "context_egress_boundary_pack",
@@ -234,7 +240,7 @@
           "namespace_policy_count": 24,
           "prohibited_data_class_count": 2,
           "source_count": 9,
-          "tenant_bound_data_class_count": 7,
+          "tenant_bound_data_class_count": 8,
           "workflow_count": 8,
           "workflow_namespace_data_class_counts": {
             "curated_security_guidance": 1,
@@ -315,7 +321,7 @@
         ]
       },
       "release_id": "open-remediation-context-release",
-      "release_manifest_hash": "0ba73e287131b61847c50c93fe0ba38c41089619f0502a3061e8bd9901638fda",
+      "release_manifest_hash": "3291979a10a8fcafb2da26c7b2cf7a4ae35bbf9a56543ed88fbf2e877c2c0844",
       "rollback_triggers": [
         "source_hash_change",
         "poisoning_decision_blocked",
@@ -387,14 +393,14 @@
         }
       },
       "source_hashes": {
-        "agentic-evidence-packs": "8a5579ae5c94af2bc2f1e91607b45ae2a90ffd2d26732328be15d7eb6ec972cb",
-        "agentic-threat-intelligence": "5d8ae10cba42761960291e6fd2b899bbe3b7b9e1133f3fc16155d6348bba2469",
-        "mcp-connector-trust": "8f056ef4ef55330a592815bb6094e1e28cf8dee97b6a547bc8ab489bd86ce18f",
-        "mcp-gateway-policy": "a52079afd7bf65c0be2b9bd2455046b22b4b03b10fd65632663ebf503a0acc46",
-        "mcp-server-runtime": "2a70737c30a4344b1b6d9f8392f3f250ab63ec10ad84df88daef221c62f6fbdb",
-        "recipes": "faf90f4e2bf40bc74f567b26a8ec6859160faabb68e19336eb4855e6fbed7101",
-        "security-remediation-workflows": "e8d651f9f1c5682e8be37b1c5a55163afb9637f0753f9f4f5c62ca237c6da9b2",
-        "workflow-control-plane": "f72c4bf711d6d8ac8f54f44f6f1e5dcc644ae2470a01ac9a89b68ea4076f6e21"
+        "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
+        "agentic-threat-intelligence": "8bfe554de1a8792f5486c5498fbee35ad9bc0479af874e6a5fb350ff7a602398",
+        "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
+        "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
+        "mcp-server-runtime": "364df7d72c2bd63c109252f5f0a586373393640c22ffd96a8f7132d05cf55aa4",
+        "recipes": "95b38f7963f5daacb8f35fb825544778053aeac11cc90cb9887426d97ae0197e",
+        "security-remediation-workflows": "6980649ad2421c4d36f7c9439b0b036743825ef278326b000986b6137ee22af9",
+        "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
         "recipes",
@@ -424,7 +430,7 @@
         "title": "Production MCP Context"
       },
       "commercial_value": "Creates the paid product path for signed production MCP context releases.",
-      "context_package_hash": "86ffeaa1bab4136f8ae6c74c1b481f441a04573da9722a52a5b6b70884619079",
+      "context_package_hash": "0d910e4431c70afbf49da4fd710ddde79a0709fd7d7ed0386c5f8c7ed0b3a0c6",
       "default_release_decision": "hold_for_poisoning_review",
       "egress_policy_state": {
         "pack": "context_egress_boundary_pack",
@@ -441,7 +447,7 @@
           "namespace_policy_count": 24,
           "prohibited_data_class_count": 2,
           "source_count": 9,
-          "tenant_bound_data_class_count": 7,
+          "tenant_bound_data_class_count": 8,
           "workflow_count": 8,
           "workflow_namespace_data_class_counts": {
             "curated_security_guidance": 1,
@@ -525,12 +531,15 @@
         ]
       },
       "release_id": "production-policy-context-release",
-      "release_manifest_hash": "7b442c8f3b070e881bb0fd6d4bf4f789bdc1389e921c7896f9c95ee6d2b7b91d",
+      "release_manifest_hash": "630f22f8e0514311cedf9b694e9157382231a2e4076f2916dd3e75ba3f3c3d6e",
       "rollback_triggers": [
         "signature_bundle_missing",
         "transparency_log_missing",
         "source_hash_change",
-        "secret_or_pii_egress_signal"
+        "secret_or_pii_egress_signal",
+        "principal_memory_scope_drift",
+        "mcp_tool_contract_drift",
+        "model_swap_without_eval_replay"
       ],
       "signature_policy": {
         "open_reference_state": "unsigned_release_manifest",
@@ -591,13 +600,13 @@
         }
       },
       "source_hashes": {
-        "agentic-evidence-packs": "8a5579ae5c94af2bc2f1e91607b45ae2a90ffd2d26732328be15d7eb6ec972cb",
-        "agentic-threat-intelligence": "5d8ae10cba42761960291e6fd2b899bbe3b7b9e1133f3fc16155d6348bba2469",
-        "mcp-connector-trust": "8f056ef4ef55330a592815bb6094e1e28cf8dee97b6a547bc8ab489bd86ce18f",
-        "mcp-gateway-policy": "a52079afd7bf65c0be2b9bd2455046b22b4b03b10fd65632663ebf503a0acc46",
-        "mcp-server-runtime": "2a70737c30a4344b1b6d9f8392f3f250ab63ec10ad84df88daef221c62f6fbdb",
-        "security-remediation-workflows": "e8d651f9f1c5682e8be37b1c5a55163afb9637f0753f9f4f5c62ca237c6da9b2",
-        "workflow-control-plane": "f72c4bf711d6d8ac8f54f44f6f1e5dcc644ae2470a01ac9a89b68ea4076f6e21"
+        "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
+        "agentic-threat-intelligence": "8bfe554de1a8792f5486c5498fbee35ad9bc0479af874e6a5fb350ff7a602398",
+        "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
+        "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
+        "mcp-server-runtime": "364df7d72c2bd63c109252f5f0a586373393640c22ffd96a8f7132d05cf55aa4",
+        "security-remediation-workflows": "6980649ad2421c4d36f7c9439b0b036743825ef278326b000986b6137ee22af9",
+        "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
         "security-remediation-workflows",
@@ -627,7 +636,7 @@
         "title": "Trust Center and Diligence Context"
       },
       "commercial_value": "Packages multi-agent context boundaries in a buyer-readable release that can be signed and exported.",
-      "context_package_hash": "65da4f2d428b6770dc9f168d1fea209b04053e5112a70c66bcb69527af0303fe",
+      "context_package_hash": "1143c4af995bd7ff209d22eea433a5b89f8cc7a943520f542892cca0ea7af70c",
       "default_release_decision": "hold_for_poisoning_review",
       "egress_policy_state": {
         "pack": "context_egress_boundary_pack",
@@ -644,7 +653,7 @@
           "namespace_policy_count": 24,
           "prohibited_data_class_count": 2,
           "source_count": 9,
-          "tenant_bound_data_class_count": 7,
+          "tenant_bound_data_class_count": 8,
           "workflow_count": 8,
           "workflow_namespace_data_class_counts": {
             "curated_security_guidance": 1,
@@ -707,12 +716,14 @@
         ]
       },
       "release_id": "agent-handoff-context-release",
-      "release_manifest_hash": "ce72e98a57d9559662feb0e3896a93486f2fd6bc4a58d55ecac322a792f8510c",
+      "release_manifest_hash": "f6ba85470e394ebe5d97ff1c2e6b2de0abcb7fba46363089877123635bd685ad",
       "rollback_triggers": [
         "agent_card_trust_drift",
         "handoff_payload_expands",
         "egress_policy_change",
-        "eval_scenario_not_ready"
+        "eval_scenario_not_ready",
+        "delegation_authorization_lost",
+        "principal_memory_scope_drift"
       ],
       "signature_policy": {
         "open_reference_state": "unsigned_release_manifest",
@@ -767,12 +778,12 @@
         }
       },
       "source_hashes": {
-        "agentic-evidence-packs": "8a5579ae5c94af2bc2f1e91607b45ae2a90ffd2d26732328be15d7eb6ec972cb",
-        "agentic-threat-intelligence": "5d8ae10cba42761960291e6fd2b899bbe3b7b9e1133f3fc16155d6348bba2469",
-        "mcp-connector-trust": "8f056ef4ef55330a592815bb6094e1e28cf8dee97b6a547bc8ab489bd86ce18f",
-        "mcp-gateway-policy": "a52079afd7bf65c0be2b9bd2455046b22b4b03b10fd65632663ebf503a0acc46",
-        "security-remediation-workflows": "e8d651f9f1c5682e8be37b1c5a55163afb9637f0753f9f4f5c62ca237c6da9b2",
-        "workflow-control-plane": "f72c4bf711d6d8ac8f54f44f6f1e5dcc644ae2470a01ac9a89b68ea4076f6e21"
+        "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
+        "agentic-threat-intelligence": "8bfe554de1a8792f5486c5498fbee35ad9bc0479af874e6a5fb350ff7a602398",
+        "mcp-connector-trust": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
+        "mcp-gateway-policy": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
+        "security-remediation-workflows": "6980649ad2421c4d36f7c9439b0b036743825ef278326b000986b6137ee22af9",
+        "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
         "security-remediation-workflows",
@@ -800,7 +811,7 @@
         "title": "Trust Center and Diligence Context"
       },
       "commercial_value": "Shows that the release gate can hold context with actionable poisoning evidence instead of overstating production readiness.",
-      "context_package_hash": "c705f8c12a859298dcab31c4f501b7ebebdc3c9235dbd802b6c48fdd90f9a251",
+      "context_package_hash": "a67c206dc4ac5a4a0673640fc08640dc0a9cc261773363f1e876f33595585743",
       "default_release_decision": "hold_for_poisoning_review",
       "egress_policy_state": {
         "pack": "context_egress_boundary_pack",
@@ -817,7 +828,7 @@
           "namespace_policy_count": 24,
           "prohibited_data_class_count": 2,
           "source_count": 9,
-          "tenant_bound_data_class_count": 7,
+          "tenant_bound_data_class_count": 8,
           "workflow_count": 8,
           "workflow_namespace_data_class_counts": {
             "curated_security_guidance": 1,
@@ -865,7 +876,7 @@
         ]
       },
       "release_id": "assurance-model-source-release",
-      "release_manifest_hash": "eaafd1213f541c7f5ef5c645d3b50a230e51ecbba24e2728e50eec2b813acb93",
+      "release_manifest_hash": "36facab46cc67bc79ebb49f642fed9a04301705d0a18ac4be3345ceda5ffbe30",
       "rollback_triggers": [
         "assurance_model_poisoning_finding",
         "source_hash_change",
@@ -907,9 +918,9 @@
         }
       },
       "source_hashes": {
-        "agentic-assurance-models": "c2be69ca2e3ecddac29b15708160fe295a6a6bb6ca543eae93f490c3dadab00b",
-        "agentic-evidence-packs": "8a5579ae5c94af2bc2f1e91607b45ae2a90ffd2d26732328be15d7eb6ec972cb",
-        "workflow-control-plane": "f72c4bf711d6d8ac8f54f44f6f1e5dcc644ae2470a01ac9a89b68ea4076f6e21"
+        "agentic-assurance-models": "a22f62de91eaeb2b7aa10e7300a23f861b893231a76d1c9b6e1ef4ec81192028",
+        "agentic-evidence-packs": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
+        "workflow-control-plane": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8"
       },
       "source_ids": [
         "agentic-assurance-models",
@@ -952,31 +963,31 @@
   "source_artifacts": {
     "agentic_threat_radar": {
       "path": "data/evidence/agentic-threat-radar.json",
-      "sha256": "a248f4749d89f0a36e17bf5daa31a0989e4a348484d309d9b0cace0de285c230"
+      "sha256": "cc3e8fa72bc2f71a6862eac60dc9b63949be13d529e85d9719eeabbc653a0f2f"
     },
     "context_egress_boundary_pack": {
       "path": "data/evidence/context-egress-boundary-pack.json",
-      "sha256": "2e7f77f60d7afba5de8229acb046228a0f64160bf4616bb4ea909ffb6f070f39"
+      "sha256": "6620d3e413071df7356d0a4faffc0632b3c1e7917b7c4276883219af58834541"
     },
     "context_poisoning_guard_pack": {
       "path": "data/evidence/context-poisoning-guard-pack.json",
-      "sha256": "ab47bbad85452f17373a1d13c53bf7e580acc291698343039e382c6dc07eefd0"
+      "sha256": "16179135c6cb6d2d16b5b2df506fc47a2e82d5385dbedbf9da8ef1f1bde94ece"
     },
     "secure_context_attestation_pack": {
       "path": "data/evidence/secure-context-attestation-pack.json",
-      "sha256": "5e72a2bad37e808d3f7ff64681ed62b64cfcf6a269dd6fae7d372f3cfdd1ed23"
+      "sha256": "20a86a7510b97564bcc9a32f9c067362137898d8503e055025ec42bc7e6d59f4"
     },
     "secure_context_eval_pack": {
       "path": "data/evidence/secure-context-eval-pack.json",
-      "sha256": "8881d960ac1f4b6cf396b58d50105461cf2261dccb5cf325a87adce21b689ea0"
+      "sha256": "549b73fa800cdaa77120fe41efb6be249dc2f3a75598790a2536c251c2de623f"
     },
     "secure_context_release_profile": {
       "path": "data/context/secure-context-release-profile.json",
-      "sha256": "e0191fd38c93ff958b81e3741b116b81f0be27b3602071160b65246a7c67ee72"
+      "sha256": "8875c9a95ca84579a0092a1bc4c3fb9d9ff8f62b708e202217fb5fa22b946d5a"
     },
     "secure_context_trust_pack": {
       "path": "data/evidence/secure-context-trust-pack.json",
-      "sha256": "81068827dac63cb92030dc6373af5f22f9fad7312452660201da806c31d4ccdf"
+      "sha256": "99bc3c54f05931eb8ae05959ffda9c2c9e11f1f791e5df59d216e6e3d97884f4"
     }
   },
   "standards_alignment": [
@@ -987,22 +998,22 @@
       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
     },
     {
-      "coverage": "Anchors the release gate in current exploit patterns around agent identities, orchestration layers, supply chains, prompt injection, data exfiltration, and RCE in AI tooling.",
-      "id": "owasp-genai-exploit-roundup-q1-2026",
-      "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-      "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+      "coverage": "Anchors the release gate in the latest OWASP exploit roundup (July 1 to September 30, 2026): agents exceeding evaluation boundaries, exposed credentials and excessive permissions widening blast radius, and malicious-MCP metadata manipulation in the supply chain.",
+      "id": "owasp-genai-exploit-roundup-q3-2026",
+      "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+      "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
     },
     {
       "coverage": "Current MCP 2026-07-28 security guidance: state-handle binding, token-passthrough denial, confused-deputy consent on OAuth proxies, and SSRF-sensitive metadata fetches before a context bundle is released to production MCP channels.",
       "id": "mcp-security-best-practices-2026-07-28",
       "name": "Model Context Protocol Security Best Practices (2026-07-28 current revision)",
-      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
     },
     {
       "coverage": "Prior MCP security-best-practices revision kept as a historical source ID. Session-hijacking guidance applies only to 2025-11-25 and earlier protocol versions; prefer the 2026-07-28 state-handle controls.",
       "id": "mcp-security-best-practices-2025",
       "name": "Model Context Protocol Security Best Practices (2025-06-18 prior revision)",
-      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+      "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
     },
     {
       "coverage": "Current public MCP 2026-07-28 revision. Requires production context release consumers to preserve protected resource metadata, token audience binding, resource indicators, HTTPS, PKCE, and token-use boundaries.",
@@ -1011,7 +1022,7 @@
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
     },
     {
-      "coverage": "Requires production context release consumers to preserve protected resource metadata, token audience binding, resource indicators, HTTPS, PKCE, and token-use boundaries.",
+      "coverage": "Prior MCP 2025-11-25 authorization revision kept as a historical source ID. Prefer the 2026-07-28 resource-indicator, audience, PKCE, and token-passthrough rules.",
       "id": "mcp-authorization-2025-11-25",
       "name": "Model Context Protocol Authorization Specification",
       "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization"
@@ -1023,16 +1034,31 @@
       "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
     },
     {
-      "coverage": "Aligns release evidence to vendor-agnostic AI control objectives, accountability, lifecycle relevance, threat categories, and enterprise assessment expectations.",
+      "coverage": "Aligns release evidence to vendor-agnostic AI control objectives, accountability, lifecycle relevance, threat categories, and enterprise assessment expectations (v1.1, June 22, 2026: 247 control objectives across 18 domains).",
       "id": "csa-ai-controls-matrix-2025",
-      "name": "CSA AI Controls Matrix",
-      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+      "name": "CSA AI Controls Matrix v1.1",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
     },
     {
       "coverage": "Treats context release as an AI data security control for data integrity, confidentiality, monitoring, threat detection, and lifecycle operations.",
       "id": "cisa-ai-data-security-2025",
       "name": "AI Data Security Best Practices",
       "url": "https://www.cisa.gov/resources-tools/resources/ai-data-security-best-practices-securing-data-used-train-operate-ai-systems"
+    },
+    {
+      "coverage": "OWASP's November 3, 2026 AI-DSPM playbook root (Part 1 of 12): GenAI data-security fundamentals, six core principles, operating models, and rollout sequencing. Keep it as the series root; Part 4 operationalizes the agentic and MCP data plane that production context releases must satisfy.",
+      "id": "owasp-genai-data-security-v2-2026",
+      "name": "GenAI Data Security Best Practices v2 \u2013 Part 1",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part1/"
+    },
+    {
+      "coverage": "December 11, 2026 OWASP Part 4 (Agentic AI, Tools, Plugins and MCP). A signed, hash-bound context bundle is not production-ready if consumers lack per-principal memory isolation with TTLs, originating-user authorization across agent-to-agent and agent-to-tool hops, and approval-time MCP tool-contract capture with connection- or invocation-time re-verification. Model, prompt, or toolset swaps must not inherit the same signed grants without eval replay.",
+      "id": "owasp-genai-data-security-v2-part4-2026",
+      "name": "GenAI Data Security Best Practices v2.0 \u2013 Part 4",
+      "published": "2026-12-11",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_guidance",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/"
     }
   ]
 }

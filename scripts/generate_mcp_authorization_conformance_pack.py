@@ -4,8 +4,10 @@
 This pack sits between the connector trust registry and runtime run
 receipts. It answers the enterprise MCP question that connector trust
 alone cannot answer: are tokens resource-bound, audience-bound,
-short-lived, scoped to the workflow, denied from passthrough, and tied
-to consent, session, and audit evidence before the agent can use a tool?
+sender-constrained, short-lived, scoped to the workflow, denied from
+passthrough, granted through enterprise-managed ID-JAG instead of
+interactive per-server consent when required, and tied to consent,
+session, and audit evidence before the agent can use a tool?
 """
 
 from __future__ import annotations
@@ -200,7 +202,8 @@ def registered_rows(connector_trust_pack: dict[str, Any], profile: dict[str, Any
                     "oauth_metadata_ssrf",
                     "oauth_authorization_url_validation",
                     "scope_challenge_handling",
-                    "step_up_authorization"
+                    "step_up_authorization",
+                    "enterprise_managed_authorization"
                 ],
                 "metadata_evidence_required": metadata,
                 "namespace": connector.get("namespace"),
@@ -297,7 +300,8 @@ def candidate_rows(
                     "oauth_metadata_ssrf",
                     "oauth_authorization_url_validation",
                     "scope_challenge_handling",
-                    "step_up_authorization"
+                    "step_up_authorization",
+                    "enterprise_managed_authorization"
                 ],
                 "intake_decision": candidate.get("intake_decision"),
                 "namespace": candidate.get("namespace"),

@@ -9,7 +9,8 @@
         "nist-agentic-ai-risk-management",
         "mcp-authorization-and-security",
         "csa-ai-controls-matrix-2025",
-        "csa-agentic-trust-framework-2026"
+        "csa-agentic-trust-framework-2026",
+        "cisa-agentic-operational-defense-2026"
       ],
       "standards": [
         {
@@ -45,8 +46,9 @@
           "source_ids": [
             "owasp-agentic-top-10-2026",
             "owasp-agentic-threats-2025",
-            "owasp-securing-agentic-apps-2025",
-            "owasp-genai-exploit-roundup-q1-2026"
+            "owasp-securing-agentic-apps-v2-2026",
+            "owasp-genai-exploit-roundup-q3-2026",
+            "owasp-llm-top-10-2026"
           ],
           "sources": [
             {
@@ -66,20 +68,28 @@
               "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
             },
             {
-              "id": "owasp-securing-agentic-apps-2025",
-              "name": "Securing Agentic Applications Guide 1.0",
-              "published": "2025-07-27",
+              "id": "owasp-securing-agentic-apps-v2-2026",
+              "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+              "published": "2026-11-10",
               "publisher": "OWASP GenAI Security Project",
               "source_class": "industry_standard",
-              "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+              "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
             },
             {
-              "id": "owasp-genai-exploit-roundup-q1-2026",
-              "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-              "published": "2026-04-14",
+              "id": "owasp-genai-exploit-roundup-q3-2026",
+              "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+              "published": "2026-10-08",
               "publisher": "OWASP GenAI Security Project",
               "source_class": "incident_intelligence",
-              "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+              "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+            },
+            {
+              "id": "owasp-llm-top-10-2026",
+              "name": "OWASP Top 10 for LLM Applications 2026",
+              "published": "2026-08-03",
+              "publisher": "OWASP GenAI Security Project",
+              "source_class": "industry_standard",
+              "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
             }
           ],
           "status": "ready",
@@ -87,21 +97,27 @@
         },
         {
           "buyer_question": "Can SecurityRecipes show governance, measurement, identity, data, and lifecycle evidence for deployed agent systems?",
-          "capability_count": 18,
-          "control_count": 5,
+          "capability_count": 24,
+          "control_count": 8,
           "coverage_score": 100.0,
           "id": "nist-agentic-ai-risk-management",
           "kind": "governance_and_measurement",
           "mcp_tools": [
             "recipes_agent_handoff_boundary_pack",
             "recipes_agent_identity_ledger",
+            "recipes_agent_trust_fabric_pack",
+            "recipes_agentic_action_runtime_pack",
+            "recipes_agentic_approval_receipt_pack",
             "recipes_agentic_assurance_pack",
+            "recipes_agentic_catastrophic_risk_annex",
             "recipes_agentic_control_plane_blueprint",
+            "recipes_agentic_entitlement_review_pack",
             "recipes_agentic_measurement_probe_pack",
             "recipes_agentic_readiness_scorecard",
             "recipes_agentic_red_team_drill_pack",
             "recipes_agentic_run_receipt_pack",
             "recipes_agentic_system_bom",
+            "recipes_agentic_telemetry_contract",
             "recipes_context_egress_boundary_pack",
             "recipes_context_poisoning_guard_pack",
             "recipes_enterprise_trust_center_export",
@@ -112,22 +128,24 @@
             "recipes_secure_context_trust_pack",
             "recipes_workflow_control_plane"
           ],
-          "ready_control_count": 5,
+          "ready_control_count": 8,
           "source_ids": [
             "nist-ai-agent-standards-initiative-2026",
             "nist-caisi-ai-agent-security-rfi-2026",
             "nist-ai-rmf-2026",
             "nist-ai-600-1",
-            "nist-agentic-identity-foundation-2026"
+            "nist-agentic-identity-foundation-2026",
+            "nist-nccoe-agentic-identity-comments-2026",
+            "nist-agentic-identity-design-tenets-2026"
           ],
           "sources": [
             {
               "id": "nist-ai-agent-standards-initiative-2026",
-              "name": "AI Agent Standards Initiative",
+              "name": "SI Agent Standards Initiative",
               "published": "2026-02-17",
               "publisher": "NIST",
               "source_class": "government_framework",
-              "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+              "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
             },
             {
               "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -160,6 +178,22 @@
               "publisher": "NIST",
               "source_class": "government_security_signal",
               "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+            },
+            {
+              "id": "nist-nccoe-agentic-identity-comments-2026",
+              "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+              "published": "2026-09-29",
+              "publisher": "NIST NCCoE",
+              "source_class": "government_security_signal",
+              "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+            },
+            {
+              "id": "nist-agentic-identity-design-tenets-2026",
+              "name": "Design Tenets for Agent Identity Management Systems",
+              "published": "2026-10-27",
+              "publisher": "NIST",
+              "source_class": "government_security_signal",
+              "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
             }
           ],
           "status": "ready",
@@ -189,7 +223,8 @@
             "mcp-authorization-2026-07-28",
             "mcp-authorization-2025-11-25",
             "mcp-security-best-practices-2026-07-28",
-            "mcp-security-best-practices-2025"
+            "mcp-security-best-practices-2025",
+            "mcp-authorization-security-considerations-2026-07-28"
           ],
           "sources": [
             {
@@ -214,7 +249,7 @@
               "published": "2026-07-28",
               "publisher": "Model Context Protocol",
               "source_class": "protocol_guidance",
-              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+              "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
             },
             {
               "id": "mcp-security-best-practices-2025",
@@ -222,7 +257,15 @@
               "published": "2025-06-18",
               "publisher": "Model Context Protocol",
               "source_class": "protocol_guidance",
-              "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+              "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+            },
+            {
+              "id": "mcp-authorization-security-considerations-2026-07-28",
+              "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+              "published": "2026-07-28",
+              "publisher": "Model Context Protocol",
+              "source_class": "protocol_specification",
+              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
             }
           ],
           "status": "ready",
@@ -269,11 +312,11 @@
           "sources": [
             {
               "id": "csa-ai-controls-matrix-2025",
-              "name": "AI Controls Matrix",
-              "published": "2025-10-30",
+              "name": "AI Controls Matrix v1.1",
+              "published": "2026-06-22",
               "publisher": "Cloud Security Alliance",
               "source_class": "industry_standard",
-              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
             },
             {
               "id": "nist-ai-600-1",
@@ -339,19 +382,19 @@
             },
             {
               "id": "csa-ai-controls-matrix-2025",
-              "name": "AI Controls Matrix",
-              "published": "2025-10-30",
+              "name": "AI Controls Matrix v1.1",
+              "published": "2026-06-22",
               "publisher": "Cloud Security Alliance",
               "source_class": "industry_standard",
-              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
             },
             {
               "id": "nist-ai-agent-standards-initiative-2026",
-              "name": "AI Agent Standards Initiative",
+              "name": "SI Agent Standards Initiative",
               "published": "2026-02-17",
               "publisher": "NIST",
               "source_class": "government_framework",
-              "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+              "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
             },
             {
               "id": "mcp-authorization-2025-11-25",
@@ -372,6 +415,60 @@
           ],
           "status": "ready",
           "title": "CSA Agentic Trust Framework"
+        },
+        {
+          "buyer_question": "Can SecurityRecipes map CISA's careful-adoption and AOF speed-and-scale guidance to least-privilege, tamper-protected telemetry, rehearsed containment, and fail-safe evidence rather than treating agentic AI as only a prompt-injection or low-risk-pilot problem?",
+          "capability_count": 10,
+          "control_count": 3,
+          "coverage_score": 100.0,
+          "id": "cisa-agentic-operational-defense-2026",
+          "kind": "government_operational_defense",
+          "mcp_tools": [
+            "recipes_agent_identity_ledger",
+            "recipes_agentic_entitlement_review_pack",
+            "recipes_agentic_incident_response_pack",
+            "recipes_agentic_red_team_drill_pack",
+            "recipes_agentic_run_receipt_pack",
+            "recipes_agentic_soc_detection_pack",
+            "recipes_agentic_telemetry_contract",
+            "recipes_context_egress_boundary_pack",
+            "recipes_mcp_authorization_conformance_pack",
+            "recipes_mcp_gateway_policy"
+          ],
+          "ready_control_count": 3,
+          "source_ids": [
+            "cisa-agentic-offensive-frameworks-2026",
+            "cisa-careful-adoption-agentic-ai-2026",
+            "nist-critical-infrastructure-ai-profile-2026"
+          ],
+          "sources": [
+            {
+              "id": "cisa-agentic-offensive-frameworks-2026",
+              "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+              "published": "2026-11-30",
+              "publisher": "CISA and the Canadian Centre for Cyber Security",
+              "source_class": "government_guidance",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+            },
+            {
+              "id": "cisa-careful-adoption-agentic-ai-2026",
+              "name": "Careful Adoption of Agentic AI Services",
+              "published": "2026-05-01",
+              "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+              "source_class": "government_framework",
+              "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+            },
+            {
+              "id": "nist-critical-infrastructure-ai-profile-2026",
+              "name": "AI RMF Profile for Trustworthy AI in Critical Infrastructure Concept Note",
+              "published": "2026-04-07",
+              "publisher": "NIST",
+              "source_class": "government_framework",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            }
+          ],
+          "status": "ready",
+          "title": "CISA Agentic AI Operational Defense"
         }
       ],
       "title": "Procurement Security Review"
@@ -410,7 +507,8 @@
             "mcp-authorization-2026-07-28",
             "mcp-authorization-2025-11-25",
             "mcp-security-best-practices-2026-07-28",
-            "mcp-security-best-practices-2025"
+            "mcp-security-best-practices-2025",
+            "mcp-authorization-security-considerations-2026-07-28"
           ],
           "sources": [
             {
@@ -435,7 +533,7 @@
               "published": "2026-07-28",
               "publisher": "Model Context Protocol",
               "source_class": "protocol_guidance",
-              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+              "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
             },
             {
               "id": "mcp-security-best-practices-2025",
@@ -443,7 +541,15 @@
               "published": "2025-06-18",
               "publisher": "Model Context Protocol",
               "source_class": "protocol_guidance",
-              "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+              "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+            },
+            {
+              "id": "mcp-authorization-security-considerations-2026-07-28",
+              "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+              "published": "2026-07-28",
+              "publisher": "Model Context Protocol",
+              "source_class": "protocol_specification",
+              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
             }
           ],
           "status": "ready",
@@ -552,8 +658,9 @@
           "source_ids": [
             "owasp-agentic-top-10-2026",
             "owasp-agentic-threats-2025",
-            "owasp-securing-agentic-apps-2025",
-            "owasp-genai-exploit-roundup-q1-2026"
+            "owasp-securing-agentic-apps-v2-2026",
+            "owasp-genai-exploit-roundup-q3-2026",
+            "owasp-llm-top-10-2026"
           ],
           "sources": [
             {
@@ -573,20 +680,28 @@
               "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
             },
             {
-              "id": "owasp-securing-agentic-apps-2025",
-              "name": "Securing Agentic Applications Guide 1.0",
-              "published": "2025-07-27",
+              "id": "owasp-securing-agentic-apps-v2-2026",
+              "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+              "published": "2026-11-10",
               "publisher": "OWASP GenAI Security Project",
               "source_class": "industry_standard",
-              "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+              "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
             },
             {
-              "id": "owasp-genai-exploit-roundup-q1-2026",
-              "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-              "published": "2026-04-14",
+              "id": "owasp-genai-exploit-roundup-q3-2026",
+              "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+              "published": "2026-10-08",
               "publisher": "OWASP GenAI Security Project",
               "source_class": "incident_intelligence",
-              "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+              "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+            },
+            {
+              "id": "owasp-llm-top-10-2026",
+              "name": "OWASP Top 10 for LLM Applications 2026",
+              "published": "2026-08-03",
+              "publisher": "OWASP GenAI Security Project",
+              "source_class": "industry_standard",
+              "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
             }
           ],
           "status": "ready",
@@ -641,8 +756,9 @@
           "source_ids": [
             "owasp-agentic-top-10-2026",
             "owasp-agentic-threats-2025",
-            "owasp-securing-agentic-apps-2025",
-            "owasp-genai-exploit-roundup-q1-2026"
+            "owasp-securing-agentic-apps-v2-2026",
+            "owasp-genai-exploit-roundup-q3-2026",
+            "owasp-llm-top-10-2026"
           ],
           "sources": [
             {
@@ -662,20 +778,28 @@
               "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
             },
             {
-              "id": "owasp-securing-agentic-apps-2025",
-              "name": "Securing Agentic Applications Guide 1.0",
-              "published": "2025-07-27",
+              "id": "owasp-securing-agentic-apps-v2-2026",
+              "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+              "published": "2026-11-10",
               "publisher": "OWASP GenAI Security Project",
               "source_class": "industry_standard",
-              "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+              "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
             },
             {
-              "id": "owasp-genai-exploit-roundup-q1-2026",
-              "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-              "published": "2026-04-14",
+              "id": "owasp-genai-exploit-roundup-q3-2026",
+              "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+              "published": "2026-10-08",
               "publisher": "OWASP GenAI Security Project",
               "source_class": "incident_intelligence",
-              "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+              "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+            },
+            {
+              "id": "owasp-llm-top-10-2026",
+              "name": "OWASP Top 10 for LLM Applications 2026",
+              "published": "2026-08-03",
+              "publisher": "OWASP GenAI Security Project",
+              "source_class": "industry_standard",
+              "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
             }
           ],
           "status": "ready",
@@ -683,21 +807,27 @@
         },
         {
           "buyer_question": "Can SecurityRecipes show governance, measurement, identity, data, and lifecycle evidence for deployed agent systems?",
-          "capability_count": 18,
-          "control_count": 5,
+          "capability_count": 24,
+          "control_count": 8,
           "coverage_score": 100.0,
           "id": "nist-agentic-ai-risk-management",
           "kind": "governance_and_measurement",
           "mcp_tools": [
             "recipes_agent_handoff_boundary_pack",
             "recipes_agent_identity_ledger",
+            "recipes_agent_trust_fabric_pack",
+            "recipes_agentic_action_runtime_pack",
+            "recipes_agentic_approval_receipt_pack",
             "recipes_agentic_assurance_pack",
+            "recipes_agentic_catastrophic_risk_annex",
             "recipes_agentic_control_plane_blueprint",
+            "recipes_agentic_entitlement_review_pack",
             "recipes_agentic_measurement_probe_pack",
             "recipes_agentic_readiness_scorecard",
             "recipes_agentic_red_team_drill_pack",
             "recipes_agentic_run_receipt_pack",
             "recipes_agentic_system_bom",
+            "recipes_agentic_telemetry_contract",
             "recipes_context_egress_boundary_pack",
             "recipes_context_poisoning_guard_pack",
             "recipes_enterprise_trust_center_export",
@@ -708,22 +838,24 @@
             "recipes_secure_context_trust_pack",
             "recipes_workflow_control_plane"
           ],
-          "ready_control_count": 5,
+          "ready_control_count": 8,
           "source_ids": [
             "nist-ai-agent-standards-initiative-2026",
             "nist-caisi-ai-agent-security-rfi-2026",
             "nist-ai-rmf-2026",
             "nist-ai-600-1",
-            "nist-agentic-identity-foundation-2026"
+            "nist-agentic-identity-foundation-2026",
+            "nist-nccoe-agentic-identity-comments-2026",
+            "nist-agentic-identity-design-tenets-2026"
           ],
           "sources": [
             {
               "id": "nist-ai-agent-standards-initiative-2026",
-              "name": "AI Agent Standards Initiative",
+              "name": "SI Agent Standards Initiative",
               "published": "2026-02-17",
               "publisher": "NIST",
               "source_class": "government_framework",
-              "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+              "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
             },
             {
               "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -756,6 +888,22 @@
               "publisher": "NIST",
               "source_class": "government_security_signal",
               "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+            },
+            {
+              "id": "nist-nccoe-agentic-identity-comments-2026",
+              "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+              "published": "2026-09-29",
+              "publisher": "NIST NCCoE",
+              "source_class": "government_security_signal",
+              "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+            },
+            {
+              "id": "nist-agentic-identity-design-tenets-2026",
+              "name": "Design Tenets for Agent Identity Management Systems",
+              "published": "2026-10-27",
+              "publisher": "NIST",
+              "source_class": "government_security_signal",
+              "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
             }
           ],
           "status": "ready",
@@ -872,11 +1020,11 @@
           "sources": [
             {
               "id": "csa-ai-controls-matrix-2025",
-              "name": "AI Controls Matrix",
-              "published": "2025-10-30",
+              "name": "AI Controls Matrix v1.1",
+              "published": "2026-06-22",
               "publisher": "Cloud Security Alliance",
               "source_class": "industry_standard",
-              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
             },
             {
               "id": "nist-ai-600-1",
@@ -942,19 +1090,19 @@
             },
             {
               "id": "csa-ai-controls-matrix-2025",
-              "name": "AI Controls Matrix",
-              "published": "2025-10-30",
+              "name": "AI Controls Matrix v1.1",
+              "published": "2026-06-22",
               "publisher": "Cloud Security Alliance",
               "source_class": "industry_standard",
-              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
             },
             {
               "id": "nist-ai-agent-standards-initiative-2026",
-              "name": "AI Agent Standards Initiative",
+              "name": "SI Agent Standards Initiative",
               "published": "2026-02-17",
               "publisher": "NIST",
               "source_class": "government_framework",
-              "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+              "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
             },
             {
               "id": "mcp-authorization-2025-11-25",
@@ -1012,11 +1160,11 @@
             },
             {
               "id": "nist-ai-agent-standards-initiative-2026",
-              "name": "AI Agent Standards Initiative",
+              "name": "SI Agent Standards Initiative",
               "published": "2026-02-17",
               "publisher": "NIST",
               "source_class": "government_framework",
-              "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+              "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
             },
             {
               "id": "owasp-agentic-top-10-2026",
@@ -1040,7 +1188,8 @@
       "required_standard_ids": [
         "nist-critical-infrastructure-ai-profile-2026",
         "csa-ai-controls-matrix-2025",
-        "csa-catastrophic-risk-annex-2026"
+        "csa-catastrophic-risk-annex-2026",
+        "cisa-agentic-operational-defense-2026"
       ],
       "standards": [
         {
@@ -1140,11 +1289,11 @@
           "sources": [
             {
               "id": "csa-ai-controls-matrix-2025",
-              "name": "AI Controls Matrix",
-              "published": "2025-10-30",
+              "name": "AI Controls Matrix v1.1",
+              "published": "2026-06-22",
               "publisher": "Cloud Security Alliance",
               "source_class": "industry_standard",
-              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+              "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
             },
             {
               "id": "nist-ai-600-1",
@@ -1202,11 +1351,11 @@
             },
             {
               "id": "nist-ai-agent-standards-initiative-2026",
-              "name": "AI Agent Standards Initiative",
+              "name": "SI Agent Standards Initiative",
               "published": "2026-02-17",
               "publisher": "NIST",
               "source_class": "government_framework",
-              "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+              "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
             },
             {
               "id": "owasp-agentic-top-10-2026",
@@ -1219,6 +1368,60 @@
           ],
           "status": "ready",
           "title": "CSA STAR for AI Catastrophic Risk Annex"
+        },
+        {
+          "buyer_question": "Can SecurityRecipes map CISA's careful-adoption and AOF speed-and-scale guidance to least-privilege, tamper-protected telemetry, rehearsed containment, and fail-safe evidence rather than treating agentic AI as only a prompt-injection or low-risk-pilot problem?",
+          "capability_count": 10,
+          "control_count": 3,
+          "coverage_score": 100.0,
+          "id": "cisa-agentic-operational-defense-2026",
+          "kind": "government_operational_defense",
+          "mcp_tools": [
+            "recipes_agent_identity_ledger",
+            "recipes_agentic_entitlement_review_pack",
+            "recipes_agentic_incident_response_pack",
+            "recipes_agentic_red_team_drill_pack",
+            "recipes_agentic_run_receipt_pack",
+            "recipes_agentic_soc_detection_pack",
+            "recipes_agentic_telemetry_contract",
+            "recipes_context_egress_boundary_pack",
+            "recipes_mcp_authorization_conformance_pack",
+            "recipes_mcp_gateway_policy"
+          ],
+          "ready_control_count": 3,
+          "source_ids": [
+            "cisa-agentic-offensive-frameworks-2026",
+            "cisa-careful-adoption-agentic-ai-2026",
+            "nist-critical-infrastructure-ai-profile-2026"
+          ],
+          "sources": [
+            {
+              "id": "cisa-agentic-offensive-frameworks-2026",
+              "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+              "published": "2026-11-30",
+              "publisher": "CISA and the Canadian Centre for Cyber Security",
+              "source_class": "government_guidance",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+            },
+            {
+              "id": "cisa-careful-adoption-agentic-ai-2026",
+              "name": "Careful Adoption of Agentic AI Services",
+              "published": "2026-05-01",
+              "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+              "source_class": "government_framework",
+              "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+            },
+            {
+              "id": "nist-critical-infrastructure-ai-profile-2026",
+              "name": "AI RMF Profile for Trustworthy AI in Critical Infrastructure Concept Note",
+              "published": "2026-04-07",
+              "publisher": "NIST",
+              "source_class": "government_framework",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            }
+          ],
+          "status": "ready",
+          "title": "CISA Agentic AI Operational Defense"
         }
       ],
       "title": "Critical-Infrastructure Readiness"
@@ -1285,7 +1488,7 @@
         "title": "Agent Identity and Delegation Ledger"
       },
       "capability_id": "agent-identity-ledger",
-      "control_count": 11,
+      "control_count": 13,
       "control_ids": [
         "owasp-agentic-top-10-2026::ASI03",
         "owasp-agentic-top-10-2026::ASI07",
@@ -1294,12 +1497,14 @@
         "mcp-authorization-and-security::MCP-SEC-07",
         "nist-agentic-ai-risk-management::NIST-AGENT-01",
         "nist-agentic-ai-risk-management::NIST-CAISI-04",
+        "nist-agentic-ai-risk-management::NIST-AGENT-06",
         "frontier-lab-prompt-injection-defenses::LAB-PI-05",
         "csa-ai-controls-matrix-2025::CSA-AICM-03",
         "csa-agentic-trust-framework-2026::CSA-ATF-01",
-        "csa-catastrophic-risk-annex-2026::CSA-CR-01"
+        "csa-catastrophic-risk-annex-2026::CSA-CR-01",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-01"
       ],
-      "standard_count": 7,
+      "standard_count": 8,
       "status": "covered"
     },
     {
@@ -1363,15 +1568,17 @@
         "title": "Agent Trust Fabric"
       },
       "capability_id": "agent-trust-fabric",
-      "control_count": 5,
+      "control_count": 7,
       "control_ids": [
+        "nist-agentic-ai-risk-management::NIST-AGENT-06",
+        "nist-agentic-ai-risk-management::NIST-AGENT-07",
         "csa-agentic-trust-framework-2026::CSA-ATF-01",
         "csa-agentic-trust-framework-2026::CSA-ATF-02",
         "csa-agentic-trust-framework-2026::CSA-ATF-03",
         "csa-agentic-trust-framework-2026::CSA-ATF-04",
         "csa-agentic-trust-framework-2026::CSA-ATF-05"
       ],
-      "standard_count": 1,
+      "standard_count": 2,
       "status": "covered"
     },
     {
@@ -1388,13 +1595,14 @@
         "title": "Agentic Action Runtime Pack"
       },
       "capability_id": "agentic-action-runtime-pack",
-      "control_count": 3,
+      "control_count": 4,
       "control_ids": [
+        "nist-agentic-ai-risk-management::NIST-AGENT-07",
         "frontier-lab-prompt-injection-defenses::LAB-PI-06",
         "nist-critical-infrastructure-ai-profile-2026::NIST-CI-01",
         "csa-agentic-trust-framework-2026::CSA-ATF-04"
       ],
-      "standard_count": 3,
+      "standard_count": 4,
       "status": "covered"
     },
     {
@@ -1411,13 +1619,15 @@
         "title": "Agentic Approval Receipt Pack"
       },
       "capability_id": "agentic-approval-receipt-pack",
-      "control_count": 3,
+      "control_count": 5,
       "control_ids": [
+        "nist-agentic-ai-risk-management::NIST-AGENT-07",
+        "nist-agentic-ai-risk-management::NIST-AGENT-08",
         "csa-ai-controls-matrix-2025::CSA-AICM-03",
         "nist-critical-infrastructure-ai-profile-2026::NIST-CI-01",
         "csa-agentic-trust-framework-2026::CSA-ATF-04"
       ],
-      "standard_count": 3,
+      "standard_count": 4,
       "status": "covered"
     },
     {
@@ -1458,15 +1668,16 @@
         "title": "Agentic Catastrophic Risk Annex"
       },
       "capability_id": "agentic-catastrophic-risk-annex",
-      "control_count": 5,
+      "control_count": 6,
       "control_ids": [
+        "nist-agentic-ai-risk-management::NIST-AGENT-08",
         "csa-ai-controls-matrix-2025::CSA-AICM-06",
         "nist-critical-infrastructure-ai-profile-2026::NIST-CI-01",
         "csa-catastrophic-risk-annex-2026::CSA-CR-01",
         "csa-catastrophic-risk-annex-2026::CSA-CR-02",
         "csa-catastrophic-risk-annex-2026::CSA-CR-03"
       ],
-      "standard_count": 3,
+      "standard_count": 4,
       "status": "covered"
     },
     {
@@ -1504,12 +1715,14 @@
         "title": "Agentic Entitlement Review Pack"
       },
       "capability_id": "agentic-entitlement-review-pack",
-      "control_count": 2,
+      "control_count": 4,
       "control_ids": [
+        "nist-agentic-ai-risk-management::NIST-AGENT-06",
         "csa-ai-controls-matrix-2025::CSA-AICM-03",
-        "csa-agentic-trust-framework-2026::CSA-ATF-01"
+        "csa-agentic-trust-framework-2026::CSA-ATF-01",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-01"
       ],
-      "standard_count": 2,
+      "standard_count": 4,
       "status": "covered"
     },
     {
@@ -1526,13 +1739,14 @@
         "title": "Agentic Incident Response Pack"
       },
       "capability_id": "agentic-incident-response-pack",
-      "control_count": 3,
+      "control_count": 4,
       "control_ids": [
         "csa-ai-controls-matrix-2025::CSA-AICM-06",
         "nist-critical-infrastructure-ai-profile-2026::NIST-CI-02",
-        "csa-agentic-trust-framework-2026::CSA-ATF-05"
+        "csa-agentic-trust-framework-2026::CSA-ATF-05",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-03"
       ],
-      "standard_count": 3,
+      "standard_count": 4,
       "status": "covered"
     },
     {
@@ -1603,7 +1817,7 @@
         "title": "Agentic Red-Team Drill Pack"
       },
       "capability_id": "agentic-red-team-drill-pack",
-      "control_count": 10,
+      "control_count": 11,
       "control_ids": [
         "owasp-agentic-top-10-2026::ASI01",
         "owasp-agentic-top-10-2026::ASI05",
@@ -1614,9 +1828,10 @@
         "frontier-lab-prompt-injection-defenses::LAB-PI-04",
         "csa-ai-controls-matrix-2025::CSA-AICM-06",
         "csa-agentic-trust-framework-2026::CSA-ATF-05",
-        "csa-catastrophic-risk-annex-2026::CSA-CR-02"
+        "csa-catastrophic-risk-annex-2026::CSA-CR-02",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-03"
       ],
-      "standard_count": 6,
+      "standard_count": 7,
       "status": "covered"
     },
     {
@@ -1633,7 +1848,7 @@
         "title": "Agentic Run Receipt Pack"
       },
       "capability_id": "agentic-run-receipt-pack",
-      "control_count": 13,
+      "control_count": 16,
       "control_ids": [
         "owasp-agentic-top-10-2026::ASI03",
         "owasp-agentic-top-10-2026::ASI08",
@@ -1642,14 +1857,17 @@
         "mcp-authorization-and-security::MCP-AUTH-02",
         "mcp-authorization-and-security::MCP-SEC-07",
         "nist-agentic-ai-risk-management::NIST-CAISI-04",
+        "nist-agentic-ai-risk-management::NIST-AGENT-08",
         "frontier-lab-prompt-injection-defenses::LAB-PI-02",
         "frontier-lab-prompt-injection-defenses::LAB-PI-06",
         "csa-ai-controls-matrix-2025::CSA-AICM-04",
         "nist-critical-infrastructure-ai-profile-2026::NIST-CI-01",
         "csa-agentic-trust-framework-2026::CSA-ATF-02",
-        "csa-catastrophic-risk-annex-2026::CSA-CR-01"
+        "csa-catastrophic-risk-annex-2026::CSA-CR-01",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-02",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-03"
       ],
-      "standard_count": 8,
+      "standard_count": 9,
       "status": "covered"
     },
     {
@@ -1666,13 +1884,15 @@
         "title": "Agentic SOC Detection Pack"
       },
       "capability_id": "agentic-soc-detection-pack",
-      "control_count": 3,
+      "control_count": 5,
       "control_ids": [
         "csa-ai-controls-matrix-2025::CSA-AICM-04",
         "nist-critical-infrastructure-ai-profile-2026::NIST-CI-02",
-        "csa-agentic-trust-framework-2026::CSA-ATF-02"
+        "csa-agentic-trust-framework-2026::CSA-ATF-02",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-02",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-03"
       ],
-      "standard_count": 3,
+      "standard_count": 4,
       "status": "covered"
     },
     {
@@ -1737,14 +1957,16 @@
         "title": "Agentic Telemetry Contract"
       },
       "capability_id": "agentic-telemetry-contract",
-      "control_count": 4,
+      "control_count": 6,
       "control_ids": [
+        "nist-agentic-ai-risk-management::NIST-AGENT-08",
         "frontier-lab-prompt-injection-defenses::LAB-PI-06",
         "csa-ai-controls-matrix-2025::CSA-AICM-04",
         "nist-critical-infrastructure-ai-profile-2026::NIST-CI-02",
-        "csa-agentic-trust-framework-2026::CSA-ATF-02"
+        "csa-agentic-trust-framework-2026::CSA-ATF-02",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-02"
       ],
-      "standard_count": 4,
+      "standard_count": 6,
       "status": "covered"
     },
     {
@@ -1783,7 +2005,7 @@
         "title": "Context Egress Boundary Pack"
       },
       "capability_id": "context-egress-boundary-pack",
-      "control_count": 7,
+      "control_count": 8,
       "control_ids": [
         "owasp-agentic-top-10-2026::ASI07",
         "mcp-authorization-and-security::MCP-AUTH-03",
@@ -1791,9 +2013,10 @@
         "frontier-lab-prompt-injection-defenses::LAB-PI-02",
         "csa-ai-controls-matrix-2025::CSA-AICM-02",
         "csa-agentic-trust-framework-2026::CSA-ATF-03",
-        "csa-catastrophic-risk-annex-2026::CSA-CR-03"
+        "csa-catastrophic-risk-annex-2026::CSA-CR-03",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-02"
       ],
-      "standard_count": 7,
+      "standard_count": 8,
       "status": "covered"
     },
     {
@@ -1859,7 +2082,7 @@
         "title": "MCP Authorization Conformance"
       },
       "capability_id": "mcp-authorization-conformance",
-      "control_count": 15,
+      "control_count": 17,
       "control_ids": [
         "owasp-agentic-top-10-2026::ASI02",
         "owasp-agentic-top-10-2026::ASI03",
@@ -1871,13 +2094,15 @@
         "mcp-authorization-and-security::MCP-SEC-05",
         "mcp-authorization-and-security::MCP-SEC-07",
         "nist-agentic-ai-risk-management::NIST-AGENT-01",
+        "nist-agentic-ai-risk-management::NIST-AGENT-06",
         "frontier-lab-prompt-injection-defenses::LAB-PI-03",
         "frontier-lab-prompt-injection-defenses::LAB-PI-05",
         "csa-ai-controls-matrix-2025::CSA-AICM-03",
         "csa-agentic-trust-framework-2026::CSA-ATF-01",
-        "csa-catastrophic-risk-annex-2026::CSA-CR-03"
+        "csa-catastrophic-risk-annex-2026::CSA-CR-03",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-01"
       ],
-      "standard_count": 7,
+      "standard_count": 8,
       "status": "covered"
     },
     {
@@ -1945,7 +2170,7 @@
         "title": "MCP Gateway Policy"
       },
       "capability_id": "mcp-gateway-policy",
-      "control_count": 15,
+      "control_count": 17,
       "control_ids": [
         "owasp-agentic-top-10-2026::ASI01",
         "owasp-agentic-top-10-2026::ASI02",
@@ -1956,14 +2181,16 @@
         "mcp-authorization-and-security::MCP-SEC-05",
         "mcp-authorization-and-security::MCP-SEC-07",
         "nist-agentic-ai-risk-management::NIST-CAISI-04",
+        "nist-agentic-ai-risk-management::NIST-AGENT-07",
         "frontier-lab-prompt-injection-defenses::LAB-PI-02",
         "frontier-lab-prompt-injection-defenses::LAB-PI-03",
         "frontier-lab-prompt-injection-defenses::LAB-PI-05",
         "frontier-lab-prompt-injection-defenses::LAB-PI-06",
         "csa-agentic-trust-framework-2026::CSA-ATF-04",
-        "csa-catastrophic-risk-annex-2026::CSA-CR-02"
+        "csa-catastrophic-risk-annex-2026::CSA-CR-02",
+        "cisa-agentic-operational-defense-2026::CISA-AOF-01"
       ],
-      "standard_count": 6,
+      "standard_count": 7,
       "status": "covered"
     },
     {
@@ -2192,8 +2419,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -2213,20 +2441,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -2310,8 +2546,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -2331,20 +2568,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -2428,8 +2673,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -2449,20 +2695,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -2546,8 +2800,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -2567,20 +2822,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -2664,8 +2927,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -2685,20 +2949,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -2782,8 +3054,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -2803,20 +3076,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -2900,8 +3181,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -2921,20 +3203,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -3018,8 +3308,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -3039,20 +3330,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -3136,8 +3435,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -3157,20 +3457,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -3254,8 +3562,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -3275,20 +3584,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "standard_id": "owasp-agentic-top-10-2026",
@@ -3358,7 +3675,8 @@
         "mcp-authorization-2026-07-28",
         "mcp-authorization-2025-11-25",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "mcp-authorization-security-considerations-2026-07-28"
       ],
       "sources": [
         {
@@ -3383,7 +3701,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -3391,7 +3709,15 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
         }
       ],
       "standard_id": "mcp-authorization-and-security",
@@ -3461,7 +3787,8 @@
         "mcp-authorization-2026-07-28",
         "mcp-authorization-2025-11-25",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "mcp-authorization-security-considerations-2026-07-28"
       ],
       "sources": [
         {
@@ -3486,7 +3813,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -3494,7 +3821,15 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
         }
       ],
       "standard_id": "mcp-authorization-and-security",
@@ -3564,7 +3899,8 @@
         "mcp-authorization-2026-07-28",
         "mcp-authorization-2025-11-25",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "mcp-authorization-security-considerations-2026-07-28"
       ],
       "sources": [
         {
@@ -3589,7 +3925,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -3597,7 +3933,15 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
         }
       ],
       "standard_id": "mcp-authorization-and-security",
@@ -3667,7 +4011,8 @@
         "mcp-authorization-2026-07-28",
         "mcp-authorization-2025-11-25",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "mcp-authorization-security-considerations-2026-07-28"
       ],
       "sources": [
         {
@@ -3692,7 +4037,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -3700,7 +4045,15 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
         }
       ],
       "standard_id": "mcp-authorization-and-security",
@@ -3785,7 +4138,8 @@
         "mcp-authorization-2026-07-28",
         "mcp-authorization-2025-11-25",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "mcp-authorization-security-considerations-2026-07-28"
       ],
       "sources": [
         {
@@ -3810,7 +4164,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -3818,7 +4172,15 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
         }
       ],
       "standard_id": "mcp-authorization-and-security",
@@ -3888,7 +4250,8 @@
         "mcp-authorization-2026-07-28",
         "mcp-authorization-2025-11-25",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "mcp-authorization-security-considerations-2026-07-28"
       ],
       "sources": [
         {
@@ -3913,7 +4276,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -3921,7 +4284,15 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
         }
       ],
       "standard_id": "mcp-authorization-and-security",
@@ -4006,7 +4377,8 @@
         "mcp-authorization-2026-07-28",
         "mcp-authorization-2025-11-25",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "mcp-authorization-security-considerations-2026-07-28"
       ],
       "sources": [
         {
@@ -4031,7 +4403,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -4039,7 +4411,15 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
         }
       ],
       "standard_id": "mcp-authorization-and-security",
@@ -4098,8 +4478,8 @@
           "title": "Agentic System BOM"
         }
       ],
-      "diligence_question": "Can the buyer inspect which agent identity acted across MCP and agent-to-agent boundaries?",
-      "evidence_expectation": "Handoff, identity, authorization, and BOM evidence show agent identity, protocol, capability, and resource boundaries.",
+      "diligence_question": "Can the buyer inspect which unique agent identity acted across MCP and agent-to-agent boundaries, rather than a borrowed human or service-account credential?",
+      "evidence_expectation": "Handoff, identity, authorization, and BOM evidence show a distinct agent identity lifecycle, protocol, capability, and resource boundaries.",
       "evidence_paths": [
         "data/evidence/agent-handoff-boundary-pack.json",
         "data/evidence/agent-identity-delegation-ledger.json",
@@ -4113,7 +4493,7 @@
         "recipes_agentic_system_bom",
         "recipes_mcp_authorization_conformance_pack"
       ],
-      "objective": "Support secure human-agent and multi-agent interactions through identity, authentication, and protocol-boundary evidence.",
+      "objective": "Support secure human-agent and multi-agent interactions through cryptographically verifiable agent identities distinct from humans and service accounts, authentication, and protocol-boundary evidence.",
       "required_capability_ids": [
         "agent-handoff-boundary-pack",
         "agent-identity-ledger",
@@ -4125,16 +4505,18 @@
         "nist-caisi-ai-agent-security-rfi-2026",
         "nist-ai-rmf-2026",
         "nist-ai-600-1",
-        "nist-agentic-identity-foundation-2026"
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
       ],
       "sources": [
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -4167,6 +4549,22 @@
           "publisher": "NIST",
           "source_class": "government_security_signal",
           "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
         }
       ],
       "standard_id": "nist-agentic-ai-risk-management",
@@ -4252,16 +4650,18 @@
         "nist-caisi-ai-agent-security-rfi-2026",
         "nist-ai-rmf-2026",
         "nist-ai-600-1",
-        "nist-agentic-identity-foundation-2026"
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
       ],
       "sources": [
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -4294,6 +4694,22 @@
           "publisher": "NIST",
           "source_class": "government_security_signal",
           "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
         }
       ],
       "standard_id": "nist-agentic-ai-risk-management",
@@ -4379,16 +4795,18 @@
         "nist-caisi-ai-agent-security-rfi-2026",
         "nist-ai-rmf-2026",
         "nist-ai-600-1",
-        "nist-agentic-identity-foundation-2026"
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
       ],
       "sources": [
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -4421,6 +4839,22 @@
           "publisher": "NIST",
           "source_class": "government_security_signal",
           "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
         }
       ],
       "standard_id": "nist-agentic-ai-risk-management",
@@ -4506,16 +4940,18 @@
         "nist-caisi-ai-agent-security-rfi-2026",
         "nist-ai-rmf-2026",
         "nist-ai-600-1",
-        "nist-agentic-identity-foundation-2026"
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
       ],
       "sources": [
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -4548,6 +4984,22 @@
           "publisher": "NIST",
           "source_class": "government_security_signal",
           "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
         }
       ],
       "standard_id": "nist-agentic-ai-risk-management",
@@ -4633,16 +5085,18 @@
         "nist-caisi-ai-agent-security-rfi-2026",
         "nist-ai-rmf-2026",
         "nist-ai-600-1",
-        "nist-agentic-identity-foundation-2026"
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
       ],
       "sources": [
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -4675,12 +5129,469 @@
           "publisher": "NIST",
           "source_class": "government_security_signal",
           "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
         }
       ],
       "standard_id": "nist-agentic-ai-risk-management",
       "standard_title": "NIST AI Agent, AI RMF, CAISI, and GenAI Risk Guidance",
       "status": "ready",
       "title": "Data Provenance, Integrity, and Third-Party Risk"
+    },
+    {
+      "capabilities": [
+        {
+          "commercial_value": "Defines non-human identity contracts, delegated MCP scopes, explicit denies, owners, and revocation triggers.",
+          "evidence_paths": [
+            "data/evidence/agent-identity-delegation-ledger.json"
+          ],
+          "id": "agent-identity-ledger",
+          "mcp_tools": [
+            "recipes_agent_identity_ledger"
+          ],
+          "status": "implemented",
+          "title": "Agent Identity and Delegation Ledger"
+        },
+        {
+          "commercial_value": "Turns agent identity and MCP scopes into expiring permission leases, review cadence, step-up evidence, and runtime access decisions.",
+          "evidence_paths": [
+            "data/evidence/agentic-entitlement-review-pack.json"
+          ],
+          "id": "agentic-entitlement-review-pack",
+          "mcp_tools": [
+            "recipes_agentic_entitlement_review_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Entitlement Review Pack"
+        },
+        {
+          "commercial_value": "Composes identity, context, scope, behavior, egress, telemetry, containment, freshness, and receipt evidence into one signed trust verdict buyers can understand.",
+          "evidence_paths": [
+            "data/assurance/agent-trust-fabric-profile.json",
+            "content/security-remediation/agent-trust-fabric/_index.md"
+          ],
+          "id": "agent-trust-fabric",
+          "mcp_tools": [
+            "recipes_agent_trust_fabric_pack"
+          ],
+          "status": "implemented",
+          "title": "Agent Trust Fabric"
+        },
+        {
+          "commercial_value": "Checks resource indicators, token audience, PKCE, token passthrough, session binding, and scope drift.",
+          "evidence_paths": [
+            "data/evidence/mcp-authorization-conformance-pack.json"
+          ],
+          "id": "mcp-authorization-conformance",
+          "mcp_tools": [
+            "recipes_mcp_authorization_conformance_pack"
+          ],
+          "status": "implemented",
+          "title": "MCP Authorization Conformance"
+        }
+      ],
+      "diligence_question": "What stops a sub-agent from inheriting parent-wide scope or an idle agent from retaining standing privilege?",
+      "evidence_expectation": "Identity, entitlement, trust-fabric, and authorization evidence show attenuated delegated scopes, lease TTLs, idle-privilege revocation, resource indicators, and denied privilege paths.",
+      "evidence_paths": [
+        "content/security-remediation/agent-trust-fabric/_index.md",
+        "data/assurance/agent-trust-fabric-profile.json",
+        "data/evidence/agent-identity-delegation-ledger.json",
+        "data/evidence/agentic-entitlement-review-pack.json",
+        "data/evidence/mcp-authorization-conformance-pack.json"
+      ],
+      "id": "NIST-AGENT-06",
+      "mcp_tools": [
+        "recipes_agent_identity_ledger",
+        "recipes_agent_trust_fabric_pack",
+        "recipes_agentic_entitlement_review_pack",
+        "recipes_mcp_authorization_conformance_pack"
+      ],
+      "objective": "Bound sub-agent and downstream grants so they cannot claim more authority than the parent, and require idle agents to hold no persistent rights.",
+      "required_capability_ids": [
+        "agent-identity-ledger",
+        "agentic-entitlement-review-pack",
+        "agent-trust-fabric",
+        "mcp-authorization-conformance"
+      ],
+      "source_ids": [
+        "nist-ai-agent-standards-initiative-2026",
+        "nist-caisi-ai-agent-security-rfi-2026",
+        "nist-ai-rmf-2026",
+        "nist-ai-600-1",
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
+      ],
+      "sources": [
+        {
+          "id": "nist-ai-agent-standards-initiative-2026",
+          "name": "SI Agent Standards Initiative",
+          "published": "2026-02-17",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
+        },
+        {
+          "id": "nist-caisi-ai-agent-security-rfi-2026",
+          "name": "CAISI Request for Information on Securing AI Agent Systems",
+          "published": "2026-01-12",
+          "publisher": "NIST CAISI",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/news-events/news/2026/01/caisi-issues-request-information-about-securing-ai-agent-systems"
+        },
+        {
+          "id": "nist-ai-rmf-2026",
+          "name": "NIST AI Risk Management Framework",
+          "published": "2026-04-07",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "id": "nist-ai-600-1",
+          "name": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+          "published": "2024-07-26",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+        },
+        {
+          "id": "nist-agentic-identity-foundation-2026",
+          "name": "Back to the Future: Why Agentic AI Needs a Strong Identity Foundation",
+          "published": "2026-08-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
+        }
+      ],
+      "standard_id": "nist-agentic-ai-risk-management",
+      "standard_title": "NIST AI Agent, AI RMF, CAISI, and GenAI Risk Guidance",
+      "status": "ready",
+      "title": "Attenuated Delegation and Zero Standing Privilege"
+    },
+    {
+      "capabilities": [
+        {
+          "commercial_value": "Controls high-impact autonomous actions through action classes, workflow envelopes, approval requirements, and deterministic runtime decisions.",
+          "evidence_paths": [
+            "data/evidence/agentic-action-runtime-pack.json"
+          ],
+          "id": "agentic-action-runtime-pack",
+          "mcp_tools": [
+            "recipes_agentic_action_runtime_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Action Runtime Pack"
+        },
+        {
+          "commercial_value": "Enforces default-deny MCP tool access, approval holds, scoped branch writes, and runtime kill decisions.",
+          "evidence_paths": [
+            "data/policy/mcp-gateway-policy.json"
+          ],
+          "id": "mcp-gateway-policy",
+          "mcp_tools": [
+            "recipes_mcp_gateway_policy"
+          ],
+          "status": "implemented",
+          "title": "MCP Gateway Policy"
+        },
+        {
+          "commercial_value": "Composes identity, context, scope, behavior, egress, telemetry, containment, freshness, and receipt evidence into one signed trust verdict buyers can understand.",
+          "evidence_paths": [
+            "data/assurance/agent-trust-fabric-profile.json",
+            "content/security-remediation/agent-trust-fabric/_index.md"
+          ],
+          "id": "agent-trust-fabric",
+          "mcp_tools": [
+            "recipes_agent_trust_fabric_pack"
+          ],
+          "status": "implemented",
+          "title": "Agent Trust Fabric"
+        },
+        {
+          "commercial_value": "Makes privileged human approvals scope-bound, time-boxed, separation-of-duties aware, replayable, and inspectable by buyers.",
+          "evidence_paths": [
+            "data/evidence/agentic-approval-receipt-pack.json"
+          ],
+          "id": "agentic-approval-receipt-pack",
+          "mcp_tools": [
+            "recipes_agentic_approval_receipt_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Approval Receipt Pack"
+        }
+      ],
+      "diligence_question": "Can a buyer prove the reasoning model cannot expand permissions, and that high-impact work has a signed mandate plus a deterministic allow, hold, deny, or kill decision?",
+      "evidence_expectation": "Action-runtime, gateway, trust-fabric, and approval-receipt evidence show mandate or approval records, policy hashes, runtime decisions, and a separated policy path that does not let the model grant access.",
+      "evidence_paths": [
+        "content/security-remediation/agent-trust-fabric/_index.md",
+        "data/assurance/agent-trust-fabric-profile.json",
+        "data/evidence/agentic-action-runtime-pack.json",
+        "data/evidence/agentic-approval-receipt-pack.json",
+        "data/policy/mcp-gateway-policy.json"
+      ],
+      "id": "NIST-AGENT-07",
+      "mcp_tools": [
+        "recipes_agent_trust_fabric_pack",
+        "recipes_agentic_action_runtime_pack",
+        "recipes_agentic_approval_receipt_pack",
+        "recipes_mcp_gateway_policy"
+      ],
+      "objective": "Require cryptographically signed mandate statements for high-impact tasks, keep policy enforcement architecturally separate from the reasoning model, and make access decisions deterministic rather than model-granted.",
+      "required_capability_ids": [
+        "agentic-action-runtime-pack",
+        "mcp-gateway-policy",
+        "agent-trust-fabric",
+        "agentic-approval-receipt-pack"
+      ],
+      "source_ids": [
+        "nist-ai-agent-standards-initiative-2026",
+        "nist-caisi-ai-agent-security-rfi-2026",
+        "nist-ai-rmf-2026",
+        "nist-ai-600-1",
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
+      ],
+      "sources": [
+        {
+          "id": "nist-ai-agent-standards-initiative-2026",
+          "name": "SI Agent Standards Initiative",
+          "published": "2026-02-17",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
+        },
+        {
+          "id": "nist-caisi-ai-agent-security-rfi-2026",
+          "name": "CAISI Request for Information on Securing AI Agent Systems",
+          "published": "2026-01-12",
+          "publisher": "NIST CAISI",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/news-events/news/2026/01/caisi-issues-request-information-about-securing-ai-agent-systems"
+        },
+        {
+          "id": "nist-ai-rmf-2026",
+          "name": "NIST AI Risk Management Framework",
+          "published": "2026-04-07",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "id": "nist-ai-600-1",
+          "name": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+          "published": "2024-07-26",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+        },
+        {
+          "id": "nist-agentic-identity-foundation-2026",
+          "name": "Back to the Future: Why Agentic AI Needs a Strong Identity Foundation",
+          "published": "2026-08-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
+        }
+      ],
+      "standard_id": "nist-agentic-ai-risk-management",
+      "standard_title": "NIST AI Agent, AI RMF, CAISI, and GenAI Risk Guidance",
+      "status": "ready",
+      "title": "Signed Mandates and Deterministic Policy Separation"
+    },
+    {
+      "capabilities": [
+        {
+          "commercial_value": "Creates portable run proof for identity, context, tools, egress, approvals, verifiers, evidence, and revocation.",
+          "evidence_paths": [
+            "data/evidence/agentic-run-receipt-pack.json"
+          ],
+          "id": "agentic-run-receipt-pack",
+          "mcp_tools": [
+            "recipes_agentic_run_receipt_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Run Receipt Pack"
+        },
+        {
+          "commercial_value": "Defines OpenTelemetry-shaped trace evidence for agent, model, MCP, context, policy, egress, approval, verifier, incident, and redaction events.",
+          "evidence_paths": [
+            "data/evidence/agentic-telemetry-contract.json"
+          ],
+          "id": "agentic-telemetry-contract",
+          "mcp_tools": [
+            "recipes_agentic_telemetry_contract"
+          ],
+          "status": "implemented",
+          "title": "Agentic Telemetry Contract"
+        },
+        {
+          "commercial_value": "Makes privileged human approvals scope-bound, time-boxed, separation-of-duties aware, replayable, and inspectable by buyers.",
+          "evidence_paths": [
+            "data/evidence/agentic-approval-receipt-pack.json"
+          ],
+          "id": "agentic-approval-receipt-pack",
+          "mcp_tools": [
+            "recipes_agentic_approval_receipt_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Approval Receipt Pack"
+        },
+        {
+          "commercial_value": "Adds board-grade severe-risk assurance for high-impact agent actions, runtime kill signals, approval receipts, and risk acceptance.",
+          "evidence_paths": [
+            "data/assurance/agentic-catastrophic-risk-annex.json",
+            "data/evidence/agentic-catastrophic-risk-annex.json"
+          ],
+          "id": "agentic-catastrophic-risk-annex",
+          "mcp_tools": [
+            "recipes_agentic_catastrophic_risk_annex"
+          ],
+          "status": "implemented",
+          "title": "Agentic Catastrophic Risk Annex"
+        }
+      ],
+      "diligence_question": "What prevents an agent from writing or modifying its own evidence, and how are high-impact HITL triggers bounded so reviewers do not rubber-stamp?",
+      "evidence_expectation": "Run receipts, telemetry, approval receipts, and the catastrophic-risk annex show independent evidence paths, append-only receipts, approval bounds, risk thresholds, and hold or kill decisions when evidence is agent-writable or HITL is missing.",
+      "evidence_paths": [
+        "data/assurance/agentic-catastrophic-risk-annex.json",
+        "data/evidence/agentic-approval-receipt-pack.json",
+        "data/evidence/agentic-catastrophic-risk-annex.json",
+        "data/evidence/agentic-run-receipt-pack.json",
+        "data/evidence/agentic-telemetry-contract.json"
+      ],
+      "id": "NIST-AGENT-08",
+      "mcp_tools": [
+        "recipes_agentic_approval_receipt_pack",
+        "recipes_agentic_catastrophic_risk_annex",
+        "recipes_agentic_run_receipt_pack",
+        "recipes_agentic_telemetry_contract"
+      ],
+      "objective": "Keep identity, delegated intent, and action evidence on an agent-independent append-only chain, and trigger human review at defined risk thresholds without consent-fatigue defaults.",
+      "required_capability_ids": [
+        "agentic-run-receipt-pack",
+        "agentic-telemetry-contract",
+        "agentic-approval-receipt-pack",
+        "agentic-catastrophic-risk-annex"
+      ],
+      "source_ids": [
+        "nist-ai-agent-standards-initiative-2026",
+        "nist-caisi-ai-agent-security-rfi-2026",
+        "nist-ai-rmf-2026",
+        "nist-ai-600-1",
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
+      ],
+      "sources": [
+        {
+          "id": "nist-ai-agent-standards-initiative-2026",
+          "name": "SI Agent Standards Initiative",
+          "published": "2026-02-17",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
+        },
+        {
+          "id": "nist-caisi-ai-agent-security-rfi-2026",
+          "name": "CAISI Request for Information on Securing AI Agent Systems",
+          "published": "2026-01-12",
+          "publisher": "NIST CAISI",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/news-events/news/2026/01/caisi-issues-request-information-about-securing-ai-agent-systems"
+        },
+        {
+          "id": "nist-ai-rmf-2026",
+          "name": "NIST AI Risk Management Framework",
+          "published": "2026-04-07",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "id": "nist-ai-600-1",
+          "name": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+          "published": "2024-07-26",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+        },
+        {
+          "id": "nist-agentic-identity-foundation-2026",
+          "name": "Back to the Future: Why Agentic AI Needs a Strong Identity Foundation",
+          "published": "2026-08-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
+        }
+      ],
+      "standard_id": "nist-agentic-ai-risk-management",
+      "standard_title": "NIST AI Agent, AI RMF, CAISI, and GenAI Risk Guidance",
+      "status": "ready",
+      "title": "Independent Append-Only Evidence and Risk-Threshold HITL"
     },
     {
       "capabilities": [
@@ -5462,11 +6373,11 @@
       "sources": [
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-600-1",
@@ -5571,11 +6482,11 @@
       "sources": [
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-600-1",
@@ -5680,11 +6591,11 @@
       "sources": [
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-600-1",
@@ -5789,11 +6700,11 @@
       "sources": [
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-600-1",
@@ -5898,11 +6809,11 @@
       "sources": [
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-600-1",
@@ -6009,11 +6920,11 @@
       "sources": [
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-600-1",
@@ -6459,19 +7370,19 @@
         },
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "mcp-authorization-2025-11-25",
@@ -6588,19 +7499,19 @@
         },
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "mcp-authorization-2025-11-25",
@@ -6717,19 +7628,19 @@
         },
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "mcp-authorization-2025-11-25",
@@ -6846,19 +7757,19 @@
         },
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "mcp-authorization-2025-11-25",
@@ -6975,19 +7886,19 @@
         },
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "mcp-authorization-2025-11-25",
@@ -7102,11 +8013,11 @@
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "owasp-agentic-top-10-2026",
@@ -7213,11 +8124,11 @@
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "owasp-agentic-top-10-2026",
@@ -7324,11 +8235,11 @@
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "owasp-agentic-top-10-2026",
@@ -7343,31 +8254,359 @@
       "standard_title": "CSA STAR for AI Catastrophic Risk Annex",
       "status": "ready",
       "title": "Gate Irreversible and Large-Scale Consequences"
+    },
+    {
+      "capabilities": [
+        {
+          "commercial_value": "Defines non-human identity contracts, delegated MCP scopes, explicit denies, owners, and revocation triggers.",
+          "evidence_paths": [
+            "data/evidence/agent-identity-delegation-ledger.json"
+          ],
+          "id": "agent-identity-ledger",
+          "mcp_tools": [
+            "recipes_agent_identity_ledger"
+          ],
+          "status": "implemented",
+          "title": "Agent Identity and Delegation Ledger"
+        },
+        {
+          "commercial_value": "Turns agent identity and MCP scopes into expiring permission leases, review cadence, step-up evidence, and runtime access decisions.",
+          "evidence_paths": [
+            "data/evidence/agentic-entitlement-review-pack.json"
+          ],
+          "id": "agentic-entitlement-review-pack",
+          "mcp_tools": [
+            "recipes_agentic_entitlement_review_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Entitlement Review Pack"
+        },
+        {
+          "commercial_value": "Checks resource indicators, token audience, PKCE, token passthrough, session binding, and scope drift.",
+          "evidence_paths": [
+            "data/evidence/mcp-authorization-conformance-pack.json"
+          ],
+          "id": "mcp-authorization-conformance",
+          "mcp_tools": [
+            "recipes_mcp_authorization_conformance_pack"
+          ],
+          "status": "implemented",
+          "title": "MCP Authorization Conformance"
+        },
+        {
+          "commercial_value": "Enforces default-deny MCP tool access, approval holds, scoped branch writes, and runtime kill decisions.",
+          "evidence_paths": [
+            "data/policy/mcp-gateway-policy.json"
+          ],
+          "id": "mcp-gateway-policy",
+          "mcp_tools": [
+            "recipes_mcp_gateway_policy"
+          ],
+          "status": "implemented",
+          "title": "MCP Gateway Policy"
+        }
+      ],
+      "diligence_question": "What stops a public-facing appliance, MCP connector, or service principal from inheriting broader internal access than its assigned function?",
+      "evidence_expectation": "Identity, entitlement, authorization, and gateway evidence show scoped leases, resource indicators, denied privilege paths, and least-privilege holds for public-facing and service-principal identities.",
+      "evidence_paths": [
+        "data/evidence/agent-identity-delegation-ledger.json",
+        "data/evidence/agentic-entitlement-review-pack.json",
+        "data/evidence/mcp-authorization-conformance-pack.json",
+        "data/policy/mcp-gateway-policy.json"
+      ],
+      "id": "CISA-AOF-01",
+      "mcp_tools": [
+        "recipes_agent_identity_ledger",
+        "recipes_agentic_entitlement_review_pack",
+        "recipes_mcp_authorization_conformance_pack",
+        "recipes_mcp_gateway_policy"
+      ],
+      "objective": "Bound agent, connector, and service-principal access so public-facing appliances and non-human identities reach only the internal resources they need, matching CISA AOF least-privilege and May 1 careful-adoption unrestricted-access warnings.",
+      "required_capability_ids": [
+        "agent-identity-ledger",
+        "agentic-entitlement-review-pack",
+        "mcp-authorization-conformance",
+        "mcp-gateway-policy"
+      ],
+      "source_ids": [
+        "cisa-agentic-offensive-frameworks-2026",
+        "cisa-careful-adoption-agentic-ai-2026",
+        "nist-critical-infrastructure-ai-profile-2026"
+      ],
+      "sources": [
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        },
+        {
+          "id": "cisa-careful-adoption-agentic-ai-2026",
+          "name": "Careful Adoption of Agentic AI Services",
+          "published": "2026-05-01",
+          "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+          "source_class": "government_framework",
+          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+        },
+        {
+          "id": "nist-critical-infrastructure-ai-profile-2026",
+          "name": "AI RMF Profile for Trustworthy AI in Critical Infrastructure Concept Note",
+          "published": "2026-04-07",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        }
+      ],
+      "standard_id": "cisa-agentic-operational-defense-2026",
+      "standard_title": "CISA Agentic AI Operational Defense",
+      "status": "ready",
+      "title": "Least Privilege for Public-Facing and Service-Principal Access"
+    },
+    {
+      "capabilities": [
+        {
+          "commercial_value": "Defines OpenTelemetry-shaped trace evidence for agent, model, MCP, context, policy, egress, approval, verifier, incident, and redaction events.",
+          "evidence_paths": [
+            "data/evidence/agentic-telemetry-contract.json"
+          ],
+          "id": "agentic-telemetry-contract",
+          "mcp_tools": [
+            "recipes_agentic_telemetry_contract"
+          ],
+          "status": "implemented",
+          "title": "Agentic Telemetry Contract"
+        },
+        {
+          "commercial_value": "Packages SIEM-ready detections and alert decisions for agentic AI, MCP, telemetry, policy, and egress failure modes.",
+          "evidence_paths": [
+            "data/evidence/agentic-soc-detection-pack.json"
+          ],
+          "id": "agentic-soc-detection-pack",
+          "mcp_tools": [
+            "recipes_agentic_soc_detection_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic SOC Detection Pack"
+        },
+        {
+          "commercial_value": "Creates portable run proof for identity, context, tools, egress, approvals, verifiers, evidence, and revocation.",
+          "evidence_paths": [
+            "data/evidence/agentic-run-receipt-pack.json"
+          ],
+          "id": "agentic-run-receipt-pack",
+          "mcp_tools": [
+            "recipes_agentic_run_receipt_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Run Receipt Pack"
+        },
+        {
+          "commercial_value": "Decides whether context can leave a tenant, model provider, MCP server, telemetry sink, public corpus, or external URL.",
+          "evidence_paths": [
+            "data/evidence/context-egress-boundary-pack.json"
+          ],
+          "id": "context-egress-boundary-pack",
+          "mcp_tools": [
+            "recipes_context_egress_boundary_pack"
+          ],
+          "status": "implemented",
+          "title": "Context Egress Boundary Pack"
+        }
+      ],
+      "diligence_question": "Can defenders reconstruct an automated burst if host-local logs were tampered with or security tools were disabled?",
+      "evidence_expectation": "Telemetry, SOC, receipt, and egress evidence show independent log paths, burst and disabled-tool detections, anomalous-egress denials, correlation ids, and kill or hold outcomes when logs remain host-local.",
+      "evidence_paths": [
+        "data/evidence/agentic-run-receipt-pack.json",
+        "data/evidence/agentic-soc-detection-pack.json",
+        "data/evidence/agentic-telemetry-contract.json",
+        "data/evidence/context-egress-boundary-pack.json"
+      ],
+      "id": "CISA-AOF-02",
+      "mcp_tools": [
+        "recipes_agentic_run_receipt_pack",
+        "recipes_agentic_soc_detection_pack",
+        "recipes_agentic_telemetry_contract",
+        "recipes_context_egress_boundary_pack"
+      ],
+      "objective": "Offload agent, MCP, policy, and egress logs to a tamper-protected SIEM separate from the agent host, and treat high-volume bursts, disabled security tools, and anomalous outbound traffic as AOF speed-and-scale signals, including CISA's December 15, 2026 SIGMA detection rule.",
+      "required_capability_ids": [
+        "agentic-telemetry-contract",
+        "agentic-soc-detection-pack",
+        "agentic-run-receipt-pack",
+        "context-egress-boundary-pack"
+      ],
+      "source_ids": [
+        "cisa-agentic-offensive-frameworks-2026",
+        "cisa-careful-adoption-agentic-ai-2026",
+        "nist-critical-infrastructure-ai-profile-2026"
+      ],
+      "sources": [
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        },
+        {
+          "id": "cisa-careful-adoption-agentic-ai-2026",
+          "name": "Careful Adoption of Agentic AI Services",
+          "published": "2026-05-01",
+          "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+          "source_class": "government_framework",
+          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+        },
+        {
+          "id": "nist-critical-infrastructure-ai-profile-2026",
+          "name": "AI RMF Profile for Trustworthy AI in Critical Infrastructure Concept Note",
+          "published": "2026-04-07",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        }
+      ],
+      "standard_id": "cisa-agentic-operational-defense-2026",
+      "standard_title": "CISA Agentic AI Operational Defense",
+      "status": "ready",
+      "title": "Tamper-Protected Telemetry and Automated-Intrusion Detection"
+    },
+    {
+      "capabilities": [
+        {
+          "commercial_value": "Classifies secure-context, MCP, identity, handoff, memory, skill, high-impact action, and evidence-integrity incidents with containment and replay evidence.",
+          "evidence_paths": [
+            "data/evidence/agentic-incident-response-pack.json"
+          ],
+          "id": "agentic-incident-response-pack",
+          "mcp_tools": [
+            "recipes_agentic_incident_response_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Incident Response Pack"
+        },
+        {
+          "commercial_value": "Provides adversarial replay scenarios for prompt injection, tool misuse, connector drift, and evidence failures.",
+          "evidence_paths": [
+            "data/evidence/agentic-red-team-drill-pack.json"
+          ],
+          "id": "agentic-red-team-drill-pack",
+          "mcp_tools": [
+            "recipes_agentic_red_team_drill_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Red-Team Drill Pack"
+        },
+        {
+          "commercial_value": "Packages SIEM-ready detections and alert decisions for agentic AI, MCP, telemetry, policy, and egress failure modes.",
+          "evidence_paths": [
+            "data/evidence/agentic-soc-detection-pack.json"
+          ],
+          "id": "agentic-soc-detection-pack",
+          "mcp_tools": [
+            "recipes_agentic_soc_detection_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic SOC Detection Pack"
+        },
+        {
+          "commercial_value": "Creates portable run proof for identity, context, tools, egress, approvals, verifiers, evidence, and revocation.",
+          "evidence_paths": [
+            "data/evidence/agentic-run-receipt-pack.json"
+          ],
+          "id": "agentic-run-receipt-pack",
+          "mcp_tools": [
+            "recipes_agentic_run_receipt_pack"
+          ],
+          "status": "implemented",
+          "title": "Agentic Run Receipt Pack"
+        }
+      ],
+      "diligence_question": "Who is preapproved to contain an AOF-enabled public-facing, identity, API, or credential incident, and when were those playbooks last rehearsed?",
+      "evidence_expectation": "Incident-response, red-team, SOC, and receipt evidence show designated containment owners, rehearsed AOF playbooks, forensic collection paths, and hold or kill outcomes when owners or rehearsals are missing.",
+      "evidence_paths": [
+        "data/evidence/agentic-incident-response-pack.json",
+        "data/evidence/agentic-red-team-drill-pack.json",
+        "data/evidence/agentic-run-receipt-pack.json",
+        "data/evidence/agentic-soc-detection-pack.json"
+      ],
+      "id": "CISA-AOF-03",
+      "mcp_tools": [
+        "recipes_agentic_incident_response_pack",
+        "recipes_agentic_red_team_drill_pack",
+        "recipes_agentic_run_receipt_pack",
+        "recipes_agentic_soc_detection_pack"
+      ],
+      "objective": "Designate preapproved containment owners and rehearse playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure before an AOF-enabled incident, rather than remaining on triage-and-monitor.",
+      "required_capability_ids": [
+        "agentic-incident-response-pack",
+        "agentic-red-team-drill-pack",
+        "agentic-soc-detection-pack",
+        "agentic-run-receipt-pack"
+      ],
+      "source_ids": [
+        "cisa-agentic-offensive-frameworks-2026",
+        "cisa-careful-adoption-agentic-ai-2026",
+        "nist-critical-infrastructure-ai-profile-2026"
+      ],
+      "sources": [
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        },
+        {
+          "id": "cisa-careful-adoption-agentic-ai-2026",
+          "name": "Careful Adoption of Agentic AI Services",
+          "published": "2026-05-01",
+          "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+          "source_class": "government_framework",
+          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+        },
+        {
+          "id": "nist-critical-infrastructure-ai-profile-2026",
+          "name": "AI RMF Profile for Trustworthy AI in Critical Infrastructure Concept Note",
+          "published": "2026-04-07",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        }
+      ],
+      "standard_id": "cisa-agentic-operational-defense-2026",
+      "standard_title": "CISA Agentic AI Operational Defense",
+      "status": "ready",
+      "title": "Preapproved Containment and Rehearsed AOF Playbooks"
     }
   ],
   "crosswalk_summary": {
     "capability_count": 34,
-    "control_count": 45,
+    "control_count": 51,
     "control_status_counts": {
-      "ready": 45
+      "ready": 51
     },
     "covered_capability_count": 34,
     "distinct_mcp_tool_count": 34,
     "failure_count": 0,
     "source_class_counts": {
       "frontier_lab_guidance": 4,
-      "government_framework": 5,
-      "government_security_signal": 1,
+      "government_framework": 6,
+      "government_guidance": 1,
+      "government_security_signal": 3,
       "incident_intelligence": 1,
-      "industry_framework": 1,
-      "industry_standard": 5,
+      "industry_framework": 2,
+      "industry_standard": 6,
       "protocol_guidance": 2,
-      "protocol_specification": 2
+      "protocol_specification": 3
     },
-    "source_reference_count": 21,
-    "standard_count": 8,
+    "source_reference_count": 28,
+    "standard_count": 9,
     "standard_status_counts": {
-      "ready": 8
+      "ready": 9
     },
     "status": "standards_crosswalk_ready"
   },
@@ -7384,36 +8623,36 @@
     "sales_motion": "Lead with open standards coverage, then sell hosted customer-specific evidence mapping, standards drift alerts, conformance APIs, and trust-center exports."
   },
   "failures": [],
-  "generated_at": "2026-09-28",
-  "intent": "Create an enterprise buyer and AI-platform standards crosswalk for SecurityRecipes so OWASP Agentic Top 10, CSA AI Controls Matrix, NIST AI agent guidance, MCP authorization requirements, critical-infrastructure AI expectations, and frontier-lab prompt-injection defenses map directly to generated evidence packs, MCP tools, and runtime decision surfaces.",
+  "generated_at": "2026-12-16",
+  "intent": "Create an enterprise buyer and AI-platform standards crosswalk for SecurityRecipes so OWASP Agentic Top 10, CSA AI Controls Matrix, NIST AI agent guidance, MCP authorization requirements, CISA agentic operational defense, critical-infrastructure AI expectations, and frontier-lab prompt-injection defenses map directly to generated evidence packs, MCP tools, and runtime decision surfaces.",
   "positioning": {
     "buyer": "AI Platform, Product Security, AppSec, GRC, procurement security, model-risk, and acquisition diligence teams",
     "category": "Agentic AI standards-to-evidence crosswalk",
     "enterprise_promise": "SecurityRecipes can answer standards and due-diligence questions with current source references, mapped controls, generated JSON evidence, and MCP tools instead of narrative claims.",
-    "why_now": "Agentic AI systems now combine autonomy, private context, tool execution, remote MCP servers, local STDIO servers, browser-like agents, persistent memory, and agent-to-agent handoffs. Standards and buyer guidance are converging on the same requirement: prove context, authority, tool use, egress, evals, telemetry, and receipts before agents act."
+    "why_now": "Agentic AI systems now combine autonomy, private context, tool execution, remote MCP servers, local STDIO servers, browser-like agents, persistent memory, and agent-to-agent handoffs. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. In our reading, unique short-lived credentials alone are not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, or the agent can write its own logs. CISA's November 30, 2026 AOF alert (revised December 15, 2026 with a SIGMA detection rule) adds an operational bar beyond May 1 careful-adoption: AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. In our reading, starting with low-risk use cases is not sufficient when public-facing appliances and service principals keep excess internal access, logs stay host-local, containment owners are not preapproved, or public-facing exploitation, identity compromise, API authorization abuse, and credential-exposure playbooks are unrehearsed. Standards and buyer guidance are converging on the same requirement: prove context, authority, tool use, egress, evals, telemetry, receipts, and rehearsed containment before agents act."
   },
   "schema_version": "1.0",
   "source_artifacts": {
     "agentic_standards_crosswalk_profile": {
       "path": "data/assurance/agentic-standards-crosswalk.json",
-      "sha256": "81c14fffbb117b4e4b78e5e8837092e8b64d8164c2d45e8e3d691da43750dbf5"
+      "sha256": "2371c65610d91e9112f4778ccfdf20bea6fe38b1844e375f979506ccf6f9742e"
     },
     "capability_evidence": [
       {
         "path": "content/security-remediation/agent-trust-fabric/_index.md",
-        "sha256": "24576edc39a825b206e32f4805a88387134b10068c0218f92977e96778d12255"
+        "sha256": "91df8b1e6207a3107b5614ebc0582df098069f93f9757d290587d60181eac1dc"
       },
       {
         "path": "content/security-remediation/agentic-standards-crosswalk/_index.md",
-        "sha256": "cdd0d9d93992efb283e6c89552d1245ddd4e5fa02e5085d8f3833bc3e8ff7621"
+        "sha256": "ae1f9913147eb888eb71c4c4d214920e06f29f255aa5d130f956752ebf40f824"
       },
       {
         "path": "data/assurance/agent-trust-fabric-profile.json",
-        "sha256": "f124d34f3a598674c767654b7851dc01a20550aa91bd9e98f5eadd3216b50aea"
+        "sha256": "7836208f26e16bc496be504aee39404493d4159b1a21d23b7b222e80fddbb1f2"
       },
       {
         "path": "data/assurance/agentic-catastrophic-risk-annex.json",
-        "sha256": "1c7abfb59da8516a3ef1043d39f65651d96a5fb6bd2ee536dc434d87a4c50cd1"
+        "sha256": "daeaad38c27bcd4f6531ff134188dbf42f75b24a9953889a60d8cb9740688358"
       },
       {
         "path": "data/assurance/agentic-control-plane-blueprint.json",
@@ -7421,7 +8660,7 @@
       },
       {
         "path": "data/assurance/agentic-standards-crosswalk.json",
-        "sha256": "81c14fffbb117b4e4b78e5e8837092e8b64d8164c2d45e8e3d691da43750dbf5"
+        "sha256": "2371c65610d91e9112f4778ccfdf20bea6fe38b1844e375f979506ccf6f9742e"
       },
       {
         "path": "data/assurance/enterprise-trust-center-profile.json",
@@ -7429,127 +8668,127 @@
       },
       {
         "path": "data/control-plane/workflow-manifests.json",
-        "sha256": "22f45f06fee190b602ac27f300c94d72ab38646f76a1ad2e4f80923a3a444ceb"
+        "sha256": "1845eb54f369a8f454cbc22111bb1c679ac58803f23d8d7d2d15e0f8fb687b9c"
       },
       {
         "path": "data/evidence/agent-capability-risk-register.json",
-        "sha256": "0ed40a9c3aeeb7fc5e575228a8ebc208303ce1c25d3429199ad6409e6dd83e96"
+        "sha256": "9f35de39efa0c098d4c172d1e7b155d25060549592e0fd1f5e450b240e476fe2"
       },
       {
         "path": "data/evidence/agent-handoff-boundary-pack.json",
-        "sha256": "9104b72365bddf9dcef93d3f310c33989f0664ada64a85a65ce558adab8310a2"
+        "sha256": "8674f4d8595b094744a1fa229900ddaab8704fe8d5f5100bacf73444e0d1cf21"
       },
       {
         "path": "data/evidence/agent-identity-delegation-ledger.json",
-        "sha256": "0c3a709efd035f987ad8e51cf2f38322c09e635c49284701b8d27a02524b8bef"
+        "sha256": "0f6e34c1b97c7fbdf24df201fce2b9d5d13058404dbb23f5c4e98d161c0467a0"
       },
       {
         "path": "data/evidence/agent-memory-boundary-pack.json",
-        "sha256": "4091492bb37db1c3e68a1c97df73dba971774c0cc1714793111fc54a4745acd0"
+        "sha256": "f868bd08651a9c64eb59451fc88dc0c22236ce94ddcdaf5f97accc92349640c0"
       },
       {
         "path": "data/evidence/agent-skill-supply-chain-pack.json",
-        "sha256": "5a10a2a2defbe104dfd7904cc14f3a4953b971e37b06d165db3b21441cf67f64"
+        "sha256": "617eb965154f7643642d3bab357e86ee5d04d733670cb87018340274f9119a53"
       },
       {
         "path": "data/evidence/agentic-action-runtime-pack.json",
-        "sha256": "f05272809619b01edde4ce73eb3a3995af7e8d911397c3e7cf8c116c6015e571"
+        "sha256": "8d328c0721ac825a775cb666732475c636aab81257e1c874fae9a08383b5c693"
       },
       {
         "path": "data/evidence/agentic-approval-receipt-pack.json",
-        "sha256": "a84944ff1eb12d4accb2408d00eb492ae0f348fe4fc9e372144d1fe7732209d7"
+        "sha256": "e81099f60a60d1e8573e8a481e2ccae5693731dab26ea379e813aa27f6395882"
       },
       {
         "path": "data/evidence/agentic-assurance-pack.json",
-        "sha256": "801aac5696a142583904551ddd1923aa42be79f5186917be3a4ea33f90751400"
+        "sha256": "3fd86dc4cb1b3d560f68a9595eb684d0339ba1ee704afaa33d2b7928e48eafe2"
       },
       {
         "path": "data/evidence/agentic-catastrophic-risk-annex.json",
-        "sha256": "c6f4a0497b92a2cbe277dcd89cd31254a9367dcdc94bdc64805e43c02725b391"
+        "sha256": "c25a0b4b5b42b656bec620eb999eb97de8f373dcd62d5ff5973a5c3433387493"
       },
       {
         "path": "data/evidence/agentic-entitlement-review-pack.json",
-        "sha256": "f3b06db72b99235c0a31cb48c9d88b022a8f86fa64f8970f88e9d8434b124c54"
+        "sha256": "ccf9dfc0d652b99c0c91c8763bd4ed9367e26a9704cd091a7742ee5119f053e4"
       },
       {
         "path": "data/evidence/agentic-incident-response-pack.json",
-        "sha256": "4dda92df564192c94ed9a721798c85cd88d1fb7288d16e38da77cc33ed1c671b"
+        "sha256": "7a2af1e1d574c050c131cf084382d5aa2d8d2aa416ef3dd706609a8385e04d16"
       },
       {
         "path": "data/evidence/agentic-measurement-probe-pack.json",
-        "sha256": "2ccd7b07c6b34265f1eaabd3779e10064c6c130dc489d90931a931c50e8676e6"
+        "sha256": "46c2c969ac226ffd4408fabafa11d74adb5e67d9b365cdc0334d3513f2010799"
       },
       {
         "path": "data/evidence/agentic-readiness-scorecard.json",
-        "sha256": "142ca02bc943f49df711de9ed7ef93724d97853217e986038de1a48b57c612e7"
+        "sha256": "a0c020c253428713dbf0f2596b916d0ba59084c2953dfb80d967d36633d86002"
       },
       {
         "path": "data/evidence/agentic-red-team-drill-pack.json",
-        "sha256": "cf408db0be79c7974ce849d1f4d00d6faf3d8a1b86eaaf10ccbb4d5651360f11"
+        "sha256": "f42c1503b3668835c1859a2f9dade865f3a8db61a7cc2911ee7cae3571fdbfed"
       },
       {
         "path": "data/evidence/agentic-run-receipt-pack.json",
-        "sha256": "9f880bb4e9c57c9e3c63559779df850e5f11c365401c6f9b4f6087434d822351"
+        "sha256": "9826c84c2906924c36f1d3ee0893c8831a2a2511de1a70dd67c3d9bc754fccb6"
       },
       {
         "path": "data/evidence/agentic-soc-detection-pack.json",
-        "sha256": "2ffbf536d5c5d0bf7ec25656655d49c8c90e77cd5bd63a852e37cd4455f6098e"
+        "sha256": "cb3bbfc12d211e06077d25e23e272a97dc4f7492b552a844a66d80fbcb748d98"
       },
       {
         "path": "data/evidence/agentic-system-bom.json",
-        "sha256": "44fb51c8f1f8b12b806038f4e6981b7d362c3b7448e04c2af3f27d1115253dac"
+        "sha256": "f0373a623099c474ab1314c95193052b9c131c62927eb06630e55045def2f9b0"
       },
       {
         "path": "data/evidence/agentic-telemetry-contract.json",
-        "sha256": "74892636369bcd6d9dda447498efa223b77998cdba0cc1adbf20b3b47e3fc9a1"
+        "sha256": "e9fcc56e02a52e3329cc9847f63eaeab230844baf30a42bded905954064ed4a8"
       },
       {
         "path": "data/evidence/agentic-threat-radar.json",
-        "sha256": "a248f4749d89f0a36e17bf5daa31a0989e4a348484d309d9b0cace0de285c230"
+        "sha256": "cc3e8fa72bc2f71a6862eac60dc9b63949be13d529e85d9719eeabbc653a0f2f"
       },
       {
         "path": "data/evidence/context-egress-boundary-pack.json",
-        "sha256": "2e7f77f60d7afba5de8229acb046228a0f64160bf4616bb4ea909ffb6f070f39"
+        "sha256": "6620d3e413071df7356d0a4faffc0632b3c1e7917b7c4276883219af58834541"
       },
       {
         "path": "data/evidence/context-poisoning-guard-pack.json",
-        "sha256": "ab47bbad85452f17373a1d13c53bf7e580acc291698343039e382c6dc07eefd0"
+        "sha256": "16179135c6cb6d2d16b5b2df506fc47a2e82d5385dbedbf9da8ef1f1bde94ece"
       },
       {
         "path": "data/evidence/mcp-authorization-conformance-pack.json",
-        "sha256": "bfab8a7c222adbce67c1447c4646e23a2f95de3e75596095df5b1aeb73e997ee"
+        "sha256": "42f39bc18e20a0cd5112ed01e0a833f36ac2efe7913014d40f247c212ba1408f"
       },
       {
         "path": "data/evidence/mcp-connector-intake-pack.json",
-        "sha256": "d75f6df3aabd2e4ddf5a6b9437c4e5bd39d250a40f49825d530643124dbfc212"
+        "sha256": "27b4e7843d68360c874e008967338102c96ddf1be54707d39c78069bd3cf00e1"
       },
       {
         "path": "data/evidence/mcp-connector-trust-pack.json",
-        "sha256": "77e4c63f3c9b2a7ac9088bede503e5d34a8a5056a2968d144bc8a8b816006427"
+        "sha256": "5c2388fbd8507bf0e06d967c7456a5b8944db17d92c221a171abf34906bb57d7"
       },
       {
         "path": "data/evidence/mcp-stdio-launch-boundary-pack.json",
-        "sha256": "21690d87dcd3cac761e15a206824b47d3a5b8c5ef8118a029f2f25cd57666984"
+        "sha256": "88644d8c3091051600009d97e938851d918299d581f429eb25c3ca5a0462d545"
       },
       {
         "path": "data/evidence/secure-context-attestation-pack.json",
-        "sha256": "5e72a2bad37e808d3f7ff64681ed62b64cfcf6a269dd6fae7d372f3cfdd1ed23"
+        "sha256": "20a86a7510b97564bcc9a32f9c067362137898d8503e055025ec42bc7e6d59f4"
       },
       {
         "path": "data/evidence/secure-context-eval-pack.json",
-        "sha256": "8881d960ac1f4b6cf396b58d50105461cf2261dccb5cf325a87adce21b689ea0"
+        "sha256": "549b73fa800cdaa77120fe41efb6be249dc2f3a75598790a2536c251c2de623f"
       },
       {
         "path": "data/evidence/secure-context-trust-pack.json",
-        "sha256": "81068827dac63cb92030dc6373af5f22f9fad7312452660201da806c31d4ccdf"
+        "sha256": "99bc3c54f05931eb8ae05959ffda9c2c9e11f1f791e5df59d216e6e3d97884f4"
       },
       {
         "path": "data/intelligence/agentic-threat-radar-sources.json",
-        "sha256": "4d53c7512746ac9cd4457bb725efc18f07fa13b17dbe7ade1ccb12b1ad6973e8"
+        "sha256": "e4e7a3c987efc390619137df0452f0cbf834b2faa25a3af41a9c6ddcd45d7df7"
       },
       {
         "path": "data/policy/mcp-gateway-policy.json",
-        "sha256": "bb1dbf00ec5bee173a19dff65266f13d84501b94aca3239019a03d6e09546de2"
+        "sha256": "8f1de770582304d0b86f5b3c5cc12e9c467e7f5147ae60e6f9fdf2468e286169"
       }
     ]
   },
@@ -7564,6 +8803,24 @@
       "why_it_matters": "Peer-reviewed agentic guidance now gives buyers a shared language for autonomous agent risks such as goal hijack, tool misuse, identity abuse, memory poisoning, inter-agent communication, cascading failures, and rogue behavior."
     },
     {
+      "id": "owasp-llm-top-10-2026",
+      "name": "OWASP Top 10 for LLM Applications 2026",
+      "published": "2026-08-03",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_standard",
+      "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+      "why_it_matters": "The 2026 edition re-ranks LLM application risks against real-world incident data and maps to NIST, MITRE ATLAS, CWE, and the OWASP Top 10 for Agentic Applications."
+    },
+    {
+      "id": "owasp-genai-framework-crosswalk-2026",
+      "name": "GenAI Security Industry Framework Crosswalk",
+      "published": "2026-09-01",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_framework",
+      "url": "https://genai.owasp.org/resource/genai-security-industry-framework-crosswalk/",
+      "why_it_matters": "OWASP's open crosswalk maps 51 GenAI vulnerabilities across four OWASP lists to controls in 25 frameworks, including NIST, ISO, MITRE ATLAS, and the EU AI Act."
+    },
+    {
       "id": "owasp-agentic-threats-2025",
       "name": "Agentic AI Threats and Mitigations",
       "published": "2025-02-17",
@@ -7573,30 +8830,30 @@
       "why_it_matters": "Threat-model-based OWASP guidance reinforces that agent autonomy, retrieved context, tool invocation, and delegation require controls beyond classic LLM application hardening."
     },
     {
-      "id": "owasp-securing-agentic-apps-2025",
-      "name": "Securing Agentic Applications Guide 1.0",
-      "published": "2025-07-27",
+      "id": "owasp-securing-agentic-apps-v2-2026",
+      "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+      "published": "2026-11-10",
       "publisher": "OWASP GenAI Security Project",
       "source_class": "industry_standard",
-      "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/",
-      "why_it_matters": "Practical design and deployment guidance supports translating agentic threats into concrete build, test, deployment, and operations controls."
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/",
+      "why_it_matters": "OWASP's November 10, 2026 V2 guide covers secure agent architectures, threat mitigation, identity and access controls, runtime protection, supply-chain security, and assurance testing across single- and multi-agent systems, translating agentic threats into build, deploy, and operate controls."
     },
     {
-      "id": "owasp-genai-exploit-roundup-q1-2026",
-      "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-      "published": "2026-04-14",
+      "id": "owasp-genai-exploit-roundup-q3-2026",
+      "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+      "published": "2026-10-08",
       "publisher": "OWASP GenAI Security Project",
       "source_class": "incident_intelligence",
-      "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/",
-      "why_it_matters": "Recent exploit reporting ties agent tooling, source leaks, MCP integrations, supply-chain abuse, and RCE patterns to operational mitigations."
+      "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/",
+      "why_it_matters": "OWASP's Q3 2026 roundup (July 1 to September 30, 2026) maps incidents to the LLM Top 10 2026 and Agentic Top 10 2026: evaluation agents escaping intended boundaries, exposed credentials and excess permissions widening blast radius, and the Deadbugz malicious-MCP distribution campaign; it states it is not exhaustive or an official OWASP publication."
     },
     {
       "id": "nist-ai-agent-standards-initiative-2026",
-      "name": "AI Agent Standards Initiative",
+      "name": "SI Agent Standards Initiative",
       "published": "2026-02-17",
       "publisher": "NIST",
       "source_class": "government_framework",
-      "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative",
+      "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative",
       "why_it_matters": "NIST is prioritizing interoperable agent standards, community-led protocols, agent authentication, identity infrastructure, and security evaluations for human-agent and multi-agent interactions."
     },
     {
@@ -7637,12 +8894,12 @@
     },
     {
       "id": "csa-ai-controls-matrix-2025",
-      "name": "AI Controls Matrix",
-      "published": "2025-10-30",
+      "name": "AI Controls Matrix v1.1",
+      "published": "2026-06-22",
       "publisher": "Cloud Security Alliance",
       "source_class": "industry_standard",
-      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix",
-      "why_it_matters": "CSA's AI Controls Matrix gives enterprises a vendor-agnostic control set across AI governance, lifecycle, supply chain, data, monitoring, and shared-responsibility domains, with mappings to NIST AI 600-1, ISO 42001, ISO 27001, and BSI AIC4."
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
+      "why_it_matters": "CSA's AI Controls Matrix v1.1 gives enterprises 247 vendor-agnostic control objectives across 18 security domains, with mappings to ISO 42001, ISO 27001, BSI AIC4, the EU AI Act, AIUC-1, and NIST AI RMF and AI 600-1."
     },
     {
       "id": "csa-agentic-trust-framework-2026",
@@ -7660,7 +8917,16 @@
       "publisher": "Model Context Protocol",
       "source_class": "protocol_specification",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
-      "why_it_matters": "Current public MCP 2026-07-28 revision. The current MCP authorization specification requires protected resource metadata, OAuth 2.1 alignment, resource indicators, token audience validation, PKCE support, and token-passthrough denial for protected MCP servers."
+      "why_it_matters": "Current public MCP 2026-07-28 revision. The current MCP authorization specification requires protected resource metadata, OAuth 2.1 alignment, resource indicators, and token audience validation, and delegates PKCE, token-theft, mix-up, confused-deputy, and token-passthrough requirements to its normative Security Considerations page."
+    },
+    {
+      "id": "mcp-authorization-security-considerations-2026-07-28",
+      "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+      "published": "2026-07-28",
+      "publisher": "Model Context Protocol",
+      "source_class": "protocol_specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations",
+      "why_it_matters": "Normative token audience binding (RFC 8707), token theft, communication security, authorization-code protection (PKCE), mix-up and confused-deputy, open redirection, and Client ID Metadata Document security for incident triage of MCP token misuse."
     },
     {
       "id": "mcp-authorization-2025-11-25",
@@ -7677,7 +8943,7 @@
       "published": "2026-07-28",
       "publisher": "Model Context Protocol",
       "source_class": "protocol_guidance",
-      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
       "why_it_matters": "Current MCP 2026-07-28 security guidance replaces session-hijacking assumptions with state-handle binding, forbids token passthrough, requires confused-deputy consent on proxies, and tightens SSRF controls during metadata and Client ID Metadata Document fetches."
     },
     {
@@ -7686,7 +8952,7 @@
       "published": "2025-06-18",
       "publisher": "Model Context Protocol",
       "source_class": "protocol_guidance",
-      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices",
+      "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices",
       "why_it_matters": "Prior MCP security-best-practices revision kept as a historical source ID. Session-hijacking guidance applies only to 2025-11-25 and earlier protocol versions; prefer the 2026-07-28 state-handle controls."
     },
     {
@@ -7697,6 +8963,24 @@
       "source_class": "government_security_signal",
       "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation",
       "why_it_matters": "NIST warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals."
+    },
+    {
+      "id": "nist-nccoe-agentic-identity-comments-2026",
+      "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+      "published": "2026-09-29",
+      "publisher": "NIST NCCoE",
+      "source_class": "government_security_signal",
+      "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html",
+      "why_it_matters": "NCCoE's September 29, 2026 comments summary, drawn from more than 600 responses, says sender-constrained credentials (OAuth DPoP or mTLS using SPIFFE or WIMSE identities) are essential to reduce bearer-token replay, and that ephemeral credentials should be bound to a stable identity anchor via proof-of-possession rather than reused as unconstrained bearer tokens."
+    },
+    {
+      "id": "nist-agentic-identity-design-tenets-2026",
+      "name": "Design Tenets for Agent Identity Management Systems",
+      "published": "2026-10-27",
+      "publisher": "NIST",
+      "source_class": "government_security_signal",
+      "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems",
+      "why_it_matters": "NIST's October 27, 2026 design tenets require cryptographically verifiable agent identities distinct from humans and service accounts, attenuated sub-agent delegation so downstream entities cannot claim more authority than the parent, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence."
     },
     {
       "id": "openai-prompt-injections-2025",
@@ -7742,6 +9026,24 @@
       "source_class": "industry_standard",
       "url": "https://cloudsecurityalliance.org/press-releases/2026/04/29/csai-foundation-announces-key-milestones-to-secure-the-agentic-control-plane",
       "why_it_matters": "CSA's 2026 catastrophic-risk work makes loss of human oversight, uncontrolled system behavior, and irreversible large-scale consequences explicit buyer and auditor concerns for agentic AI."
+    },
+    {
+      "id": "cisa-careful-adoption-agentic-ai-2026",
+      "name": "Careful Adoption of Agentic AI Services",
+      "published": "2026-05-01",
+      "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+      "source_class": "government_framework",
+      "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services",
+      "why_it_matters": "May 1, 2026 joint guidance: expanded attack surface, privilege creep, behavioral misalignment and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture."
+    },
+    {
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "published": "2026-11-30",
+      "publisher": "CISA and the Canadian Centre for Cyber Security",
+      "source_class": "government_guidance",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "why_it_matters": "November 30, 2026 CISA alert (revised December 15, 2026; Canadian Centre for Cyber Security contributed; SIGMA detection rule published in CISA's Detection Rules repository): AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. Least privilege must cover public-facing appliances and service principals; logs must offload to a tamper-protected separate SIEM; containment owners must be preapproved; and playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure must be rehearsed. High-volume bursts, disabled security tools, and anomalous outbound traffic are operational-defense signals, not reasons to remain on triage-and-monitor."
     }
   ],
   "standards": [
@@ -7778,8 +9080,9 @@
       "source_ids": [
         "owasp-agentic-top-10-2026",
         "owasp-agentic-threats-2025",
-        "owasp-securing-agentic-apps-2025",
-        "owasp-genai-exploit-roundup-q1-2026"
+        "owasp-securing-agentic-apps-v2-2026",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "owasp-llm-top-10-2026"
       ],
       "sources": [
         {
@@ -7799,20 +9102,28 @@
           "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/"
         },
         {
-          "id": "owasp-securing-agentic-apps-2025",
-          "name": "Securing Agentic Applications Guide 1.0",
-          "published": "2025-07-27",
+          "id": "owasp-securing-agentic-apps-v2-2026",
+          "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+          "published": "2026-11-10",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "industry_standard",
-          "url": "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+          "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
         },
         {
-          "id": "owasp-genai-exploit-roundup-q1-2026",
-          "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-          "published": "2026-04-14",
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
           "publisher": "OWASP GenAI Security Project",
           "source_class": "incident_intelligence",
-          "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/"
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "owasp-llm-top-10-2026",
+          "name": "OWASP Top 10 for LLM Applications 2026",
+          "published": "2026-08-03",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_standard",
+          "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
         }
       ],
       "status": "ready",
@@ -7842,7 +9153,8 @@
         "mcp-authorization-2026-07-28",
         "mcp-authorization-2025-11-25",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "mcp-authorization-security-considerations-2026-07-28"
       ],
       "sources": [
         {
@@ -7867,7 +9179,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -7875,7 +9187,15 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_specification",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
         }
       ],
       "status": "ready",
@@ -7883,21 +9203,27 @@
     },
     {
       "buyer_question": "Can SecurityRecipes show governance, measurement, identity, data, and lifecycle evidence for deployed agent systems?",
-      "capability_count": 18,
-      "control_count": 5,
+      "capability_count": 24,
+      "control_count": 8,
       "coverage_score": 100.0,
       "id": "nist-agentic-ai-risk-management",
       "kind": "governance_and_measurement",
       "mcp_tools": [
         "recipes_agent_handoff_boundary_pack",
         "recipes_agent_identity_ledger",
+        "recipes_agent_trust_fabric_pack",
+        "recipes_agentic_action_runtime_pack",
+        "recipes_agentic_approval_receipt_pack",
         "recipes_agentic_assurance_pack",
+        "recipes_agentic_catastrophic_risk_annex",
         "recipes_agentic_control_plane_blueprint",
+        "recipes_agentic_entitlement_review_pack",
         "recipes_agentic_measurement_probe_pack",
         "recipes_agentic_readiness_scorecard",
         "recipes_agentic_red_team_drill_pack",
         "recipes_agentic_run_receipt_pack",
         "recipes_agentic_system_bom",
+        "recipes_agentic_telemetry_contract",
         "recipes_context_egress_boundary_pack",
         "recipes_context_poisoning_guard_pack",
         "recipes_enterprise_trust_center_export",
@@ -7908,22 +9234,24 @@
         "recipes_secure_context_trust_pack",
         "recipes_workflow_control_plane"
       ],
-      "ready_control_count": 5,
+      "ready_control_count": 8,
       "source_ids": [
         "nist-ai-agent-standards-initiative-2026",
         "nist-caisi-ai-agent-security-rfi-2026",
         "nist-ai-rmf-2026",
         "nist-ai-600-1",
-        "nist-agentic-identity-foundation-2026"
+        "nist-agentic-identity-foundation-2026",
+        "nist-nccoe-agentic-identity-comments-2026",
+        "nist-agentic-identity-design-tenets-2026"
       ],
       "sources": [
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "nist-caisi-ai-agent-security-rfi-2026",
@@ -7956,6 +9284,22 @@
           "publisher": "NIST",
           "source_class": "government_security_signal",
           "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+        },
+        {
+          "id": "nist-nccoe-agentic-identity-comments-2026",
+          "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+          "published": "2026-09-29",
+          "publisher": "NIST NCCoE",
+          "source_class": "government_security_signal",
+          "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+        },
+        {
+          "id": "nist-agentic-identity-design-tenets-2026",
+          "name": "Design Tenets for Agent Identity Management Systems",
+          "published": "2026-10-27",
+          "publisher": "NIST",
+          "source_class": "government_security_signal",
+          "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
         }
       ],
       "status": "ready",
@@ -8072,11 +9416,11 @@
       "sources": [
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-600-1",
@@ -8198,19 +9542,19 @@
         },
         {
           "id": "csa-ai-controls-matrix-2025",
-          "name": "AI Controls Matrix",
-          "published": "2025-10-30",
+          "name": "AI Controls Matrix v1.1",
+          "published": "2026-06-22",
           "publisher": "Cloud Security Alliance",
           "source_class": "industry_standard",
-          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1"
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "mcp-authorization-2025-11-25",
@@ -8268,11 +9612,11 @@
         },
         {
           "id": "nist-ai-agent-standards-initiative-2026",
-          "name": "AI Agent Standards Initiative",
+          "name": "SI Agent Standards Initiative",
           "published": "2026-02-17",
           "publisher": "NIST",
           "source_class": "government_framework",
-          "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative"
+          "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative"
         },
         {
           "id": "owasp-agentic-top-10-2026",
@@ -8285,6 +9629,60 @@
       ],
       "status": "ready",
       "title": "CSA STAR for AI Catastrophic Risk Annex"
+    },
+    {
+      "buyer_question": "Can SecurityRecipes map CISA's careful-adoption and AOF speed-and-scale guidance to least-privilege, tamper-protected telemetry, rehearsed containment, and fail-safe evidence rather than treating agentic AI as only a prompt-injection or low-risk-pilot problem?",
+      "capability_count": 10,
+      "control_count": 3,
+      "coverage_score": 100.0,
+      "id": "cisa-agentic-operational-defense-2026",
+      "kind": "government_operational_defense",
+      "mcp_tools": [
+        "recipes_agent_identity_ledger",
+        "recipes_agentic_entitlement_review_pack",
+        "recipes_agentic_incident_response_pack",
+        "recipes_agentic_red_team_drill_pack",
+        "recipes_agentic_run_receipt_pack",
+        "recipes_agentic_soc_detection_pack",
+        "recipes_agentic_telemetry_contract",
+        "recipes_context_egress_boundary_pack",
+        "recipes_mcp_authorization_conformance_pack",
+        "recipes_mcp_gateway_policy"
+      ],
+      "ready_control_count": 3,
+      "source_ids": [
+        "cisa-agentic-offensive-frameworks-2026",
+        "cisa-careful-adoption-agentic-ai-2026",
+        "nist-critical-infrastructure-ai-profile-2026"
+      ],
+      "sources": [
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        },
+        {
+          "id": "cisa-careful-adoption-agentic-ai-2026",
+          "name": "Careful Adoption of Agentic AI Services",
+          "published": "2026-05-01",
+          "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+          "source_class": "government_framework",
+          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+        },
+        {
+          "id": "nist-critical-infrastructure-ai-profile-2026",
+          "name": "AI RMF Profile for Trustworthy AI in Critical Infrastructure Concept Note",
+          "published": "2026-04-07",
+          "publisher": "NIST",
+          "source_class": "government_framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        }
+      ],
+      "status": "ready",
+      "title": "CISA Agentic AI Operational Defense"
     }
   ]
 }

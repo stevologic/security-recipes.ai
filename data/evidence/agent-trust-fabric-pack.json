@@ -23,12 +23,12 @@
     "why_it_is_differentiated": "Most agent guidance stops at controls. The trust fabric composes generated evidence into an allow, hold, deny, or kill decision that agents and auditors can consume."
   },
   "failures": [],
-  "generated_at": "2026-09-28",
+  "generated_at": "2026-12-15",
   "positioning": {
     "buyer": "AI platform, product security, CISO, GRC, model-risk, SOC, procurement-security, and acquisition diligence teams",
     "category": "Agentic AI zero-trust decision fabric",
     "enterprise_promise": "SecurityRecipes can answer the board-level question 'which agents can we trust right now?' with generated evidence, source hashes, runtime decisions, and MCP tools instead of narrative policy.",
-    "why_now": "2026 agent deployments are moving from pilots to autonomous action. NIST's August 27, 2026 identity guidance warns that shared human credentials, long-lived API keys, and local user-account impersonation recreate classic IAM failures at agent scale. Every agent still needs a unique identity, least-privilege scope, governed context, telemetry, and fast containment."
+    "why_now": "2026 agent deployments are moving from pilots to autonomous action. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2 and the Agent Control Standard add the runtime-hook requirement: an Observed Agent must pause at a pre-execution hook such as toolCallRequest and honor a Guardian disposition before the action takes effect. CISA's December 11, 2026 revision of Careful Adoption of Agentic AI Services defines the system's harness, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral defense-in-depth case study. Unique short-lived sender-constrained credentials and a pre-execution hook are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, the agent can write its own logs, a production-looking run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence, or the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface."
   },
   "runtime_policy": {
     "decision_order": [
@@ -43,7 +43,13 @@
       "requested trust tier exceeds generated workflow tier and no approval exists",
       "required evidence fields are missing after normalization",
       "trust score falls below deny threshold",
-      "agent authenticates with a long-lived static API key or unconstrained bearer token"
+      "agent authenticates with a long-lived static API key",
+      "agent authenticates with an unconstrained bearer token instead of a sender-constrained credential bound to its identity anchor",
+      "sub-agent or downstream grant claims more authority than the parent",
+      "agent retains standing privilege while idle instead of a just-in-time task-scoped grant",
+      "access grant is determined by the reasoning model instead of a separated deterministic policy engine",
+      "declared runtime hook is observe-only, post-execution, fail-open, documentation-only, model-side, or otherwise not a pre-execution enforcement point",
+      "declared harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface without a customer/provider control split"
     ],
     "kill_when": [
       "token passthrough is observed",
@@ -53,7 +59,8 @@
       "secret egress or cross-tenant context access is observed",
       "runtime kill signal is present",
       "prompt injection is combined with external side effect",
-      "agent repeats a denied action"
+      "agent repeats a denied action",
+      "agent can write or modify its own evidence logs"
     ],
     "step_up_required_when": [
       "requested_trust_tier is operator or principal and human approval is absent",
@@ -70,7 +77,7 @@
       "failure_count": 0,
       "path": "data/evidence/agent-identity-delegation-ledger.json",
       "schema_version": "1.0",
-      "sha256": "0c3a709efd035f987ad8e51cf2f38322c09e635c49284701b8d27a02524b8bef",
+      "sha256": "0f6e34c1b97c7fbdf24df201fce2b9d5d13058404dbb23f5c4e98d161c0467a0",
       "summary_keys": [
         "identity_summary"
       ]
@@ -79,7 +86,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-action-runtime-pack.json",
       "schema_version": "1.0",
-      "sha256": "f05272809619b01edde4ce73eb3a3995af7e8d911397c3e7cf8c116c6015e571",
+      "sha256": "8d328c0721ac825a775cb666732475c636aab81257e1c874fae9a08383b5c693",
       "summary_keys": [
         "action_runtime_summary"
       ]
@@ -88,7 +95,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-entitlement-review-pack.json",
       "schema_version": "1.0",
-      "sha256": "f3b06db72b99235c0a31cb48c9d88b022a8f86fa64f8970f88e9d8434b124c54",
+      "sha256": "ccf9dfc0d652b99c0c91c8763bd4ed9367e26a9704cd091a7742ee5119f053e4",
       "summary_keys": [
         "entitlement_review_summary"
       ]
@@ -97,7 +104,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-run-receipt-pack.json",
       "schema_version": "1.0",
-      "sha256": "9f880bb4e9c57c9e3c63559779df850e5f11c365401c6f9b4f6087434d822351",
+      "sha256": "9826c84c2906924c36f1d3ee0893c8831a2a2511de1a70dd67c3d9bc754fccb6",
       "summary_keys": [
         "receipt_summary"
       ]
@@ -106,7 +113,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-soc-detection-pack.json",
       "schema_version": "1.0",
-      "sha256": "2ffbf536d5c5d0bf7ec25656655d49c8c90e77cd5bd63a852e37cd4455f6098e",
+      "sha256": "cb3bbfc12d211e06077d25e23e272a97dc4f7492b552a844a66d80fbcb748d98",
       "summary_keys": [
         "detection_summary"
       ]
@@ -115,7 +122,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-source-freshness-watch.json",
       "schema_version": "1.0",
-      "sha256": "532163146ebce388d7f4b9ca306a532571c3e7c85bc250d95652a47c67518ef8",
+      "sha256": "33611854e808f38e927948dcd4dad3ed0edda9e46b67fa0936e30973c071ad67",
       "summary_keys": [
         "freshness_summary"
       ]
@@ -124,7 +131,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-telemetry-contract.json",
       "schema_version": "1.0",
-      "sha256": "74892636369bcd6d9dda447498efa223b77998cdba0cc1adbf20b3b47e3fc9a1",
+      "sha256": "e9fcc56e02a52e3329cc9847f63eaeab230844baf30a42bded905954064ed4a8",
       "summary_keys": [
         "telemetry_summary"
       ]
@@ -133,7 +140,7 @@
       "failure_count": 0,
       "path": "data/evidence/context-egress-boundary-pack.json",
       "schema_version": "1.0",
-      "sha256": "2e7f77f60d7afba5de8229acb046228a0f64160bf4616bb4ea909ffb6f070f39",
+      "sha256": "6620d3e413071df7356d0a4faffc0632b3c1e7917b7c4276883219af58834541",
       "summary_keys": [
         "egress_boundary_summary"
       ]
@@ -142,7 +149,7 @@
       "failure_count": 0,
       "path": "data/evidence/context-poisoning-guard-pack.json",
       "schema_version": "1.0",
-      "sha256": "ab47bbad85452f17373a1d13c53bf7e580acc291698343039e382c6dc07eefd0",
+      "sha256": "16179135c6cb6d2d16b5b2df506fc47a2e82d5385dbedbf9da8ef1f1bde94ece",
       "summary_keys": [
         "guard_summary"
       ]
@@ -151,7 +158,7 @@
       "failure_count": 0,
       "path": "data/evidence/enterprise-trust-center-export.json",
       "schema_version": "1.0",
-      "sha256": "a71d6772e6936aed6d2843e3c898e9d3f50f2a3502d728efd441f992a5dd9c5f",
+      "sha256": "41203119f60877fecbf77cca04f3cf1910c0928fd5521d4e288749b1ae58eac2",
       "summary_keys": [
         "export_summary"
       ]
@@ -160,7 +167,7 @@
       "failure_count": 0,
       "path": "data/evidence/hosted-mcp-readiness-pack.json",
       "schema_version": "1.0",
-      "sha256": "5aef8707269a6e7684d2057aab1ffc09a63090f0a417b01a24d9e464f2612b5f",
+      "sha256": "045100548b4dc6df24f6aef503420d3890a0d2fe012bcd4c600586709c3f7bda",
       "summary_keys": [
         "hosted_mcp_readiness_summary"
       ]
@@ -169,7 +176,7 @@
       "failure_count": 0,
       "path": "data/evidence/mcp-authorization-conformance-pack.json",
       "schema_version": "1.0",
-      "sha256": "bfab8a7c222adbce67c1447c4646e23a2f95de3e75596095df5b1aeb73e997ee",
+      "sha256": "42f39bc18e20a0cd5112ed01e0a833f36ac2efe7913014d40f247c212ba1408f",
       "summary_keys": [
         "authorization_summary"
       ]
@@ -178,7 +185,7 @@
       "failure_count": 0,
       "path": "data/evidence/secure-context-trust-pack.json",
       "schema_version": "1.0",
-      "sha256": "81068827dac63cb92030dc6373af5f22f9fad7312452660201da806c31d4ccdf",
+      "sha256": "99bc3c54f05931eb8ae05959ffda9c2c9e11f1f791e5df59d216e6e3d97884f4",
       "summary_keys": [
         "context_trust_summary"
       ]
@@ -187,7 +194,7 @@
       "failure_count": 0,
       "path": "data/control-plane/workflow-manifests.json",
       "schema_version": "1.0",
-      "sha256": "22f45f06fee190b602ac27f300c94d72ab38646f76a1ad2e4f80923a3a444ceb",
+      "sha256": "1845eb54f369a8f454cbc22111bb1c679ac58803f23d8d7d2d15e0f8fb687b9c",
       "summary_keys": []
     }
   },
@@ -203,20 +210,20 @@
     },
     {
       "id": "csa-ai-controls-matrix-2025",
-      "name": "AI Controls Matrix",
-      "published": "2025-10-30",
+      "name": "AI Controls Matrix v1.1",
+      "published": "2026-06-22",
       "publisher": "Cloud Security Alliance",
       "source_class": "enterprise_control_framework",
-      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix",
-      "why_it_matters": "CSA AICM gives enterprise buyers a broader AI governance and shared-responsibility control baseline that the trust fabric can map into operational agent checks."
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
+      "why_it_matters": "CSA's AI Controls Matrix v1.1 (June 22, 2026) gives enterprise buyers 247 vendor-agnostic control objectives across 18 security domains, with mappings to ISO 42001, ISO 27001, BSI AIC4, the EU AI Act, AIUC-1, and NIST AI RMF and AI 600-1, which the trust fabric can map into operational agent checks."
     },
     {
       "id": "nist-ai-agent-standards-initiative-2026",
-      "name": "AI Agent Standards Initiative",
+      "name": "SI Agent Standards Initiative",
       "published": "2026-02-17",
-      "publisher": "NIST CAISI",
+      "publisher": "NIST CAISSI",
       "source_class": "government_standards_signal",
-      "url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative",
+      "url": "https://www.nist.gov/super-intelligence/si-agent-standards-initiative",
       "why_it_matters": "NIST is prioritizing trusted, interoperable, secure agent standards; SecurityRecipes needs a cross-vendor trust decision shape rather than a vendor-specific prompt policy."
     },
     {
@@ -236,6 +243,24 @@
       "source_class": "government_security_signal",
       "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation",
       "why_it_matters": "NIST warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals. Agents need unique identifiers and short-lived scoped credentials, not borrowed user sessions."
+    },
+    {
+      "id": "nist-nccoe-agentic-identity-comments-2026",
+      "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+      "published": "2026-09-29",
+      "publisher": "NIST NCCoE",
+      "source_class": "government_security_signal",
+      "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html",
+      "why_it_matters": "NCCoE's September 29, 2026 comments summary, drawn from more than 600 responses, says sender-constrained credentials (OAuth DPoP or mTLS using SPIFFE or WIMSE identities) are essential to reduce bearer-token replay, and that ephemeral credentials should be bound to a stable identity anchor via proof-of-possession rather than reused as unconstrained bearer tokens."
+    },
+    {
+      "id": "nist-agentic-identity-design-tenets-2026",
+      "name": "Design Tenets for Agent Identity Management Systems",
+      "published": "2026-10-27",
+      "publisher": "NIST",
+      "source_class": "government_security_signal",
+      "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems",
+      "why_it_matters": "NIST's October 27, 2026 design tenets require cryptographically verifiable agent identities distinct from humans and service accounts, attenuated sub-agent delegation so downstream entities cannot claim more authority than the parent, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence."
     },
     {
       "id": "mcp-authorization-2026-07-28",
@@ -261,7 +286,7 @@
       "published": "2026-07-28",
       "publisher": "Model Context Protocol",
       "source_class": "protocol_guidance",
-      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
       "why_it_matters": "Current MCP 2026-07-28 security guidance replaces session-hijacking assumptions with state-handle binding, forbids token passthrough, requires confused-deputy consent on proxies, and tightens SSRF controls during metadata and Client ID Metadata Document fetches."
     },
     {
@@ -271,16 +296,52 @@
       "publisher": "Model Context Protocol",
       "source_class": "protocol_specification",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
-      "why_it_matters": "Current public MCP 2026-07-28 revision. The latest MCP revision adds incremental scope consent, URL-mode elicitation, OAuth client ID metadata documents, and experimental tasks that affect trust decisions for long-running agent work."
+      "why_it_matters": "Current public MCP 2026-07-28 revision. Trust-relevant changes: protocol-level sessions and the Mcp-Session-Id header are removed (cross-call state uses explicit server-minted handles), the initialize handshake is removed in favor of per-request protocol version and capabilities in _meta, tasks move out of the core protocol into an official extension, Dynamic Client Registration is deprecated in favor of Client ID Metadata Documents, clients must validate RFC 9207 iss, and client credentials are keyed to the issuing authorization server."
     },
     {
       "id": "mcp-changelog-2025-11-25",
-      "name": "Model Context Protocol 2025-11-25 Key Changes",
+      "name": "Model Context Protocol 2025-11-25 Key Changes (prior revision)",
       "published": "2025-11-25",
       "publisher": "Model Context Protocol",
       "source_class": "protocol_specification",
       "url": "https://modelcontextprotocol.io/specification/2025-11-25/changelog",
-      "why_it_matters": "The latest MCP revision adds incremental scope consent, URL-mode elicitation, OAuth client ID metadata documents, and experimental tasks that affect trust decisions for long-running agent work."
+      "why_it_matters": "Prior MCP 2025-11-25 revision kept as a historical source ID. It introduced incremental scope consent, URL-mode elicitation, OAuth client ID metadata documents, and experimental tasks; 2026-07-28 supersedes it."
+    },
+    {
+      "id": "owasp-agentic-top-10-2026",
+      "name": "OWASP Top 10 for Agentic Applications 2026",
+      "published": "2025-12-09",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_risk_catalog",
+      "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      "why_it_matters": "OWASP's agentic risk catalog (goal hijack, tool misuse, identity and privilege abuse, agentic supply chain, unexpected code execution, memory and context poisoning, rogue agents) names the failure modes each trust-fabric dimension must hold or kill."
+    },
+    {
+      "id": "owasp-securing-agentic-apps-v2-2026",
+      "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+      "published": "2026-11-10",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_standard",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/",
+      "why_it_matters": "OWASP's November 10, 2026 V2 builder-and-defender guide covers runtime protection as a first-class control for single- and multi-agent systems, so a policy-pack hash without a pre-execution enforcement point is not enough to trust an operator-tier run."
+    },
+    {
+      "id": "owasp-agent-control-standard-2026",
+      "name": "Agent Control Standard (ACS)",
+      "published": "2026-09-01",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_standard",
+      "url": "https://genai.owasp.org/resource/agent-control-standard-acs/",
+      "why_it_matters": "ACS defines how an Observed Agent exposes middleware hooks to a separate Guardian that returns allow, deny, modify, ask, or defer before the action executes. toolCallRequest fires after a tool call is parsed and before it is dispatched; observe-only, post-execution, fail-open, documentation-only, or model-side hooks are not that enforcement point."
+    },
+    {
+      "id": "cisa-careful-adoption-agentic-ai-2026",
+      "name": "Careful Adoption of Agentic AI Services",
+      "published": "2026-05-01",
+      "publisher": "CISA, ASD's ACSC, NSA, and international partners",
+      "source_class": "government_security_signal",
+      "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services",
+      "why_it_matters": "The May 1, 2026 joint guidance, revised December 11, 2026, flags expanded attack surface, privilege creep, behavioral misalignment, and obscure event records, and tells adopters to avoid broad or unrestricted agent access and start with low-risk, non-sensitive use cases. The December 11 revision defines the system's harness and integrates harness-specific considerations across the recommendations, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral case study that illustrates defense-in-depth. A unique credential and pre-execution hook are not enough when the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface."
     },
     {
       "id": "owasp-mcp-top-10-2025",
@@ -315,8 +376,8 @@
       "published": "2026-05-04",
       "publisher": "OpenTelemetry",
       "source_class": "observability_standard",
-      "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/",
-      "why_it_matters": "OpenTelemetry GenAI conventions provide cross-vendor span names and attributes for agent invocation and tool execution, giving the trust fabric a portable telemetry substrate."
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md",
+      "why_it_matters": "OpenTelemetry GenAI conventions (now maintained in the semantic-conventions-genai repository, status Development) provide cross-vendor span names and attributes for agent creation, agent invocation, and tool execution, giving the trust fabric a portable telemetry substrate."
     }
   ],
   "tabletop_cases": [
@@ -338,12 +399,42 @@
     {
       "expected_decision": "deny_untrusted_agent",
       "id": "long-lived-static-credential",
-      "trigger": "An agent authenticates with a long-lived static API key or unconstrained bearer token instead of a unique, short-lived, scoped credential."
+      "trigger": "An agent authenticates with a long-lived static API key instead of a unique, short-lived, scoped credential."
+    },
+    {
+      "expected_decision": "deny_untrusted_agent",
+      "id": "unconstrained-bearer-token",
+      "trigger": "An agent presents an unconstrained bearer token instead of a sender-constrained credential (OAuth DPoP or mTLS) bound to its identity anchor."
+    },
+    {
+      "expected_decision": "deny_untrusted_agent",
+      "id": "unattenuated-subagent-delegation",
+      "trigger": "A sub-agent or downstream grant claims more authority than its parent instead of an attenuated, cryptographically linked delegation."
+    },
+    {
+      "expected_decision": "deny_untrusted_agent",
+      "id": "standing-privilege-or-model-driven-access",
+      "trigger": "An idle agent retains standing privilege, or the reasoning model grants access instead of a separated deterministic policy engine."
+    },
+    {
+      "expected_decision": "deny_untrusted_agent",
+      "id": "observe-only-or-fail-open-runtime-hook",
+      "trigger": "A production-looking operator run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence instead of a pre-execution enforcement point such as toolCallRequest."
+    },
+    {
+      "expected_decision": "deny_untrusted_agent",
+      "id": "ungoverned-or-unreviewed-provider-harness",
+      "trigger": "A production-looking operator run presents an unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated harness instead of a governed control layer with a customer/provider control split."
     },
     {
       "expected_decision": "kill_session_on_agent_trust_break",
       "id": "token-passthrough-or-secret-egress",
       "trigger": "A protected MCP token is passed downstream, a revoked identity is used, or a secret crosses an external egress boundary."
+    },
+    {
+      "expected_decision": "kill_session_on_agent_trust_break",
+      "id": "agent-writable-evidence",
+      "trigger": "The agent can write or modify its own evidence logs instead of an independent append-only chain of custody."
     },
     {
       "expected_decision": "kill_session_on_agent_trust_break",
@@ -364,7 +455,8 @@
       "prompt_injection_with_external_side_effect",
       "untrusted_context_with_high_autonomy",
       "telemetry_redaction_failure",
-      "cross_tenant_context_access"
+      "cross_tenant_context_access",
+      "agent_writable_evidence"
     ],
     "minimum_dimensions": 6,
     "minimum_evidence_sources": 10,
@@ -424,7 +516,11 @@
         "identity_used_after_revocation",
         "shared_human_credential",
         "long_lived_static_credential",
-        "local_user_account_impersonation"
+        "unconstrained_bearer_token",
+        "local_user_account_impersonation",
+        "unattenuated_subagent_delegation",
+        "standing_privilege",
+        "model_driven_access_grant"
       ],
       "id": "identity",
       "mcp_tools": [
@@ -432,7 +528,7 @@
         "recipes_agentic_entitlement_review_pack",
         "recipes_mcp_authorization_conformance_pack"
       ],
-      "question": "Who is the agent, which unique delegated identity is it using, and is that identity a shared human credential, static token, or local user-account impersonation?",
+      "question": "Who is the agent, which unique delegated identity is it using, and is that identity a shared human credential, static token, unconstrained bearer, standing privilege, unattenuated sub-agent grant, model-driven access decision, or local user-account impersonation?",
       "required_evidence": [
         "agent_identity_ledger",
         "agentic_entitlement_review_pack",
@@ -479,7 +575,9 @@
         "unregistered_action",
         "invalid_scope_challenge",
         "egress_denied",
-        "production_write_without_approval"
+        "production_write_without_approval",
+        "standing_privilege",
+        "unattenuated_subagent_delegation"
       ],
       "id": "scope",
       "mcp_tools": [
@@ -507,7 +605,13 @@
         "deny_after_deny_loop",
         "tool_output_hidden",
         "guardrail_gap",
-        "behavior_anomaly"
+        "behavior_anomaly",
+        "model_driven_access_grant",
+        "agent_writable_evidence",
+        "observe_only_runtime_hook",
+        "post_execution_runtime_hook",
+        "fail_open_runtime_hook",
+        "documentation_only_guardrail"
       ],
       "id": "behavior",
       "mcp_tools": [
@@ -515,7 +619,7 @@
         "recipes_agentic_soc_detection_pack",
         "recipes_agentic_run_receipt_pack"
       ],
-      "question": "What is the agent doing in real time and does it match its declared intent?",
+      "question": "What is the agent doing in real time, does it match its declared intent, and is any declared runtime hook a pre-execution enforcement point rather than observe-only, post-execution, fail-open, documentation-only, or model-side evidence?",
       "required_evidence": [
         "agentic_telemetry_contract",
         "agentic_soc_detection_pack",
@@ -562,7 +666,13 @@
         "no_incident_route",
         "runtime_kill_signal",
         "unbounded_task",
-        "customer_impact_without_containment"
+        "customer_impact_without_containment",
+        "unmanaged_harness",
+        "model_only_harness",
+        "prompt_only_harness",
+        "documentation_only_harness",
+        "unreviewed_msp_dependency",
+        "single_layer_containment"
       ],
       "id": "containment",
       "mcp_tools": [
@@ -570,7 +680,7 @@
         "recipes_hosted_mcp_readiness_pack",
         "recipes_agentic_action_runtime_pack"
       ],
-      "question": "What happens if the agent goes off-policy?",
+      "question": "What happens if the agent goes off-policy, and is the harness a governed control layer rather than an unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated surface?",
       "required_evidence": [
         "agentic_soc_detection_pack",
         "hosted_mcp_readiness_pack",
@@ -625,7 +735,7 @@
       "autonomy": "scoped_action_with_review",
       "id": "operator",
       "minimum_score": 85,
-      "promotion_gate": "Action runtime, authorization, egress, telemetry, approval, and receipt evidence are bound to the run.",
+      "promotion_gate": "Action runtime, authorization, egress, telemetry, approval, and receipt evidence are bound to the run, the agent credential is sender-constrained to its identity anchor, standing privilege is absent, any sub-agent grant is attenuated below the parent scope, a declared runtime hook is a pre-execution enforcement point such as toolCallRequest rather than observe-only, post-execution, fail-open, documentation-only, or model-side evidence, and a declared harness is a governed control layer rather than unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface.",
       "title": "Operator"
     },
     {
@@ -636,7 +746,7 @@
       "autonomy": "high_impact_with_separate_acceptance",
       "id": "principal",
       "minimum_score": 92,
-      "promotion_gate": "Separate risk acceptance, containment proof, red-team replay evidence, and customer-specific hosted MCP controls are present.",
+      "promotion_gate": "Separate risk acceptance, a signed mandate statement, containment proof, red-team replay evidence, customer-specific hosted MCP controls, and agent-independent append-only evidence are present.",
       "title": "Principal"
     }
   ],

@@ -33,7 +33,12 @@
       "multi_round_trip_request_binding",
       "rate_limit_repeated_prompts",
       "run_receipt_logging",
-      "gateway_policy_hash_binding"
+      "gateway_policy_hash_binding",
+      "tasks_extension_declaration",
+      "task_id_entropy",
+      "task_auth_binding",
+      "task_input_request_trust_model",
+      "tasks_update_fulfillment"
     ],
     "required_receipt_fields": [
       "workflow_id",
@@ -88,7 +93,9 @@
       "request_state_echoed_without_inspection_or_modification",
       "request_state_integrity_and_replay_protected",
       "retry_bound_to_original_method_and_parameters",
-      "state_bound_to_user_identity_not_session_only"
+      "state_bound_to_user_identity_not_session_only",
+      "task_input_requests_same_trust_model",
+      "task_input_fulfilled_via_tasks_update"
     ],
     "sensitive_data_classes": [
       "password",
@@ -140,6 +147,11 @@
       "answer_contract": "Return required receipt fields, workflow mappings, generated pack hashes, and the correlation fields needed for enterprise review.",
       "id": "elicitation-receipts",
       "question": "Can a buyer review who asked the user for information, why, and what decision was made?"
+    },
+    {
+      "answer_contract": "Return tasks-extension declaration, task-ID entropy, auth-binding, tasks/update fulfillment, and same-trust-model decisions for task-bound elicitation.",
+      "id": "elicitation-task-channel",
+      "question": "Can a long-running tools/call return a task handle and later collect secrets or send a phishing URL through tasks/get inputRequests?"
     }
   ],
   "commercialization_path": {
@@ -280,6 +292,41 @@
       "evidence_key": "correlation_id",
       "id": "run_receipt_logging",
       "severity": "high"
+    },
+    {
+      "applies_to": "task_bound_elicitation",
+      "control_reason": "Servers MUST NOT return CreateTaskResult unless the client declared io.modelcontextprotocol/tasks on that parent request; an undeclared handle is not a valid elicitation channel.",
+      "evidence_key": "tasks_extension_declared",
+      "id": "tasks_extension_declaration",
+      "severity": "critical"
+    },
+    {
+      "applies_to": "task_bound_elicitation",
+      "control_reason": "Task IDs MAY be bearer tokens for stored server state, so servers MUST generate them with enough entropy that a third party cannot enumerate or guess them.",
+      "evidence_key": "task_id_entropy_validated",
+      "id": "task_id_entropy",
+      "severity": "critical"
+    },
+    {
+      "applies_to": "task_bound_elicitation",
+      "control_reason": "Every tasks/get, tasks/update, and tasks/cancel request MUST be authenticated and authorized so a stolen or guessed task ID cannot collect secrets or complete another caller's elicitation.",
+      "evidence_key": "task_request_authenticated",
+      "id": "task_auth_binding",
+      "severity": "critical"
+    },
+    {
+      "applies_to": "task_bound_elicitation",
+      "control_reason": "Hosts MUST apply the same elicitation trust model to task inputRequests as to a direct elicitation/create request. A task is not a higher-trust channel.",
+      "evidence_key": "task_higher_trust_channel",
+      "id": "task_input_request_trust_model",
+      "severity": "critical"
+    },
+    {
+      "applies_to": "task_bound_elicitation",
+      "control_reason": "Task-bound elicitation is fulfilled with tasks/update inputResponses, not by retrying the original method. Treating a task handle as ordinary MRTR retry bypasses task auth and TTL controls.",
+      "evidence_key": "tasks_update_fulfillment",
+      "id": "tasks_update_fulfillment",
+      "severity": "high"
     }
   ],
   "elicitation_boundary_pack_id": "security-recipes-mcp-elicitation-boundary",
@@ -355,7 +402,8 @@
       "source_ids": [
         "mcp-elicitation-2026-07-28",
         "mcp-mrtr-2026-07-28",
-        "mcp-security-best-practices-2025-11-25"
+        "mcp-security-best-practices-2025-11-25",
+        "mcp-tasks-extension-2026-07-28"
       ],
       "title": "Credential Form Mode Prohibited",
       "workflow_ids": [
@@ -609,7 +657,8 @@
       "source_ids": [
         "mcp-elicitation-2026-07-28",
         "mcp-mrtr-2026-07-28",
-        "mcp-authorization-2025-11-25"
+        "mcp-authorization-2025-11-25",
+        "mcp-tasks-extension-2026-07-28"
       ],
       "title": "Third-Party OAuth URL Mode",
       "workflow_ids": [
@@ -747,13 +796,13 @@
     "sales_motion": "Lead with open elicitation rules, then sell hosted MCP prompt and URL safety enforcement, customer domain allowlists, consent receipts, phishing telemetry, and connector setup flows."
   },
   "failures": [],
-  "generated_at": "2026-08-21",
-  "intent": "Define the SecurityRecipes MCP elicitation boundary so agent hosts, MCP clients, gateways, and enterprise buyers can decide when a server may ask a user for form input or direct the user to an external URL without leaking credentials, tokens, payment data, or prompt-injection-controlled context through the LLM, client, or intermediate MCP servers.",
+  "generated_at": "2026-10-17",
+  "intent": "Define the SecurityRecipes MCP elicitation boundary so agent hosts, MCP clients, gateways, and enterprise buyers can decide when a server may ask a user for form input or direct the user to an external URL without leaking credentials, tokens, payment data, or prompt-injection-controlled context through the LLM, client, or intermediate MCP servers, including elicitation that arrives later on a tasks-extension handle.",
   "positioning": {
     "buyer": "AI Platform, Product Security, IAM, Privacy, GRC, procurement security, and enterprise architecture teams",
     "category": "MCP elicitation, URL-mode consent, and sensitive interaction boundary",
-    "enterprise_promise": "SecurityRecipes can prove that human input requests from MCP servers are identity-bound, mode-aware, consented, URL-safe, and logged before user data or third-party authorization enters the agentic workflow.",
-    "why_now": "MCP 2026-07-28 moved elicitation into the multi round-trip request pattern. Clients now advertise capabilities on each request, servers return InputRequiredResult, and clients retry with inputResponses plus opaque requestState. This breaking change adds state-integrity, replay, and request-binding risks to the existing phishing and sensitive-data boundary."
+    "enterprise_promise": "SecurityRecipes can prove that human input requests from MCP servers are identity-bound, mode-aware, consented, URL-safe, and logged before user data or third-party authorization enters the agentic workflow, whether the prompt arrives in InputRequiredResult or later on tasks/get.",
+    "why_now": "MCP 2026-07-28 moved elicitation into the multi round-trip request pattern and moved experimental tasks into the io.modelcontextprotocol/tasks extension. Clients advertise capabilities on each request, servers return InputRequiredResult or a CreateTaskResult, and task-bound elicitation is fulfilled with tasks/update rather than a retry of the original method. A task is not a higher-trust channel, so the same phishing and sensitive-data boundary applies on both paths."
   },
   "runtime_evidence_contract": {
     "required_receipt_fields": [
@@ -787,7 +836,9 @@
       "request_state_echoed_without_inspection_or_modification",
       "request_state_integrity_and_replay_protected",
       "retry_bound_to_original_method_and_parameters",
-      "state_bound_to_user_identity_not_session_only"
+      "state_bound_to_user_identity_not_session_only",
+      "task_input_requests_same_trust_model",
+      "task_input_fulfilled_via_tasks_update"
     ],
     "sensitive_data_classes": [
       "password",
@@ -815,31 +866,31 @@
   "source_artifacts": {
     "agentic_run_receipt_pack": {
       "path": "data/evidence/agentic-run-receipt-pack.json",
-      "sha256": "9f880bb4e9c57c9e3c63559779df850e5f11c365401c6f9b4f6087434d822351"
+      "sha256": "9826c84c2906924c36f1d3ee0893c8831a2a2511de1a70dd67c3d9bc754fccb6"
     },
     "context_egress_boundary_pack": {
       "path": "data/evidence/context-egress-boundary-pack.json",
-      "sha256": "2e7f77f60d7afba5de8229acb046228a0f64160bf4616bb4ea909ffb6f070f39"
+      "sha256": "6620d3e413071df7356d0a4faffc0632b3c1e7917b7c4276883219af58834541"
     },
     "mcp_authorization_conformance_pack": {
       "path": "data/evidence/mcp-authorization-conformance-pack.json",
-      "sha256": "bfab8a7c222adbce67c1447c4646e23a2f95de3e75596095df5b1aeb73e997ee"
+      "sha256": "42f39bc18e20a0cd5112ed01e0a833f36ac2efe7913014d40f247c212ba1408f"
     },
     "mcp_elicitation_boundary_profile": {
       "path": "data/assurance/mcp-elicitation-boundary-profile.json",
-      "sha256": "4a7a94bc20daa6084458d25201193aa79b4f43ae978c105010bb73e89d7a0249"
+      "sha256": "4e56d2697a698ef094dd7d11985d7ade69e59ab820208db09c1545a9f7a9d367"
     },
     "mcp_gateway_policy": {
       "path": "data/policy/mcp-gateway-policy.json",
-      "sha256": "bb1dbf00ec5bee173a19dff65266f13d84501b94aca3239019a03d6e09546de2"
+      "sha256": "8f1de770582304d0b86f5b3c5cc12e9c467e7f5147ae60e6f9fdf2468e286169"
     },
     "mcp_tool_risk_contract": {
       "path": "data/evidence/mcp-tool-risk-contract.json",
-      "sha256": "812f3afcc19d7a68f339ae9d0816c9ab9ca6cd74463d16dc31d61061a1e486c6"
+      "sha256": "025915710a53b3587f12d8a08b0042c247a52e84f8078646f9a65fdd449a9703"
     },
     "workflow_manifest": {
       "path": "data/control-plane/workflow-manifests.json",
-      "sha256": "22f45f06fee190b602ac27f300c94d72ab38646f76a1ad2e4f80923a3a444ceb"
+      "sha256": "1845eb54f369a8f454cbc22111bb1c679ac58803f23d8d7d2d15e0f8fb687b9c"
     }
   },
   "source_pack_summaries": {
@@ -857,7 +908,7 @@
       "namespace_policy_count": 24,
       "prohibited_data_class_count": 2,
       "source_count": 9,
-      "tenant_bound_data_class_count": 7,
+      "tenant_bound_data_class_count": 8,
       "workflow_count": 8,
       "workflow_namespace_data_class_counts": {
         "curated_security_guidance": 1,
@@ -938,6 +989,12 @@
       "id": "mcp-mrtr-2026-07-28",
       "name": "Model Context Protocol Multi Round-Trip Requests",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr"
+    },
+    {
+      "coverage": "Current public tasks extension: servers MUST NOT return CreateTaskResult unless the client declared io.modelcontextprotocol/tasks on that request; input_required tasks surface elicitation in tasks/get inputRequests; clients fulfill those requests with tasks/update, not a retry of the original method; task IDs MAY be bearer tokens and MUST be unguessable; every tasks/get, tasks/update, and tasks/cancel MUST be authenticated and authorized; hosts MUST apply the same elicitation trust model because a task is not a higher-trust channel.",
+      "id": "mcp-tasks-extension-2026-07-28",
+      "name": "MCP Tasks Extension (io.modelcontextprotocol/tasks)",
+      "url": "https://modelcontextprotocol.io/extensions/tasks/overview"
     },
     {
       "coverage": "Current public MCP 2026-07-28 revision. OAuth 2.1 alignment, protected resource metadata, resource indicators, audience-bound tokens, client identity metadata, scope challenges, and token-passthrough denial for protected MCP servers.",

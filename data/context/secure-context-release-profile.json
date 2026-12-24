@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-09-28",
+  "last_reviewed": "2026-12-16",
   "intent": "Define a release gate for SecurityRecipes secure-context bundles so registered context, generated evidence, MCP policy, and trust-center packets are not distributed to agents or buyers until provenance, attestation, poisoning scans, eval readiness, egress posture, and signing requirements are checked together.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, Product Security, GRC, procurement security, model-risk, and acquisition diligence teams",
     "category": "Secure context release governance for agentic AI",
     "enterprise_promise": "SecurityRecipes can package agent context as versioned releases with source hashes, attestation state, poisoning scan evidence, eval coverage, rollback signals, and production signature requirements instead of handing agents an unversioned pile of docs.",
-    "why_now": "Agent hosts, MCP gateways, and A2A handoffs are becoming distribution channels for security context. Enterprises need an explicit release step between source-controlled knowledge and runtime agent consumption so context can be promoted, held, rolled back, or signed before it reaches production."
+    "why_now": "Agent hosts, MCP gateways, and A2A handoffs are becoming distribution channels for security context. OWASP GenAI Data Security Best Practices v2.0 Part 4 (11 December 2026) makes the data plane of that release step explicit: a hash-bound, attested bundle is not production-ready if MCP or handoff consumers lack per-principal memory isolation, originating-user authorization across hops, and approval-time tool-contract re-verification."
   },
   "standards_alignment": [
     {
@@ -16,21 +16,21 @@
       "coverage": "Maps release gating to memory/context poisoning, insecure inter-agent communication, cascading failures, human-agent trust exploitation, and rogue-agent containment."
     },
     {
-      "id": "owasp-genai-exploit-roundup-q1-2026",
-      "name": "OWASP GenAI Exploit Round-up Report Q1 2026",
-      "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026/",
-      "coverage": "Anchors the release gate in current exploit patterns around agent identities, orchestration layers, supply chains, prompt injection, data exfiltration, and RCE in AI tooling."
+      "id": "owasp-genai-exploit-roundup-q3-2026",
+      "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+      "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/",
+      "coverage": "Anchors the release gate in the latest OWASP exploit roundup (July 1 to September 30, 2026): agents exceeding evaluation boundaries, exposed credentials and excessive permissions widening blast radius, and malicious-MCP metadata manipulation in the supply chain."
     },
     {
       "id": "mcp-security-best-practices-2026-07-28",
       "name": "Model Context Protocol Security Best Practices (2026-07-28 current revision)",
-      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
       "coverage": "Current MCP 2026-07-28 security guidance: state-handle binding, token-passthrough denial, confused-deputy consent on OAuth proxies, and SSRF-sensitive metadata fetches before a context bundle is released to production MCP channels."
     },
     {
       "id": "mcp-security-best-practices-2025",
       "name": "Model Context Protocol Security Best Practices (2025-06-18 prior revision)",
-      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices",
+      "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices",
       "coverage": "Prior MCP security-best-practices revision kept as a historical source ID. Session-hijacking guidance applies only to 2025-11-25 and earlier protocol versions; prefer the 2026-07-28 state-handle controls."
     },
     {
@@ -43,7 +43,7 @@
       "id": "mcp-authorization-2025-11-25",
       "name": "Model Context Protocol Authorization Specification",
       "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
-      "coverage": "Requires production context release consumers to preserve protected resource metadata, token audience binding, resource indicators, HTTPS, PKCE, and token-use boundaries."
+      "coverage": "Prior MCP 2025-11-25 authorization revision kept as a historical source ID. Prefer the 2026-07-28 resource-indicator, audience, PKCE, and token-passthrough rules."
     },
     {
       "id": "nist-ai-600-1",
@@ -53,15 +53,30 @@
     },
     {
       "id": "csa-ai-controls-matrix-2025",
-      "name": "CSA AI Controls Matrix",
-      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix",
-      "coverage": "Aligns release evidence to vendor-agnostic AI control objectives, accountability, lifecycle relevance, threat categories, and enterprise assessment expectations."
+      "name": "CSA AI Controls Matrix v1.1",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
+      "coverage": "Aligns release evidence to vendor-agnostic AI control objectives, accountability, lifecycle relevance, threat categories, and enterprise assessment expectations (v1.1, June 22, 2026: 247 control objectives across 18 domains)."
     },
     {
       "id": "cisa-ai-data-security-2025",
       "name": "AI Data Security Best Practices",
       "url": "https://www.cisa.gov/resources-tools/resources/ai-data-security-best-practices-securing-data-used-train-operate-ai-systems",
       "coverage": "Treats context release as an AI data security control for data integrity, confidentiality, monitoring, threat detection, and lifecycle operations."
+    },
+    {
+      "id": "owasp-genai-data-security-v2-2026",
+      "name": "GenAI Data Security Best Practices v2 – Part 1",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-part1/",
+      "coverage": "OWASP's November 3, 2026 AI-DSPM playbook root (Part 1 of 12): GenAI data-security fundamentals, six core principles, operating models, and rollout sequencing. Keep it as the series root; Part 4 operationalizes the agentic and MCP data plane that production context releases must satisfy."
+    },
+    {
+      "id": "owasp-genai-data-security-v2-part4-2026",
+      "name": "GenAI Data Security Best Practices v2.0 – Part 4",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/",
+      "publisher": "OWASP GenAI Security Project",
+      "published": "2026-12-11",
+      "source_class": "industry_guidance",
+      "coverage": "December 11, 2026 OWASP Part 4 (Agentic AI, Tools, Plugins and MCP). A signed, hash-bound context bundle is not production-ready if consumers lack per-principal memory isolation with TTLs, originating-user authorization across agent-to-agent and agent-to-tool hops, and approval-time MCP tool-contract capture with connection- or invocation-time re-verification. Model, prompt, or toolset swaps must not inherit the same signed grants without eval replay."
     }
   ],
   "release_contract": {
@@ -179,7 +194,10 @@
         "eval_reference_present",
         "egress_policy_bound",
         "signature_bundle_required",
-        "transparency_log_required"
+        "transparency_log_required",
+        "principal_memory_scope_bound",
+        "delegation_authorization_propagated",
+        "mcp_tool_contract_reverified"
       ]
     },
     {
@@ -200,7 +218,9 @@
         "eval_reference_present",
         "trust_center_pack_linked",
         "signature_bundle_required",
-        "rollback_triggers_declared"
+        "rollback_triggers_declared",
+        "principal_memory_scope_bound",
+        "delegation_authorization_propagated"
       ]
     }
   ],
@@ -264,7 +284,10 @@
         "signature_bundle_missing",
         "transparency_log_missing",
         "source_hash_change",
-        "secret_or_pii_egress_signal"
+        "secret_or_pii_egress_signal",
+        "principal_memory_scope_drift",
+        "mcp_tool_contract_drift",
+        "model_swap_without_eval_replay"
       ],
       "commercial_value": "Creates the paid product path for signed production MCP context releases."
     },
@@ -293,7 +316,9 @@
         "agent_card_trust_drift",
         "handoff_payload_expands",
         "egress_policy_change",
-        "eval_scenario_not_ready"
+        "eval_scenario_not_ready",
+        "delegation_authorization_lost",
+        "principal_memory_scope_drift"
       ],
       "commercial_value": "Packages multi-agent context boundaries in a buyer-readable release that can be signed and exported."
     },
@@ -332,7 +357,7 @@
         "production-policy-context-release",
         "agent-handoff-context-release"
       ],
-      "answer_contract": "Return release decision, channel, source hashes, attestation state, poisoning blockers, eval blockers, egress evidence, and signature requirements."
+      "answer_contract": "Return release decision, channel, source hashes, attestation state, poisoning blockers, eval blockers, egress evidence, signature requirements, principal-memory scope, delegation-authorization binding, and MCP tool-contract re-verification."
     },
     {
       "id": "procurement-trust-center",
@@ -363,7 +388,8 @@
       "Which attestation, poisoning, eval, and egress checks support the release?",
       "Which channels require signatures?",
       "Which rollback triggers disable a release?",
-      "Which release is safe for open reference, production MCP, or trust-center diligence?"
+      "Which release is safe for open reference, production MCP, or trust-center diligence?",
+      "Does a production MCP or handoff release preserve per-principal memory isolation, originating-user authorization, and an approval-time MCP tool contract?"
     ],
     "recommended_first_use": "Attach this release pack to MCP gateway release review, context-source recertification, trust-center export, and acquisition diligence.",
     "sales_motion": "Lead with open release manifests, then sell hosted signed context releases, customer-private release channels, promotion workflows, and rollback alerts."

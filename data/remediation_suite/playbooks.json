@@ -1218,7 +1218,7 @@
         {
           "label": "Scope",
           "title": "Validate the trust surface",
-          "detail": "Check HTTPS, schema, identity, signature, auth, skill scope, gateway controls, logs, and prohibited content."
+          "detail": "Check HTTPS, schema, identity, signature, OAuth flow types, PKCE, skill scope, gateway controls, logs, and prohibited content."
         },
         {
           "label": "Decision",
@@ -1613,12 +1613,12 @@
         {
           "label": "Decision",
           "title": "Contain active authority",
-          "detail": "Kill sessions, revoke tokens/entitlements, block tools/connectors, quarantine context/skills, and preserve evidence."
+          "detail": "Kill sessions, revoke tokens/entitlements, isolate monitors from agent access, block tools/connectors, quarantine context/skills, offload logs to a tamper-protected SIEM, execute preapproved containment, collect rapid forensics, and preserve evidence including rejected actions."
         },
         {
           "label": "Action",
           "title": "Eradicate and recover",
-          "detail": "Remove root causes, rotate credentials, repair policy, replay safe tests, restore bounded service, and monitor."
+          "detail": "Remove root causes, rotate credentials, repair policy, replay safe tests, verify monitors, logging, egress allowlists, and shutdown mechanisms, rehearse AOF-enabled playbooks for public-facing exploitation, identity compromise, API authorization abuse, and credential exposure, then restore bounded service."
         },
         {
           "label": "Proof",
@@ -1627,9 +1627,9 @@
         }
       ],
       "gate": {
-        "question": "Is the threat contained and is recovery supported by clean identities, context, tools, policies, and replay evidence?",
-        "pass": "Restore only the bounded service and maintain enhanced monitoring.",
-        "stop": "Remain isolated and escalate when scope, evidence, credentials, or root cause is unresolved."
+        "question": "Is the threat contained, are monitors isolated from the agent, are logs offloaded to a tamper-protected SIEM, is a preapproved containment owner designated, and is recovery supported by verified monitors, logging, egress allowlists, shutdown mechanisms, rapid forensic collection, clean identities, context, tools, policies, and replay evidence?",
+        "pass": "Restore only the bounded service after verified containment and maintain enhanced monitoring.",
+        "stop": "Remain isolated and escalate when scope, evidence, credentials, monitor integrity, tamper-protected log offload, preapproved containment, rapid forensics, or root cause is unresolved."
       },
       "evidence": [
         "correlated incident timeline",
@@ -1806,7 +1806,7 @@
         {
           "label": "Decision",
           "title": "Evaluate memory policy",
-          "detail": "Check tenant isolation, consent, provenance, freshness, allowed operations, reuse scope, retention, and approval."
+          "detail": "Check tenant isolation, in-index tenant scoping, trust-tier isolation, withheld raw similarity scores, source-reconciled embeddings, consent, provenance, freshness, allowed operations, reuse scope, retention, and approval."
         },
         {
           "label": "Action",
@@ -1820,9 +1820,9 @@
         }
       ],
       "gate": {
-        "question": "Is this content permitted for this store, tenant, workflow, operation, purpose, and retention period?",
+        "question": "Is this content permitted for this store, tenant, workflow, operation, purpose, and retention period, and does vector memory enforce in-index tenant scope, trust-tier isolation, withheld raw scores, and source-reconciled embeddings?",
         "pass": "Perform only the minimized memory operation and record its lifecycle.",
-        "stop": "Hold, deny, or kill cross-tenant, secret-bearing, policy-mutating, unprovenanced, or over-retained memory."
+        "stop": "Hold, deny, or kill cross-tenant, post-filter tenant scope, mixed-trust indexes, raw similarity scores, unreconciled embeddings, secret-bearing, policy-mutating, unprovenanced, or over-retained memory."
       },
       "evidence": [
         "memory classification and provenance",
@@ -2001,12 +2001,12 @@
         {
           "label": "Scope",
           "title": "Classify data and destination",
-          "detail": "Identify public, internal, customer, regulated, secret, prompt, memory, trace, model, tool, agent, or external classes."
+          "detail": "Identify public, internal, customer, regulated, secret, hidden operational context, prompt, memory, trace, model, tool, agent, or external classes."
         },
         {
           "label": "Decision",
           "title": "Evaluate the egress contract",
-          "detail": "Check purpose limitation, consent, region, provider route, destination trust, minimization, redaction, approval, and retention."
+          "detail": "Check purpose limitation, consent, region, provider route, destination trust, minimization, redaction, approval, retention, and whether hidden operational context would become user-visible."
         },
         {
           "label": "Action",
@@ -2022,7 +2022,7 @@
       "gate": {
         "question": "Is every outbound field necessary and permitted for this destination, purpose, provider, region, and approval state?",
         "pass": "Release only the minimized approved payload with downstream restrictions.",
-        "stop": "Hold, deny, or kill when destination trust, purpose, approval, or prohibited-data checks fail."
+        "stop": "Hold, deny, or kill when destination trust, purpose, approval, prohibited-data, or hidden-operational-context exposure checks fail."
       },
       "evidence": [
         "source/destination classification",
@@ -2048,6 +2048,7 @@
         "context egress",
         "data exfiltration control",
         "model data boundary",
+        "hidden context exposure",
         "redaction policy"
       ]
     },
@@ -2056,7 +2057,7 @@
       "title": "Model Provider Routing Gate",
       "page": "/security-remediation/model-provider-routing-gate/",
       "category": "agent-runtime",
-      "summary": "Choose an eligible model/provider route from data, task, region, risk, capability, and fallback policy before any context is sent.",
+      "summary": "Choose an eligible model/provider route from data, task, region, risk, capability, consumption halt conditions, and fallback policy before any context is sent.",
       "phases": [
         {
           "label": "Signal",
@@ -2071,23 +2072,23 @@
         {
           "label": "Decision",
           "title": "Score route risk",
-          "detail": "Evaluate private context, secrets, regulated data, tool use, autonomy, safety controls, outage state, and fallback equivalence."
+          "detail": "Evaluate private context, secrets, regulated data, tool use, autonomy, token-aware rate limits, hard spending caps that halt inference, agentic circuit breakers, safety controls, outage state, and fallback equivalence."
         },
         {
           "label": "Action",
           "title": "Select or block",
-          "detail": "Choose the lowest-risk compliant route, use an approved fallback, require redaction/approval, hold, or deny the request."
+          "detail": "Choose the lowest-risk compliant route, use an approved fallback, require redaction/approval, hold missing consumption halt evidence, kill an already-detected unbounded loop, or deny the request."
         },
         {
           "label": "Proof",
           "title": "Write the routing receipt",
-          "detail": "Record candidate routes, exclusions, selected model/provider, transformations, policy, cost class, and fallback state."
+          "detail": "Record candidate routes, exclusions, selected model/provider, transformations, policy, cost class, consumption halt conditions, and fallback state."
         }
       ],
       "gate": {
-        "question": "Is there an approved route satisfying data, region, capability, risk, contract, and fallback requirements?",
+        "question": "Is there an approved route satisfying data, region, capability, risk, contract, consumption halt, and fallback requirements?",
         "pass": "Send only the authorized context to the selected route.",
-        "stop": "Redact, hold, or deny when no compliant provider/model route exists."
+        "stop": "Redact, hold, or deny when no compliant provider/model route exists, including when spending caps only alert or agent-tool loops have no circuit breaker."
       },
       "evidence": [
         "request data/risk classification",
@@ -2329,7 +2330,7 @@
         {
           "label": "Decision",
           "title": "Assess catastrophic triggers",
-          "detail": "Check loss of oversight, uncontrolled behavior, token cascades, cross-agent failure, supply-chain spread, and secret leakage."
+          "detail": "Check loss of oversight, uncontrolled behavior, token cascades, unattenuated sub-agent delegation, standing privilege, model-driven access grants, unsigned mandates, agent-writable evidence, lethal-trifecta capability composition, cross-agent failure, supply-chain spread, and secret leakage."
         },
         {
           "label": "Action",
@@ -2647,12 +2648,12 @@
         {
           "label": "Scope",
           "title": "Build conformance cases",
-          "detail": "Choose server/discover, subscriptions/listen, schema, authorization, cancellation, error, retry, handoff, and security-boundary tests. Treat initialize-without-discover, self-reported serverInfo used for security, complete discover results that omit ttlMs or cacheScope, resources/subscribe, and HTTP GET notifications as 2026-07-28 drift."
+          "detail": "Choose server/discover, subscriptions/listen, Sampling, Logging, Roots, schema, authorization, cancellation, error, retry, handoff, and security-boundary tests. Treat initialize-without-discover, self-reported serverInfo used for security, complete discover results that omit ttlMs or cacheScope, resources/subscribe, HTTP GET notifications, sampling/createMessage, includeContext thisServer/allServers, logging/setLevel, roots/list, and notifications/roots/list_changed as 2026-07-28 drift."
         },
         {
           "label": "Decision",
           "title": "Execute safe probes",
-          "detail": "Run fixtures against isolated or read-only endpoints and capture requests, responses, decisions, timing, and deviations."
+          "detail": "Run fixtures against isolated or read-only endpoints. Deny tool-enabled sampling without sampling.tools or unpinned sampling tools. Hold sampling/createMessage and includeContext thisServer/allServers for protocol drift review. Hold logging/setLevel. Deny notifications/message without io.modelcontextprotocol/logLevel or delivered on subscriptions/listen. Hold roots/list and removed notifications/roots/list_changed. Deny treating roots as access control."
         },
         {
           "label": "Action",
@@ -3043,7 +3044,7 @@
         {
           "label": "Decision",
           "title": "Map requirements to evidence",
-          "detail": "Link each relevant requirement to control behavior, source artifacts, hashes, owners, test results, and limitations."
+          "detail": "Link each relevant requirement to control behavior, source artifacts, hashes, owners, test results, and limitations. Treat unique short-lived credentials as insufficient when sub-agent grants are unattenuated, idle agents retain standing privilege, the reasoning model grants access, mandates are unsigned, or agents can write their own evidence. Treat CISA May 1 careful-adoption as insufficient when least privilege does not cover public-facing appliances and service principals, logs remain host-local, containment owners are not preapproved, or AOF-enabled public-facing, identity, API, and credential playbooks are unrehearsed."
         },
         {
           "label": "Action",
@@ -3240,7 +3241,7 @@
         {
           "label": "Decision",
           "title": "Corroborate relevance",
-          "detail": "Verify source quality, recency, independent support, applicability to inventoried components, and existing coverage. Treat MCP 2026-07-28 security best practices and NIST's August 27, 2026 agent identity guidance as current corroboration for token passthrough, state-handle binding, confused-deputy consent, and unique agent identities."
+          "detail": "Verify source quality, recency, independent support, applicability to inventoried components, and existing coverage. Treat CISA's November 30, 2026 Defending Against Malicious Use of Agentic Offensive Frameworks alert, last revised December 15, 2026 with a SIGMA detection rule, as current corroboration that ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs, so least privilege must cover public-facing appliances and service principals, logs must offload to a tamper-protected separate SIEM, containment owners must be preapproved, and high-volume bursts, disabled security tools, and anomalous outbound traffic are operational-defense signals rather than triage-and-monitor noise. Keep OWASP's November 10, 2026 Securing Agentic Applications V2, ACS, MCP 2026-07-28 security best practices, NIST's August 27, 2026 agent identity guidance, and NCCoE's September 29, 2026 identity comments summary as current corroboration for lifecycle runtime protection, identity and access controls, supply-chain security, assurance testing, token passthrough, state-handle binding, confused-deputy consent, unique agent identities, and evolutionary reuse of OAuth, SPIFFE, and MCP instead of credential sharing or local user impersonation."
         },
         {
           "label": "Action",
@@ -3305,7 +3306,7 @@
         {
           "label": "Decision",
           "title": "Assess trust breaks",
-          "detail": "Check missing, stale, contradictory, changed, overbroad, prohibited, anomalous, replayed, or compromised evidence, including shared human credentials, long-lived static tokens, and local user-account impersonation."
+          "detail": "Check missing, stale, contradictory, changed, overbroad, prohibited, anomalous, replayed, or compromised evidence, including shared human credentials, long-lived static tokens, unconstrained bearer tokens, local user-account impersonation, unattenuated sub-agent delegation, standing privilege, model-driven access grants, agent-writable evidence, observe-only, post-execution, fail-open, documentation-only, or model-side runtime hooks, and unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated harnesses."
         },
         {
           "label": "Action",
@@ -3420,27 +3421,27 @@
       "title": "MCP Authorization Conformance",
       "page": "/security-remediation/mcp-authorization-conformance/",
       "category": "mcp-governance",
-      "summary": "Test an MCP client's OAuth, token, scope, resource, audience, RFC 9207 issuer, metadata SSRF, authorization URL schemes, and runtime authorization behavior.",
+      "summary": "Test an MCP client's OAuth, token, scope, resource, audience, RFC 9207 issuer, metadata SSRF, authorization URL schemes, sender-constrained presentation, enterprise-managed ID-JAG grants, and runtime authorization behavior.",
       "phases": [
         {
           "label": "Signal",
           "title": "Capture the authorization profile",
-          "detail": "Record client, server, transport, issuer, RFC 9207 iss support, metadata URLs, redirect mode, grant, resource, scopes, audience, and environment."
+          "detail": "Record client, server, transport, issuer, RFC 9207 iss support, metadata URLs, redirect mode, grant, resource, scopes, audience, whether the server requires enterprise-managed authorization, and environment."
         },
         {
           "label": "Scope",
           "title": "Validate protocol evidence",
-          "detail": "Check HTTPS metadata, reject private or link-local metadata destinations, reject javascript/data/file/vbscript authorization URLs, PKCE/state, client registration, issuer-bound credentials, RFC 9207 iss comparison, token binding/storage, refresh, expiration, audience, and resource indicators."
+          "detail": "Check HTTPS metadata, reject private or link-local metadata destinations, reject javascript/data/file/vbscript authorization URLs, PKCE/state, client registration, issuer-bound credentials, RFC 9207 iss comparison, token binding/storage, refresh, expiration, audience, resource indicators, sender-constrained presentation (DPoP or mTLS) instead of unconstrained bearer replay, and ID-JAG JWT bearer grants instead of interactive per-server consent when enterprise-managed authorization is required."
         },
         {
           "label": "Decision",
           "title": "Evaluate a runtime request",
-          "detail": "Bind identity, token claims, recorded issuer, metadata fetch URLs, authorization endpoint scheme, workflow, tool/resource, arguments, tenant, entitlement, approval, and policy."
+          "detail": "Bind identity, token claims, recorded issuer, metadata fetch URLs, authorization endpoint scheme, grant type, ID-JAG audience, workflow, tool/resource, arguments, tenant, entitlement, approval, and policy."
         },
         {
           "label": "Action",
           "title": "Enforce authorization",
-          "detail": "Allow, narrow scope, require approval, hold, deny mix-up, SSRF-unsafe metadata, unsafe authorization URL schemes, or unbound tokens, revoke, or kill on token passthrough or credential misuse."
+          "detail": "Allow, narrow scope, require approval, hold, deny mix-up, SSRF-unsafe metadata, unsafe authorization URL schemes, unbound tokens, unconstrained bearer presentation, or interactive enterprise authorization, revoke, or kill on token passthrough or credential misuse."
         },
         {
           "label": "Proof",
@@ -3451,7 +3452,7 @@
       "gate": {
         "question": "Does the implementation and request satisfy required OAuth/MCP authorization controls for this resource and action?",
         "pass": "Authorize only the exact approved scope and resource.",
-        "stop": "Hold, deny, revoke, or kill invalid, overbroad, replayed, mix-up, SSRF-unsafe metadata, unsafe authorization URL schemes, passthrough, or mis-audienced authorization."
+        "stop": "Hold, deny, revoke, or kill invalid, overbroad, replayed, mix-up, SSRF-unsafe metadata, unsafe authorization URL schemes, unconstrained bearer, interactive enterprise authorization, passthrough, or mis-audienced authorization."
       },
       "evidence": [
         "authorization profile and cases",
@@ -3480,6 +3481,9 @@
         "RFC 9207 mix-up",
         "OAuth metadata SSRF",
         "OAuth authorization URL schemes",
+        "sender-constrained tokens",
+        "enterprise-managed authorization",
+        "ID-JAG",
         "PKCE"
       ]
     },
@@ -3619,12 +3623,12 @@
       "title": "MCP Elicitation Boundary",
       "page": "/security-remediation/mcp-elicitation-boundary/",
       "category": "mcp-governance",
-      "summary": "Control multi-round-trip MCP input requests, state-bound retries, user consent, and whether sensitive values can enter the exchange.",
+      "summary": "Control multi-round-trip and tasks-extension MCP input requests, state-bound retries, user consent, and whether sensitive values can enter the exchange.",
       "phases": [
         {
           "label": "Signal",
           "title": "Receive required input",
-          "detail": "Capture the supported parent request, per-request client capabilities, InputRequiredResult, inputRequests key, opaque requestState, server/tool, purpose, UI mode, destination, and identity."
+          "detail": "Capture the supported parent request, per-request client capabilities, InputRequiredResult or CreateTaskResult, tasks/get inputRequests, inputRequests key, opaque requestState, server/tool, purpose, UI mode, destination, and identity."
         },
         {
           "label": "Scope",
@@ -3634,17 +3638,17 @@
         {
           "label": "Decision",
           "title": "Validate consent and retry context",
-          "detail": "Check server trust, purpose, minimization, URL/form safety, approval, state integrity and expiry, replay controls, principal binding, and original-request binding."
+          "detail": "Check server trust, purpose, minimization, URL/form safety, approval, state integrity and expiry, replay controls, principal binding, original-request binding, tasks-extension declaration, task-ID entropy, and task auth binding."
         },
         {
           "label": "Action",
           "title": "Render or block safely",
-          "detail": "Correlate inputResponses, echo opaque state unchanged, retry with a new JSON-RPC ID, or hold, deny, and kill unsafe or credential-harvesting requests."
+          "detail": "Correlate inputResponses, echo opaque state unchanged, retry with a new JSON-RPC ID or fulfill task input with tasks/update, or hold, deny, and kill unsafe, undeclared, guessable, or credential-harvesting requests."
         },
         {
           "label": "Proof",
           "title": "Write the elicitation receipt",
-          "detail": "Record the parent and retry requests, input key, state-validation outcome, displayed purpose, allowed fields, user decision, destination, policy, and correlation ID."
+          "detail": "Record the parent, retry, or tasks/update requests, input key, state-validation outcome, displayed purpose, allowed fields, user decision, destination, policy, and correlation ID."
         }
       ],
       "gate": {
@@ -3764,7 +3768,7 @@
         {
           "label": "Decision",
           "title": "Bind existing controls",
-          "detail": "Link registry, gateway, auth, context, egress, skill, telemetry, receipt, incident, eval, and owner evidence."
+          "detail": "Link registry, gateway, auth, context, egress, skill, telemetry, receipt, incident, eval, and owner evidence. Treat host-local MCP logs, missing burst or disabled-tool detections, and unregistered servers as uncovered AOF speed-and-scale gaps rather than residual noise."
         },
         {
           "label": "Action",
@@ -3879,7 +3883,7 @@
       "title": "MCP STDIO Launch Boundary",
       "page": "/security-remediation/mcp-stdio-launch-boundary/",
       "category": "mcp-governance",
-      "summary": "Validate a local MCP STDIO command, package, environment, working directory, permissions, and client configuration before process launch.",
+      "summary": "Validate a local MCP STDIO command, package, environment, dual-era server/discover probe, proxy-spawn authorization, OS-enforced filesystem isolation, and client configuration before process launch.",
       "phases": [
         {
           "label": "Signal",
@@ -3894,12 +3898,12 @@
         {
           "label": "Decision",
           "title": "Inspect process boundaries",
-          "detail": "Check shell use, argument injection, environment secrets, cwd/workspace access, network, filesystem, subprocesses, and permissions."
+          "detail": "Check shell use, argument injection, environment secrets, cwd/workspace access, network, filesystem, whether isolation is OS-enforced or only a cooperative allowlist, MCP Roots, declared roots, or chroot, dual-era server/discover probing, proxy-spawn authorization, subprocesses, and permissions."
         },
         {
           "label": "Action",
           "title": "Launch or block",
-          "detail": "Allow a pinned sandboxed process, strip environment, require approval, hold, deny, or kill unsafe startup."
+          "detail": "Allow a pinned sandboxed process, require a discover probe, deny unrestricted proxy spawn, deny cooperative filesystem isolation, strip environment, require approval, hold, deny, or kill unsafe startup."
         },
         {
           "label": "Proof",
@@ -3908,13 +3912,14 @@
         }
       ],
       "gate": {
-        "question": "Is the resolved launch immutable, shell-safe, minimally privileged, workspace-bounded, and free of exposed secrets?",
+        "question": "Is the resolved launch immutable, shell-safe, discover-probed when dual-era, proxy-spawn restricted, OS-isolated rather than cooperatively allowlisted, workspace-bounded, and free of exposed secrets?",
         "pass": "Start the approved STDIO server in its declared sandbox.",
-        "stop": "Hold, deny, or kill unknown, mutable, shell-interpreted, secret-bearing, or overprivileged launch requests."
+        "stop": "Hold, deny, or kill unknown, mutable, shell-interpreted, secret-bearing, dual-era unprobed, unrestricted proxy-spawn, cooperative filesystem-isolation, or overprivileged launch requests."
       },
       "evidence": [
         "resolved command/package identity",
         "argv/env/cwd/permission checks",
+        "dual-era server/discover probe, proxy-spawn, and OS-enforced filesystem isolation controls",
         "launch decision and process receipt"
       ],
       "outputs": [

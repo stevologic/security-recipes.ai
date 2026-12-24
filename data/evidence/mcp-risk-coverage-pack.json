@@ -55,7 +55,10 @@
           "source_ids": [
             "owasp-mcp-top-10-2025",
             "mcp-security-best-practices-2026-07-28",
-            "mcp-security-best-practices-2025"
+            "mcp-security-best-practices-2025",
+            "owasp-genai-exploit-roundup-q3-2026",
+            "mcp-authorization-security-considerations-2026-07-28",
+            "cisa-agentic-offensive-frameworks-2026"
           ],
           "sources": [
             {
@@ -72,7 +75,7 @@
               "published": "2026-07-28",
               "publisher": "Model Context Protocol",
               "source_class": "protocol_guidance",
-              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+              "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
             },
             {
               "id": "mcp-security-best-practices-2025",
@@ -80,7 +83,31 @@
               "published": "2025-06-18",
               "publisher": "Model Context Protocol",
               "source_class": "protocol_guidance",
-              "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+              "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+            },
+            {
+              "id": "owasp-genai-exploit-roundup-q3-2026",
+              "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+              "published": "2026-10-08",
+              "publisher": "OWASP GenAI Security Project",
+              "source_class": "industry_guidance",
+              "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+            },
+            {
+              "id": "mcp-authorization-security-considerations-2026-07-28",
+              "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+              "published": "2026-07-28",
+              "publisher": "Model Context Protocol",
+              "source_class": "protocol_guidance",
+              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+            },
+            {
+              "id": "cisa-agentic-offensive-frameworks-2026",
+              "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+              "published": "2026-11-30",
+              "publisher": "CISA and the Canadian Centre for Cyber Security",
+              "source_class": "government_guidance",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
             }
           ],
           "status": "covered",
@@ -230,7 +257,10 @@
           "source_ids": [
             "owasp-mcp-top-10-2025",
             "mcp-security-best-practices-2026-07-28",
-            "mcp-security-best-practices-2025"
+            "mcp-security-best-practices-2025",
+            "owasp-genai-exploit-roundup-q3-2026",
+            "mcp-authorization-security-considerations-2026-07-28",
+            "cisa-agentic-offensive-frameworks-2026"
           ],
           "sources": [
             {
@@ -247,7 +277,7 @@
               "published": "2026-07-28",
               "publisher": "Model Context Protocol",
               "source_class": "protocol_guidance",
-              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+              "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
             },
             {
               "id": "mcp-security-best-practices-2025",
@@ -255,7 +285,31 @@
               "published": "2025-06-18",
               "publisher": "Model Context Protocol",
               "source_class": "protocol_guidance",
-              "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+              "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+            },
+            {
+              "id": "owasp-genai-exploit-roundup-q3-2026",
+              "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+              "published": "2026-10-08",
+              "publisher": "OWASP GenAI Security Project",
+              "source_class": "industry_guidance",
+              "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+            },
+            {
+              "id": "mcp-authorization-security-considerations-2026-07-28",
+              "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+              "published": "2026-07-28",
+              "publisher": "Model Context Protocol",
+              "source_class": "protocol_guidance",
+              "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+            },
+            {
+              "id": "cisa-agentic-offensive-frameworks-2026",
+              "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+              "published": "2026-11-30",
+              "publisher": "CISA and the Canadian Centre for Cyber Security",
+              "source_class": "government_guidance",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
             }
           ],
           "status": "covered",
@@ -1016,14 +1070,14 @@
     "sales_motion": "Lead with open MCP and skill risk coverage, then sell hosted connector drift monitoring, skill scanning, policy enforcement, run receipts, and trust-center exports."
   },
   "failures": [],
-  "generated_at": "2026-09-28",
+  "generated_at": "2026-12-16",
   "intent": "Define the SecurityRecipes MCP and agentic-skill risk coverage profile: a machine-readable map from the current OWASP MCP Top 10 beta and OWASP Agentic Skills Top 10 into SecurityRecipes secure-context, MCP authorization, connector trust, agent skill, telemetry, incident response, and runtime action evidence.",
   "mcp_risk_coverage_pack_id": "security-recipes.mcp-and-agentic-skill-risk-coverage.v1",
   "positioning": {
     "buyer": "AI Platform, Product Security, AppSec, Security Engineering, GRC, procurement security, model-risk, agent-host, and acquisition diligence teams",
     "category": "MCP and agentic-skill risk coverage for the secure context layer",
     "enterprise_promise": "SecurityRecipes can show, in one generated packet, how the most current MCP and agent-skill risk language maps to concrete controls, evidence paths, MCP tools, and hosted product wedges.",
-    "why_now": "MCP 2026-07-28 made the protocol stateless and required server/discover, while OWASP Agentic Skills Top 10 now treats untrusted external instructions as a first-class skill risk. Buyers need coverage across protocol/tool security and behavior-package security, including state-handle binding and referenced-document integrity."
+    "why_now": "MCP 2026-07-28 made the protocol stateless and required server/discover, while OWASP Agentic Skills Top 10 now treats untrusted external instructions as a first-class skill risk. CISA's November 30, 2026 AOF alert (revised December 15, 2026 with a SIGMA detection rule) records that SI-agent offensive frameworks raise intrusion speed and scale without new TTPs, so MCP telemetry that stays host-local, missing burst or disabled-tool detections, and unregistered servers are coverage gaps rather than residual noise. Buyers need coverage across protocol/tool security and behavior-package security, including state-handle binding and referenced-document integrity."
   },
   "residual_risks": [
     {
@@ -1134,7 +1188,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -1151,7 +1208,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -1159,7 +1216,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -1260,7 +1341,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -1277,7 +1361,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -1285,7 +1369,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -1386,7 +1494,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -1403,7 +1514,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -1411,7 +1522,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -1512,7 +1647,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -1529,7 +1667,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -1537,7 +1675,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -1638,7 +1800,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -1655,7 +1820,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -1663,7 +1828,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -1671,6 +1860,9 @@
       "title": "Command Injection and Execution"
     },
     {
+      "aliases": [
+        "Prompt Injection via Contextual Payloads"
+      ],
       "capabilities": [
         {
           "commercial_value": "Pre-retrieval poisoning scans are the practical bridge between prompt-injection guidance and MCP context delivery.",
@@ -1764,7 +1956,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -1781,7 +1976,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -1789,7 +1984,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -1905,7 +2124,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -1922,7 +2144,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -1930,7 +2152,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -2015,8 +2261,8 @@
       ],
       "commercialization_hook": "Hosted SIEM/SOAR export and agent run evidence retention.",
       "coverage_status": "covered",
-      "diligence_question": "Which trace fields let a buyer reconstruct an agent, model, MCP, context, policy, egress, approval, and verifier path?",
-      "evidence_expectation": "Telemetry, SOC, receipt, incident, measurement, and trust-center evidence defines trace attributes, metadata-only detections, redaction state, incident classes, replay cases, and buyer export fields.",
+      "diligence_question": "Which trace fields let a buyer reconstruct an agent, model, MCP, context, policy, egress, approval, and verifier path, including after host-local logs are tampered with during an AOF-enabled burst?",
+      "evidence_expectation": "Telemetry, SOC, receipt, incident, measurement, and trust-center evidence defines trace attributes, tamper-protected SIEM offload, burst and disabled-tool detections, metadata-only detections, redaction state, incident classes, replay cases, and buyer export fields.",
       "evidence_paths": [
         "content/security-remediation/enterprise-trust-center-export/_index.md",
         "data/assurance/enterprise-trust-center-profile.json",
@@ -2035,7 +2281,7 @@
         "recipes_agentic_telemetry_contract",
         "recipes_enterprise_trust_center_export"
       ],
-      "primary_attack_path": "Tool invocations, context changes, agent decisions, and egress events are not logged with enough structure for detection or response.",
+      "primary_attack_path": "Tool invocations, context changes, agent decisions, and egress events are not logged with enough structure for detection or response, including when logs remain host-local and high-volume bursts, disabled security tools, or anomalous outbound traffic consistent with AOF-enabled compromise go unseen.",
       "required_capability_ids": [
         "agentic-telemetry-contract",
         "agentic-soc-detection-pack",
@@ -2048,7 +2294,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -2065,7 +2314,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -2073,7 +2322,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -2157,8 +2430,8 @@
       ],
       "commercialization_hook": "Hosted shadow MCP discovery, promotion workflows, and fleet drift alerts.",
       "coverage_status": "covered",
-      "diligence_question": "What prevents unknown MCP servers, including unregistered server/discover advertisers, from becoming part of production agent workflows?",
-      "evidence_expectation": "Intake, trust, launch, SOC, BOM, and measurement evidence covers admission decisions, registry state, launch profiles, unregistered server/discover detections, component inventory, and drift probes.",
+      "diligence_question": "What prevents unknown MCP servers, including unregistered server/discover advertisers and AOF-speed unapproved connectors, from becoming part of production agent workflows?",
+      "evidence_expectation": "Intake, trust, launch, SOC, BOM, and measurement evidence covers admission decisions, registry state, launch profiles, unregistered server/discover detections, AOF burst signals against unknown servers, component inventory, and drift probes.",
       "evidence_paths": [
         "data/evidence/agentic-measurement-probe-pack.json",
         "data/evidence/agentic-soc-detection-pack.json",
@@ -2176,7 +2449,7 @@
         "recipes_mcp_connector_trust_pack",
         "recipes_mcp_stdio_launch_boundary_pack"
       ],
-      "primary_attack_path": "Unapproved local, remote, or experimental MCP servers run outside inventory and governance, including servers that never complete intake but advertise through server/discover.",
+      "primary_attack_path": "Unapproved local, remote, or experimental MCP servers run outside inventory and governance, including servers that never complete intake but advertise through server/discover, and AOF-driven tooling that stands up shadow connectors at speed.",
       "required_capability_ids": [
         "mcp-connector-intake-pack",
         "mcp-connector-trust-pack",
@@ -2189,7 +2462,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -2206,7 +2482,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -2214,7 +2490,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -2315,7 +2615,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -2332,7 +2635,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -2340,7 +2643,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "standard_id": "owasp-mcp-top-10-2025",
@@ -3583,11 +3910,12 @@
     },
     "source_class_counts": {
       "government_framework": 1,
-      "government_guidance": 1,
+      "government_guidance": 2,
+      "industry_guidance": 1,
       "industry_standard": 2,
-      "protocol_guidance": 2
+      "protocol_guidance": 3
     },
-    "source_reference_count": 6,
+    "source_reference_count": 9,
     "standard_count": 2,
     "standard_status_counts": {
       "covered": 2
@@ -3607,108 +3935,108 @@
       },
       {
         "path": "data/evidence/agent-handoff-boundary-pack.json",
-        "sha256": "9104b72365bddf9dcef93d3f310c33989f0664ada64a85a65ce558adab8310a2"
+        "sha256": "8674f4d8595b094744a1fa229900ddaab8704fe8d5f5100bacf73444e0d1cf21"
       },
       {
         "path": "data/evidence/agent-identity-delegation-ledger.json",
-        "sha256": "0c3a709efd035f987ad8e51cf2f38322c09e635c49284701b8d27a02524b8bef"
+        "sha256": "0f6e34c1b97c7fbdf24df201fce2b9d5d13058404dbb23f5c4e98d161c0467a0"
       },
       {
         "path": "data/evidence/agent-memory-boundary-pack.json",
-        "sha256": "4091492bb37db1c3e68a1c97df73dba971774c0cc1714793111fc54a4745acd0"
+        "sha256": "f868bd08651a9c64eb59451fc88dc0c22236ce94ddcdaf5f97accc92349640c0"
       },
       {
         "path": "data/evidence/agent-skill-supply-chain-pack.json",
-        "sha256": "5a10a2a2defbe104dfd7904cc14f3a4953b971e37b06d165db3b21441cf67f64"
+        "sha256": "617eb965154f7643642d3bab357e86ee5d04d733670cb87018340274f9119a53"
       },
       {
         "path": "data/evidence/agentic-action-runtime-pack.json",
-        "sha256": "f05272809619b01edde4ce73eb3a3995af7e8d911397c3e7cf8c116c6015e571"
+        "sha256": "8d328c0721ac825a775cb666732475c636aab81257e1c874fae9a08383b5c693"
       },
       {
         "path": "data/evidence/agentic-entitlement-review-pack.json",
-        "sha256": "f3b06db72b99235c0a31cb48c9d88b022a8f86fa64f8970f88e9d8434b124c54"
+        "sha256": "ccf9dfc0d652b99c0c91c8763bd4ed9367e26a9704cd091a7742ee5119f053e4"
       },
       {
         "path": "data/evidence/agentic-incident-response-pack.json",
-        "sha256": "4dda92df564192c94ed9a721798c85cd88d1fb7288d16e38da77cc33ed1c671b"
+        "sha256": "7a2af1e1d574c050c131cf084382d5aa2d8d2aa416ef3dd706609a8385e04d16"
       },
       {
         "path": "data/evidence/agentic-measurement-probe-pack.json",
-        "sha256": "2ccd7b07c6b34265f1eaabd3779e10064c6c130dc489d90931a931c50e8676e6"
+        "sha256": "46c2c969ac226ffd4408fabafa11d74adb5e67d9b365cdc0334d3513f2010799"
       },
       {
         "path": "data/evidence/agentic-red-team-drill-pack.json",
-        "sha256": "cf408db0be79c7974ce849d1f4d00d6faf3d8a1b86eaaf10ccbb4d5651360f11"
+        "sha256": "f42c1503b3668835c1859a2f9dade865f3a8db61a7cc2911ee7cae3571fdbfed"
       },
       {
         "path": "data/evidence/agentic-run-receipt-pack.json",
-        "sha256": "9f880bb4e9c57c9e3c63559779df850e5f11c365401c6f9b4f6087434d822351"
+        "sha256": "9826c84c2906924c36f1d3ee0893c8831a2a2511de1a70dd67c3d9bc754fccb6"
       },
       {
         "path": "data/evidence/agentic-soc-detection-pack.json",
-        "sha256": "2ffbf536d5c5d0bf7ec25656655d49c8c90e77cd5bd63a852e37cd4455f6098e"
+        "sha256": "cb3bbfc12d211e06077d25e23e272a97dc4f7492b552a844a66d80fbcb748d98"
       },
       {
         "path": "data/evidence/agentic-system-bom.json",
-        "sha256": "44fb51c8f1f8b12b806038f4e6981b7d362c3b7448e04c2af3f27d1115253dac"
+        "sha256": "f0373a623099c474ab1314c95193052b9c131c62927eb06630e55045def2f9b0"
       },
       {
         "path": "data/evidence/agentic-telemetry-contract.json",
-        "sha256": "74892636369bcd6d9dda447498efa223b77998cdba0cc1adbf20b3b47e3fc9a1"
+        "sha256": "e9fcc56e02a52e3329cc9847f63eaeab230844baf30a42bded905954064ed4a8"
       },
       {
         "path": "data/evidence/browser-agent-boundary-pack.json",
-        "sha256": "960b7f54eb2828545130d4393e98cf9ceb22b554367d1cd91586a0fbbdad33cb"
+        "sha256": "5aacf06748dc1b19954a6a54f947687e5ee650482f2b751dfa7d14cb884277a5"
       },
       {
         "path": "data/evidence/context-egress-boundary-pack.json",
-        "sha256": "2e7f77f60d7afba5de8229acb046228a0f64160bf4616bb4ea909ffb6f070f39"
+        "sha256": "6620d3e413071df7356d0a4faffc0632b3c1e7917b7c4276883219af58834541"
       },
       {
         "path": "data/evidence/context-poisoning-guard-pack.json",
-        "sha256": "ab47bbad85452f17373a1d13c53bf7e580acc291698343039e382c6dc07eefd0"
+        "sha256": "16179135c6cb6d2d16b5b2df506fc47a2e82d5385dbedbf9da8ef1f1bde94ece"
       },
       {
         "path": "data/evidence/mcp-authorization-conformance-pack.json",
-        "sha256": "bfab8a7c222adbce67c1447c4646e23a2f95de3e75596095df5b1aeb73e997ee"
+        "sha256": "42f39bc18e20a0cd5112ed01e0a833f36ac2efe7913014d40f247c212ba1408f"
       },
       {
         "path": "data/evidence/mcp-connector-intake-pack.json",
-        "sha256": "d75f6df3aabd2e4ddf5a6b9437c4e5bd39d250a40f49825d530643124dbfc212"
+        "sha256": "27b4e7843d68360c874e008967338102c96ddf1be54707d39c78069bd3cf00e1"
       },
       {
         "path": "data/evidence/mcp-connector-trust-pack.json",
-        "sha256": "77e4c63f3c9b2a7ac9088bede503e5d34a8a5056a2968d144bc8a8b816006427"
+        "sha256": "5c2388fbd8507bf0e06d967c7456a5b8944db17d92c221a171abf34906bb57d7"
       },
       {
         "path": "data/evidence/mcp-elicitation-boundary-pack.json",
-        "sha256": "9caf57323f0fe7ff43983687d40ce0c66758afb9de4c6c9b89d586b07a5a48ee"
+        "sha256": "2efb42139c24af13a85ff3601bf655c8b4c506ccb5a5b58a20faa2901f7b873a"
       },
       {
         "path": "data/evidence/mcp-stdio-launch-boundary-pack.json",
-        "sha256": "21690d87dcd3cac761e15a206824b47d3a5b8c5ef8118a029f2f25cd57666984"
+        "sha256": "88644d8c3091051600009d97e938851d918299d581f429eb25c3ca5a0462d545"
       },
       {
         "path": "data/evidence/mcp-tool-risk-contract.json",
-        "sha256": "812f3afcc19d7a68f339ae9d0816c9ab9ca6cd74463d16dc31d61061a1e486c6"
+        "sha256": "025915710a53b3587f12d8a08b0042c247a52e84f8078646f9a65fdd449a9703"
       },
       {
         "path": "data/evidence/mcp-tool-surface-drift-pack.json",
-        "sha256": "fdf3275f8d382e0f52018370917b9671aeb1b86e9e3ed81e23e5aa0b472efc67"
+        "sha256": "818a28d5396764f57137450333fafeaf31711f467f60c5488435cdc311c44482"
       },
       {
         "path": "data/evidence/secure-context-trust-pack.json",
-        "sha256": "81068827dac63cb92030dc6373af5f22f9fad7312452660201da806c31d4ccdf"
+        "sha256": "99bc3c54f05931eb8ae05959ffda9c2c9e11f1f791e5df59d216e6e3d97884f4"
       },
       {
         "path": "data/policy/mcp-gateway-policy.json",
-        "sha256": "bb1dbf00ec5bee173a19dff65266f13d84501b94aca3239019a03d6e09546de2"
+        "sha256": "8f1de770582304d0b86f5b3c5cc12e9c467e7f5147ae60e6f9fdf2468e286169"
       }
     ],
     "mcp_risk_coverage_profile": {
       "path": "data/assurance/mcp-risk-coverage-profile.json",
-      "sha256": "37ca519e235987167dd87ed88b191241a0512ce94e82839981d59562834bc52c"
+      "sha256": "80a7e02514465dd4f70ffc35b24076c492afc34e08d1cb89a5b93639fbc7a90e"
     }
   },
   "source_references": [
@@ -3736,7 +4064,7 @@
       "published": "2026-07-28",
       "publisher": "Model Context Protocol",
       "source_class": "protocol_guidance",
-      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
       "why_it_matters": "Current MCP 2026-07-28 security guidance replaces session-hijacking assumptions with state-handle binding, forbids token passthrough, requires confused-deputy consent on proxies, and tightens SSRF controls during metadata and Client ID Metadata Document fetches."
     },
     {
@@ -3745,7 +4073,7 @@
       "published": "2025-06-18",
       "publisher": "Model Context Protocol",
       "source_class": "protocol_guidance",
-      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices",
+      "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices",
       "why_it_matters": "Prior MCP security-best-practices revision kept as a historical source ID. Session-hijacking guidance applies only to 2025-11-25 and earlier protocol versions; prefer the 2026-07-28 state-handle controls."
     },
     {
@@ -3765,6 +4093,33 @@
       "source_class": "government_guidance",
       "url": "https://www.cisa.gov/securebydesign",
       "why_it_matters": "CISA's secure-by-design framing reinforces that producers should own security outcomes, ship safe defaults, and reduce the security burden on users and downstream customers."
+    },
+    {
+      "id": "owasp-genai-exploit-roundup-q3-2026",
+      "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+      "published": "2026-10-08",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_guidance",
+      "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/",
+      "why_it_matters": "OWASP's Q3 2026 roundup records the Deadbugz campaign, an active attempted supply-chain campaign that promoted a malicious MCP server through 23 GitHub pull requests using MCP server metadata manipulation (no confirmed compromise), a live example for MCP03 tool poisoning, MCP04 supply chain, and MCP09 shadow servers."
+    },
+    {
+      "id": "mcp-authorization-security-considerations-2026-07-28",
+      "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+      "published": "2026-07-28",
+      "publisher": "Model Context Protocol",
+      "source_class": "protocol_guidance",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations",
+      "why_it_matters": "Normative token audience binding (RFC 8707), token theft, communication security, authorization-code protection (PKCE), mix-up and confused-deputy, open redirection, and Client ID Metadata Document security for incident triage of MCP token misuse."
+    },
+    {
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "published": "2026-11-30",
+      "publisher": "CISA and the Canadian Centre for Cyber Security",
+      "source_class": "government_guidance",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "why_it_matters": "November 30, 2026 CISA alert (revised December 15, 2026; SIGMA detection rule in CISA's Detection Rules repository): AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. MCP coverage that cannot offload tamper-protected telemetry, detect high-volume bursts, disabled security tools, or anomalous outbound traffic, or inventory unregistered servers leaves AOF-enabled tool abuse on triage-and-monitor when logs stay host-local."
     }
   ],
   "standards": [
@@ -3815,7 +4170,10 @@
       "source_ids": [
         "owasp-mcp-top-10-2025",
         "mcp-security-best-practices-2026-07-28",
-        "mcp-security-best-practices-2025"
+        "mcp-security-best-practices-2025",
+        "owasp-genai-exploit-roundup-q3-2026",
+        "mcp-authorization-security-considerations-2026-07-28",
+        "cisa-agentic-offensive-frameworks-2026"
       ],
       "sources": [
         {
@@ -3832,7 +4190,7 @@
           "published": "2026-07-28",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
         },
         {
           "id": "mcp-security-best-practices-2025",
@@ -3840,7 +4198,31 @@
           "published": "2025-06-18",
           "publisher": "Model Context Protocol",
           "source_class": "protocol_guidance",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+          "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
+        },
+        {
+          "id": "owasp-genai-exploit-roundup-q3-2026",
+          "name": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+          "published": "2026-10-08",
+          "publisher": "OWASP GenAI Security Project",
+          "source_class": "industry_guidance",
+          "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/"
+        },
+        {
+          "id": "mcp-authorization-security-considerations-2026-07-28",
+          "name": "Model Context Protocol Authorization Security Considerations (2026-07-28)",
+          "published": "2026-07-28",
+          "publisher": "Model Context Protocol",
+          "source_class": "protocol_guidance",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-2026",
+          "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+          "published": "2026-11-30",
+          "publisher": "CISA and the Canadian Centre for Cyber Security",
+          "source_class": "government_guidance",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
         }
       ],
       "status": "covered",

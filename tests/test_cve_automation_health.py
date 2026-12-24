@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import json
 import tempfile
 import unittest
@@ -64,6 +65,8 @@ def sync_report(
     refresh_forced: int = 0,
     deleted: int = 0,
     provider_error: str | None = None,
+    carryover_persisted: bool = False,
+    carryover_count: int = 0,
 ) -> dict[str, Any]:
     enrichment = {
         "api_enabled": api_enabled,
@@ -74,6 +77,8 @@ def sync_report(
         "failed": failed,
         "refresh_due": refresh_due,
         "refresh_forced": refresh_forced,
+        "carryover_persisted": carryover_persisted,
+        "carryover_count": carryover_count,
     }
     if provider_error:
         enrichment["provider_error"] = provider_error
@@ -135,6 +140,38 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         self.assertIn("markdown-drafts-drop", codes)
         self.assertIn("generated-recipe-deletion-spike", codes)
 
+    def test_budget_carryover_is_a_warning_not_an_alert(self) -> None:
+        report = catalog_guard.build_report(
+            manifest(),
+            manifest(),
+            sync_report(
+                selected=20,
+                generated=4,
+                failed=0,
+                carryover_persisted=True,
+                carryover_count=16,
+            ),
+        )
+
+        self.assertTrue(report["safe_to_merge"])
+        self.assertTrue(report["enrichment"]["healthy"])
+        self.assertEqual(report["enrichment"]["alerts"], [])
+        self.assertTrue(
+            any("carried over" in warning for warning in report["enrichment"]["warnings"])
+        )
+
+        zero = catalog_guard.enrichment_health(
+            sync_report(
+                selected=20,
+                generated=0,
+                failed=0,
+                carryover_persisted=True,
+                carryover_count=20,
+            )
+        )
+        self.assertTrue(zero["healthy"])
+        self.assertTrue(any("carried over" in warning for warning in zero["warnings"]))
+
     def test_enrichment_outage_alerts_without_blocking_source_catalog(self) -> None:
         report = catalog_guard.build_report(
             manifest(),
@@ -159,13 +196,30 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         markdown = catalog_guard.markdown_report(report)
         self.assertIn("37 refresh-due, 2 manually prioritized", markdown)
 
-    def test_missing_xai_key_is_explicitly_unhealthy(self) -> None:
+    def test_missing_openai_key_is_explicitly_unhealthy(self) -> None:
         health = catalog_guard.enrichment_health(
             sync_report(api_enabled=False, selected=0, generated=0)
         )
 
         self.assertFalse(health["healthy"])
         self.assertIn("XAI_API_KEY", health["alerts"][0])
+        self.assertIn(catalog_guard.DEFAULT_CVE_ENRICH_MODEL, health["alerts"][0])
+        self.assertIn("OPENAI_API_KEY", health["alerts"][0])
+
+    def test_daybreak_entitlement_names_the_single_enrichment_default(self) -> None:
+        health = catalog_guard.enrichment_health(
+            sync_report(provider_error="daybreak_entitlement")
+        )
+
+        self.assertFalse(health["healthy"])
+        self.assertIn(
+            f"CVE_ENRICH_MODEL={catalog_guard.DEFAULT_CVE_ENRICH_MODEL}",
+            health["alerts"][0],
+        )
+        self.assertIn(
+            f"CVE_ENRICH_MODEL={catalog_guard.RECOMMENDED_DAYBREAK_SPEC}",
+            health["alerts"][0],
+        )
 
     def test_exhausted_quota_is_explicit_and_does_not_blame_the_time_budget(self) -> None:
         health = catalog_guard.enrichment_health(
@@ -188,6 +242,223 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         self.assertFalse(
             any("time budget" in alert for alert in health["alerts"])
         )
+
+    def test_rolling_window_shrink_does_not_quarantine_start_year(self) -> None:
+        baseline = manifest()
+        baseline["scope"] = {
+            "published_start": "2016-10-25",
+            "published_end": "2026-10-25",
+        }
+        baseline["by_publication_year"]["2016"] = {"total": 1_120}
+        baseline["published_dates"] = ["2016-10-25"] * 150 + ["2016-10-26"] * 970
+        candidate = manifest()
+        candidate["scope"] = {
+            "published_start": "2016-10-26",
+            "published_end": "2026-10-26",
+        }
+        candidate["by_publication_year"]["2016"] = {"total": 970}
+
+        report = catalog_guard.build_report(baseline, candidate, sync_report())
+
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_real_drop_in_window_start_year_still_quarantines(self) -> None:
+        baseline = manifest()
+        baseline["scope"] = {
+            "published_start": "2016-10-25",
+            "published_end": "2026-10-25",
+        }
+        baseline["by_publication_year"]["2016"] = {"total": 1_120}
+        baseline["records"] = (
+            [{"published": "2016-10-25"}] * 150
+            + [{"published": "2016-10-26"}] * 970
+        )
+        candidate = manifest()
+        candidate["scope"] = {
+            "published_start": "2016-10-26",
+            "published_end": "2026-10-26",
+        }
+        candidate["by_publication_year"]["2016"] = {"total": 800}
+
+        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        codes = {finding["code"] for finding in report["anomalies"]}
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("publication-year-drop", codes)
+        self.assertTrue(
+            any(
+                finding["code"] == "publication-year-drop"
+                and "2016" in finding["message"]
+                and "970" in finding["message"]
+                and "800" in finding["message"]
+                for finding in report["anomalies"]
+            )
+        )
+
+    def test_real_drop_in_other_year_still_quarantines(self) -> None:
+        baseline = manifest()
+        baseline["scope"] = {
+            "published_start": "2016-10-25",
+            "published_end": "2026-10-25",
+        }
+        baseline["by_publication_year"]["2016"] = {"total": 1_120}
+        baseline["published_dates"] = ["2016-10-25"] * 150 + ["2016-10-26"] * 970
+        candidate = manifest()
+        candidate["scope"] = {
+            "published_start": "2016-10-26",
+            "published_end": "2026-10-26",
+        }
+        candidate["by_publication_year"]["2016"] = {"total": 970}
+        candidate["by_publication_year"]["2025"] = {"total": 35_000}
+
+        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        year_drops = [
+            finding
+            for finding in report["anomalies"]
+            if finding["code"] == "publication-year-drop"
+        ]
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertEqual(len(year_drops), 1)
+        self.assertIn("2025", year_drops[0]["message"])
+        self.assertNotIn("2016", year_drops[0]["message"])
+
+    def test_unparseable_published_dates_do_not_hide_a_real_start_year_drop(self) -> None:
+        """Karen attack_438: 300 bad dates must not shrink a 1,120 → 820 loss."""
+        baseline = manifest()
+        baseline["scope"] = {
+            "published_start": "2016-10-25",
+            "published_end": "2026-10-25",
+        }
+        baseline["by_publication_year"]["2016"] = {"total": 1_120}
+        baseline["published_dates"] = (
+            [None, "", "not-a-date"] * 100 + ["2016-10-26"] * 820
+        )
+        candidate = manifest()
+        candidate["scope"] = {
+            "published_start": "2016-10-26",
+            "published_end": "2026-10-26",
+        }
+        candidate["by_publication_year"]["2016"] = {"total": 820}
+
+        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        year_drops = [
+            finding
+            for finding in report["anomalies"]
+            if finding["code"] == "publication-year-drop"
+        ]
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertEqual(len(year_drops), 1)
+        self.assertIn("2016", year_drops[0]["message"])
+        self.assertIn("1,120", year_drops[0]["message"])
+        self.assertIn("820", year_drops[0]["message"])
+
+    def test_new_year_rollover_still_quarantines_a_real_next_year_drop(self) -> None:
+        """Karen attack_438: 2016-12-31 → 2017-01-01 must not zero 2017's baseline."""
+        baseline = manifest()
+        baseline["scope"] = {
+            "published_start": "2016-12-31",
+            "published_end": "2026-12-31",
+        }
+        baseline["by_publication_year"]["2016"] = {"total": 1_120}
+        baseline["by_publication_year"]["2017"] = {"total": 1_000}
+        baseline["published_dates"] = ["2016-12-31"] * 1_120
+        candidate = manifest()
+        candidate["scope"] = {
+            "published_start": "2017-01-01",
+            "published_end": "2027-01-01",
+        }
+        candidate["by_publication_year"].pop("2016", None)
+        candidate["by_publication_year"]["2017"] = {"total": 500}
+
+        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        year_drops = [
+            finding
+            for finding in report["anomalies"]
+            if finding["code"] == "publication-year-drop"
+        ]
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertEqual(len(year_drops), 1)
+        self.assertIn("2017", year_drops[0]["message"])
+        self.assertIn("1,000", year_drops[0]["message"])
+        self.assertIn("500", year_drops[0]["message"])
+        self.assertTrue(
+            any(
+                finding["code"] == "publication-years-missing"
+                and "2016" in finding["message"]
+                for finding in report["anomalies"]
+            )
+        )
+
+    def test_baseline_snapshot_recounts_start_year_from_year_index(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            catalog_dir = Path(tmpdir) / "cve-catalog"
+            index_dir = catalog_dir / "indexes"
+            index_dir.mkdir(parents=True)
+            manifest_payload = manifest()
+            manifest_payload["scope"] = {
+                "published_start": "2016-10-25",
+                "published_end": "2026-10-25",
+            }
+            manifest_payload["by_publication_year"]["2016"] = {"total": 1_120}
+            (catalog_dir / "manifest.json").write_text(
+                json.dumps(manifest_payload) + "\n", encoding="utf-8"
+            )
+            (index_dir / "2016.json.gz").write_bytes(
+                gzip.compress(
+                    json.dumps(
+                        {
+                            "year": "2016",
+                            "records": (
+                                [{"published": "2016-10-25"}] * 150
+                                + [{"published": "2016-10-26"}] * 970
+                            ),
+                        }
+                    ).encode("utf-8")
+                )
+            )
+            snapshot_path = Path(tmpdir) / "baseline.json"
+            catalog_guard.write_baseline_snapshot(catalog_dir, snapshot_path)
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+
+            self.assertEqual(snapshot["published_dates"].count("2016-10-25"), 150)
+            self.assertEqual(snapshot["published_dates"].count("2016-10-26"), 970)
+
+            candidate = manifest()
+            candidate["scope"] = {
+                "published_start": "2016-10-26",
+                "published_end": "2026-10-26",
+            }
+            candidate["by_publication_year"]["2016"] = {"total": 970}
+            report = catalog_guard.build_report(snapshot, candidate, sync_report())
+            self.assertTrue(report["safe_to_merge"])
+            self.assertEqual(report["anomalies"], [])
+
+    def test_corrupt_year_index_fallback_logs_a_warning(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            catalog_dir = Path(tmpdir) / "cve-catalog"
+            index_dir = catalog_dir / "indexes"
+            index_dir.mkdir(parents=True)
+            manifest_payload = manifest()
+            manifest_payload["scope"] = {
+                "published_start": "2016-10-25",
+                "published_end": "2026-10-25",
+            }
+            (catalog_dir / "manifest.json").write_text(
+                json.dumps(manifest_payload) + "\n", encoding="utf-8"
+            )
+            (index_dir / "2016.json.gz").write_bytes(b"not-gzip-or-json")
+            snapshot_path = Path(tmpdir) / "baseline.json"
+
+            with self.assertLogs(catalog_guard.LOGGER, level="WARNING") as logs:
+                catalog_guard.write_baseline_snapshot(catalog_dir, snapshot_path)
+
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+            self.assertNotIn("published_dates", snapshot)
+            self.assertTrue(any("corrupt" in message.lower() for message in logs.output))
 
     def test_cli_writes_fail_closed_github_outputs(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

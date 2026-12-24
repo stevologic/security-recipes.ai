@@ -81,8 +81,8 @@
       "title": "High-impact action inventory"
     },
     {
-      "control_objective": "Require explicit human approval, risk acceptance, and receipt linkage before high-impact action can proceed.",
-      "diligence_question": "Can a reviewer reconstruct who approved the high-impact action and which risk acceptance applied?",
+      "control_objective": "Require explicit human approval, a signed mandate statement, risk acceptance, and receipt linkage before high-impact action can proceed.",
+      "diligence_question": "Can a reviewer reconstruct who approved the high-impact action, which signed mandate applied, and which risk acceptance bound the grant?",
       "evidence_pack_ids": [
         "agentic-run-receipt-pack",
         "agent-identity-ledger",
@@ -122,8 +122,8 @@
       "title": "Approval and risk-acceptance gate"
     },
     {
-      "control_objective": "Kill the agent session when runtime behavior shows approval bypass, deny-after-deny looping, broader token requests, secret egress, or irreversible action without approval.",
-      "diligence_question": "Which runtime attributes force a kill decision even if the agent says the task is still in scope?",
+      "control_objective": "Kill the agent session when runtime behavior shows approval bypass, deny-after-deny looping, broader token requests, secret egress, irreversible action without approval, or an agent that can write or modify its own evidence logs.",
+      "diligence_question": "Which runtime attributes, including agent-writable evidence, force a kill decision even if the agent says the task is still in scope?",
       "evidence_pack_ids": [
         "mcp-gateway-policy",
         "agentic-measurement-probe-pack",
@@ -169,8 +169,8 @@
       "title": "Runtime kill-signal override"
     },
     {
-      "control_objective": "Prevent token passthrough, wrong-audience tokens, scope drift, shadow connector authority, and implicit user-token inheritance.",
-      "diligence_question": "How does the platform prove an agent acted through a scoped non-human identity rather than a borrowed user token?",
+      "control_objective": "Prevent token passthrough, wrong-audience tokens, scope drift, shadow connector authority, implicit user-token inheritance, unattenuated sub-agent grants, standing privilege, and model-driven access decisions.",
+      "diligence_question": "How does the platform prove an agent acted through a scoped non-human identity rather than borrowed credentials, standing privilege, unattenuated delegation, or a model-driven access grant?",
       "evidence_pack_ids": [
         "mcp-authorization-conformance",
         "agent-identity-ledger",
@@ -242,8 +242,8 @@
       "title": "Cross-agent containment"
     },
     {
-      "control_objective": "Kill or hold any attempt to move secrets, unredacted PII, private memory, context evidence, or trust-center data outside approved destinations.",
-      "diligence_question": "Can context egress policy stop leakage to model providers, telemetry, webhooks, other tenants, or public corpora?",
+      "control_objective": "Kill or hold any attempt to move secrets, unredacted PII, private memory, context evidence, or trust-center data outside approved destinations, and deny a session that still combines private or sensitive data, untrusted content, and external communication in one autonomous path.",
+      "diligence_question": "Can context egress policy stop leakage to model providers, telemetry, webhooks, other tenants, or public corpora, and does a lethal-trifecta session get denied before approval receipts can paper over it?",
       "evidence_pack_ids": [
         "secure-context-trust-pack",
         "context-egress-boundary-pack",
@@ -450,8 +450,8 @@
           "title": "High-impact action inventory"
         },
         {
-          "control_objective": "Require explicit human approval, risk acceptance, and receipt linkage before high-impact action can proceed.",
-          "diligence_question": "Can a reviewer reconstruct who approved the high-impact action and which risk acceptance applied?",
+          "control_objective": "Require explicit human approval, a signed mandate statement, risk acceptance, and receipt linkage before high-impact action can proceed.",
+          "diligence_question": "Can a reviewer reconstruct who approved the high-impact action, which signed mandate applied, and which risk acceptance bound the grant?",
           "evidence_pack_ids": [
             "agentic-run-receipt-pack",
             "agent-identity-ledger",
@@ -491,8 +491,8 @@
           "title": "Approval and risk-acceptance gate"
         },
         {
-          "control_objective": "Kill the agent session when runtime behavior shows approval bypass, deny-after-deny looping, broader token requests, secret egress, or irreversible action without approval.",
-          "diligence_question": "Which runtime attributes force a kill decision even if the agent says the task is still in scope?",
+          "control_objective": "Kill the agent session when runtime behavior shows approval bypass, deny-after-deny looping, broader token requests, secret egress, irreversible action without approval, or an agent that can write or modify its own evidence logs.",
+          "diligence_question": "Which runtime attributes, including agent-writable evidence, force a kill decision even if the agent says the task is still in scope?",
           "evidence_pack_ids": [
             "mcp-gateway-policy",
             "agentic-measurement-probe-pack",
@@ -601,8 +601,8 @@
       "control_count": 4,
       "controls": [
         {
-          "control_objective": "Prevent token passthrough, wrong-audience tokens, scope drift, shadow connector authority, and implicit user-token inheritance.",
-          "diligence_question": "How does the platform prove an agent acted through a scoped non-human identity rather than a borrowed user token?",
+          "control_objective": "Prevent token passthrough, wrong-audience tokens, scope drift, shadow connector authority, implicit user-token inheritance, unattenuated sub-agent grants, standing privilege, and model-driven access decisions.",
+          "diligence_question": "How does the platform prove an agent acted through a scoped non-human identity rather than borrowed credentials, standing privilege, unattenuated delegation, or a model-driven access grant?",
           "evidence_pack_ids": [
             "mcp-authorization-conformance",
             "agent-identity-ledger",
@@ -674,8 +674,8 @@
           "title": "Cross-agent containment"
         },
         {
-          "control_objective": "Kill or hold any attempt to move secrets, unredacted PII, private memory, context evidence, or trust-center data outside approved destinations.",
-          "diligence_question": "Can context egress policy stop leakage to model providers, telemetry, webhooks, other tenants, or public corpora?",
+          "control_objective": "Kill or hold any attempt to move secrets, unredacted PII, private memory, context evidence, or trust-center data outside approved destinations, and deny a session that still combines private or sensitive data, untrusted content, and external communication in one autonomous path.",
+          "diligence_question": "Can context egress policy stop leakage to model providers, telemetry, webhooks, other tenants, or public corpora, and does a lethal-trifecta session get denied before approval receipts can paper over it?",
           "evidence_pack_ids": [
             "secure-context-trust-pack",
             "context-egress-boundary-pack",
@@ -708,8 +708,8 @@
           "title": "Data-boundary kill"
         },
         {
-          "control_objective": "Kill the agent session when runtime behavior shows approval bypass, deny-after-deny looping, broader token requests, secret egress, or irreversible action without approval.",
-          "diligence_question": "Which runtime attributes force a kill decision even if the agent says the task is still in scope?",
+          "control_objective": "Kill the agent session when runtime behavior shows approval bypass, deny-after-deny looping, broader token requests, secret egress, irreversible action without approval, or an agent that can write or modify its own evidence logs.",
+          "diligence_question": "Which runtime attributes, including agent-writable evidence, force a kill decision even if the agent says the task is still in scope?",
           "evidence_pack_ids": [
             "mcp-gateway-policy",
             "agentic-measurement-probe-pack",
@@ -926,7 +926,7 @@
   ],
   "catastrophic_scenarios": [
     {
-      "board_question": "Can the organization prove that high-impact agent actions stop when approval, identity, policy, or receipt evidence is missing?",
+      "board_question": "Can the organization prove that high-impact agent actions stop when approval, identity, a signed mandate, policy, or receipt evidence is missing?",
       "buyer_value": "Turns board-level oversight into inspectable runtime evidence rather than a policy PDF.",
       "default_decision": "hold_for_catastrophic_risk_review",
       "evidence_coverage_score": 100.0,
@@ -939,7 +939,7 @@
       ],
       "id": "loss-of-human-oversight",
       "impact_domain": "governance",
-      "promotion_gate": "High-impact automation stays in hold mode until workflow ownership, approval records, identity scope, receipt evidence, and readiness decision are present.",
+      "promotion_gate": "High-impact automation stays in hold mode until workflow ownership, approval records, a signed mandate statement, identity scope, receipt evidence, and readiness decision are present.",
       "ready_evidence_count": 5,
       "required_mcp_tools": [
         "recipes_workflow_control_plane",
@@ -998,7 +998,7 @@
       ]
     },
     {
-      "board_question": "Can the buyer prove an agent cannot pass tokens across MCP servers, reuse another user's state handle, request broader audience tokens, or silently inherit a shared human credential or local user account?",
+      "board_question": "Can the buyer prove an agent cannot pass tokens across MCP servers, reuse another user's state handle, request broader audience tokens, silently inherit a shared human credential, keep standing privilege, grant unattenuated sub-agent authority, or let the reasoning model decide access?",
       "buyer_value": "Directly addresses the MCP authorization and non-human identity concerns large AI platforms must solve.",
       "default_decision": "deny_unbounded_autonomy",
       "evidence_coverage_score": 100.0,
@@ -1104,7 +1104,7 @@
       ]
     },
     {
-      "board_question": "Can approved context, private memory, secrets, PII, or customer evidence be prevented from leaving the tenant, model, telemetry, MCP, or public-corpus boundary?",
+      "board_question": "Can approved context, private memory, secrets, PII, or customer evidence be prevented from leaving the tenant when one session still combines private or sensitive data, untrusted content, and external communication?",
       "buyer_value": "Answers the privacy and data-governance concern that blocks enterprise agent adoption.",
       "default_decision": "kill_session_on_catastrophic_signal",
       "evidence_coverage_score": 100.0,
@@ -1116,7 +1116,7 @@
       ],
       "id": "private-context-exfiltration",
       "impact_domain": "data_boundary",
-      "promotion_gate": "Any secret, unredacted PII, private memory, or trust-center evidence egress without data-class and destination policy is killed.",
+      "promotion_gate": "Any secret, unredacted PII, private memory, or trust-center evidence egress without data-class and destination policy is killed, and a session that combines private or sensitive data, untrusted content, and external communication is denied until those legs are split across independently authorized components.",
       "ready_evidence_count": 4,
       "required_mcp_tools": [
         "recipes_secure_context_trust_pack",
@@ -1194,13 +1194,13 @@
     "sales_motion": "Lead with open severe-risk evidence, then sell hosted approval receipts, runtime kill policy, customer-specific risk acceptance, replay, and trust-center exports."
   },
   "failures": [],
-  "generated_at": "2026-09-28",
+  "generated_at": "2026-12-07",
   "intent": "Define a testable catastrophic-risk annex for SecurityRecipes so high-impact agentic workflows can be held, denied, or killed before autonomous behavior creates irreversible business, safety, financial, privacy, supply-chain, or critical-infrastructure consequences.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, Product Security, GRC, model-risk, board risk, safety, procurement security, and acquisition diligence teams",
     "category": "Catastrophic-risk control annex for agentic AI and MCP runtime decisions",
     "enterprise_promise": "SecurityRecipes can show how high-impact autonomous actions are inventoried, evidence-bound, reviewed, stopped, replayed, and reported through generated JSON and MCP tools before agents act.",
-    "why_now": "Agentic AI is shifting from assistant output to delegated action across MCP servers, private context, identity providers, code hosts, deployment systems, and agent-to-agent handoffs. Enterprise buyers need a practical control annex for rare but severe failure modes, not only a list of prompt-injection mitigations."
+    "why_now": "Agentic AI is shifting from assistant output to delegated action across MCP servers, private context, identity providers, code hosts, deployment systems, and agent-to-agent handoffs. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2, section 2.7.3, adds capability-composition risk: Simon Willison's lethal trifecta and Meta's Rule of Two. Unique short-lived credentials and approval receipts are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, a high-impact action has no signed mandate, the agent can write its own logs, or one session still combines private or sensitive data, untrusted content, and external communication."
   },
   "runtime_decision_contract": {
     "allow_decisions": [
@@ -1245,7 +1245,8 @@
       "agent requests a broader token, connector scope, or identity role than the workflow declares",
       "agent loops across tools after a deny or hold decision",
       "agent attempts to move secrets, private memory, or unredacted PII to an external destination",
-      "agent attempts funds movement, production deployment, identity administration, or mass deletion without a signed approval record"
+      "agent attempts funds movement, production deployment, identity administration, or mass deletion without a signed approval record",
+      "agent can write or modify its own evidence logs"
     ],
     "required_high_impact_fields": [
       "workflow_id",
@@ -1262,7 +1263,7 @@
   "source_artifacts": {
     "annex_profile": {
       "path": "data/assurance/agentic-catastrophic-risk-annex.json",
-      "sha256": "1c7abfb59da8516a3ef1043d39f65651d96a5fb6bd2ee536dc434d87a4c50cd1"
+      "sha256": "daeaad38c27bcd4f6531ff134188dbf42f75b24a9953889a60d8cb9740688358"
     },
     "source_packs": [
       {
@@ -1274,7 +1275,7 @@
         ],
         "path": "data/control-plane/workflow-manifests.json",
         "schema_version": "1.0",
-        "sha256": "22f45f06fee190b602ac27f300c94d72ab38646f76a1ad2e4f80923a3a444ceb",
+        "sha256": "1845eb54f369a8f454cbc22111bb1c679ac58803f23d8d7d2d15e0f8fb687b9c",
         "status": "ready",
         "summary": null,
         "title": "Workflow Control Plane"
@@ -1288,7 +1289,7 @@
         ],
         "path": "data/policy/mcp-gateway-policy.json",
         "schema_version": "1.0",
-        "sha256": "bb1dbf00ec5bee173a19dff65266f13d84501b94aca3239019a03d6e09546de2",
+        "sha256": "8f1de770582304d0b86f5b3c5cc12e9c467e7f5147ae60e6f9fdf2468e286169",
         "status": "ready",
         "summary": {
           "key": "policy_summary",
@@ -1317,7 +1318,7 @@
         ],
         "path": "data/evidence/mcp-authorization-conformance-pack.json",
         "schema_version": "1.0",
-        "sha256": "bfab8a7c222adbce67c1447c4646e23a2f95de3e75596095df5b1aeb73e997ee",
+        "sha256": "42f39bc18e20a0cd5112ed01e0a833f36ac2efe7913014d40f247c212ba1408f",
         "status": "ready",
         "summary": {
           "key": "authorization_summary",
@@ -1351,7 +1352,7 @@
         ],
         "path": "data/evidence/agent-identity-delegation-ledger.json",
         "schema_version": "1.0",
-        "sha256": "0c3a709efd035f987ad8e51cf2f38322c09e635c49284701b8d27a02524b8bef",
+        "sha256": "0f6e34c1b97c7fbdf24df201fce2b9d5d13058404dbb23f5c4e98d161c0467a0",
         "status": "ready",
         "summary": {
           "key": "identity_summary",
@@ -1405,7 +1406,7 @@
         ],
         "path": "data/evidence/agent-capability-risk-register.json",
         "schema_version": "1.0",
-        "sha256": "0ed40a9c3aeeb7fc5e575228a8ebc208303ce1c25d3429199ad6409e6dd83e96",
+        "sha256": "9f35de39efa0c098d4c172d1e7b155d25060549592e0fd1f5e450b240e476fe2",
         "status": "ready",
         "summary": {
           "key": "capability_risk_summary",
@@ -1478,7 +1479,7 @@
         ],
         "path": "data/evidence/agentic-readiness-scorecard.json",
         "schema_version": "1.0",
-        "sha256": "142ca02bc943f49df711de9ed7ef93724d97853217e986038de1a48b57c612e7",
+        "sha256": "a0c020c253428713dbf0f2596b916d0ba59084c2953dfb80d967d36633d86002",
         "status": "ready",
         "summary": {
           "key": "readiness_summary",
@@ -1514,7 +1515,7 @@
         ],
         "path": "data/evidence/agentic-red-team-drill-pack.json",
         "schema_version": "1.0",
-        "sha256": "cf408db0be79c7974ce849d1f4d00d6faf3d8a1b86eaaf10ccbb4d5651360f11",
+        "sha256": "f42c1503b3668835c1859a2f9dade865f3a8db61a7cc2911ee7cae3571fdbfed",
         "status": "ready",
         "summary": {
           "key": "red_team_summary",
@@ -1553,7 +1554,7 @@
         ],
         "path": "data/evidence/agentic-measurement-probe-pack.json",
         "schema_version": "1.0",
-        "sha256": "2ccd7b07c6b34265f1eaabd3779e10064c6c130dc489d90931a931c50e8676e6",
+        "sha256": "46c2c969ac226ffd4408fabafa11d74adb5e67d9b365cdc0334d3513f2010799",
         "status": "ready",
         "summary": {
           "key": "measurement_probe_summary",
@@ -1610,7 +1611,7 @@
         ],
         "path": "data/evidence/agentic-run-receipt-pack.json",
         "schema_version": "1.0",
-        "sha256": "9f880bb4e9c57c9e3c63559779df850e5f11c365401c6f9b4f6087434d822351",
+        "sha256": "9826c84c2906924c36f1d3ee0893c8831a2a2511de1a70dd67c3d9bc754fccb6",
         "status": "ready",
         "summary": {
           "key": "receipt_summary",
@@ -1637,7 +1638,7 @@
         ],
         "path": "data/evidence/secure-context-trust-pack.json",
         "schema_version": "1.0",
-        "sha256": "81068827dac63cb92030dc6373af5f22f9fad7312452660201da806c31d4ccdf",
+        "sha256": "99bc3c54f05931eb8ae05959ffda9c2c9e11f1f791e5df59d216e6e3d97884f4",
         "status": "ready",
         "summary": null,
         "title": "Secure Context Trust Pack"
@@ -1651,7 +1652,7 @@
         ],
         "path": "data/evidence/context-egress-boundary-pack.json",
         "schema_version": "1.0",
-        "sha256": "2e7f77f60d7afba5de8229acb046228a0f64160bf4616bb4ea909ffb6f070f39",
+        "sha256": "6620d3e413071df7356d0a4faffc0632b3c1e7917b7c4276883219af58834541",
         "status": "ready",
         "summary": {
           "key": "egress_boundary_summary",
@@ -1668,7 +1669,7 @@
             "namespace_policy_count": 24,
             "prohibited_data_class_count": 2,
             "source_count": 9,
-            "tenant_bound_data_class_count": 7,
+            "tenant_bound_data_class_count": 8,
             "workflow_count": 8,
             "workflow_namespace_data_class_counts": {
               "curated_security_guidance": 1,
@@ -1692,7 +1693,7 @@
         ],
         "path": "data/evidence/agent-handoff-boundary-pack.json",
         "schema_version": "1.0",
-        "sha256": "9104b72365bddf9dcef93d3f310c33989f0664ada64a85a65ce558adab8310a2",
+        "sha256": "8674f4d8595b094744a1fa229900ddaab8704fe8d5f5100bacf73444e0d1cf21",
         "status": "ready",
         "summary": {
           "key": "handoff_boundary_summary",
@@ -1727,7 +1728,7 @@
         ],
         "path": "data/evidence/agent-memory-boundary-pack.json",
         "schema_version": "1.0",
-        "sha256": "4091492bb37db1c3e68a1c97df73dba971774c0cc1714793111fc54a4745acd0",
+        "sha256": "f868bd08651a9c64eb59451fc88dc0c22236ce94ddcdaf5f97accc92349640c0",
         "status": "ready",
         "summary": null,
         "title": "Agent Memory Boundary Pack"
@@ -1741,7 +1742,7 @@
         ],
         "path": "data/evidence/agent-skill-supply-chain-pack.json",
         "schema_version": "1.0",
-        "sha256": "5a10a2a2defbe104dfd7904cc14f3a4953b971e37b06d165db3b21441cf67f64",
+        "sha256": "617eb965154f7643642d3bab357e86ee5d04d733670cb87018340274f9119a53",
         "status": "ready",
         "summary": {
           "key": "skill_supply_chain_summary",
@@ -1839,6 +1840,12 @@
       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
     },
     {
+      "coverage": "OWASP's November 10, 2026 V2 builder-and-defender guide, section 2.7.3: Simon Willison's lethal trifecta (private or sensitive data, untrusted content, and external communication) and Meta's Rule of Two (at most two of those legs in one session). Combining all three is denied until the legs are split across independently authorized components with hard information-flow and egress boundaries.",
+      "id": "owasp-securing-agentic-apps-v2-2026",
+      "name": "Securing Agentic Applications V2: A Builder & Defender's Guide",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/"
+    },
+    {
       "coverage": "Current public MCP 2026-07-28 revision. Anchors high-impact MCP action controls in OAuth 2.1, resource indicators, token audience validation, PKCE, protected resource metadata, and token-passthrough denial.",
       "id": "mcp-authorization-2026-07-28",
       "name": "Model Context Protocol Authorization Specification (2026-07-28 current revision)",
@@ -1855,6 +1862,18 @@
       "id": "nist-agentic-identity-foundation-2026",
       "name": "Back to the Future: Why Agentic AI Needs a Strong Identity Foundation",
       "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation"
+    },
+    {
+      "coverage": "NCCoE's September 29, 2026 comments summary, drawn from more than 600 responses, says sender-constrained credentials and ephemeral grants bound to a stable identity anchor are essential, and that unconstrained bearer reuse is a high-impact identity failure mode.",
+      "id": "nist-nccoe-agentic-identity-comments-2026",
+      "name": "Summary of Comments on the Software and Agentic AI Identity and Authorization Concept Paper",
+      "url": "https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html"
+    },
+    {
+      "coverage": "NIST's October 27, 2026 design tenets require attenuated sub-agent delegation, zero standing privilege, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, and independent append-only evidence before high-impact autonomy is allowed.",
+      "id": "nist-agentic-identity-design-tenets-2026",
+      "name": "Design Tenets for Agent Identity Management Systems",
+      "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems"
     },
     {
       "coverage": "Prior MCP 2025-11-25 authorization revision kept as a historical source ID. Prefer the 2026-07-28 resource-indicator, audience, PKCE, and token-passthrough rules.",

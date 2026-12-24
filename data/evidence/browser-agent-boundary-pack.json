@@ -160,22 +160,22 @@
     "agentic_action_runtime_pack": {
       "available": true,
       "path": "data/evidence/agentic-action-runtime-pack.json",
-      "sha256": "f05272809619b01edde4ce73eb3a3995af7e8d911397c3e7cf8c116c6015e571"
+      "sha256": "8d328c0721ac825a775cb666732475c636aab81257e1c874fae9a08383b5c693"
     },
     "agentic_app_intake_pack": {
       "available": true,
       "path": "data/evidence/agentic-app-intake-pack.json",
-      "sha256": "0d9010ab843c7b5bae43b76d5c29b0bcefabc30a11260d9645bb1cf8eb8ad408"
+      "sha256": "39d923a561104322e9c3224a8dd0e90e1109874915d551a89e3ccbfb77b5fb97"
     },
     "agentic_incident_response_pack": {
       "available": true,
       "path": "data/evidence/agentic-incident-response-pack.json",
-      "sha256": "4dda92df564192c94ed9a721798c85cd88d1fb7288d16e38da77cc33ed1c671b"
+      "sha256": "7a2af1e1d574c050c131cf084382d5aa2d8d2aa416ef3dd706609a8385e04d16"
     },
     "agentic_telemetry_contract": {
       "available": true,
       "path": "data/evidence/agentic-telemetry-contract.json",
-      "sha256": "74892636369bcd6d9dda447498efa223b77998cdba0cc1adbf20b3b47e3fc9a1"
+      "sha256": "e9fcc56e02a52e3329cc9847f63eaeab230844baf30a42bded905954064ed4a8"
     },
     "browser_agent_boundary_profile": {
       "path": "data/assurance/browser-agent-boundary-profile.json",
@@ -189,17 +189,17 @@
     "context_egress_boundary_pack": {
       "available": true,
       "path": "data/evidence/context-egress-boundary-pack.json",
-      "sha256": "2e7f77f60d7afba5de8229acb046228a0f64160bf4616bb4ea909ffb6f070f39"
+      "sha256": "6620d3e413071df7356d0a4faffc0632b3c1e7917b7c4276883219af58834541"
     },
     "secure_context_trust_pack": {
       "available": true,
       "path": "data/evidence/secure-context-trust-pack.json",
-      "sha256": "81068827dac63cb92030dc6373af5f22f9fad7312452660201da806c31d4ccdf"
+      "sha256": "99bc3c54f05931eb8ae05959ffda9c2c9e11f1f791e5df59d216e6e3d97884f4"
     },
     "threat_radar": {
       "available": true,
       "path": "data/evidence/agentic-threat-radar.json",
-      "sha256": "a248f4749d89f0a36e17bf5daa31a0989e4a348484d309d9b0cace0de285c230"
+      "sha256": "cc3e8fa72bc2f71a6862eac60dc9b63949be13d529e85d9719eeabbc653a0f2f"
     }
   },
   "source_summaries": {
@@ -253,7 +253,7 @@
       "key": "incident_response_summary",
       "source": "agentic_incident_response_pack",
       "value": {
-        "class_count": 8,
+        "class_count": 10,
         "decision_counts": {
           "contain_and_open_war_room": 3,
           "hold_for_forensics": 2,
@@ -262,8 +262,8 @@
         "failure_count": 0,
         "required_evidence_source_count": 15,
         "response_phase_count": 6,
-        "sev0_class_count": 2,
-        "sev1_class_count": 5,
+        "sev0_class_count": 3,
+        "sev1_class_count": 6,
         "source_failure_count": 0,
         "workflow_count": 8
       }
@@ -302,7 +302,7 @@
         "namespace_policy_count": 24,
         "prohibited_data_class_count": 2,
         "source_count": 9,
-        "tenant_bound_data_class_count": 7,
+        "tenant_bound_data_class_count": 8,
         "workflow_count": 8,
         "workflow_namespace_data_class_counts": {
           "curated_security_guidance": 1,
@@ -327,8 +327,8 @@
         "default_decision": "deny_unregistered_context",
         "failure_count": 0,
         "prohibited_data_class_count": 7,
-        "registered_byte_count": 15071315,
-        "registered_file_count": 3523,
+        "registered_byte_count": 15220913,
+        "registered_file_count": 3522,
         "risk_family_counts": {
           "context_poisoning": 8,
           "memory_poisoning": 3,
@@ -359,33 +359,33 @@
       "source": "threat_radar",
       "value": {
         "confidence_counts": {
-          "high": 12
+          "high": 14
         },
-        "critical_or_high_signal_count": 11,
+        "critical_or_high_signal_count": 13,
         "feature_backlog_count": 7,
         "horizon_counts": {
           "next": 2,
-          "now": 10
+          "now": 12
         },
         "implemented_capability_count": 17,
         "priority_counts": {
-          "critical": 4,
-          "high": 7,
+          "critical": 5,
+          "high": 8,
           "medium": 1
         },
-        "signal_count": 12,
+        "signal_count": 14,
         "source_class_counts": {
           "frontier_lab_guidance": 3,
           "government_framework": 4,
-          "government_guidance": 2,
-          "government_security_signal": 1,
-          "industry_guidance": 3,
-          "industry_standard": 3,
+          "government_guidance": 4,
+          "government_security_signal": 4,
+          "industry_guidance": 4,
+          "industry_standard": 5,
           "protocol_guidance": 2,
           "protocol_specification": 4,
           "vendor_architecture_guidance": 1
         },
-        "source_reference_count": 23,
+        "source_reference_count": 31,
         "top_signals": [
           {
             "id": "agent-protocol-handoff-boundaries",
@@ -412,10 +412,10 @@
             "title": "Agent identities are becoming a new non-human identity class"
           },
           {
-            "id": "capability-based-agentic-risk-governance",
-            "priority": "high",
+            "id": "agentic-offensive-framework-speed-and-scale",
+            "priority": "critical",
             "strategic_score": 93,
-            "title": "Capability-based risk scoring is becoming the enterprise gate for autonomous agents"
+            "title": "Agentic offensive frameworks raise intrusion speed and scale without new TTPs"
           }
         ]
       }

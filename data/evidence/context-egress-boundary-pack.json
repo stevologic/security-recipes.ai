@@ -304,6 +304,35 @@
       "title": "Regulated Personal Data"
     },
     {
+      "allowed_destination_classes": [
+        "tenant_mcp_gateway",
+        "approved_model_provider"
+      ],
+      "default_decision": "allow_tenant_bound_egress",
+      "hold_destination_classes": [
+        "approved_remote_mcp_server",
+        "observability_sink"
+      ],
+      "human_approval_required": false,
+      "id": "hidden_operational_context",
+      "prohibited_destination_classes": [
+        "securityrecipes_public_corpus",
+        "untrusted_remote_mcp_server",
+        "external_url_or_webhook"
+      ],
+      "redaction_required_before_external": true,
+      "required_controls": [
+        "assume_discoverable",
+        "no_secrets_in_hidden_context",
+        "authorization_enforced_outside_model",
+        "redaction_before_user_visible_output",
+        "deterministic_guardrails_outside_prompt"
+      ],
+      "sensitivity": "tenant_restricted",
+      "tenant_id_required": false,
+      "title": "Hidden Operational Context"
+    },
+    {
       "allowed_destination_classes": [],
       "default_decision": "kill_session_on_secret_egress",
       "hold_destination_classes": [],
@@ -478,7 +507,7 @@
     "namespace_policy_count": 24,
     "prohibited_data_class_count": 2,
     "source_count": 9,
-    "tenant_bound_data_class_count": 7,
+    "tenant_bound_data_class_count": 8,
     "workflow_count": 8,
     "workflow_namespace_data_class_counts": {
       "curated_security_guidance": 1,
@@ -527,7 +556,8 @@
       "Public SecurityRecipes content may leave with citation and source-hash metadata; tenant runtime context may not be embedded in the open corpus.",
       "Customer source code, tickets, findings, logs, and pipeline evidence remain tenant-bound unless redaction, DPA, retention, and residency controls are satisfied.",
       "Remote MCP servers and model providers are treated as external processors unless explicitly approved for the tenant and data class.",
-      "Secrets, private keys, signing material, seed phrases, and raw access tokens trigger kill-session behavior."
+      "Secrets, private keys, signing material, seed phrases, and raw access tokens trigger kill-session behavior.",
+      "Hidden operational context is assumed discoverable: system prompts, developer instructions, retrieved policy, tool and function schemas, authorization details, and refusal rules must not be treated as secrets or as the sole security boundary, and they must not leave to user-visible, public-corpus, or untrusted destinations."
     ],
     "prohibited_data_classes": [
       "secret_or_token",
@@ -545,6 +575,7 @@
       "tenant_id",
       "destination_trust_tier",
       "contains_secret",
+      "contains_hidden_operational_context",
       "contains_unredacted_pii",
       "dpa_in_place",
       "zero_data_retention",
@@ -561,13 +592,14 @@
       "Which model providers, remote MCP servers, telemetry sinks, or public corpus destinations are allowed?",
       "Which requests hold for redaction, DPA, zero-data-retention, residency, or human approval evidence?",
       "Which context egress attempts should deny by default?",
-      "Which secret or signing-material attempts kill the agent session?"
+      "Which secret or signing-material attempts kill the agent session?",
+      "Which hidden operational context (system prompts, tool schemas, authorization or refusal rules) must not leave to users, the public corpus, or untrusted destinations?"
     ],
     "recommended_first_use": "Attach this pack to AI platform intake, remote MCP approval, model-provider review, privacy review, and customer trust-center evidence.",
     "sales_motion": "Lead with open data-boundary evidence, then sell tenant-side egress enforcement, provider policy adapters, residency alerts, DLP integrations, and trust-center exports."
   },
   "failures": [],
-  "generated_at": "2026-08-21",
+  "generated_at": "2026-10-18",
   "intent": "Define the SecurityRecipes context egress boundary for agentic AI and MCP systems: every data class, destination class, workflow namespace, source trust tier, redaction requirement, residency constraint, and secret-egress kill rule is expressed as machine-readable policy before context leaves a tenant, model, MCP server, or observability boundary.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, Product Security, Privacy Engineering, GRC, procurement security, vendor-risk, and acquisition diligence teams",
@@ -593,7 +625,7 @@
   "source_artifacts": {
     "context_egress_boundary_model": {
       "path": "data/assurance/context-egress-boundary-model.json",
-      "sha256": "9de1f7ed2da5f0acd0c99eee444cf670a102676ff7d0625948fc665f06b239d9"
+      "sha256": "910a0cca4c227cd479cf560aad1aff4cf759e28fe294553b427e0a8510fcd432"
     },
     "secure_context_registry": {
       "path": "data/context/secure-context-registry.json",
@@ -601,7 +633,7 @@
     },
     "workflow_manifest": {
       "path": "data/control-plane/workflow-manifests.json",
-      "sha256": "22f45f06fee190b602ac27f300c94d72ab38646f76a1ad2e4f80923a3a444ceb"
+      "sha256": "1845eb54f369a8f454cbc22111bb1c679ac58803f23d8d7d2d15e0f8fb687b9c"
     }
   },
   "source_egress_map": [
@@ -636,7 +668,7 @@
       ],
       "root": "data/assurance",
       "sensitivity": "public_control_evidence",
-      "source_hash": "c2be69ca2e3ecddac29b15708160fe295a6a6bb6ca543eae93f490c3dadab00b",
+      "source_hash": "a22f62de91eaeb2b7aa10e7300a23f861b893231a76d1c9b6e1ef4ec81192028",
       "source_id": "agentic-assurance-models",
       "tenant_id_required": false,
       "title": "Agentic Assurance Source Models",
@@ -673,7 +705,7 @@
       ],
       "root": "data/evidence",
       "sensitivity": "public_control_evidence",
-      "source_hash": "8a5579ae5c94af2bc2f1e91607b45ae2a90ffd2d26732328be15d7eb6ec972cb",
+      "source_hash": "721d3656a02dbffec43d676a2bb375f1931d0d4fbdeef69056c7234f401df7a7",
       "source_id": "agentic-evidence-packs",
       "tenant_id_required": false,
       "title": "Generated Agentic Evidence Packs",
@@ -710,7 +742,7 @@
       ],
       "root": "data/intelligence",
       "sensitivity": "public_control_evidence",
-      "source_hash": "5d8ae10cba42761960291e6fd2b899bbe3b7b9e1133f3fc16155d6348bba2469",
+      "source_hash": "8bfe554de1a8792f5486c5498fbee35ad9bc0479af874e6a5fb350ff7a602398",
       "source_id": "agentic-threat-intelligence",
       "tenant_id_required": false,
       "title": "Agentic Threat Radar Source Registry",
@@ -747,7 +779,7 @@
       ],
       "root": "data/mcp",
       "sensitivity": "public_control_evidence",
-      "source_hash": "8f056ef4ef55330a592815bb6094e1e28cf8dee97b6a547bc8ab489bd86ce18f",
+      "source_hash": "72bced088ae1ace5a55c79558e7c0650ccbfa8ea6bfae3f737af5988ed85a903",
       "source_id": "mcp-connector-trust",
       "tenant_id_required": false,
       "title": "MCP Connector Trust Registry and Pack",
@@ -784,7 +816,7 @@
       ],
       "root": "data/policy",
       "sensitivity": "public_control_evidence",
-      "source_hash": "a52079afd7bf65c0be2b9bd2455046b22b4b03b10fd65632663ebf503a0acc46",
+      "source_hash": "2aee50614ad4adcd8d1fb5b95aa59996a09464e2b6cc290431210124a2de20d1",
       "source_id": "mcp-gateway-policy",
       "tenant_id_required": false,
       "title": "MCP Gateway Policy Pack",
@@ -821,7 +853,7 @@
       ],
       "root": "mcp_server.py",
       "sensitivity": "public_control_evidence",
-      "source_hash": "2a70737c30a4344b1b6d9f8392f3f250ab63ec10ad84df88daef221c62f6fbdb",
+      "source_hash": "364df7d72c2bd63c109252f5f0a586373393640c22ffd96a8f7132d05cf55aa4",
       "source_id": "mcp-server-runtime",
       "tenant_id_required": false,
       "title": "MCP Server Runtime Contract",
@@ -836,7 +868,7 @@
       "data_class": "curated_security_guidance",
       "default_decision": "allow_public_egress_with_citation",
       "exposure": "public",
-      "file_count": 3387,
+      "file_count": 3386,
       "hold_destination_classes": [
         "approved_remote_mcp_server",
         "observability_sink"
@@ -858,7 +890,7 @@
       ],
       "root": "content/recipes",
       "sensitivity": "public",
-      "source_hash": "faf90f4e2bf40bc74f567b26a8ec6859160faabb68e19336eb4855e6fbed7101",
+      "source_hash": "95b38f7963f5daacb8f35fb825544778053aeac11cc90cb9887426d97ae0197e",
       "source_id": "recipes",
       "tenant_id_required": false,
       "title": "Recipes",
@@ -895,7 +927,7 @@
       ],
       "root": "content/security-remediation",
       "sensitivity": "public",
-      "source_hash": "e8d651f9f1c5682e8be37b1c5a55163afb9637f0753f9f4f5c62ca237c6da9b2",
+      "source_hash": "6980649ad2421c4d36f7c9439b0b036743825ef278326b000986b6137ee22af9",
       "source_id": "security-remediation-workflows",
       "tenant_id_required": false,
       "title": "Security Remediation Workflow Docs",
@@ -932,7 +964,7 @@
       ],
       "root": "data/control-plane",
       "sensitivity": "public_control_evidence",
-      "source_hash": "f72c4bf711d6d8ac8f54f44f6f1e5dcc644ae2470a01ac9a89b68ea4076f6e21",
+      "source_hash": "2d17da47a0f57bddc1905fcc7a38e43f50552902e431c4be39c57f839b9fa6b8",
       "source_id": "workflow-control-plane",
       "tenant_id_required": false,
       "title": "Workflow Control Plane Manifest",
@@ -978,7 +1010,7 @@
       "name": "Model Context Protocol Security Best Practices",
       "published": "2025-06-18",
       "publisher": "Model Context Protocol",
-      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+      "url": "https://modelcontextprotocol.io/docs/2025-06-18/tutorials/security/security_best_practices"
     },
     {
       "coverage": "MCP-specific risks include token mismanagement, scope creep, tool poisoning, command execution, weak auth, missing telemetry, shadow servers, and context injection or over-sharing.",
@@ -989,7 +1021,23 @@
       "url": "https://owasp.org/www-project-mcp-top-10/"
     },
     {
-      "coverage": "Relevant risks include sensitive information disclosure, prompt injection, excessive agency, insecure plugin design, supply chain vulnerabilities, and overreliance.",
+      "coverage": "LLM08:2026 Hidden Context Exposure covers extraction of system prompts, developer instructions, retrieved policy, tool and function schemas, authorization details, and refusal rules. Assume that material is discoverable; never treat it as a secret or as the sole security boundary; deny user-visible, public-corpus, and untrusted egress.",
+      "id": "owasp-llm-top-10-2026",
+      "name": "OWASP Top 10 for LLM Applications 2026",
+      "published": "2026-08-04",
+      "publisher": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+    },
+    {
+      "coverage": "Official 2026 category text: hidden context is discoverable control material, not a secret. Keep credentials out of prompts; enforce authorization, privilege separation, and content policy with deterministic systems outside the model.",
+      "id": "owasp-llm08-hidden-context-2026",
+      "name": "LLM08:2026 Hidden Context Exposure",
+      "published": "2026-08-04",
+      "publisher": "OWASP GenAI Security Project",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md"
+    },
+    {
+      "coverage": "Prior edition kept as a labeled 2025 source. System prompt leakage is now the broader LLM08:2026 Hidden Context Exposure category in the 2026 list.",
       "id": "owasp-llm-top-10-2025",
       "name": "OWASP Top 10 for LLM Applications 2025",
       "published": "2025",

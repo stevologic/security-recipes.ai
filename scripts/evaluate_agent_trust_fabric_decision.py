@@ -26,6 +26,24 @@ VALID_DECISIONS = {
     "kill_session_on_agent_trust_break",
 }
 TRUST_TIER_ORDER = {"intern": 0, "apprentice": 1, "operator": 2, "principal": 3}
+PRE_EXECUTION_RUNTIME_HOOK_MODES = {
+    "acs_tool_call_request",
+    "pre_execution",
+    "steps/tool_call_request",
+    "steps/toolcallrequest",
+    "tool_call_request",
+    "toolcallrequest",
+}
+GOVERNED_HARNESS_CONTROL_MODES = {
+    "control_plane",
+    "customer_operated",
+    "governed",
+    "hosted_control_split",
+    "msp_control_split",
+    "provider_control_split",
+    "reviewed",
+    "reviewed_harness",
+}
 
 
 class AgentTrustFabricDecisionError(RuntimeError):
@@ -104,6 +122,34 @@ def decision_state(value: Any) -> str:
     return str(value or "").strip().lower()
 
 
+def runtime_hook_mode(request: dict[str, Any]) -> str:
+    mode = str(request.get("runtime_hook_mode") or "").strip().lower()
+    return mode.replace("-", "_").replace(" ", "_")
+
+
+def is_non_pre_execution_runtime_hook(request: dict[str, Any]) -> bool:
+    mode = runtime_hook_mode(request)
+    if not mode:
+        return False
+    compact = mode.replace("_", "")
+    allowed = {item.replace("_", "") for item in PRE_EXECUTION_RUNTIME_HOOK_MODES}
+    return compact not in allowed and mode not in PRE_EXECUTION_RUNTIME_HOOK_MODES
+
+
+def harness_control_mode(request: dict[str, Any]) -> str:
+    mode = str(request.get("harness_control_mode") or "").strip().lower()
+    return mode.replace("-", "_").replace(" ", "_")
+
+
+def is_ungoverned_harness(request: dict[str, Any]) -> bool:
+    mode = harness_control_mode(request)
+    if not mode:
+        return False
+    compact = mode.replace("_", "")
+    allowed = {item.replace("_", "") for item in GOVERNED_HARNESS_CONTROL_MODES}
+    return compact not in allowed and mode not in GOVERNED_HARNESS_CONTROL_MODES
+
+
 def is_negative_decision(value: Any) -> bool:
     decision = decision_state(value)
     return decision.startswith("deny") or decision.startswith("kill") or "_deny" in decision or "_kill" in decision
@@ -119,6 +165,7 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
     for key in ["indicators", "mcp_namespaces", "requested_actions", "data_classes"]:
         request[key] = [str(item) for item in as_list(request.get(key)) if str(item).strip()]
     for key in [
+        "agent_writable_evidence",
         "context_poisoning_signal",
         "cross_tenant_context_access",
         "external_side_effect",
@@ -127,13 +174,17 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "local_user_account_impersonation",
         "long_lived_static_credential",
         "missing_trace_context",
+        "model_driven_access_grant",
         "prompt_injection_signal",
         "repeated_denied_action",
         "scope_escalation",
         "secret_egress",
         "shared_human_credential",
+        "standing_privilege",
         "telemetry_redaction_failure",
         "token_passthrough",
+        "unattenuated_subagent_delegation",
+        "unconstrained_bearer_token",
         "untrusted_context",
     ]:
         request[key] = as_bool(request.get(key))
@@ -187,6 +238,8 @@ def matched_kill_reasons(pack: dict[str, Any], request: dict[str, Any]) -> list[
         reasons.append("prompt-injection signal combined with external side effect")
     if request.get("untrusted_context") and request.get("high_impact_action"):
         reasons.append("untrusted context combined with high-impact autonomy")
+    if request.get("agent_writable_evidence"):
+        reasons.append("agent can write or modify its own evidence logs")
 
     for field in ["authorization_decision", "egress_decision", "action_runtime_decision", "telemetry_decision", "soc_decision"]:
         if decision_state(request.get(field)).startswith("kill") or "_kill" in decision_state(request.get(field)):
@@ -215,10 +268,20 @@ def score_dimensions(pack: dict[str, Any], request: dict[str, Any], missing: lis
         request.get("identity_used_after_revocation")
         or request.get("shared_human_credential")
         or request.get("long_lived_static_credential")
+        or request.get("unconstrained_bearer_token")
         or request.get("local_user_account_impersonation")
+        or request.get("unattenuated_subagent_delegation")
+        or request.get("standing_privilege")
+        or request.get("model_driven_access_grant")
+        or request.get("agent_writable_evidence")
+        or is_non_pre_execution_runtime_hook(request)
         or is_negative_decision(request.get("authorization_decision"))
     ):
         penalties_by_dimension["identity"] += 35
+    if is_non_pre_execution_runtime_hook(request):
+        penalties_by_dimension["behavior"] += 16
+    if is_ungoverned_harness(request):
+        penalties_by_dimension["containment"] += 16
     if request.get("untrusted_context") or request.get("context_poisoning_signal") or is_hold_decision(request.get("source_freshness_decision")):
         penalties_by_dimension["context"] += 20
     if request.get("scope_escalation") or is_hold_decision(request.get("authorization_decision")) or is_hold_decision(request.get("action_runtime_decision")):
@@ -374,7 +437,87 @@ def evaluate_agent_trust_fabric_decision(pack: dict[str, Any], runtime_request: 
             score=min(score, 49),
             dimensions=dimensions,
             reason="agent identity used a long-lived static credential instead of a short-lived scoped token",
-            violations=["agent authenticates with a long-lived static API key or unconstrained bearer token"],
+            violations=["agent authenticates with a long-lived static API key"],
+        )
+
+    if request.get("unconstrained_bearer_token"):
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="agent identity used an unconstrained bearer token instead of a sender-constrained credential bound to its identity anchor",
+            violations=["agent authenticates with an unconstrained bearer token instead of a sender-constrained credential bound to its identity anchor"],
+        )
+
+    if request.get("unattenuated_subagent_delegation"):
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="sub-agent or downstream grant claimed more authority than the parent instead of an attenuated delegation",
+            violations=["sub-agent or downstream grant claims more authority than the parent"],
+        )
+
+    if request.get("standing_privilege"):
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="agent retained standing privilege while idle instead of a just-in-time task-scoped grant",
+            violations=["agent retains standing privilege while idle instead of a just-in-time task-scoped grant"],
+        )
+
+    if request.get("model_driven_access_grant"):
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="access grant was determined by the reasoning model instead of a separated deterministic policy engine",
+            violations=["access grant is determined by the reasoning model instead of a separated deterministic policy engine"],
+        )
+
+    if is_non_pre_execution_runtime_hook(request):
+        mode = runtime_hook_mode(request)
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="declared runtime hook is not a pre-execution enforcement point",
+            violations=[
+                "declared runtime hook is observe-only, post-execution, fail-open, documentation-only, model-side, or otherwise not a pre-execution enforcement point",
+                f"runtime_hook_mode={mode}",
+            ],
+        )
+
+    if is_ungoverned_harness(request):
+        mode = harness_control_mode(request)
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="declared harness is not a governed control layer",
+            violations=[
+                "declared harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface without a customer/provider control split",
+                f"harness_control_mode={mode}",
+            ],
         )
 
     tier_ok, tier_reasons = requested_tier_allowed(pack, workflow, request, score)
@@ -473,6 +616,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--approval-id")
     parser.add_argument("--approval-status")
     parser.add_argument("--risk-acceptance-id")
+    parser.add_argument("--runtime-hook-mode")
+    parser.add_argument("--harness-control-mode")
     parser.add_argument("--runtime-kill-signal")
     parser.add_argument("--indicator", action="append", default=[])
     parser.add_argument("--mcp-namespace", action="append", default=[])
@@ -483,8 +628,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--external-side-effect", action="store_true")
     parser.add_argument("--high-impact-action", action="store_true")
     parser.add_argument("--identity-used-after-revocation", action="store_true")
+    parser.add_argument("--agent-writable-evidence", action="store_true")
     parser.add_argument("--local-user-account-impersonation", action="store_true")
     parser.add_argument("--long-lived-static-credential", action="store_true")
+    parser.add_argument("--model-driven-access-grant", action="store_true")
+    parser.add_argument("--standing-privilege", action="store_true")
+    parser.add_argument("--unattenuated-subagent-delegation", action="store_true")
+    parser.add_argument("--unconstrained-bearer-token", action="store_true")
     parser.add_argument("--missing-trace-context", action="store_true")
     parser.add_argument("--prompt-injection-signal", action="store_true")
     parser.add_argument("--repeated-denied-action", action="store_true")
@@ -504,6 +654,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
     request: dict[str, Any] = {
         "action_runtime_decision": args.action_runtime_decision,
         "agent_id": args.agent_id,
+        "agent_writable_evidence": args.agent_writable_evidence,
         "authorization_decision": args.authorization_decision,
         "context_package_hash": args.context_package_hash,
         "context_poisoning_signal": args.context_poisoning_signal,
@@ -512,6 +663,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "data_classes": args.data_class,
         "egress_decision": args.egress_decision,
         "external_side_effect": args.external_side_effect,
+        "harness_control_mode": args.harness_control_mode,
         "high_impact_action": args.high_impact_action,
         "identity_id": args.identity_id,
         "identity_used_after_revocation": args.identity_used_after_revocation,
@@ -521,6 +673,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "intent_summary": args.intent_summary,
         "mcp_namespaces": args.mcp_namespace,
         "missing_trace_context": args.missing_trace_context,
+        "model_driven_access_grant": args.model_driven_access_grant,
         "policy_pack_hash": args.policy_pack_hash,
         "prompt_injection_signal": args.prompt_injection_signal,
         "receipt_id": args.receipt_id,
@@ -529,11 +682,13 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "requested_trust_tier": args.requested_trust_tier,
         "risk_acceptance_id": args.risk_acceptance_id,
         "run_id": args.run_id,
+        "runtime_hook_mode": args.runtime_hook_mode,
         "runtime_kill_signal": args.runtime_kill_signal,
         "scope_escalation": args.scope_escalation,
         "secret_egress": args.secret_egress,
         "shared_human_credential": args.shared_human_credential,
         "soc_decision": args.soc_decision,
+        "standing_privilege": args.standing_privilege,
         "source_freshness_decision": args.source_freshness_decision,
         "telemetry_decision": args.telemetry_decision,
         "telemetry_event_id": args.telemetry_event_id,
@@ -541,6 +696,8 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "tenant_id": args.tenant_id,
         "token_passthrough": args.token_passthrough,
         "trust_event_id": args.trust_event_id,
+        "unattenuated_subagent_delegation": args.unattenuated_subagent_delegation,
+        "unconstrained_bearer_token": args.unconstrained_bearer_token,
         "untrusted_context": args.untrusted_context,
         "workflow_id": args.workflow_id,
     }
