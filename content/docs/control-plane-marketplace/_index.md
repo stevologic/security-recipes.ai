@@ -51,7 +51,7 @@ Recent market signals point in the same direction:
 - Setup visibility is now part of the product, not just admin plumbing. Microsoft's [Use plugins in Security Copilot](https://learn.microsoft.com/en-us/copilot/security/use-plugins) page (`ms.date` 2026-06-01) still calls out plugin state filters and per-plugin personalization settings, and its [Security Copilot workflows overview](https://learn.microsoft.com/en-us/copilot/security/workflows-overview) (`ms.date` 2026-05-01) still frames plugin configuration and agent success review as part of the same operator workflow.
 - Workflow customization is now part of the product baseline. [Tines](https://explained.tines.com/en/articles/12709787-templates-in-tines) now distinguishes public and private templates, [Cortex XSOAR](https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8.7/Cortex-XSOAR-On-prem-Documentation/Cortex-Marketplace) continues to center its marketplace on contributed content packs and playbooks, and [Torq](https://torq.io/hyperautomation/) is pushing AI-generated workflows and integrations.
 - SecOps products are collapsing cases and automation into one operating surface. [Elastic's March 23, 2026 Workflows launch](https://www.elastic.co/blog/workflows-soar) framed alert triage, investigation, and response as one native flow instead of separate tools.
-- Operators increasingly expect delivery state to stay traceable after the run. [Microsoft Security Copilot documentation](https://learn.microsoft.com/en-us/copilot/security/) now exposes both audit-log guidance and admin activity export APIs, [CrowdStrike Charlotte AI](https://www.crowdstrike.com/en-us/platform/ai-security/) positions traceable answers and user-authorized actions as part of safe agent deployment, and [Cortex XSOAR War Room](https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8/Cortex-XSOAR-SaaS-Documentation/Use-the-War-Room-in-an-investigation) keeps automatic and manual investigation actions in one audit trail.
+- Operators increasingly expect delivery state to stay traceable after the run. [Microsoft Security Copilot documentation](https://learn.microsoft.com/en-us/copilot/security/) now exposes both audit-log guidance and admin activity export APIs, [CrowdStrike Charlotte AI](https://www.crowdstrike.com/en-us/platform/ai-security/) positions traceable answers and user-authorized actions as part of safe agent deployment, and [Cortex XSOAR War Room](https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-on-prem/8.14/investigate-and-respond-to-threats/incidents-and-indicators-investigation/investigate-an-incident/use-the-war-room-in-an-investigation) keeps automatic and manual investigation actions in one audit trail.
 
 This marketplace is SecurityRecipes' answer: **keep the integration plane visible, typed, and client-owned**. Rechecked August 23, 2026: leftover CVE dumps stay **development / noindex** and are not catalog overrides. Do not invent a named floor. MCP [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) is still current and **stateless**. Microsoft's [Use plugins in Security Copilot](https://learn.microsoft.com/en-us/copilot/security/use-plugins) page now carries `ms.date` **2026-06-01**, not October 20, 2025. Its [Security Copilot workflows overview](https://learn.microsoft.com/en-us/copilot/security/workflows-overview) now carries `ms.date` **2026-05-01**, not March 18, 2026. Plugin state filters and per-plugin personalization still match.
 
@@ -264,7 +264,7 @@ reuse it safely":
 
 This follows current product direction in the market:
 
-- [Cortex XSOAR's January 28, 2026 content-pack installation guidance](https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8/Cortex-XSOAR-Administrator-Guide/Content-Pack-Installation)
+- [Cortex XSOAR's January 28, 2026 content-pack installation guidance](https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-saas/onboard-cortex-xsoar/deployment-steps/step-5.-install-and-configure-content/install-content-packs)
   explicitly calls out version history plus required and optional pack
   dependencies as first-class install concerns
 - [Microsoft Security Copilot's plugin overview](https://learn.microsoft.com/en-us/copilot/security/plugin-overview)
@@ -299,8 +299,8 @@ This aligns with where the market is moving:
 
 - [Microsoft Security Copilot navigation and prompting docs](https://learn.microsoft.com/en-us/copilot/security/navigating-security-copilot) now treat process logs and session history as first-class workflow surfaces
 - [Microsoft Security Copilot audit log guidance](https://learn.microsoft.com/en-us/copilot/security/audit-log) explicitly frames prompt, response, and activity metadata as audit artifacts
-- [Cortex XSOAR incident management docs](https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/6.11/Cortex-XSOAR-Administrator-Guide/Incident-Management) continue to position the incident investigation surface as the place to review status, timeline, and escalations together
-- [Cortex XSOAR War Room docs](https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8/Cortex-XSOAR-SaaS-Documentation/Use-the-War-Room-in-an-investigation) continue to position the incident timeline as the place to document automatic and manual actions in one source
+- [Cortex XSOAR incident management docs](https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-on-prem/8.14/investigate-and-respond-to-threats/incidents-and-indicators-investigation/incident-management) continue to position the incident investigation surface as the place to review status, timeline, and escalations together
+- [Cortex XSOAR War Room docs](https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-on-prem/8.14/investigate-and-respond-to-threats/incidents-and-indicators-investigation/investigate-an-incident/use-the-war-room-in-an-investigation) continue to position the incident timeline as the place to document automatic and manual actions in one source
 - [Elastic Attack Discovery docs](https://www.elastic.co/docs/solutions/security/ai/attack-discovery) now emphasize saving discoveries for later review, reporting, tracking, and search/filter operations instead of treating AI findings as one-shot output
 
 SecurityRecipes keeps the same direction, but stays honest to the BYO-token browser model:
@@ -562,7 +562,7 @@ grounded:
 - [Microsoft Sentinel incident investigation](https://learn.microsoft.com/en-us/azure/sentinel/incident-investigation)
   frames the incident page as a complete case-management surface with an
   always-updated chronology of evidence and actions
-- [Cortex XSOAR's War Room](https://docs-cortex.paloaltonetworks.com/r/Cortex-XSOAR/8/Cortex-XSOAR-SaaS-Documentation/Use-the-War-Room-in-an-investigation)
+- [Cortex XSOAR's War Room](https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-on-prem/8.14/investigate-and-respond-to-threats/incidents-and-indicators-investigation/investigate-an-incident/use-the-war-room-in-an-investigation)
   still emphasizes the audit trail of manual and automated actions inside
   each incident
 
