@@ -190,7 +190,7 @@ an alternative.
 
 ### Container image scanning
 
-- **[Trivy](https://trivy.dev/latest/)** (Aqua) — fast, open-source scanner for OS packages,
+- **[Trivy](https://trivy.dev/)** (Aqua) — fast, open-source scanner for OS packages,
   language dependencies, IaC, and secrets inside container
   images. `trivy image <image>` on every build is the default
   starting point.
