@@ -28,7 +28,14 @@ enterprise IdP the decision-maker: clients exchange an ID-JAG for an
 access token with the JWT bearer grant and MUST NOT redirect the user
 to the MCP authorization-server authorization endpoint. Explicit
 enterprise-managed requirements deny interactive per-server consent;
-unspecified EMA evidence stays on the prior allow path.
+unspecified EMA evidence stays on the prior allow path. MCP 2026-07-28
+authorization security considerations require clients to implement PKCE,
+use S256 when technically capable, and refuse to proceed when OAuth 2.0
+Authorization Server Metadata or OpenID Connect Discovery omits
+``code_challenge_methods_supported``. ID-JAG JWT bearer grants are not
+authorization-code flows, so they skip this check. Unspecified PKCE
+fields stay on the prior allow path so existing CLI and CI admission
+checks remain valid.
 """
 
 from __future__ import annotations
@@ -51,6 +58,7 @@ VALID_DECISIONS = {
     "deny_token_passthrough",
     "deny_unbound_token",
     "deny_unconstrained_bearer_token",
+    "deny_pkce_unsupported",
     "deny_interactive_enterprise_authorization",
     "deny_authorization_issuer_mismatch",
     "deny_oauth_metadata_ssrf",
@@ -366,6 +374,64 @@ def enterprise_managed_authorization_violations(request: dict[str, Any]) -> list
     return violations
 
 
+REQUIRED_PKCE_METHOD = "s256"
+
+
+def _normalize_pkce_method(value: Any) -> str:
+    return str(value or "").strip().lower().replace("-", "")
+
+
+def _code_challenge_methods(value: Any) -> list[str] | None:
+    """Return normalized PKCE methods when the metadata field is present.
+
+    ``None`` means the request omitted the field (prior allow path). An empty
+    list means metadata was presented without PKCE support and must deny.
+    """
+    if value is None:
+        return None
+    if isinstance(value, list):
+        return [_normalize_pkce_method(item) for item in value if str(item).strip()]
+    text = str(value).strip()
+    if not text:
+        return []
+    return [_normalize_pkce_method(part) for part in text.replace(",", " ").split() if part.strip()]
+
+
+def pkce_unsupported_violations(request: dict[str, Any]) -> list[str]:
+    """Return failures when an authorization-code grant lacks PKCE S256.
+
+    MCP 2026-07-28 requires clients to implement PKCE, use S256 when
+    technically capable, and refuse to proceed when
+    ``code_challenge_methods_supported`` is absent from OAuth or OpenID
+    Connect discovery metadata. ID-JAG JWT bearer grants skip this check.
+    Unspecified PKCE fields stay on the prior allow path.
+    """
+    grant = _normalize_grant_type(request.get("authorization_grant_type"))
+    if grant in {_normalize_grant_type(item) for item in ENTERPRISE_MANAGED_AUTHORIZATION_GRANTS}:
+        return []
+
+    violations: list[str] = []
+    methods = _code_challenge_methods(request.get("code_challenge_methods_supported"))
+    if methods is not None and REQUIRED_PKCE_METHOD not in methods:
+        violations.append(
+            "code_challenge_methods_supported does not include S256; "
+            "MCP clients MUST refuse to proceed when PKCE S256 is not advertised"
+        )
+
+    method = _normalize_pkce_method(request.get("pkce_method"))
+    if method and method != REQUIRED_PKCE_METHOD:
+        violations.append(
+            f"pkce_method {method} is not S256; MCP clients MUST use S256 when technically capable"
+        )
+
+    if "pkce_verified" in request and request.get("pkce_verified") not in (None, ""):
+        if not as_bool(request.get("pkce_verified")):
+            violations.append(
+                "pkce_verified=false; MCP clients MUST verify PKCE support before proceeding"
+            )
+    return violations
+
+
 def rfc9207_issuer_violations(request: dict[str, Any]) -> list[str]:
     """Return RFC 9207 mix-up and issuer-binding failures for one HTTP grant.
 
@@ -456,6 +522,7 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "token_issuer",
         "token_expires_at",
         "token_confirmation_method",
+        "pkce_method",
         "authorization_grant_type",
         "id_jag_audience",
         "requested_access_mode",
@@ -487,6 +554,10 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         for scope in as_list(request.get("scope_challenge"))
         if str(scope).strip()
     ]
+    if "code_challenge_methods_supported" in runtime_request:
+        request["code_challenge_methods_supported"] = runtime_request.get(
+            "code_challenge_methods_supported"
+        )
     return request
 
 
@@ -558,6 +629,8 @@ def decision_result(
             "token_passthrough": request.get("token_passthrough"),
             "token_scopes": request.get("token_scopes", []),
             "unconstrained_bearer_token": request.get("unconstrained_bearer_token"),
+            "code_challenge_methods_supported": request.get("code_challenge_methods_supported"),
+            "pkce_method": request.get("pkce_method"),
             "authorization_grant_type": request.get("authorization_grant_type"),
             "enterprise_managed_authorization_client_declared": request.get(
                 "enterprise_managed_authorization_client_declared"
@@ -787,6 +860,21 @@ def evaluate_mcp_authorization_decision(
                 violations=ema_violations,
             )
 
+        pkce_violations = pkce_unsupported_violations(request)
+        if pkce_violations:
+            return decision_result(
+                decision="deny_pkce_unsupported",
+                reason=(
+                    "authorization-code grant is missing PKCE S256 support in OAuth or "
+                    "OpenID Connect discovery metadata, or used a non-S256 challenge method"
+                ),
+                pack=authorization_pack,
+                request=request,
+                connector=connector,
+                workflow=workflow,
+                violations=pkce_violations,
+            )
+
         challenged_scopes = set(request.get("scope_challenge", []) or [])
         if challenged_scopes:
             granted_scopes = set(request.get("token_scopes", []) or [])
@@ -865,6 +953,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "token_issuer",
         "token_expires_at",
         "token_confirmation_method",
+        "pkce_method",
         "authorization_grant_type",
         "id_jag_audience",
         "requested_access_mode",
@@ -881,6 +970,10 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         payload["token_scopes"] = args.token_scope
     if args.scope_challenge:
         payload["scope_challenge"] = args.scope_challenge
+    if args.code_challenge_methods_supported:
+        payload["code_challenge_methods_supported"] = args.code_challenge_methods_supported
+    if args.pkce_unverified:
+        payload["pkce_verified"] = False
     if args.token_passthrough:
         payload["token_passthrough"] = True
     if args.unconstrained_bearer_token:
@@ -929,6 +1022,14 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--token-issuer", dest="token_issuer")
     parser.add_argument("--token-expires-at", dest="token_expires_at")
     parser.add_argument("--token-confirmation-method", dest="token_confirmation_method")
+    parser.add_argument("--pkce-method", dest="pkce_method")
+    parser.add_argument(
+        "--code-challenge-methods-supported",
+        dest="code_challenge_methods_supported",
+        action="append",
+        default=[],
+    )
+    parser.add_argument("--pkce-unverified", dest="pkce_unverified", action="store_true")
     parser.add_argument("--authorization-grant-type", dest="authorization_grant_type")
     parser.add_argument("--id-jag-audience", dest="id_jag_audience")
     parser.add_argument("--token-scope", action="append", default=[])
