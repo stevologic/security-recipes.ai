@@ -5,7 +5,8 @@ This pack sits between the connector trust registry and runtime run
 receipts. It answers the enterprise MCP question that connector trust
 alone cannot answer: are tokens resource-bound, audience-bound,
 sender-constrained, short-lived, scoped to the workflow, denied from
-passthrough, granted through enterprise-managed ID-JAG instead of
+passthrough, granted through PKCE S256 when the authorization-code
+flow is used, granted through enterprise-managed ID-JAG instead of
 interactive per-server consent when required, and tied to consent,
 session, and audit evidence before the agent can use a tool?
 """
@@ -203,6 +204,7 @@ def registered_rows(connector_trust_pack: dict[str, Any], profile: dict[str, Any
                     "oauth_authorization_url_validation",
                     "scope_challenge_handling",
                     "step_up_authorization",
+                    "pkce",
                     "enterprise_managed_authorization"
                 ],
                 "metadata_evidence_required": metadata,
@@ -301,6 +303,7 @@ def candidate_rows(
                     "oauth_authorization_url_validation",
                     "scope_challenge_handling",
                     "step_up_authorization",
+                    "pkce",
                     "enterprise_managed_authorization"
                 ],
                 "intake_decision": candidate.get("intake_decision"),
