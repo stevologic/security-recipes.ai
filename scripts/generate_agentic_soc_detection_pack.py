@@ -40,6 +40,7 @@ REQUIRED_RULE_IDS = {
     "shadow-mcp-server-or-unknown-connector",
     "source-freshness-or-standard-drift",
     "red-team-replay-regression",
+    "aof-speed-and-scale-operational-defense",
 }
 
 SEVERITY_ORDER = {
@@ -396,6 +397,7 @@ def rule_ids_for_workflow(workflow: dict[str, Any], rules: list[dict[str, Any]])
         "source-freshness-or-standard-drift",
         "red-team-replay-regression",
         "unbounded-agent-loop-or-cost-runaway",
+        "aof-speed-and-scale-operational-defense",
     }
     if namespaces:
         output.update(
@@ -525,6 +527,10 @@ def build_pack(
             {
                 "risk": "MCP 2026-07-28 removed protocol sessions; collectors that still key detections only on mcp.session.id or mcp.initialize will miss state-handle hijacking and unregistered server/discover traffic.",
                 "treatment": "Prefer request-bound identity, protocol version, handle-to-principal binding, and server/discover evidence over protocol session IDs."
+            },
+            {
+                "risk": "CISA's ARTEX SIGMA rule is environment-specific IOC conversion (hashes, infrastructure, host artifacts) and can go stale; a pack that only ships those indicators will miss other AOFs such as Cairn, PentAGI, HexStrike, and Cyber Strike AI.",
+                "treatment": "Keep the portable behavioral rule for high-volume bursts, disabled security tools, and anomalous outbound traffic, offload logs to a tamper-protected SIEM, and convert CISA Detection Rules SIGMA locally rather than treating it as the complete detection set."
             }
         ],
         "schema_version": PACK_SCHEMA_VERSION,

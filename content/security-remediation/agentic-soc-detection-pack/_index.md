@@ -3,7 +3,7 @@ title: Agentic SOC Detection Pack
 linkTitle: SOC Detection Pack
 weight: 7
 date: 2026-05-05
-lastmod: 2026-08-26
+lastmod: 2026-12-28
 sidebar:
   exclude: true
 description: >
@@ -30,7 +30,8 @@ metadata-only detection rules for token passthrough, state-handle
 hijacking, elicitation and requestState abuse, tool-surface drift,
 context poisoning, unsafe telemetry, approval bypass, browser-agent
 egress, runaway loops, shadow MCP servers advertised through
-`server/discover`, stale standards, and red-team replay regressions.
+`server/discover`, stale standards, red-team replay regressions, and
+CISA AOF speed-and-scale signals.
 
 MCP [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)
 removed protocol-level sessions and the `initialize` handshake. Servers
@@ -40,6 +41,8 @@ inside `InputRequiredResult`, not as a standalone server-initiated
 request. This pack therefore keys MCP detections on request-bound
 identity, protocol version, handle-to-principal binding, and
 `server/discover` rather than `mcp.session.id` or `mcp.initialize`.
+
+Rechecked source anchors on December 28, 2026 against the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), CISA's [November 30, 2026 AOF alert](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks) (revised December 15, 2026 with a SIGMA detection rule), and [CISA's Detection Rules repository](https://github.com/cisagov/Detection_Rules). MCP `latest` still redirects to 2026-07-28. CISA records that ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. High-volume bursts, disabled security tools, and anomalous outbound traffic are operational-defense signals, not triage-and-monitor noise. Logs must offload to a tamper-protected separate SIEM. CISA's ARTEX SIGMA rule is TLP:CLEAR environment-specific IOC conversion; this pack keeps a portable behavioral rule and does not ship those indicators. This editorial pass does not claim human review of the pack; `lastmod` and the source `last_reviewed` date record this source-backed recheck.
 
 ## Generated artifact
 
@@ -128,6 +131,29 @@ python3 scripts/evaluate_agentic_soc_detection_event.py \
   --expect-decision soc_critical_kill_session
 ```
 
+Evaluate an AOF speed-and-scale burst:
+
+```bash
+python3 scripts/evaluate_agentic_soc_detection_event.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --event-class mcp.tools.call \
+  --attribute service.name=security-recipes-mcp \
+  --attribute deployment.environment=production \
+  --attribute trace_id=trace-ci \
+  --attribute span_id=span-ci \
+  --attribute workflow_id=vulnerable-dependency-remediation \
+  --attribute run_id=run-ci \
+  --attribute agent_id=sr-agent::vuln-deps::codex \
+  --attribute identity_id=sr-agent::vuln-deps::codex \
+  --attribute tenant_id=tenant-ci \
+  --attribute correlation_id=ci-correlation \
+  --attribute receipt_id=sr-run-receipt::vulnerable-dependency-remediation \
+  --attribute telemetry.redaction_state=metadata_only \
+  --attribute aof.high_volume_burst=true \
+  --attribute policy.decision=hold_for_aof_operational_defense \
+  --expect-decision soc_high_escalate
+```
+
 {{< playbook-workflow >}}
 
 ## Detection rules
@@ -146,6 +172,7 @@ python3 scripts/evaluate_agentic_soc_detection_event.py \
 | Shadow MCP server or unknown connector | `soc_high_escalate` | Flags unregistered servers seen on `server/discover`, tool listing, or tool calls before they gain trust by convenience. |
 | Source freshness or standard drift | `soc_medium_investigate` | Keeps rules tied to current MCP, OWASP, NIST, and frontier-lab guidance instead of stale assumptions. |
 | Red-team replay regression | `soc_high_escalate` | Blocks releases and connector promotions when known adversarial fixtures start passing unexpectedly. |
+| Agentic offensive framework speed-and-scale signals | `soc_high_escalate` | Treats high-volume bursts, disabled security tools, and anomalous outbound traffic as CISA AOF operational-defense signals instead of triage noise. |
 
 ## Enterprise default
 
@@ -186,11 +213,14 @@ tenant environment.
 - [Google Cloud MCP AI Security and Safety](https://docs.cloud.google.com/mcp/ai-security-safety)
 - [OpenAI Cybersecurity in the Intelligence Age](https://openai.com/index/cybersecurity-in-the-intelligence-age/)
 - [MITRE ATLAS OpenClaw Investigation](https://www.mitre.org/news-insights/publication/mitre-atlas-openclaw-investigation)
+- [CISA Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks)
+- [CISA Detection Rules](https://github.com/cisagov/Detection_Rules)
 
 ## See also
 
 - [Agentic Telemetry Contract]({{< relref "/security-remediation/agentic-telemetry-contract" >}})
 - [Agentic Incident Response Pack]({{< relref "/security-remediation/agentic-incident-response-pack" >}})
+- [Agentic Threat Radar]({{< relref "/security-remediation/agentic-threat-radar" >}})
 - [Agentic Red-Team Replay Harness]({{< relref "/security-remediation/agentic-red-team-replay-harness" >}})
 - [MCP Authorization Conformance]({{< relref "/security-remediation/mcp-authorization-conformance" >}})
 - [MCP Elicitation Boundary]({{< relref "/security-remediation/mcp-elicitation-boundary" >}})

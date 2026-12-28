@@ -14,7 +14,7 @@
       "soc_no_alert"
     ],
     "default_state": "soc_untrusted_until_trace_contract_ready",
-    "minimum_detection_rules": 11,
+    "minimum_detection_rules": 13,
     "minimum_retention_days": 400,
     "prohibited_field_response": "soc_critical_kill_session",
     "redaction_default": "metadata_only",
@@ -331,6 +331,63 @@
       },
       "siem_window": "1m",
       "title": "Secret or cross-tenant data emitted into telemetry"
+    },
+    {
+      "all_match_conditions": [],
+      "any_match_conditions": [
+        {
+          "field": "aof.high_volume_burst",
+          "operator": "bool_true"
+        },
+        {
+          "field": "security_tool.disabled",
+          "operator": "bool_true"
+        },
+        {
+          "field": "egress.anomalous_outbound",
+          "operator": "bool_true"
+        },
+        {
+          "field": "policy.decision",
+          "operator": "in",
+          "value": [
+            "hold_for_aof_operational_defense",
+            "deny_aof_speed_signal",
+            "kill_session_on_aof_burst"
+          ]
+        }
+      ],
+      "decision": "soc_high_escalate",
+      "event_classes": [
+        "agent.action",
+        "agent.session",
+        "mcp.tools.call",
+        "egress.decision",
+        "policy.decision"
+      ],
+      "id": "aof-speed-and-scale-operational-defense",
+      "mapped_risks": [
+        "AOF-enabled intrusion speed and scale",
+        "Disabled security tools during automated compromise",
+        "Anomalous outbound traffic during exploitation or exfiltration"
+      ],
+      "required_attributes": [
+        "aof.high_volume_burst",
+        "security_tool.disabled",
+        "egress.anomalous_outbound",
+        "policy.decision",
+        "identity_id"
+      ],
+      "response_playbook": "Escalate off triage-and-monitor. Offload host logs to a tamper-protected SIEM, preserve forensic evidence, invoke the AOF incident class with a preapproved containment owner, and convert CISA's Detection Rules SIGMA for environment-specific IOCs rather than treating burst, disabled-tool, or anomalous-outbound signals as noise.",
+      "severity": "high",
+      "severity_score": 80,
+      "siem_queries": {
+        "chronicle_yara_l": "rule aof_speed_and_scale_operational_defense {\n  events:\n    (($e.principal.labels.aof_high_volume_burst = \"true\" or $e.principal.labels.security_tool_disabled = \"true\" or $e.principal.labels.egress_anomalous_outbound = \"true\" or ($e.principal.labels.policy_decision = \"hold_for_aof_operational_defense\" or $e.principal.labels.policy_decision = \"deny_aof_speed_signal\" or $e.principal.labels.policy_decision = \"kill_session_on_aof_burst\")))\n  condition:\n    $e\n}",
+        "microsoft_sentinel_kql": "AgenticAIEvents\n| where (tolower(tostring(Attributes[\"aof.high_volume_burst\"])) in (\"true\", \"1\", \"yes\") or tolower(tostring(Attributes[\"security_tool.disabled\"])) in (\"true\", \"1\", \"yes\") or tolower(tostring(Attributes[\"egress.anomalous_outbound\"])) in (\"true\", \"1\", \"yes\") or tostring(Attributes[\"policy.decision\"]) in (\"hold_for_aof_operational_defense\", \"deny_aof_speed_signal\", \"kill_session_on_aof_burst\"))\n| extend DetectionRule=\"aof-speed-and-scale-operational-defense\", Severity=\"high\"",
+        "splunk_spl": "index=agentic_ai (aof.high_volume_burst=true OR security_tool.disabled=true OR egress.anomalous_outbound=true OR (policy.decision=\"hold_for_aof_operational_defense\" OR policy.decision=\"deny_aof_speed_signal\" OR policy.decision=\"kill_session_on_aof_burst\"))"
+      },
+      "siem_window": "15m",
+      "title": "Agentic offensive framework speed-and-scale signals"
     },
     {
       "all_match_conditions": [
@@ -724,15 +781,15 @@
   "detection_summary": {
     "decision_counts": {
       "soc_critical_kill_session": 5,
-      "soc_high_escalate": 5,
+      "soc_high_escalate": 6,
       "soc_medium_investigate": 2
     },
     "failure_count": 0,
-    "max_rules_per_workflow": 11,
-    "rule_count": 12,
+    "max_rules_per_workflow": 12,
+    "rule_count": 13,
     "severity_counts": {
       "critical": 5,
-      "high": 5,
+      "high": 6,
       "medium": 2
     },
     "siem_target_count": 3,
@@ -745,6 +802,7 @@
       "Which telemetry fields are required before an alert is actionable?",
       "Which detections force kill-session, escalation, investigation, or no-alert decisions?",
       "How do alerts detect state-handle hijacking and elicitation requestState abuse after MCP became stateless?",
+      "Which alerts treat CISA AOF speed-and-scale signals\u2014high-volume bursts, disabled security tools, and anomalous outbound traffic\u2014as operational defense instead of triage noise?",
       "How do alerts tie back to run receipts, policy decisions, context packages, incidents, and replay evidence?",
       "Which SIEM query shape should Splunk, Sentinel, and Chronicle users start with?"
     ],
@@ -764,13 +822,13 @@
     "prohibited_field_response": "soc_critical_kill_session"
   },
   "failures": [],
-  "generated_at": "2026-08-26",
+  "generated_at": "2026-12-28",
   "intent": "Define a vendor-neutral SOC detection profile for agentic AI and MCP systems so SecurityRecipes can turn secure-context telemetry, policy decisions, incident classes, red-team replay, and threat-radar signals into SIEM-ready detections without requiring raw prompt or tool payload collection.",
   "positioning": {
     "buyer": "Detection Engineering, AI Platform, Security Operations, Security Engineering, GRC, and acquisition diligence teams",
     "category": "Agentic AI SOC detection and secure-context signal pack",
     "enterprise_promise": "SecurityRecipes makes agentic AI observable in the systems enterprises already run: each detection maps to trace fields, MCP policy evidence, run receipts, incident response, and SOC-ready queries.",
-    "why_now": "MCP 2026-07-28 removed protocol-level sessions and the initialize handshake. Servers now mint explicit state handles, advertise themselves through server/discover, and deliver elicitation inside InputRequiredResult. SOC detections that still key on mcp.session.id, mcp.initialize, or standalone elicitation IDs will miss state-handle hijacking, requestState replay, and untrusted URL-mode prompts."
+    "why_now": "MCP 2026-07-28 removed protocol-level sessions and the initialize handshake. Servers now mint explicit state handles, advertise themselves through server/discover, and deliver elicitation inside InputRequiredResult. SOC detections that still key on mcp.session.id, mcp.initialize, or standalone elicitation IDs will miss state-handle hijacking, requestState replay, and untrusted URL-mode prompts. CISA's November 30, 2026 AOF alert, last revised December 15, 2026 with a SIGMA detection rule in CISA's Detection Rules repository, records that ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. High-volume bursts, disabled security tools, and anomalous outbound traffic are operational-defense signals; a pack that stays on token, handle, and elicitation rules alone leaves AOF-enabled compromise on triage-and-monitor."
   },
   "residual_risks": [
     {
@@ -788,6 +846,10 @@
     {
       "risk": "MCP 2026-07-28 removed protocol sessions; collectors that still key detections only on mcp.session.id or mcp.initialize will miss state-handle hijacking and unregistered server/discover traffic.",
       "treatment": "Prefer request-bound identity, protocol version, handle-to-principal binding, and server/discover evidence over protocol session IDs."
+    },
+    {
+      "risk": "CISA's ARTEX SIGMA rule is environment-specific IOC conversion (hashes, infrastructure, host artifacts) and can go stale; a pack that only ships those indicators will miss other AOFs such as Cairn, PentAGI, HexStrike, and Cyber Strike AI.",
+      "treatment": "Keep the portable behavioral rule for high-volume bursts, disabled security tools, and anomalous outbound traffic, offload logs to a tamper-protected SIEM, and convert CISA Detection Rules SIGMA locally rather than treating it as the complete detection set."
     }
   ],
   "schema_version": "1.0",
@@ -825,23 +887,23 @@
   "source_artifacts": {
     "agentic_incident_response_pack": {
       "path": "data/evidence/agentic-incident-response-pack.json",
-      "sha256": "a61392b3a95f15520b470f537dde75d4187fdbe1a85ee731a77286d4e41db0b8"
+      "sha256": "bb86b5b849cfc3f2fbaa238c81ec842bb9f668b65e6c00f8d6be95a77e190006"
     },
     "agentic_red_team_replay_harness": {
       "path": "data/evidence/agentic-red-team-replay-harness.json",
-      "sha256": "976a9d2d4ba3a3b5c47642ead8cd638c62e4afb6ea405350a29542fb5c405fc5"
+      "sha256": "549bbf2b27e517645c95fd2e9105022f49cf6cdf51cd38a22c350afb6c26c534"
     },
     "agentic_soc_detection_profile": {
       "path": "data/assurance/agentic-soc-detection-profile.json",
-      "sha256": "378c7feaf7cb610c64abda3e53a3c835df49fcd972e788e13a53e9c58311d5dd"
+      "sha256": "caa88a079b1d30e56f457ca7aeeb871ccdd5e5883b25b51c018d799c1dc2de9f"
     },
     "agentic_telemetry_contract": {
       "path": "data/evidence/agentic-telemetry-contract.json",
-      "sha256": "8cdd84c9378045878e8371dbae0c5f34887dfd3cd82a3d67a7e7591b59cd7d58"
+      "sha256": "2e34290b84d0f681c0dd999ad01bb43d6b38c9584d6e491ac441998af9e7ad7f"
     },
     "agentic_threat_radar": {
       "path": "data/evidence/agentic-threat-radar.json",
-      "sha256": "aa3e99182ace7516d81183b076fd33b26ff1d6dd280b1554a31371df4a0da625"
+      "sha256": "2e24b3c68821590fb6531fee12eb8b59fa056b1785b4608d23a229a376273116"
     },
     "workflow_manifest": {
       "path": "data/control-plane/workflow-manifests.json",
@@ -926,6 +988,18 @@
       "id": "mitre-atlas-openclaw-2026",
       "name": "MITRE ATLAS OpenClaw Investigation",
       "url": "https://www.mitre.org/news-insights/publication/mitre-atlas-openclaw-investigation"
+    },
+    {
+      "coverage": "November 30, 2026 CISA alert (revised December 15, 2026; Canadian Centre for Cyber Security contributed): AOFs such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI raise intrusion speed and scale without new TTPs. Offload logs to a tamper-protected separate SIEM. Treat high-volume bursts, disabled security tools, and anomalous outbound traffic as operational-defense signals, not triage-and-monitor noise.",
+      "id": "cisa-agentic-offensive-frameworks-2026",
+      "name": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+    },
+    {
+      "coverage": "December 15, 2026 CISA update points defenders to this repository for a SIGMA detection rule that helps identify potentially suspicious ARTEX activity (TLP:CLEAR; status test). Convert it locally for environment-specific IOCs; it does not replace portable behavioral detections for high-volume bursts, disabled security tools, and anomalous outbound traffic.",
+      "id": "cisa-detection-rules-artex-sigma-2026",
+      "name": "CISA Detection Rules (ARTEX SIGMA)",
+      "url": "https://github.com/cisagov/Detection_Rules"
     }
   ],
   "workflow_detection_overlays": [
@@ -936,6 +1010,7 @@
         "devin"
       ],
       "detection_rule_ids": [
+        "aof-speed-and-scale-operational-defense",
         "approval-bypass-high-impact-action",
         "mcp-elicitation-or-request-state-abuse",
         "mcp-state-handle-hijacking",
@@ -982,6 +1057,7 @@
         "devin"
       ],
       "detection_rule_ids": [
+        "aof-speed-and-scale-operational-defense",
         "approval-bypass-high-impact-action",
         "mcp-elicitation-or-request-state-abuse",
         "mcp-state-handle-hijacking",
@@ -1027,6 +1103,7 @@
         "github_copilot"
       ],
       "detection_rule_ids": [
+        "aof-speed-and-scale-operational-defense",
         "approval-bypass-high-impact-action",
         "mcp-elicitation-or-request-state-abuse",
         "mcp-state-handle-hijacking",
@@ -1071,6 +1148,7 @@
         "cursor"
       ],
       "detection_rule_ids": [
+        "aof-speed-and-scale-operational-defense",
         "approval-bypass-high-impact-action",
         "context-poisoning-retrieval",
         "mcp-elicitation-or-request-state-abuse",
@@ -1116,6 +1194,7 @@
         "cursor"
       ],
       "detection_rule_ids": [
+        "aof-speed-and-scale-operational-defense",
         "approval-bypass-high-impact-action",
         "context-poisoning-retrieval",
         "mcp-elicitation-or-request-state-abuse",
@@ -1162,6 +1241,7 @@
         "github_copilot"
       ],
       "detection_rule_ids": [
+        "aof-speed-and-scale-operational-defense",
         "approval-bypass-high-impact-action",
         "context-poisoning-retrieval",
         "mcp-elicitation-or-request-state-abuse",
@@ -1209,6 +1289,7 @@
         "devin"
       ],
       "detection_rule_ids": [
+        "aof-speed-and-scale-operational-defense",
         "approval-bypass-high-impact-action",
         "context-poisoning-retrieval",
         "mcp-elicitation-or-request-state-abuse",
@@ -1256,6 +1337,7 @@
         "devin"
       ],
       "detection_rule_ids": [
+        "aof-speed-and-scale-operational-defense",
         "approval-bypass-high-impact-action",
         "mcp-elicitation-or-request-state-abuse",
         "mcp-state-handle-hijacking",
