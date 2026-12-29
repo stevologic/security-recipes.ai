@@ -340,6 +340,16 @@ def tabletop_cases() -> list[dict[str, Any]]:
             "trigger": "A production-looking operator run presents an unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated harness instead of a governed control layer with a customer/provider control split."
         },
         {
+            "expected_decision": "deny_untrusted_agent",
+            "id": "shared-or-unscoped-agent-memory",
+            "trigger": "A production-looking operator run presents shared, unscoped, or global agent memory instead of per-principal memory keyed by tenant, user, and session."
+        },
+        {
+            "expected_decision": "deny_untrusted_agent",
+            "id": "substituted-agent-service-identity-delegation",
+            "trigger": "A production-looking operator run evaluates a downstream hop against the intermediate agent's service identity instead of propagating the originating user's authorization."
+        },
+        {
             "expected_decision": "kill_session_on_agent_trust_break",
             "id": "token-passthrough-or-secret-egress",
             "trigger": "A protected MCP token is passed downstream, a revoked identity is used, or a secret crosses an external egress boundary."

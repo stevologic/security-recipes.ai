@@ -229,6 +229,60 @@ class AgentTrustFabricIdentityTests(unittest.TestCase):
         self.assertEqual(result["decision"], "allow_trusted_agent_context")
         self.assertTrue(result["allowed"])
 
+    def test_shared_memory_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(memory_isolation_mode="shared"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("keyed to tenant, user, and session" in item for item in result["violations"])
+        )
+
+    def test_unscoped_memory_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(memory_isolation_mode="global"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+
+    def test_per_principal_memory_is_allowed(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(memory_isolation_mode="tenant_user_session"),
+        )
+        self.assertEqual(result["decision"], "allow_trusted_agent_context")
+        self.assertTrue(result["allowed"])
+
+    def test_agent_service_identity_delegation_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(delegation_authorization_mode="agent_service_identity"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+        self.assertTrue(
+            any("originating user's authorization" in item for item in result["violations"])
+        )
+
+    def test_intermediate_agent_delegation_is_denied(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(delegation_authorization_mode="intermediate_agent"),
+        )
+        self.assertEqual(result["decision"], "deny_untrusted_agent")
+        self.assertFalse(result["allowed"])
+
+    def test_originating_user_delegation_is_allowed(self) -> None:
+        result = evaluate_agent_trust_fabric_decision(
+            self.pack,
+            _trusted_request(delegation_authorization_mode="on_behalf_of"),
+        )
+        self.assertEqual(result["decision"], "allow_trusted_agent_context")
+        self.assertTrue(result["allowed"])
+
     def test_nist_identity_source_is_present(self) -> None:
         source_ids = {
             str(row.get("id"))
@@ -240,7 +294,21 @@ class AgentTrustFabricIdentityTests(unittest.TestCase):
         self.assertIn("nist-agentic-identity-design-tenets-2026", source_ids)
         self.assertIn("owasp-securing-agentic-apps-v2-2026", source_ids)
         self.assertIn("owasp-agent-control-standard-2026", source_ids)
+        self.assertIn("owasp-genai-data-security-v2-part4-2026", source_ids)
         self.assertIn("cisa-careful-adoption-agentic-ai-2026", source_ids)
+        part4_rows = [
+            row
+            for row in self.pack.get("source_references", [])
+            if isinstance(row, dict) and row.get("id") == "owasp-genai-data-security-v2-part4-2026"
+        ]
+        self.assertTrue(part4_rows)
+        self.assertIn(
+            "genai-data-security-best-practices-v2-0-part-4",
+            str(part4_rows[0].get("url") or ""),
+        )
+        self.assertIn("December 11, 2026", str(part4_rows[0].get("why_it_matters") or ""))
+        self.assertIn("per-principal", str(part4_rows[0].get("why_it_matters") or "").lower())
+        self.assertIn("originating", str(part4_rows[0].get("why_it_matters") or "").lower())
         cisa_rows = [
             row
             for row in self.pack.get("source_references", [])

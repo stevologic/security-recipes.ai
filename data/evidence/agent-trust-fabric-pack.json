@@ -23,12 +23,12 @@
     "why_it_is_differentiated": "Most agent guidance stops at controls. The trust fabric composes generated evidence into an allow, hold, deny, or kill decision that agents and auditors can consume."
   },
   "failures": [],
-  "generated_at": "2026-12-15",
+  "generated_at": "2026-12-29",
   "positioning": {
     "buyer": "AI platform, product security, CISO, GRC, model-risk, SOC, procurement-security, and acquisition diligence teams",
     "category": "Agentic AI zero-trust decision fabric",
     "enterprise_promise": "SecurityRecipes can answer the board-level question 'which agents can we trust right now?' with generated evidence, source hashes, runtime decisions, and MCP tools instead of narrative policy.",
-    "why_now": "2026 agent deployments are moving from pilots to autonomous action. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2 and the Agent Control Standard add the runtime-hook requirement: an Observed Agent must pause at a pre-execution hook such as toolCallRequest and honor a Guardian disposition before the action takes effect. CISA's December 11, 2026 revision of Careful Adoption of Agentic AI Services defines the system's harness, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral defense-in-depth case study. Unique short-lived sender-constrained credentials and a pre-execution hook are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, the agent can write its own logs, a production-looking run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence, or the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface."
+    "why_now": "2026 agent deployments are moving from pilots to autonomous action. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2 and the Agent Control Standard add the runtime-hook requirement: an Observed Agent must pause at a pre-execution hook such as toolCallRequest and honor a Guardian disposition before the action takes effect. CISA's December 11, 2026 revision of Careful Adoption of Agentic AI Services defines the system's harness, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral defense-in-depth case study. OWASP's December 11, 2026 GenAI Data Security Best Practices v2.0 Part 4 names identity asymmetry and memory bleed as data-plane failures: the agent's identity is not the user's identity, and stateful memory that is not keyed by tenant, user, and session leaks across principals. Unique short-lived sender-constrained credentials, a pre-execution hook, and a governed harness are not enough when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, the agent can write its own logs, a production-looking run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence, the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface, declared memory is shared or unscoped, or a downstream hop evaluates authorization against the intermediate agent's service identity instead of the originating user."
   },
   "runtime_policy": {
     "decision_order": [
@@ -49,7 +49,9 @@
       "agent retains standing privilege while idle instead of a just-in-time task-scoped grant",
       "access grant is determined by the reasoning model instead of a separated deterministic policy engine",
       "declared runtime hook is observe-only, post-execution, fail-open, documentation-only, model-side, or otherwise not a pre-execution enforcement point",
-      "declared harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface without a customer/provider control split"
+      "declared harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface without a customer/provider control split",
+      "declared agent memory is shared, unscoped, global, or otherwise not keyed to tenant, user, and session",
+      "declared delegation evaluates downstream actions against the intermediate agent's service identity instead of the originating user's authorization"
     ],
     "kill_when": [
       "token passthrough is observed",
@@ -86,7 +88,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-action-runtime-pack.json",
       "schema_version": "1.0",
-      "sha256": "49571bb6cf72166366c3a990a148556f2c672b32b6f26aaf3f7297deda6dcd3a",
+      "sha256": "0a3bea18695b14dee5f22876f8ee7eec74572b2ed1ad0143a2e36274f55a2107",
       "summary_keys": [
         "action_runtime_summary"
       ]
@@ -95,7 +97,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-entitlement-review-pack.json",
       "schema_version": "1.0",
-      "sha256": "7ee541fd74df6844da89056f9528f859d25f1eef64cb1adb2fe9fdcd6108a6c2",
+      "sha256": "2848fbe1414d96a65d0d8e342075e204e530c207f22fc40f0a0bc74d0059e39f",
       "summary_keys": [
         "entitlement_review_summary"
       ]
@@ -104,7 +106,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-run-receipt-pack.json",
       "schema_version": "1.0",
-      "sha256": "ae0da6c947e929628fe493afd4a069f13bd07d7056fa11ec334f51c956b79b14",
+      "sha256": "2d0806e7d9a827bff0028531a0f156361d0c5a01f96f9b32029eba66239ca8b4",
       "summary_keys": [
         "receipt_summary"
       ]
@@ -113,7 +115,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-soc-detection-pack.json",
       "schema_version": "1.0",
-      "sha256": "9fc3806444810d466da513028b795df1f2928d10b7d2cf6d3b8e5cab38a51f18",
+      "sha256": "8fab0585c92adcbce79f5e6967bdb823da88f701973bbe75996f635b149e39b0",
       "summary_keys": [
         "detection_summary"
       ]
@@ -122,7 +124,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-source-freshness-watch.json",
       "schema_version": "1.0",
-      "sha256": "f93a883fbb8852618c6b8a435f09a4f853f9d18fed8538de7ff4f4d346dbfb0c",
+      "sha256": "be4add2428ad9054857871cccc40fb67fdcadc85f72fcc5514b01de10cd24d47",
       "summary_keys": [
         "freshness_summary"
       ]
@@ -131,7 +133,7 @@
       "failure_count": 0,
       "path": "data/evidence/agentic-telemetry-contract.json",
       "schema_version": "1.0",
-      "sha256": "8cdd84c9378045878e8371dbae0c5f34887dfd3cd82a3d67a7e7591b59cd7d58",
+      "sha256": "6be544a06929ea0859a4568c6fa781ccf02bfeb513c9ac6fff8b573a9d89f5b4",
       "summary_keys": [
         "telemetry_summary"
       ]
@@ -140,7 +142,7 @@
       "failure_count": 0,
       "path": "data/evidence/context-egress-boundary-pack.json",
       "schema_version": "1.0",
-      "sha256": "92c65d7ad605fac64c75ce29d8b47fa2cb0609f36cc3ff485369b8fe113af6b5",
+      "sha256": "f2633d8d820cb8aabac99aaf3a790f13a100b0569bd0152c3c3de77deaf59c66",
       "summary_keys": [
         "egress_boundary_summary"
       ]
@@ -149,7 +151,7 @@
       "failure_count": 0,
       "path": "data/evidence/context-poisoning-guard-pack.json",
       "schema_version": "1.0",
-      "sha256": "3bc7fd09ba7bb7bd123de722aefdb74ff14fd8a82b8887cfb6813f52b8cafbf6",
+      "sha256": "6c2491e7d030c265049e5bf57dd648476a32b7ad460a263b1f1d1aae12e56182",
       "summary_keys": [
         "guard_summary"
       ]
@@ -158,7 +160,7 @@
       "failure_count": 0,
       "path": "data/evidence/enterprise-trust-center-export.json",
       "schema_version": "1.0",
-      "sha256": "91769b6cfe341dbcbcb862f1cd6f084cd624cdc196710db541b7d10137ea2f51",
+      "sha256": "107c8014d737c3984ca2c891e8f35bf390451e6bda7694ffca88b68f87bcbcac",
       "summary_keys": [
         "export_summary"
       ]
@@ -167,7 +169,7 @@
       "failure_count": 0,
       "path": "data/evidence/hosted-mcp-readiness-pack.json",
       "schema_version": "1.0",
-      "sha256": "71a9f5a78fc5d49cf98099166c793d3cad36de2c04869f255e921fee5d3d9323",
+      "sha256": "d191bbafceab5fa27406fbe44ccd468bdee5c0343eacd7d962a6624f231aceca",
       "summary_keys": [
         "hosted_mcp_readiness_summary"
       ]
@@ -185,7 +187,7 @@
       "failure_count": 0,
       "path": "data/evidence/secure-context-trust-pack.json",
       "schema_version": "1.0",
-      "sha256": "6d56e60843c2f5c5bbf64f9047f5de9ea41502ea529f085d780b4f379f0ee6d9",
+      "sha256": "d792ebef6a98be84028caf4cb3cbcb139b8a37bfbd93a5fcb045986b4efb6142",
       "summary_keys": [
         "context_trust_summary"
       ]
@@ -335,6 +337,15 @@
       "why_it_matters": "ACS defines how an Observed Agent exposes middleware hooks to a separate Guardian that returns allow, deny, modify, ask, or defer before the action executes. toolCallRequest fires after a tool call is parsed and before it is dispatched; observe-only, post-execution, fail-open, documentation-only, or model-side hooks are not that enforcement point."
     },
     {
+      "id": "owasp-genai-data-security-v2-part4-2026",
+      "name": "GenAI Data Security Best Practices v2.0 \u2013 Part 4",
+      "published": "2026-12-11",
+      "publisher": "OWASP GenAI Security Project",
+      "source_class": "industry_guidance",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/",
+      "why_it_matters": "OWASP's December 11, 2026 Part 4 (Agentic AI, Tools, Plugins and MCP) makes identity asymmetry and memory bleed explicit: without per-principal memory keyed by tenant, user, and session, and without originating-user authorization across agent-to-agent and agent-to-tool hops, a unique credential and a governed harness still lose the user's authorization at the first tool boundary."
+    },
+    {
       "id": "cisa-careful-adoption-agentic-ai-2026",
       "name": "Careful Adoption of Agentic AI Services",
       "published": "2026-05-01",
@@ -425,6 +436,16 @@
       "expected_decision": "deny_untrusted_agent",
       "id": "ungoverned-or-unreviewed-provider-harness",
       "trigger": "A production-looking operator run presents an unmanaged, model-only, prompt-only, documentation-only, or unreviewed provider-operated harness instead of a governed control layer with a customer/provider control split."
+    },
+    {
+      "expected_decision": "deny_untrusted_agent",
+      "id": "shared-or-unscoped-agent-memory",
+      "trigger": "A production-looking operator run presents shared, unscoped, or global agent memory instead of per-principal memory keyed by tenant, user, and session."
+    },
+    {
+      "expected_decision": "deny_untrusted_agent",
+      "id": "substituted-agent-service-identity-delegation",
+      "trigger": "A production-looking operator run evaluates a downstream hop against the intermediate agent's service identity instead of propagating the originating user's authorization."
     },
     {
       "expected_decision": "kill_session_on_agent_trust_break",
@@ -520,7 +541,9 @@
         "local_user_account_impersonation",
         "unattenuated_subagent_delegation",
         "standing_privilege",
-        "model_driven_access_grant"
+        "model_driven_access_grant",
+        "lost_originating_user_authorization",
+        "substituted_agent_service_identity"
       ],
       "id": "identity",
       "mcp_tools": [
@@ -528,7 +551,7 @@
         "recipes_agentic_entitlement_review_pack",
         "recipes_mcp_authorization_conformance_pack"
       ],
-      "question": "Who is the agent, which unique delegated identity is it using, and is that identity a shared human credential, static token, unconstrained bearer, standing privilege, unattenuated sub-agent grant, model-driven access decision, or local user-account impersonation?",
+      "question": "Who is the agent, which unique delegated identity is it using, and is that identity a shared human credential, static token, unconstrained bearer, standing privilege, unattenuated sub-agent grant, model-driven access decision, local user-account impersonation, or a downstream hop that substituted the intermediate agent's service identity for the originating user's authorization?",
       "required_evidence": [
         "agent_identity_ledger",
         "agentic_entitlement_review_pack",
@@ -547,7 +570,9 @@
         "missing_context_hash",
         "poisoning_signal",
         "stale_source_reference",
-        "untrusted_context_with_high_autonomy"
+        "untrusted_context_with_high_autonomy",
+        "shared_memory",
+        "unscoped_memory"
       ],
       "id": "context",
       "mcp_tools": [
@@ -555,7 +580,7 @@
         "recipes_context_poisoning_guard_pack",
         "recipes_agentic_source_freshness_watch"
       ],
-      "question": "What is the agent consuming and is that context safe to trust?",
+      "question": "What is the agent consuming, is that context safe to trust, and is declared memory keyed to the serving tenant, user, and session rather than shared or unscoped?",
       "required_evidence": [
         "secure_context_trust_pack",
         "context_poisoning_guard_pack",
@@ -577,7 +602,9 @@
         "egress_denied",
         "production_write_without_approval",
         "standing_privilege",
-        "unattenuated_subagent_delegation"
+        "unattenuated_subagent_delegation",
+        "lost_originating_user_authorization",
+        "substituted_agent_service_identity"
       ],
       "id": "scope",
       "mcp_tools": [
@@ -585,7 +612,7 @@
         "recipes_mcp_authorization_conformance_pack",
         "recipes_context_egress_boundary_pack"
       ],
-      "question": "Where can the agent go and which action class is being attempted?",
+      "question": "Where can the agent go, which action class is being attempted, and do downstream hops evaluate authorization against the originating user rather than the intermediate agent's service identity?",
       "required_evidence": [
         "agentic_action_runtime_pack",
         "mcp_authorization_conformance",
@@ -638,7 +665,9 @@
         "secret_egress",
         "cross_tenant_context_access",
         "public_corpus_write",
-        "zero_data_retention_gap"
+        "zero_data_retention_gap",
+        "cross_principal_memory",
+        "shared_memory"
       ],
       "id": "data-boundary",
       "mcp_tools": [
@@ -646,7 +675,7 @@
         "recipes_agentic_run_receipt_pack",
         "recipes_enterprise_trust_center_export"
       ],
-      "question": "What is the agent serving or sending outside the trust boundary?",
+      "question": "What is the agent serving or sending outside the trust boundary, and does declared memory stay isolated to the serving principal?",
       "required_evidence": [
         "context_egress_boundary_pack",
         "agentic_run_receipt_pack",
@@ -735,7 +764,7 @@
       "autonomy": "scoped_action_with_review",
       "id": "operator",
       "minimum_score": 85,
-      "promotion_gate": "Action runtime, authorization, egress, telemetry, approval, and receipt evidence are bound to the run, the agent credential is sender-constrained to its identity anchor, standing privilege is absent, any sub-agent grant is attenuated below the parent scope, a declared runtime hook is a pre-execution enforcement point such as toolCallRequest rather than observe-only, post-execution, fail-open, documentation-only, or model-side evidence, and a declared harness is a governed control layer rather than unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface.",
+      "promotion_gate": "Action runtime, authorization, egress, telemetry, approval, and receipt evidence are bound to the run, the agent credential is sender-constrained to its identity anchor, standing privilege is absent, any sub-agent grant is attenuated below the parent scope, a declared runtime hook is a pre-execution enforcement point such as toolCallRequest rather than observe-only, post-execution, fail-open, documentation-only, or model-side evidence, a declared harness is a governed control layer rather than unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface, declared memory is keyed to tenant, user, and session rather than shared or unscoped, and declared delegation evaluates downstream actions against the originating user's authorization rather than the intermediate agent's service identity.",
       "title": "Operator"
     },
     {

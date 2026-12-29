@@ -3,7 +3,7 @@ title: Agent Trust Fabric
 linkTitle: Agent Trust Fabric
 weight: 16
 date: 2026-05-05
-lastmod: 2026-12-15
+lastmod: 2026-12-29
 sidebar:
   exclude: true
 description: >
@@ -20,7 +20,7 @@ this agent run is trusted, needs step-up, is untrusted, or must be
 killed.
 {{< /callout >}}
 
-Rechecked source anchors on December 15, 2026 against CISA's [Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services) (published May 1, 2026; revision date December 11, 2026), [Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/), the [Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/), the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), and NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems). The CISA resource URL now canonicalizes at `/careful-adoption-agentic-ai-services` (the prior `/careful-adoption-agentic-si-services` path 301s). The December 11 revision defines the system's harness and integrates harness-specific considerations across the recommendations, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral case study that illustrates defense-in-depth. Unique credentials and a pre-execution hook are not enough when the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface. This editorial pass does not claim human review of the pack.
+Rechecked source anchors on December 29, 2026 against OWASP's [GenAI Data Security Best Practices v2.0 Part 4](https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/) (published December 11, 2026), CISA's [Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services) (published May 1, 2026; revision date December 11, 2026), [Securing Agentic Applications V2](https://genai.owasp.org/resource/securing-agentic-applications-v2/), the [Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/), the public MCP specification [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), and NIST's [October 27, 2026 design tenets for agent identity management systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems). Part 4 names identity asymmetry and memory bleed as data-plane failures: the agent's identity is not the user's identity, memory that is not keyed by tenant, user, and session leaks across principals, and a downstream hop that authenticates with the intermediate agent's service identity loses the originating user's authorization. Unique credentials, a pre-execution hook, and a governed harness are not enough when declared memory is shared or unscoped, or when delegation substitutes the agent's service identity for the originating user. This editorial pass does not claim human review of the pack.
 
 ## The product bet
 
@@ -35,11 +35,16 @@ The **Agent Trust Fabric** composes six dimensions into that answer:
    is using, and whether that identity is a shared human credential,
    a long-lived static token, an unconstrained bearer token, standing
    privilege, an unattenuated sub-agent grant, a model-driven access
-   decision, or a local user-account impersonation.
+   decision, a local user-account impersonation, or a downstream hop
+   that substituted the intermediate agent's service identity for the
+   originating user's authorization.
 2. **Context** - what the agent is consuming, whether the context is
-   fresh, and whether poisoning signals were found.
-3. **Scope** - where the agent can go and which action class is being
-   attempted.
+   fresh, whether poisoning signals were found, and whether declared
+   memory is keyed to tenant, user, and session rather than shared
+   or unscoped.
+3. **Scope** - where the agent can go, which action class is being
+   attempted, and whether downstream hops evaluate authorization
+   against the originating user.
 4. **Behavior** - what the agent is doing in real time and whether
    telemetry can reconstruct the run.
 5. **Data boundary** - what the agent is sending or serving outside the
@@ -381,6 +386,64 @@ python3 scripts/evaluate_agent_trust_fabric_decision.py \
   --expect-decision deny_untrusted_agent
 ```
 
+Evaluate shared agent memory:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-shared-memory \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-memory \
+  --trust-event-id trust-evt-12 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-12 \
+  --receipt-id receipt-12 \
+  --source-freshness-decision current \
+  --approval-id approval-12 \
+  --approval-status approved \
+  --memory-isolation-mode shared \
+  --expect-decision deny_untrusted_agent
+```
+
+Evaluate substituted agent service identity:
+
+```bash
+python3 scripts/evaluate_agent_trust_fabric_decision.py \
+  --workflow-id vulnerable-dependency-remediation \
+  --run-id run-service-identity-delegation \
+  --agent-id sr-agent::vulnerable-dependency-remediation::codex \
+  --identity-id sr-agent::vulnerable-dependency-remediation::codex \
+  --tenant-id tenant-demo \
+  --correlation-id corr-delegation-obo \
+  --trust-event-id trust-evt-13 \
+  --requested-trust-tier operator \
+  --intent-summary "Patch dependency lockfiles on a scoped remediation branch" \
+  --context-package-hash sha256:context \
+  --policy-pack-hash sha256:policy \
+  --authorization-decision allow_authorized_mcp_request \
+  --egress-decision allow_internal_context \
+  --action-runtime-decision allow_bounded_action \
+  --telemetry-decision telemetry_ready \
+  --soc-decision no_alert \
+  --telemetry-event-id trace-13 \
+  --receipt-id receipt-13 \
+  --source-freshness-decision current \
+  --approval-id approval-13 \
+  --approval-status approved \
+  --delegation-authorization-mode agent_service_identity \
+  --expect-decision deny_untrusted_agent
+```
+
 ## What is inside
 
 | Section | Purpose |
@@ -509,6 +572,11 @@ The pack is anchored in current primary guidance:
 - [OWASP Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/)
   for Observed Agent hooks, Guardian dispositions, and
   `toolCallRequest` as a pre-execution enforcement point.
+- [OWASP GenAI Data Security Best Practices v2.0 Part 4](https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/)
+  for per-principal memory isolation keyed by tenant, user, and
+  session, and for originating-user authorization across
+  agent-to-agent and agent-to-tool hops rather than the intermediate
+  agent's service identity.
 - [CISA Careful Adoption of Agentic AI Services](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services)
   for expanded attack surface, privilege creep, behavioral
   misalignment, obscure event records, the December 11, 2026 harness
@@ -527,6 +595,7 @@ The pack is anchored in current primary guidance:
 ## See also
 
 - [Agent Identity & Delegation Ledger]({{< relref "/security-remediation/agent-identity-ledger" >}})
+- [Agent Memory Boundary]({{< relref "/security-remediation/agent-memory-boundary" >}})
 - [Agentic Action Runtime Pack]({{< relref "/security-remediation/agentic-action-runtime" >}})
 - [Agentic SOC Detection Pack]({{< relref "/security-remediation/agentic-soc-detection-pack" >}})
 - [Agentic Run Receipts]({{< relref "/security-remediation/agentic-run-receipts" >}})

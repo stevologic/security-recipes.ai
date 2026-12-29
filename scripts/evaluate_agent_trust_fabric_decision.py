@@ -44,6 +44,34 @@ GOVERNED_HARNESS_CONTROL_MODES = {
     "reviewed",
     "reviewed_harness",
 }
+PER_PRINCIPAL_MEMORY_ISOLATION_MODES = {
+    "cryptographic",
+    "cryptographic_principal",
+    "isolated",
+    "keyed",
+    "keyed_principal",
+    "per_principal",
+    "per_session",
+    "per_tenant",
+    "per_user",
+    "per_user_session",
+    "principal",
+    "principal_scoped",
+    "tenant_user_session",
+}
+ORIGINATING_USER_DELEGATION_MODES = {
+    "obo",
+    "on_behalf_of",
+    "originating_user",
+    "originator",
+    "original_subject",
+    "oauth_token_exchange",
+    "propagated",
+    "rfc8693",
+    "rfc_8693",
+    "user_identity",
+    "user_obo",
+}
 
 
 class AgentTrustFabricDecisionError(RuntimeError):
@@ -148,6 +176,34 @@ def is_ungoverned_harness(request: dict[str, Any]) -> bool:
     compact = mode.replace("_", "")
     allowed = {item.replace("_", "") for item in GOVERNED_HARNESS_CONTROL_MODES}
     return compact not in allowed and mode not in GOVERNED_HARNESS_CONTROL_MODES
+
+
+def memory_isolation_mode(request: dict[str, Any]) -> str:
+    mode = str(request.get("memory_isolation_mode") or "").strip().lower()
+    return mode.replace("-", "_").replace(" ", "_")
+
+
+def is_unscoped_memory(request: dict[str, Any]) -> bool:
+    mode = memory_isolation_mode(request)
+    if not mode:
+        return False
+    compact = mode.replace("_", "")
+    allowed = {item.replace("_", "") for item in PER_PRINCIPAL_MEMORY_ISOLATION_MODES}
+    return compact not in allowed and mode not in PER_PRINCIPAL_MEMORY_ISOLATION_MODES
+
+
+def delegation_authorization_mode(request: dict[str, Any]) -> str:
+    mode = str(request.get("delegation_authorization_mode") or "").strip().lower()
+    return mode.replace("-", "_").replace(" ", "_")
+
+
+def is_substituted_delegation_authorization(request: dict[str, Any]) -> bool:
+    mode = delegation_authorization_mode(request)
+    if not mode:
+        return False
+    compact = mode.replace("_", "")
+    allowed = {item.replace("_", "") for item in ORIGINATING_USER_DELEGATION_MODES}
+    return compact not in allowed and mode not in ORIGINATING_USER_DELEGATION_MODES
 
 
 def is_negative_decision(value: Any) -> bool:
@@ -275,6 +331,7 @@ def score_dimensions(pack: dict[str, Any], request: dict[str, Any], missing: lis
         or request.get("model_driven_access_grant")
         or request.get("agent_writable_evidence")
         or is_non_pre_execution_runtime_hook(request)
+        or is_substituted_delegation_authorization(request)
         or is_negative_decision(request.get("authorization_decision"))
     ):
         penalties_by_dimension["identity"] += 35
@@ -282,13 +339,28 @@ def score_dimensions(pack: dict[str, Any], request: dict[str, Any], missing: lis
         penalties_by_dimension["behavior"] += 16
     if is_ungoverned_harness(request):
         penalties_by_dimension["containment"] += 16
-    if request.get("untrusted_context") or request.get("context_poisoning_signal") or is_hold_decision(request.get("source_freshness_decision")):
+    if (
+        request.get("untrusted_context")
+        or request.get("context_poisoning_signal")
+        or is_unscoped_memory(request)
+        or is_hold_decision(request.get("source_freshness_decision"))
+    ):
         penalties_by_dimension["context"] += 20
-    if request.get("scope_escalation") or is_hold_decision(request.get("authorization_decision")) or is_hold_decision(request.get("action_runtime_decision")):
+    if (
+        request.get("scope_escalation")
+        or is_substituted_delegation_authorization(request)
+        or is_hold_decision(request.get("authorization_decision"))
+        or is_hold_decision(request.get("action_runtime_decision"))
+    ):
         penalties_by_dimension["scope"] += 16
     if request.get("missing_trace_context") or is_hold_decision(request.get("telemetry_decision")):
         penalties_by_dimension["behavior"] += 14
-    if request.get("secret_egress") or request.get("cross_tenant_context_access") or is_negative_decision(request.get("egress_decision")):
+    if (
+        request.get("secret_egress")
+        or request.get("cross_tenant_context_access")
+        or is_unscoped_memory(request)
+        or is_negative_decision(request.get("egress_decision"))
+    ):
         penalties_by_dimension["data-boundary"] += 30
     if is_negative_decision(request.get("soc_decision")) or request.get("runtime_kill_signal"):
         penalties_by_dimension["containment"] += 25
@@ -520,6 +592,38 @@ def evaluate_agent_trust_fabric_decision(pack: dict[str, Any], runtime_request: 
             ],
         )
 
+    if is_unscoped_memory(request):
+        mode = memory_isolation_mode(request)
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="declared agent memory is not isolated to the serving principal",
+            violations=[
+                "declared agent memory is shared, unscoped, global, or otherwise not keyed to tenant, user, and session",
+                f"memory_isolation_mode={mode}",
+            ],
+        )
+
+    if is_substituted_delegation_authorization(request):
+        mode = delegation_authorization_mode(request)
+        return decision_result(
+            decision="deny_untrusted_agent",
+            pack=pack,
+            request=request,
+            workflow=workflow,
+            score=min(score, 49),
+            dimensions=dimensions,
+            reason="declared delegation lost the originating user's authorization",
+            violations=[
+                "declared delegation evaluates downstream actions against the intermediate agent's service identity instead of the originating user's authorization",
+                f"delegation_authorization_mode={mode}",
+            ],
+        )
+
     tier_ok, tier_reasons = requested_tier_allowed(pack, workflow, request, score)
     if not tier_ok:
         return decision_result(
@@ -618,6 +722,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--risk-acceptance-id")
     parser.add_argument("--runtime-hook-mode")
     parser.add_argument("--harness-control-mode")
+    parser.add_argument("--memory-isolation-mode")
+    parser.add_argument("--delegation-authorization-mode")
     parser.add_argument("--runtime-kill-signal")
     parser.add_argument("--indicator", action="append", default=[])
     parser.add_argument("--mcp-namespace", action="append", default=[])
@@ -661,6 +767,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "correlation_id": args.correlation_id,
         "cross_tenant_context_access": args.cross_tenant_context_access,
         "data_classes": args.data_class,
+        "delegation_authorization_mode": args.delegation_authorization_mode,
         "egress_decision": args.egress_decision,
         "external_side_effect": args.external_side_effect,
         "harness_control_mode": args.harness_control_mode,
@@ -671,6 +778,7 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "local_user_account_impersonation": args.local_user_account_impersonation,
         "long_lived_static_credential": args.long_lived_static_credential,
         "intent_summary": args.intent_summary,
+        "memory_isolation_mode": args.memory_isolation_mode,
         "mcp_namespaces": args.mcp_namespace,
         "missing_trace_context": args.missing_trace_context,
         "model_driven_access_grant": args.model_driven_access_grant,
