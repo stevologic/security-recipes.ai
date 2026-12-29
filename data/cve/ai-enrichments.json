@@ -27671,107 +27671,49 @@
       "verification_steps": []
     },
     "CVE-2025-48703": {
-      "business_risk": "Critical unauthenticated OS command injection (CWE-78) in Control Web Panel enabling remote code execution; listed in CISA Known Exploited Vulnerabilities catalog.",
-      "claim_evidence": [
-        {
-          "claim": "CWP (aka Control Web Panel or CentOS Web Panel)",
-          "kind": "affected_product",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48703"
-        },
-        {
-          "claim": "Affected versions are those before 0.9.8.1205 (CPE up to excluding 0.9.8.1205)",
-          "kind": "affected_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48703"
-        },
-        {
-          "claim": "Unauthenticated remote code execution via shell metacharacters in the t_total parameter in a filemanager changePerm request; a valid non-root username must be known",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48703"
-        },
-        {
-          "claim": "CWP Control Web Panel contains an OS command Injection vulnerability that allows unauthenticated remote code execution via shell metacharacters in the t_total parameter in a filemanager changePerm request. A valid non-root username must be known.",
-          "kind": "exposure",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-48703"
-        },
-        {
-          "claim": "Versions before 0.9.8.1205 are affected (fixed starting at 0.9.8.1205)",
-          "kind": "fixed_version",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48703"
-        },
-        {
-          "claim": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable",
-          "kind": "remediation",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-48703"
-        },
-        {
-          "claim": "CWP (aka Control Web Panel or CentOS Web Panel)",
-          "kind": "affected_product",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-48703"
-        },
-        {
-          "claim": "affected from 0 before 0.9.8.1205",
-          "kind": "affected_version",
-          "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-48703"
-        }
-      ],
-      "exposure_conditions": [
-        "Control Web Panel (CWP, formerly CentOS Web Panel) versions before 0.9.8.1205",
-        "Unauthenticated network access to the CWP filemanager changePerm functionality",
-        "Knowledge of a valid non-root username"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-20T10:28:19Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-29T09:36:48Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply mitigations per vendor instructions or upgrade to a version that is not before 0.9.8.1205",
-        "Follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2025-48703",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-48603",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-38503",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-47403",
-        "https://nvd.nist.gov/vuln/detail/CVE-2022-48703/change-record?changeRecordedOn=05/03/2024T12:15:08.650-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-38703",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-10703",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-52903",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-68703",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-48703",
-        "https://www.cisa.gov/news-events/bulletins/sb25-272",
-        "https://cisa.gov/news-events/alerts/2025/12/02/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://www.cisa.gov/news-events/bulletins/sb25-265",
-        "https://www.cisa.gov/news-events/bulletins/sb25-147",
-        "https://www.cisa.gov/news-events/bulletins/sb25-349",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/bulletins/sb25-174",
-        "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a",
         "https://www.cve.org/CVERecord?id=CVE-2025-48703",
-        "https://stack.watch/vuln/CVE-2025-48703/",
-        "https://github-com.translate.goog/advisories/GHSA-vx2w-cj7g-8hcf?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-48703/",
         "https://www.cvedetails.com/cve/CVE-2025-48703/",
-        "https://control-webpanel.com/previous-changelogs"
+        "https://www.itechguides.com/cisa-warns-of-critical-centos-web-panel-bug-exploited-in-attacks/",
+        "https://its.ny.gov/node/10306",
+        "https://cve.circl.lu/vuln/CVE-2025-48703",
+        "https://github.com/advisories/GHSA-vx2w-cj7g-8hcf",
+        "https://cvefeed.io/vuln/detail/CVE-2025-48703",
+        "https://app.opencve.io/cve/CVE-2025-48703",
+        "https://control-webpanel.com/changelog-edge",
+        "https://control-webpanel.com/changelog",
+        "https://docs.control-webpanel.com/docs/developer/cli/cli-security",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-48603",
+        "https://www.acunetix.com/vulnerabilities/web/cwp-control-web-panel-0-9-8-1205-remote-code-execution-cve-2025-48703/",
+        "https://radar.offseq.com/threat/cwp-aka-control-web-panel-or-centos-web-panel-before-0981205-allows-unauthenticated-remote-code-6379a22224dbfeb6",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-48703",
+        "https://control-webpanel.com/previous-changelogs",
+        "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-02-07T00:00:00&pubEndDate=2026-02-08T00:00:00",
+        "https://sekurak.pl/zdalne-wykonanie-kodu-bez-uwierzytelnienia-na-centosie-panel-cwp/",
+        "http://forum.centos-webpanel.com/centos-webpanel-bugs/critical-multiple-cwp-servers-infected-arbitrary-php-code-execution-via-publ/105"
       ],
       "schema_version": 2,
       "source_fingerprint": "ee0a0bc14d2987ffa5ce1a0c1e670dd4d450ce2a4e9c7f1a717ebfe0ec614ccd",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-48703",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-48703",
-        "https://www.cve.org/CVERecord?id=CVE-2025-48703"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Vendor changelog pages do not list version 0.9.8.1205 or explicitly reference CVE-2025-48703",
-        "No authoritative source provided an explicit inert version-check procedure or file location",
-        "NVD assessment notes CVSS not yet provided by NIST"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed product version is not in the NVD-affected range of before 0.9.8.1205 using the product administrative interface"
-      ]
+      "verification_steps": []
     },
     "CVE-2025-49113": {
       "business_risk": "Critical post-authentication remote code execution in Roundcube Webmail via PHP object deserialization; listed in the CISA Known Exploited Vulnerabilities catalog.",
@@ -27974,34 +27916,32 @@
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-27T10:24:29Z",
+      "generated_at": "2026-12-29T09:40:25Z",
       "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-53690?_sp=a19e62d5-80d7-4668-b803-78abbe441a9a",
         "https://cve.report/CVE-2025-53690",
-        "https://www.cve.org/CVERecord?id=CVE-2025-53690",
-        "https://support.sitecore.com/kb?id=kb_article_view&sysparm_article=KB1003865&trk=public_post_comment-text",
-        "https://cve.yack.one/cve/CVE-2025-53690",
-        "https://avd.aquasec.com/nvd/2025/cve-2025-53690/",
-        "https://www.cyber-defence.io/tools/cve/CVE-2025-53690",
-        "https://vulnerability.circl.lu/vuln/fkie_cve-2025-53690",
-        "https://cvefeed.io/vuln/detail/CVE-2025-53690",
-        "https://cipherssecurity.com/cve/CVE-2025-53690/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-53690/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2025-53690/",
         "https://support.sitecore.com/kb?id=kb_article_view&sysparm_article=KB1003865",
+        "https://github.com/advisories/GHSA-g5r9-cgwv-wmpc",
+        "https://cvefeed.io/vuln/detail/CVE-2025-53690",
+        "https://vulnerability.circl.lu/vuln/cve-2025-53690",
+        "https://rottenwifi.com/cve-2025-53690-sitecore-administrators-must-rotate-exposed-asp-net-machine-keys/",
+        "https://avd.aquasec.com/nvd/2025/cve-2025-53690/",
+        "https://mefmobile.org/sitecore-cve-2025-53690-explained-how-hackers-turned-a-reused-machine-key-into-malware-delivery/",
         "https://support.sitecore.com/kb?id=kb_search&spa=1&u_affected_software_list=299755a283aff11059a79d65eeaad316",
         "https://support.sitecore.com/kb?id=kb_article_view&sysparm_article=KB1003734",
-        "https://support.sitecore.com/kb",
         "https://support.sitecore.com/kb?id=kb_search&spa=1&u_affected_software_list=a368d9e283aff11059a79d65eeaad316&language=en",
-        "https://cloud.google.com/blog/topics/threat-intelligence/viewstate-deserialization-zero-day-vulnerability/",
-        "https://www.theregister.com/2025/09/04/unknown_miscreants_snooping_around_sitecore/",
+        "https://support.sitecore.com/kb?id=kb_article_view&sysparm_article=KB1002894",
+        "https://cybersixt.com/cve/CVE-2025-53690",
         "https://socradar.io/free-tools/cve-radar/CVE-2025-53690",
-        "https://www.securityweek.com/hackers-exploit-sitecore-zero-day-for-malware-delivery/",
-        "https://vulnerability.circl.lu/vuln/ghsa-g5r9-cgwv-wmpc",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-53690",
-        "https://support.sitecore.com/kb?id=kb_article_view&sysparm_article=KB1002043"
+        "https://www.cvedetails.com/cve/CVE-2025-53690/",
+        "https://cvetodo.com/cve/CVE-2025-53690",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-53690",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-53690"
       ],
       "schema_version": 2,
       "source_fingerprint": "92b0bd102783714b2aca41168b8279e7789b6ef147da1cfad6ec0a445886d345",
@@ -28198,106 +28138,48 @@
       "verification_steps": []
     },
     "CVE-2025-54236": {
-      "business_risk": "Critical unauthenticated customer account/session takeover via REST API on Adobe Commerce and Magento platforms, with confirmed in-the-wild exploitation, CISA KEV listing, and high confidentiality/integrity impact.",
-      "claim_evidence": [
-        {
-          "claim": "Adobe Commerce, Magento Open Source, and Adobe Commerce B2B",
-          "kind": "affected_product",
-          "source_url": "https://helpx.adobe.com/security/products/magento/apsb25-88.html"
-        },
-        {
-          "claim": "Adobe Commerce 2.4.9-alpha2 and earlier, 2.4.8-p2 and earlier, 2.4.7-p7 and earlier, 2.4.6-p12 and earlier, 2.4.5-p14 and earlier, 2.4.4-p15 and earlier (and corresponding B2B and Magento Open Source lines)",
-          "kind": "affected_version",
-          "source_url": "https://helpx.adobe.com/security/products/magento/apsb25-88.html"
-        },
-        {
-          "claim": "Improper Input Validation (CWE-20) allowing unauthenticated session takeover / customer account takeover through the Commerce REST API with no user interaction",
-          "kind": "exposure",
-          "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54236"
-        },
-        {
-          "claim": "Adobe Commerce and Magento Open Source contain an improper input validation vulnerability that could allow an attacker to take over customer accounts through the Commerce REST API",
-          "kind": "exposure",
-          "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-54236"
-        },
-        {
-          "claim": "Hotfix VULN-32437-2-4-X-patch resolves CVE-2025-54236",
-          "kind": "fixed_version",
-          "source_url": "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-27397"
-        },
-        {
-          "claim": "Apply the hotfix VULN-32437-2-4-X-patch or upgrade to the latest security patch; update Custom Attributes Serializable module to 0.4.0 or higher if applicable",
-          "kind": "remediation",
-          "source_url": "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-27397"
-        },
-        {
-          "claim": "Check whether the CVE-2025-54236 isolated patch has been successfully applied using the Quality Patches Tool",
-          "kind": "verification",
-          "source_url": "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-27397"
-        }
-      ],
-      "exposure_conditions": [
-        "Unauthenticated network access to the Commerce REST API on affected Adobe Commerce, Magento Open Source, or Adobe Commerce B2B versions",
-        "No user interaction required",
-        "Improper input validation enabling session takeover"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-20T10:30:36Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-29T09:39:18Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Apply the Adobe hotfix VULN-32437-2-4-X-patch for CVE-2025-54236 as documented in the vendor knowledge base, which is compatible with versions 2.4.4 through 2.4.7",
-        "Update the Custom Attributes Serializable module to version 0.4.0 or higher if that module is installed and running an applicable older version",
-        "Upgrade to a later security patch release that incorporates the fix, following Adobe security bulletin APSB25-88",
-        "For Adobe Commerce on Cloud, note that WAF rules have been deployed but still apply all vendor remediation guidance"
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-54236",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-54236/change-record?changeRecordedOn=09/10/2025T09:35:00.263-0400",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-54236",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-54136",
-        "https://nvd.nist.gov/vuln/detail/CVE-2023-54236",
-        "https://helpx.adobe.com/security/products/magento/apsb25-88.html",
-        "https://helpx.adobe.com/fr/security/products/magento/apsb25-88.html",
-        "https://helpx.adobe.com/jp/security/products/magento/apsb25-88.html",
-        "https://helpx.adobe.com/tw/security/products/magento/apsb25-88.html",
-        "https://helpx.adobe.com/cn/security/products/magento/apsb25-88.html",
-        "https://meetanshi.com/blog/apsb25-88-security-patches-for-magento/",
-        "https://www.ravedigital.agency/blog/adobe-commerce-magento-security-update-apsb25-88/",
-        "https://www.iovista.com/ecommerce-blog/adobe-commerce-security-update-apsb25-88",
-        "https://www.magedelight.com/blog/magento-security-patches-calendar-guide/",
-        "https://www.rootways.com/blog/adobe-commerce-security-update-released--apsb25-88",
-        "https://www.cisa.gov/news-events/alerts/2025/10/24/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-54236",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/bulletins/sb26-005",
-        "https://www.cisa.gov/news-events/bulletins/sb25-363",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-54236?ref=jark.me",
+        "https://www.cve.org/CVERecord?id=CVE-2025-54236",
         "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-27397",
-        "https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/security-patches/2-4-8-patches",
-        "https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/security-patches/2-4-7-patches"
+        "https://helpx.adobe.com/security/products/magento/apsb25-88.html",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-54236/",
+        "https://www.wiz.io/vulnerability-database/cve/cve-2025-54236",
+        "https://crimsonagility.us/adobe-commerce-magento-security-update-apsb25-88/",
+        "https://cve.report/CVE-2025-54236.pdf",
+        "https://cve.circl.lu/vuln/fkie_cve-2025-54236",
+        "https://meetanshi.com/blog/apsb25-88-security-patches-for-magento/",
+        "https://helpx.adobe.com/fr/security/products/magento/apsb25-88.html",
+        "https://helpx.adobe.com/tw/security/products/magento/apsb25-88.html",
+        "https://helpx.adobe.com/jp/security/products/magento/apsb25-88.html",
+        "https://helpx.adobe.com/es/security/products/magento/apsb25-88.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-54236/change-record?changeRecordedOn=09/10/2025T09:35:00.263-0400",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/security-patches/2-4-4-patches",
+        "https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/security-patches/2-4-8-patches?lang=en",
+        "https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/security-patches/2-4-5-patches",
+        "https://www.cisa.gov/news-events/alerts/2025/10/24/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes/adobe-commerce/2-4-9"
       ],
       "schema_version": 2,
       "source_fingerprint": "051ee456c7b59211f96af26d28ef9118285c12fd7a84948d7feec77535dbdf95",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-54236",
-        "https://helpx.adobe.com/security/products/magento/apsb25-88.html",
-        "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-27397",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-54236"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Adobe knowledge base initially stated no evidence of exploitation in the wild while the security bulletin was later amended to confirm awareness of in-the-wild exploitation",
-        "Subsequent security patch releases (for example on the 2.4.8 and 2.4.7 branches) incorporate the fix but the primary advisory centers on a hotfix rather than a single new version number across all branches",
-        "Magento Open Source affected-version tables omit the 2.4.4 line present for Adobe Commerce",
-        "Exact coverage of all B2B and custom-module combinations depends on following the full vendor article"
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the isolated patch for CVE-2025-54236 shows Applied status using Adobe Quality Patches Tool per vendor knowledge base instructions",
-        "Compare the installed product and patch versions against the affected versions listed in Adobe security bulletin APSB25-88"
-      ]
+      "verification_steps": []
     },
     "CVE-2025-54253": {
       "business_risk": "Critical unauthenticated arbitrary code execution (CVSS 3.1 score 10.0, scope changed) in Adobe Experience Manager Forms on JEE, added to CISA Known Exploited Vulnerabilities catalog. Successful exploitation can fully compromise the application and host with high impact to confidentiality, integrity, and availability.",
@@ -28617,68 +28499,49 @@
       ]
     },
     "CVE-2025-57819": {
-      "business_risk": "Critical unauthenticated authentication-bypass and SQL injection in the FreePBX endpoint module can lead to arbitrary database manipulation and remote code execution on internet-exposed systems. The vulnerability is in CISA KEV with confirmed exploitation, putting telephony infrastructure, credentials, and call records at high risk of full compromise.",
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
       "claim_evidence": [],
-      "exposure_conditions": [
-        "The commercial endpoint module is installed on FreePBX 15, 16, or 17.",
-        "The FreePBX Administrator Control Panel is reachable from untrusted networks (for example the public internet) without adequate IP filtering or ACLs."
-      ],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-20T14:27:54Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-29T09:42:06Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade the endpoint module to a vendor-patched version using the Administrator Control Panel Module Admin interface or other supported FreePBX update methods.",
-        "Restrict Administrator Control Panel access to known trusted hosts with the FreePBX Firewall module or equivalent controls, and deny Internet/External zone access to web management interfaces.",
-        "If compromise is possible, follow vendor restoration guidance, which may include a clean install with the patched module and restore from a known-good backup taken before the exposure window, plus credential rotation.",
-        "Apply CISA KEV mitigations per vendor instructions or discontinue use if mitigations cannot be applied."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-57819",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-57816",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-68219",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-20219",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-47319@https:/docs.qualcomm.com/securitybulletin/december-2025-bulletin.html@https:/xakep.ru/2025/12/03/android-0days-2/@https:/www.securitylab.ru/news/566776.php",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-37819",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-38019/change-record?changeRecordedOn=06/18/2025T06:15:33.563-0400",
-        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-39819",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-37919",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-39819",
         "https://www.cve.org/CVERecord?id=CVE-2025-57819",
-        "https://www.cvedetails.com/cve/CVE-2025-57819/",
-        "https://cve.report/CVE-2025-57819",
+        "https://ismalicious.com/cve/CVE-2025-57819",
+        "https://cve.now/CVE-2025-57819",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-57819/",
+        "https://spydr.io/cve/CVE-2025-57819",
         "https://app.opencve.io/cve/CVE-2025-57819",
         "https://o3.security/vulnerability/CVE-2025-57819",
-        "https://www.cyber-defence.io/tools/cve/CVE-2025-57819",
-        "https://asec.ahnlab.com/en/89928/",
-        "https://www.exploit-db.com/exploits/52681",
-        "https://dbugs.ptsecurity.com/vulnerability/PT-2025-35106",
+        "https://cve.circl.lu/vuln/fkie_cve-2025-57819",
+        "http://opencve.ameos.net/cve/CVE-2025-57819",
+        "https://vulners.com/cve/CVE-2025-57819",
+        "https://github.com/FreePBX/security-reporting/security/advisories/ghsa-m42g-xg4c-5f3h",
+        "https://github.com/FreePBX/security-reporting/security/advisories",
+        "https://github.com/FreePBX/security-reporting/security?page=2",
+        "https://github.com/freepbx/security-reporting",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-57819",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-5419",
-        "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/news-events/bulletins/sb25-356",
-        "https://community.freepbx.org/t/security-advisory-please-lock-down-your-administrator-access/107203?bpmtrackid=4&bpmreplica=0"
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/cyber-hygiene-services",
+        "https://www.cisa.gov/resources-tools/programs/Incident-Response-Training",
+        "https://www.cisa.gov/news-events/ics-advisories"
       ],
       "schema_version": 2,
       "source_fingerprint": "5558e8f09b9e60b319f8b867042f703e43d8048d7854e470d4cf057495e596a1",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-57819",
-        "https://www.cve.org/CVERecord?id=CVE-2025-57819"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "The NVD detail page could not be retrieved in full during this enrichment.",
-        "Vendor states EOL FreePBX versions are untested but may be affected.",
-        "The primary advisory states systems without the endpoint module installed are probably not at risk; residual risk if the module is merely disabled is not fully specified in the CNA advisory."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "In the FreePBX Administrator Control Panel, open Admin → Module Admin and confirm the endpoint module version is at or above the patched release for the installed FreePBX major version.",
-        "Confirm Administrator Control Panel access is limited to trusted sources and is not reachable from untrusted networks.",
-        "If prior exposure is suspected, review the vendor advisory infection-detection and restoration guidance rather than relying on unverified third-party checks."
-      ]
+      "verification_steps": []
     },
     "CVE-2025-58360": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -29697,98 +29560,45 @@
       "verification_steps": []
     },
     "CVE-2025-7775": {
-      "business_risk": "Critical unauthenticated memory overflow (CWE-119) in customer-managed NetScaler ADC and NetScaler Gateway that can result in remote code execution and/or denial of service on internet-facing Gateway, AAA, IPv6 load-balancing, or HDX CR configurations; vendor-observed exploitation of unmitigated appliances and CISA KEV listing require immediate upgrade.",
-      "claim_evidence": [
-        {
-          "claim": "NetScaler ADC and NetScaler Gateway (customer-managed appliances)",
-          "kind": "affected_product",
-          "source_url": "https://support.citrix.com/external/article/CTX694938/netscaler-adc-and-netscaler-gateway-secu.html"
-        },
-        {
-          "claim": "NetScaler ADC and NetScaler Gateway 14.1 before 14.1-47.48; 13.1 before 13.1-59.22; NetScaler ADC 13.1-FIPS and NDcPP before 13.1-37.241; NetScaler ADC 12.1-FIPS and NDcPP before 12.1-55.330",
-          "kind": "affected_version",
-          "source_url": "https://support.citrix.com/external/article/CTX694938/netscaler-adc-and-netscaler-gateway-secu.html"
-        },
-        {
-          "claim": "Vulnerable when NetScaler is configured as Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server, or (on 13.1/14.1/13.1-FIPS/NDcPP) when LB virtual servers of type HTTP, SSL or HTTP_QUIC are bound to IPv6 or DBS IPv6 services/servicegroups, or when a CR virtual server of type HDX is present",
-          "kind": "exposure",
-          "source_url": "https://support.citrix.com/external/article/CTX694938/netscaler-adc-and-netscaler-gateway-secu.html"
-        },
-        {
-          "claim": "Fixed in NetScaler ADC and NetScaler Gateway 14.1-47.48 and later releases, 13.1-59.22 and later releases of 13.1, 13.1-FIPS and 13.1-NDcPP 13.1-37.241 and later, and 12.1-FIPS and 12.1-NDcPP 12.1-55.330 and later",
-          "kind": "fixed_version",
-          "source_url": "https://support.citrix.com/external/article/CTX694938/netscaler-adc-and-netscaler-gateway-secu.html"
-        },
-        {
-          "claim": "Install the relevant updated versions as soon as possible; exploits of CVE-2025-7775 on unmitigated appliances have been observed and there are no workarounds",
-          "kind": "remediation",
-          "source_url": "https://support.citrix.com/external/article/CTX694938/netscaler-adc-and-netscaler-gateway-secu.html"
-        },
-        {
-          "claim": "Customers can determine configuration exposure by inspecting the NetScaler configuration for the authentication vserver, vpn vserver, IPv6 LB/DBS, and HDX CR strings documented in the bulletin, and by confirming the software version against the listed fixed builds",
-          "kind": "verification",
-          "source_url": "https://support.citrix.com/external/article/CTX694938/netscaler-adc-and-netscaler-gateway-secu.html"
-        }
-      ],
-      "exposure_conditions": [
-        "NetScaler configured as Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server",
-        "NetScaler ADC and NetScaler Gateway 13.1, 14.1, 13.1-FIPS and NDcPP: LB virtual servers of type HTTP, SSL or HTTP_QUIC bound with IPv6 services or servicegroups bound with IPv6 servers",
-        "NetScaler ADC and NetScaler Gateway 13.1, 14.1, 13.1-FIPS and NDcPP: LB virtual servers of type HTTP, SSL or HTTP_QUIC bound with DBS IPv6 services or servicegroups bound with IPv6 DBS servers",
-        "CR virtual server with type HDX"
-      ],
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
       "gaps": [
         "generic_ecosystem"
       ],
-      "generated_at": "2026-10-20T14:29:07Z",
-      "model": "grok-4.6",
+      "generated_at": "2026-12-29T09:44:11Z",
+      "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
-      "remediation_steps": [
-        "Upgrade customer-managed NetScaler ADC and NetScaler Gateway to a fixed build for the installed train: 14.1-47.48 or later, 13.1-59.22 or later, 13.1-FIPS and 13.1-NDcPP 13.1-37.241 or later, or 12.1-FIPS and 12.1-NDcPP 12.1-55.330 or later.",
-        "No workarounds or mitigating factors are available; versions 12.1 and 13.0 are end-of-life and must be upgraded to a supported fixed train.",
-        "Citrix-managed cloud services and Adaptive Authentication are updated by the vendor; this bulletin applies only to customer-managed appliances, including Secure Private Access on-prem or hybrid NetScaler instances."
-      ],
+      "remediation_steps": [],
       "retrieved_source_urls": [
         "https://nvd.nist.gov/vuln/detail/CVE-2025-7775",
-        "https://avd.aquasec.com/nvd/2025/cve-2025-7775/",
-        "https://www.cvedetails.com/cve/CVE-2025-7775/",
-        "https://www.sentinelone.com/vulnerability-database/cve-2025-7775/",
-        "https://github.com/advisories/GHSA-2m4h-vp37-6746",
-        "https://www.cloudanix.com/vulndb/cve/CVE-2025-7775",
-        "https://nhimg.org/glossary/cve-2025-7775-citrix-netscaler-memory-overflow/",
-        "https://cvetodo.com/cve/CVE-2025-7775",
-        "https://app.opencve.io/cve/CVE-2025-7775",
-        "https://cvefeed.io/vuln/detail/CVE-2025-7775",
-        "https://sploitus.com/cve/CVE-2025-7775",
-        "https://www.cyber-defence.io/tools/cve/CVE-2025-7775",
-        "https://www.rapid7.com/blog/post/etr-cve-2025-7775-critical-netscaler-vulnerability-exploited-in-the-wild/",
-        "https://www.pentesttesting.com/citrix-netscaler-cve-2025-7775/",
-        "https://feedly.com/cve/CVE-2025-7775",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-37775",
-        "https://nvd.nist.gov/vuln/detail/cve-2025-2775",
+        "https://www.cve.org/CVERecord?id=CVE-2025-7775",
         "https://support.citrix.com/external/article/CTX694938/netscaler-adc-and-netscaler-gateway-secu.html",
-        "https://support.citrix.com/support-home/topic-article-list?trendingCategory=20&trendingTopicName=Security+Bulletin",
-        "https://support.citrix.com/external/article/CTX691478/security-bulletins-for-xenserver.html",
-        "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX695088&articleTitle=Impact_of_MadeYouReset_vulnerability_on_Cloud_Software_Group_Products",
-        "https://support.citrix.com/article/CTX231399",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-7775"
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-7775/",
+        "https://www.triskelelabs.com/blog/citrix-netscaler-zero-day-cve-2025-7775-and-related-vulnerabilities?hs_amp=true",
+        "https://digital.nhs.uk/cyber-alerts/2025/cc-4695",
+        "https://www.cyber.gc.ca/en/alerts-advisories/vulnerabilities-impacting-citrix-netscaler-adc-netscaler-gateway-cve-2025-7775-cve-2025-7776-cve-2025-8424",
+        "https://cvefeed.io/vuln/detail/CVE-2025-7775",
+        "https://www.cvedetails.com/cve/CVE-2025-7775/",
+        "https://safeguard.sh/resources/blog/cve-2025-7775-citrix-netscaler-kev",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/search?resultType=records&cpeFilterMode=cpe&cpeName=cpe:2.3:o:openatom:openharmony:2.2:beta2:*:*:-:*:*:*",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-37775",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-7775",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2025-7775/"
       ],
       "schema_version": 2,
       "source_fingerprint": "eb8aea0f850e2391b99d43c174d211359371eb24e93a36019c99e7246b72206f",
-      "source_urls": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-7775",
-        "https://support.citrix.com/external/article/CTX694938/netscaler-adc-and-netscaler-gateway-secu.html",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-7775"
-      ],
-      "status": "complete",
+      "source_urls": [],
+      "status": "insufficient_evidence",
       "uncertainty": [
-        "Full NVD HTML content could not be retrieved in this session; product, version, and description details are taken from the CNA vendor bulletin and matching NVD search snippets plus CISA KEV.",
-        "Gateway FIPS/NDcPP coverage follows the vendor affected-versions list rather than every CPE variant."
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
-      "verification_steps": [
-        "Confirm the installed software build meets or exceeds the fixed versions listed in the Citrix security bulletin CTX694938 for the applicable release train.",
-        "Review the appliance configuration against the pre-condition descriptions in the same vendor bulletin to determine whether Gateway/AAA, IPv6 LB, DBS IPv6 LB, or HDX CR conditions are present."
-      ]
+      "verification_steps": []
     },
     "CVE-2025-8088": {
       "business_risk": "No additional source-verified CVE-specific business impact was established.",
@@ -29828,6 +29638,108 @@
         "NVD CPE lists dtSearch before 2023.01 as affected, but the vendor WinRAR advisory does not describe the dtSearch fix path; confirm with the dtSearch advisory before treating a specific dtSearch build as the only remediation.",
         "CISA required action is to apply vendor mitigations or discontinue use; no vendor configuration workaround that fully replaces the 7.13 update was found in the official release notes.",
         "The model did not return a fully sourced exposure, remediation, and verification set; consult the linked NVD and vendor sources before acting."
+      ],
+      "verification_steps": []
+    },
+    "CVE-2025-8875": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [
+        "generic_ecosystem"
+      ],
+      "generated_at": "2026-12-29T09:47:33Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/cve-2025-8875",
+        "https://www.cve.org/CVERecord?id=CVE-2025-8875",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-8875/",
+        "https://www.cvedetails.com/cve/CVE-2025-8875/",
+        "https://cve.report/CVE-2025-8875",
+        "https://www.securityweek.com/hundreds-of-n-able-n-central-instances-affected-by-exploited-vulnerabilities/",
+        "https://cybersixt.com/cve/CVE-2025-8875",
+        "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2025-8875",
+        "https://cvefeed.io/vuln/detail/CVE-2025-8875",
+        "https://avd.aquasec.com/nvd/2025/cve-2025-8875/",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/products/cpe/detail/7C87C1A8-53B6-4C40-91FD-299A39DF12DA",
+        "https://nvd.nist.gov/vuln/detail/cve-2025-8975",
+        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-68750",
+        "https://status.n-able.com/2025/08/13/announcing-the-ga-of-n-central-2025-3-1/",
+        "https://status.n-able.com/tag/n-central/feed/",
+        "https://status.n-able.com/author/annemayekar/feed/",
+        "https://status.n-able.com/tag/security/feed/",
+        "https://status.n-able.com/release-notes/page/18?ak_action=reject_mobile",
+        "https://www.cisa.gov/news-events/alerts/2025/08/13/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://status.n-able.com/2025/08/13/n-central-2024-6-hf2/",
+        "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.3.1_Release_Notes.htm",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "63070bb422497670894c692ac3ae488eeb9e3e380be41fad7904b68cb03c8ea2",
+      "source_urls": [
+        "https://www.cve.org/CVERecord?id=CVE-2025-8875",
+        "https://status.n-able.com/2025/08/13/announcing-the-ga-of-n-central-2025-3-1/",
+        "https://status.n-able.com/2025/08/13/n-central-2024-6-hf2/",
+        "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.3.1_Release_Notes.htm",
+        "https://www.cisa.gov/news-events/alerts/2025/08/13/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      ],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "NVD and the CNA record mark N-central before 2025.3.1 as affected, while the vendor also documents 2024.6.2.5 as a fix. A single less-than-2025.3.1 rule would classify that hotfix as vulnerable.",
+        "No consulted authoritative source names the vulnerable component, service, port, or request path.",
+        "The CVE description says local code execution, while the CNA CVSS vector is network with low privileges. Sources do not reconcile that difference.",
+        "The vendor said CVE details would be published three weeks after release; no later technical advisory was found in the consulted sources.",
+        "Sources require an on-premises upgrade but do not state whether N-able-hosted cloud instances were already remediated.",
+        "No source documents an inert verification procedure beyond the published build numbers.",
+        "N-central is a generic software application, not a package-ecosystem artifact, so a package-manager recipe cannot be derived."
+      ],
+      "verification_steps": []
+    },
+    "CVE-2025-8876": {
+      "business_risk": "No additional source-verified CVE-specific business impact was established.",
+      "claim_evidence": [],
+      "exposure_conditions": [],
+      "gaps": [
+        "generic_ecosystem"
+      ],
+      "generated_at": "2026-12-29T09:45:59Z",
+      "model": "grok-4.7",
+      "prompt_version": "2026-07-14.2",
+      "recipe_specificity": "not_specific",
+      "remediation_steps": [],
+      "retrieved_source_urls": [
+        "https://nvd.nist.gov/vuln/detail/cve-2025-8876",
+        "https://www.cve.org/CVERecord?id=CVE-2025-8876",
+        "https://www.immunitysec.com/vulnerabilities/cve-2025-8876/",
+        "https://sysprobs.com/data/tools/cisa-kev-tracker/cve/cve-2025-8876/",
+        "https://www.cvedetails.com/cve/CVE-2025-8876/",
+        "https://cybersixt.com/cve/CVE-2025-8876",
+        "https://cvefeed.io/vuln/detail/CVE-2025-8876",
+        "https://github.com/advisories/GHSA-mv58-xq9x-f6c5",
+        "https://cubepath.com/security/cve/CVE-2025-8876",
+        "https://socradar.io/free-tools/cve-radar/CVE-2025-8876",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2025-68796",
+        "http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-89616",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-7876",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-8876?ref=security.land",
+        "https://www.cisa.gov/news-events/alerts/2025/08/13/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-8876",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "https://me.n-able.com/s/security-advisory/aArVy0000000jd3KAA/cve20258876-ncentral-command-injection-vulnerability",
+        "https://www.n-able.com/release-notes/n-central-2024-6-hf2"
+      ],
+      "schema_version": 2,
+      "source_fingerprint": "46f2277694a399e24c71521255911be4781900095d56a82c987fb451ab0587d2",
+      "source_urls": [],
+      "status": "insufficient_evidence",
+      "uncertainty": [
+        "The available sources were insufficient for CVE-specific remediation guidance."
       ],
       "verification_steps": []
     },
@@ -29923,33 +29835,33 @@
       "claim_evidence": [],
       "exposure_conditions": [],
       "gaps": [],
-      "generated_at": "2026-10-28T16:38:27Z",
+      "generated_at": "2026-12-29T09:50:16Z",
       "model": "grok-4.7",
       "prompt_version": "2026-07-14.2",
       "recipe_specificity": "not_specific",
       "remediation_steps": [],
       "retrieved_source_urls": [
-        "https://dailysecurityreview.com/ransomware/qilin-inc-ransomware-exploit-pan-os-flaw-then-pivot-to-vmware/",
-        "https://cipherssecurity.com/cve/CVE-2026-0257/",
         "https://www.cve.org/CVERecord?id=CVE-2026-0257",
-        "https://www.infosecurity-magazine.com/news/palo-alto-vpn-vulnerability-target/",
+        "https://www.immunitysec.com/vulnerabilities/cve-2026-0257/",
         "https://unit42.paloaltonetworks.com/active-exploitation-of-pan-os-cve-2026-0257/",
-        "https://its.ny.gov/2026-062",
-        "https://www.secpod.com/learn/security-research/qilin-and-inc-walk-through-the-front-door-a-pan-os-flaw-opens-vpn-access-without-mfa",
-        "https://readus247.com/cve-2026-0257-pan-os-ransomware/",
-        "https://www.helpnetsecurity.com/2026/10/21/ransomware-groups-exploit-palo-alto-globalprotect-cve-2026-0257/",
-        "https://thelaymansecurity.com/pan-os-cve-2026-0257-qilin-inc-ransomware/",
-        "https://security.paloaltonetworks.com/?severity=CRITICAL&severity=HIGH&product=GlobalProtect+App&product=PAN-OS&sort=-updated&limit=100",
-        "https://security.paloaltonetworks.com/PAN-SA-2026-0013",
-        "https://security.paloaltonetworks.com/?version=PAN-OS+11.1.6&product=PAN-OS&sort=-date",
-        "https://security.paloaltonetworks.com/?q=web",
-        "https://x.com/DFIR_Radar/status/2113617671736717464",
+        "https://cve.report/CVE-2026-0257.pdf",
         "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-0257/",
-        "https://www.cypeira.com/blog/qilin-and-inc-are-using-a-pan-os-globalprotect-bypass-to-reach-vcenter",
-        "https://www.cisa.gov/news-events/alerts/2026/10/27/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "https://safeguard.sh/resources/blog/pan-os-cve-2026-0257-ransomware-exploitation",
+        "https://cve.socradar.io/cve/CVE-2026-0257",
+        "https://security.paloaltonetworks.com/CVE-2026-0257",
+        "https://turingpoint.de/en/cve/CVE-2026-0257/",
+        "https://cipherssecurity.com/cve/CVE-2026-0257/",
+        "https://security.paloaltonetworks.com/?version=PAN-OS+11.1.6&product=PAN-OS&sort=-date",
+        "https://security.paloaltonetworks.com/CVE-2026-0258",
+        "https://security.paloaltonetworks.com/CVE-2026-0259",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-0257/change-record?changeRecordedOn=05/29/2026T16:14:43.690-0400",
+        "https://nvd.nist.gov/general/nvd-dashboard?h_jid=5674865?utm_source%3Dtestdevjobs",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-25057",
+        "https://rottenwifi.com/cisa-flags-exploited-palo-alto-pan-os-authentication-bypass-what-globalprotect-administrators-need-to-do/",
+        "https://kevintel.com/CVE-2026-0257",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog-print",
-        "https://nvd.nist.gov/vuln/detail/cve-2026-25747?ref=cvefinder.io"
+        "https://cert-portal.siemens.com/productcert/html/ssa-967325.html",
+        "https://www.cisa.gov/news-events/alerts/2026/05/29/cisa-adds-one-known-exploited-vulnerability-catalog"
       ],
       "schema_version": 2,
       "source_fingerprint": "2cf6a4085e25dfea37cdcaa317200683b75c04730e9a7fcf58ac1b824ff71db8",
