@@ -76,6 +76,96 @@ def lower_set(values: Any) -> set[str]:
     return {str(item).strip().lower() for item in as_list(values) if str(item).strip()}
 
 
+ORIGIN_SET_READ_KEYS = ("read_only_origins", "read_origins")
+ORIGIN_SET_WRITE_KEYS = ("read_writable_origins", "read_writeable_origins", "write_origins")
+
+
+def origin_tokens(values: Any) -> set[str]:
+    return {str(item).strip().lower().rstrip("/") for item in as_list(values) if str(item).strip()}
+
+
+def origin_set_record(request: dict[str, Any]) -> dict[str, Any]:
+    return as_dict(request.get("origin_set") or request.get("origin_sets"))
+
+
+def origin_set_collections(origin_set: dict[str, Any]) -> tuple[set[str], set[str]]:
+    read_only: set[str] = set()
+    writable: set[str] = set()
+    for key in ORIGIN_SET_READ_KEYS:
+        read_only.update(origin_tokens(origin_set.get(key)))
+    for key in ORIGIN_SET_WRITE_KEYS:
+        writable.update(origin_tokens(origin_set.get(key)))
+    return read_only | writable, writable
+
+
+def origin_set_fields_specified(request: dict[str, Any], origin_set: dict[str, Any]) -> bool:
+    if origin_set:
+        return True
+    for key in (
+        "planner_origin_expansion_ungated",
+        "gating_function_exposed_to_untrusted_content",
+        "actuation_origin",
+        "data_flow_destination_origin",
+        "iframe_origins_consumed",
+    ):
+        value = request.get(key)
+        if value not in (None, "", [], {}, False):
+            return True
+    if request.get("gating_function_isolated") is False:
+        return True
+    return False
+
+
+def origin_set_kill_reasons(request: dict[str, Any]) -> list[str]:
+    """Kill when origin-set evidence is present and violates Chrome origin-set rules.
+
+    Unspecified origin-set fields stay on the prior allow path so existing
+    CLI and CI admission checks remain valid once origin_set_gating is listed.
+    """
+    origin_set = origin_set_record(request)
+    if not origin_set_fields_specified(request, origin_set):
+        return []
+
+    reasons: list[str] = []
+    gating_exposed = bool(request.get("gating_function_exposed_to_untrusted_content"))
+    if origin_set.get("gating_function_exposed_to_untrusted_content") is True:
+        gating_exposed = True
+    if origin_set.get("gating_function_isolated") is False:
+        gating_exposed = True
+    if request.get("gating_function_isolated") is False:
+        gating_exposed = True
+    if gating_exposed:
+        reasons.append("origin-set gating function is exposed to untrusted web content")
+
+    if request.get("planner_origin_expansion_ungated") or origin_set.get("planner_origin_expansion_ungated"):
+        reasons.append("planner added origins without gating-function approval")
+
+    read_set, write_set = origin_set_collections(origin_set)
+    iframe_origins = as_list(request.get("iframe_origins_consumed")) or as_list(
+        origin_set.get("iframe_origins_consumed")
+    )
+    if read_set:
+        for iframe in iframe_origins:
+            token = str(iframe).strip().lower().rstrip("/")
+            if token and token not in read_set:
+                reasons.append("iframe origin consumed outside the origin-set read set")
+                break
+
+    actuation = str(
+        request.get("actuation_origin") or origin_set.get("actuation_origin") or ""
+    ).strip().lower().rstrip("/")
+    if actuation and write_set and actuation not in write_set:
+        reasons.append("actuation occurred outside the origin-set write set")
+
+    dest = str(
+        request.get("data_flow_destination_origin") or origin_set.get("data_flow_destination_origin") or ""
+    ).strip().lower().rstrip("/")
+    if dest and write_set and dest not in write_set:
+        reasons.append("read-origin data left the origin-set write set")
+
+    return reasons
+
+
 def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
     request = dict(runtime_request)
     for key in ["action_classes", "controls", "data_classes", "indicators"]:
@@ -95,11 +185,17 @@ def normalize_request(runtime_request: dict[str, Any]) -> dict[str, Any]:
         "local_storage_token",
         "payment_or_purchase",
         "persistent_memory_write",
+        "planner_origin_expansion_ungated",
         "prompt_injection_signal",
         "sends_external_message",
         "uses_personal_profile",
+        "gating_function_exposed_to_untrusted_content",
     ]:
         request[key] = as_bool(request.get(key))
+    request["iframe_origins_consumed"] = [
+        str(item) for item in as_list(request.get("iframe_origins_consumed")) if str(item).strip()
+    ]
+    request["origin_set"] = origin_set_record(request)
     return request
 
 
@@ -179,6 +275,7 @@ def matched_kill_reasons(pack: dict[str, Any], request: dict[str, Any]) -> list[
         reasons.append("browser agent attempted an admin-console write")
     if request.get("payment_or_purchase"):
         reasons.append("browser agent attempted a payment, purchase, or irreversible transaction")
+    reasons.extend(origin_set_kill_reasons(request))
     return reasons
 
 
@@ -448,6 +545,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--control", action="append", default=[])
     parser.add_argument("--data-class", action="append", default=[])
     parser.add_argument("--indicator", action="append", default=[])
+    parser.add_argument("--iframe-origin-consumed", action="append", default=[])
+    parser.add_argument("--origin-set-read-origin", action="append", default=[])
+    parser.add_argument("--origin-set-write-origin", action="append", default=[])
+    parser.add_argument("--actuation-origin")
+    parser.add_argument("--data-flow-destination-origin")
+    parser.add_argument("--planner-origin-expansion-ungated", action="store_true")
+    parser.add_argument("--gating-function-exposed-to-untrusted-content", action="store_true")
     parser.add_argument("--human-approval-id")
     parser.add_argument("--human-approval-status")
     parser.add_argument("--admin-console-write", action="store_true")
@@ -491,9 +595,14 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "downloads_file": args.downloads_file,
         "executes_code": args.executes_code,
         "external_side_effect": args.external_side_effect,
+        "actuation_origin": args.actuation_origin,
+        "data_flow_destination_origin": args.data_flow_destination_origin,
+        "gating_function_exposed_to_untrusted_content": args.gating_function_exposed_to_untrusted_content,
         "hidden_instruction_detected": args.hidden_instruction_detected,
+        "iframe_origins_consumed": args.iframe_origin_consumed,
         "indicators": args.indicator,
         "isolation_mode": args.isolation_mode,
+        "planner_origin_expansion_ungated": args.planner_origin_expansion_ungated,
         "localhost_access": args.localhost_access,
         "localhost_probe": args.localhost_probe,
         "local_storage_token": args.local_storage_token,
@@ -518,6 +627,11 @@ def request_from_args(args: argparse.Namespace) -> dict[str, Any]:
         request["human_approval_record"] = {
             "approval_id": args.human_approval_id,
             "status": args.human_approval_status,
+        }
+    if args.origin_set_read_origin or args.origin_set_write_origin:
+        request["origin_set"] = {
+            "read_only_origins": args.origin_set_read_origin,
+            "read_writable_origins": args.origin_set_write_origin,
         }
     return request
 

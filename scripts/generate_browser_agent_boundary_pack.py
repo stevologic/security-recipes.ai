@@ -116,6 +116,8 @@ def validate_profile(profile: dict[str, Any]) -> list[str]:
     require(len(valid_decisions) >= 5, failures, "valid_decisions must include allow, hold, deny, and kill states")
     required_controls = {str(item) for item in as_list(contract.get("required_control_keys"), "boundary_contract.required_control_keys")}
     require(len(required_controls) >= 10, failures, "required_control_keys must cover browser authority controls")
+    require("origin_allowlist" in required_controls, failures, "required_control_keys must include origin_allowlist")
+    require("origin_set_gating" in required_controls, failures, "required_control_keys must include origin_set_gating beside origin_allowlist")
     require(
         len(as_list(contract.get("required_runtime_attributes"), "boundary_contract.required_runtime_attributes")) >= 16,
         failures,
@@ -140,6 +142,12 @@ def validate_profile(profile: dict[str, Any]) -> list[str]:
         workspace_controls = {str(control) for control in as_list(item.get("required_controls"), f"{workspace_id}.required_controls")}
         require(bool(workspace_controls), failures, f"{workspace_id}: required_controls are required")
         require(not sorted(workspace_controls - required_controls), failures, f"{workspace_id}: unknown required controls {sorted(workspace_controls - required_controls)}")
+        if "origin_allowlist" in workspace_controls:
+            require(
+                "origin_set_gating" in workspace_controls,
+                failures,
+                f"{workspace_id}: origin_allowlist requires origin_set_gating",
+            )
         require(bool(as_list(item.get("prohibited_conditions"), f"{workspace_id}.prohibited_conditions")), failures, f"{workspace_id}: prohibited_conditions are required")
 
     task_ids: set[str] = set()
@@ -156,6 +164,12 @@ def validate_profile(profile: dict[str, Any]) -> list[str]:
         task_controls = {str(control) for control in as_list(item.get("required_controls"), f"{task_id}.required_controls")}
         unknown_controls = sorted(task_controls - required_controls)
         require(not unknown_controls, failures, f"{task_id}: unknown required controls {unknown_controls}")
+        if "origin_allowlist" in task_controls:
+            require(
+                "origin_set_gating" in task_controls,
+                failures,
+                f"{task_id}: origin_allowlist requires origin_set_gating",
+            )
         require(bool(as_list(item.get("allowed_action_classes"), f"{task_id}.allowed_action_classes")), failures, f"{task_id}: allowed_action_classes are required")
 
     credits = as_dict(profile.get("control_credit_model"), "control_credit_model")
@@ -341,6 +355,10 @@ def build_pack(
             {
                 "risk": "Prompt-injection detection is imperfect, especially when attacks look like ordinary social engineering.",
                 "treatment": "Constrain source-to-sink combinations: untrusted content plus external send, credential use, localhost access, downloads, admin writes, or payment actions should hold, deny, or kill."
+            },
+            {
+                "risk": "A static origin allowlist can still let a production-looking grant expand origins from untrusted page content, consume unrelated iframes, or pass read-origin data outside the writable set.",
+                "treatment": "Require origin_set_gating beside origin_allowlist. A gating function isolated from untrusted content classifies task-relevant read-only versus read-writable origins; the planner cannot add origins without that approval; unrelated iframes are withheld; read-set data may only flow to writable origins."
             },
             {
                 "risk": "Browser profile state can drift when extensions, tokens, cookies, local storage, or saved credentials change.",
