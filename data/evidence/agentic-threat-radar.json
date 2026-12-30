@@ -362,7 +362,7 @@
       "why": "Context provenance guidance now needs verification, recertification, and production signing readiness; this run implemented the generated attestation seed, runtime evaluator, and MCP tools without overstating that hosted keyless signing exists yet."
     }
   ],
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-30",
   "intent": "Maintain a source-backed market and threat radar for SecurityRecipes so the secure context layer tracks current agentic AI risk, MCP security guidance, enterprise buyer pressure, and product opportunities before they become stale documentation.",
   "path_evidence": [
     {
@@ -375,7 +375,7 @@
     },
     {
       "path": "content/security-remediation/agentic-threat-radar/_index.md",
-      "sha256": "8d26f997372acfb4326f44a453d1618f03ac76a6ba9836172728e8c721abe0a3"
+      "sha256": "3bf003406f79b400b10f18e9481eec251754f7e7b87263f7df09e070b37fd99c"
     },
     {
       "path": "content/security-remediation/context-egress-boundary/_index.md",
@@ -471,11 +471,11 @@
     },
     {
       "path": "data/evidence/context-egress-boundary-pack.json",
-      "sha256": "92c65d7ad605fac64c75ce29d8b47fa2cb0609f36cc3ff485369b8fe113af6b5"
+      "sha256": "139f97472d730dc5467d770a3e483df021d676ef78d94cb5ede3a1f51433ea52"
     },
     {
       "path": "data/evidence/context-poisoning-guard-pack.json",
-      "sha256": "3bc7fd09ba7bb7bd123de722aefdb74ff14fd8a82b8887cfb6813f52b8cafbf6"
+      "sha256": "3a0f87d38f8a1acdbfc63aa08e548da6417fbcfa037b731f40941415c6a2d16b"
     },
     {
       "path": "data/evidence/mcp-authorization-conformance-pack.json",
@@ -491,15 +491,15 @@
     },
     {
       "path": "data/evidence/secure-context-attestation-pack.json",
-      "sha256": "4cbf9d52cd789a191c0723fb1789b83a3c06e03960876d528d4ffc696b6e94b6"
+      "sha256": "40593dde8d7b542e01954f4a90b69cfab77b9d6956164eb1146effafbe41ad33"
     },
     {
       "path": "data/evidence/secure-context-trust-pack.json",
-      "sha256": "6d56e60843c2f5c5bbf64f9047f5de9ea41502ea529f085d780b4f379f0ee6d9"
+      "sha256": "fc179dee70be840f7e199953771a442777e43a47899b277586465f330dafbd29"
     },
     {
       "path": "data/intelligence/agentic-threat-radar-sources.json",
-      "sha256": "e4e7a3c987efc390619137df0452f0cbf834b2faa25a3af41a9c6ddcd45d7df7"
+      "sha256": "192ac903633ec609334201b3c54bedc8e256a647ba7d404e373e757d9f583096"
     },
     {
       "path": "data/mcp/connector-intake-candidates.json",
@@ -760,7 +760,7 @@
   "source_artifacts": {
     "agentic_threat_radar_sources": {
       "path": "data/intelligence/agentic-threat-radar-sources.json",
-      "sha256": "e4e7a3c987efc390619137df0452f0cbf834b2faa25a3af41a9c6ddcd45d7df7"
+      "sha256": "192ac903633ec609334201b3c54bedc8e256a647ba7d404e373e757d9f583096"
     }
   },
   "source_references": [
@@ -1002,10 +1002,10 @@
       "id": "cisa-careful-adoption-agentic-ai-2026",
       "name": "Careful Adoption of Agentic AI Services",
       "published": "2026-05-01",
-      "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+      "publisher": "CISA, ASD's ACSC, NSA, and international partners",
       "source_class": "government_guidance",
-      "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services",
-      "why_it_matters": "May 1, 2026 joint guidance: expanded attack surface, privilege creep, behavioral misalignment and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture."
+      "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services",
+      "why_it_matters": "May 1, 2026 joint guidance, revision date December 11, 2026: expanded attack surface, privilege creep, behavioral misalignment, and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture. The December 11 revision defines the system's harness and integrates harness-specific considerations across the recommendations, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral case study that illustrates defense-in-depth."
     },
     {
       "id": "cisa-agentic-offensive-frameworks-2026",
@@ -1646,9 +1646,10 @@
         "Require short-lived, audience-restricted credentials, zero standing privilege when idle, and runtime revocation.",
         "Keep access decisions deterministic and architecturally separate from the reasoning model; require signed mandate statements for delegated intent.",
         "Preserve human owner and reviewer linkage in audit evidence without treating HITL prompts as a substitute for unique agent identity.",
-        "Prefer existing OAuth, SPIFFE, and MCP identity mechanisms over a parallel agent identity stack, and keep the secure path the easy path so impersonation does not become the default."
+        "Prefer existing OAuth, SPIFFE, and MCP identity mechanisms over a parallel agent identity stack, and keep the secure path the easy path so impersonation does not become the default.",
+        "Treat the agent harness and any managed service provider that operates agents as part of the identity and control plane, not as out-of-scope infrastructure."
       ],
-      "enterprise_risk": "Shared bot accounts, human-token borrowing, local user-account impersonation, weak owner links, and missing revocation paths make incidents hard to contain or explain, and they undermine non-repudiation when an agent acts without a distinct identity. Ephemeral sub-agents and shadow local agents amplify this unless persistent trust anchors are paired with short-lived scoped credentials. A buyer can still fail if a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, delegated intent has no signed mandate, or the agent can write its own logs.",
+      "enterprise_risk": "Shared bot accounts, human-token borrowing, local user-account impersonation, weak owner links, and missing revocation paths make incidents hard to contain or explain, and they undermine non-repudiation when an agent acts without a distinct identity. Ephemeral sub-agents and shadow local agents amplify this unless persistent trust anchors are paired with short-lived scoped credentials. A buyer can still fail if a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, delegated intent has no signed mandate, or the agent can write its own logs. Unique agent identities also fail when they sit on an unmanaged harness or on an unreviewed provider-operated surface.",
       "horizon": "now",
       "id": "agent-identity-explosion",
       "mapped_capability_ids": [
@@ -1737,14 +1738,14 @@
           "id": "cisa-careful-adoption-agentic-ai-2026",
           "name": "Careful Adoption of Agentic AI Services",
           "published": "2026-05-01",
-          "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+          "publisher": "CISA, ASD's ACSC, NSA, and international partners",
           "source_class": "government_guidance",
-          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services"
         }
       ],
       "strategic_score": 93,
       "title": "Agent identities are becoming a new non-human identity class",
-      "trend": "NIST's August 27, 2026 identity guidance warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals. NCCoE's September 29, 2026 comments summary, based on more than 600 responses, confirms an evolutionary path: reuse OAuth, SPIFFE, and MCP rather than a parallel identity stack; issue distinct verifiable non-human identities at ephemeral-agent scale; and treat local user-or-admin impersonation plus credential sharing as anti-patterns, especially for externally owned agents. NIST's October 27, 2026 design tenets, drawn from those comments and stakeholder engagement, add attenuated sub-agent delegation, zero standing privilege, signed mandates, and architectural separation of policy from reasoning; in our reading, unique short-lived credentials alone are not sufficient. OWASP's November 10, 2026 builder-and-defender guide treats identity and access controls as lifecycle work across single-agent and multi-agent systems, not a post-deployment IAM memo. The first NCCoE implementation use case is identity, authentication, and authorization of AI agents in the software development lifecycle."
+      "trend": "NIST's August 27, 2026 identity guidance warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals. NCCoE's September 29, 2026 comments summary, based on more than 600 responses, confirms an evolutionary path: reuse OAuth, SPIFFE, and MCP rather than a parallel identity stack; issue distinct verifiable non-human identities at ephemeral-agent scale; and treat local user-or-admin impersonation plus credential sharing as anti-patterns, especially for externally owned agents. NIST's October 27, 2026 design tenets, drawn from those comments and stakeholder engagement, add attenuated sub-agent delegation, zero standing privilege, signed mandates, and architectural separation of policy from reasoning; in our reading, unique short-lived credentials alone are not sufficient. OWASP's November 10, 2026 builder-and-defender guide treats identity and access controls as lifecycle work across single-agent and multi-agent systems, not a post-deployment IAM memo. CISA's Careful Adoption of Agentic AI Services, revision date December 11, 2026, defines the system's harness and integrates harness-specific considerations across the recommendations, and adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations. In our reading, unique short-lived credentials still fail when the harness is unreviewed or when an MSP operates agents outside the identity and control plane. The first NCCoE implementation use case is identity, authentication, and authorization of AI agents in the software development lifecycle."
     },
     {
       "buyer_trigger": "SOC, IR, or critical-infrastructure operators ask whether SI-agent offensive frameworks change detections and containment speed, not only the TTP catalog.",
@@ -1874,9 +1875,9 @@
           "id": "cisa-careful-adoption-agentic-ai-2026",
           "name": "Careful Adoption of Agentic AI Services",
           "published": "2026-05-01",
-          "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+          "publisher": "CISA, ASD's ACSC, NSA, and international partners",
           "source_class": "government_guidance",
-          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services"
         },
         {
           "id": "nist-caissi-si-incident-readiness-2026",
@@ -1973,9 +1974,10 @@
         "Score workflows by system criticality, AI autonomy, access permissions, and impact radius.",
         "Separate inherent capability risk from residual risk after compensating controls.",
         "Require architecture review for high residual-risk workflows.",
-        "Tie risk decisions to generated readiness, connector trust, red-team, and gateway-policy evidence."
+        "Tie risk decisions to generated readiness, connector trust, red-team, and gateway-policy evidence.",
+        "Include managed service providers that operate agents, and the harness they run, in capability scoring instead of treating them as out-of-scope infrastructure."
       ],
-      "enterprise_risk": "Without a capability risk register, teams may scale low-friction agent workflows and high-impact agent workflows under the same approval path, hiding financial, privacy, supply-chain, and MCP access consequences.",
+      "enterprise_risk": "Without a capability risk register, teams may scale low-friction agent workflows and high-impact agent workflows under the same approval path, hiding financial, privacy, supply-chain, and MCP access consequences. Provider-operated harnesses can hide the same consequences when the MSP is scored as ordinary SaaS instead of a security-critical dependency.",
       "horizon": "now",
       "id": "capability-based-agentic-risk-governance",
       "mapped_capability_ids": [
@@ -2038,14 +2040,14 @@
           "id": "cisa-careful-adoption-agentic-ai-2026",
           "name": "Careful Adoption of Agentic AI Services",
           "published": "2026-05-01",
-          "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+          "publisher": "CISA, ASD's ACSC, NSA, and international partners",
           "source_class": "government_guidance",
-          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services"
+          "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services"
         }
       ],
       "strategic_score": 93,
       "title": "Capability-based risk scoring is becoming the enterprise gate for autonomous agents",
-      "trend": "Enterprises are shifting from generic AI governance to consequence-driven assessment of what an agent can do, how autonomous it is, which systems it can reach, and how far a failure can spread."
+      "trend": "Enterprises are shifting from generic AI governance to consequence-driven assessment of what an agent can do, how autonomous it is, which systems it can reach, and how far a failure can spread. CISA's December 11, 2026 careful-adoption revision adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, so capability scoring must include provider-operated harnesses rather than treating them as out-of-scope infrastructure."
     },
     {
       "buyer_trigger": "The buyer is moving from prompt libraries to RAG, memory, or MCP-backed runtime context.",
