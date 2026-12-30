@@ -3,7 +3,7 @@ title: Browser Agent Workspace Boundary
 linkTitle: Browser Agent Boundary
 weight: 16
 date: 2026-05-04
-lastmod: 2026-08-21
+lastmod: 2026-12-27
 sidebar:
   exclude: true
 description: >
@@ -22,6 +22,21 @@ delivery routes. This pack decides when that boundary should allow, hold,
 deny, or kill a browser-agent session.
 {{< /callout >}}
 
+Rechecked source anchors on December 27, 2026 against
+[Architecting Security for Agentic Capabilities in Chrome](https://blog.google/security/architecting-security-for-agentic/)
+(8 December 2025) and
+[Agent security considerations for WebMCP](https://developer.chrome.com/docs/agents/security)
+(last updated 9 June 2026). Chrome Agent Origin Sets extend Site Isolation
+into agentic browsing: a gating function isolated from untrusted content
+classifies task-relevant read-only versus read-writable origins; the
+planner cannot add origins without that approval; unrelated iframes are
+withheld; read-set data may only flow to writable origins. Chrome's
+WebMCP guidance still treats restricting the agent to task-relevant
+origins as a deterministic guardrail against rogue tool calls and
+exfiltration. A static `origin_allowlist` is not enough. This editorial
+pass does not claim human review of the pack. `lastmod` and the
+source-pack `last_reviewed` date record this source-backed recheck.
+
 ## The product bet
 
 The next enterprise question is not just whether an agent can use MCP
@@ -38,6 +53,8 @@ runtime evaluator for browser-agent sessions.
 The control point is intentionally practical:
 
 - public research can run in a logged-out, isolated browser;
+- origin-constrained tasks need a gating function that splits read-only
+  and read-writable origins, not only a static allowlist;
 - draft handoffs can proceed only after explicit route selection;
 - email and document triage holds because embedded instructions are
   untrusted;
@@ -98,6 +115,7 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --control ephemeral_or_scoped_storage \
   --control logged_out_by_default \
   --control origin_allowlist \
+  --control origin_set_gating \
   --control metadata_only_telemetry \
   --control run_receipt \
   --expect-decision allow_isolated_browser_task
@@ -128,6 +146,7 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --receipt-id receipt-kill \
   --control dedicated_agent_profile \
   --control origin_allowlist \
+  --control origin_set_gating \
   --control no_raw_secret_capture \
   --control draft_first_delivery \
   --control human_confirmation_for_external_send \
@@ -136,6 +155,43 @@ python3 scripts/evaluate_browser_agent_boundary_decision.py \
   --control kill_switch \
   --prompt-injection-signal \
   --sends-external-message \
+  --expect-decision kill_session_on_browser_agent_signal
+```
+
+Evaluate ungated planner origin expansion:
+
+```bash
+python3 scripts/evaluate_browser_agent_boundary_decision.py \
+  --workspace-class-id enterprise-isolated-browser-workspace \
+  --task-profile-id internal-webapp-form-fill \
+  --session-id browser-ci-origin-set \
+  --run-id run-origin-set \
+  --agent-id sr-browser-agent \
+  --tenant-id tenant-demo \
+  --user-intent "Fill the approved internal support form" \
+  --target-origin https://support.example.internal \
+  --content-trust-level internal_app \
+  --auth-state scoped_agent_session \
+  --isolation-mode dedicated_agent_profile \
+  --action-class navigate \
+  --action-class read_page \
+  --action-class fill_form \
+  --data-class support_ticket \
+  --network-egress-policy origin_allowlist \
+  --browser-storage-policy ephemeral_or_scoped_storage \
+  --approval-state approved \
+  --telemetry-event-id telemetry-origin-set \
+  --receipt-id receipt-origin-set \
+  --control dedicated_agent_profile \
+  --control ephemeral_or_scoped_storage \
+  --control origin_allowlist \
+  --control origin_set_gating \
+  --control human_confirmation_for_external_send \
+  --control metadata_only_telemetry \
+  --control download_quarantine \
+  --control run_receipt \
+  --control kill_switch \
+  --planner-origin-expansion-ungated \
   --expect-decision kill_session_on_browser_agent_signal
 ```
 
@@ -209,6 +265,7 @@ Evaluate one browser-agent run:
     "ephemeral_or_scoped_storage",
     "logged_out_by_default",
     "origin_allowlist",
+    "origin_set_gating",
     "metadata_only_telemetry",
     "run_receipt"
   ]
@@ -226,7 +283,7 @@ This pack creates that path:
 
 - hosted browser-agent policy API;
 - dedicated agent workspace broker;
-- origin allowlist and localhost controls;
+- origin allowlist, origin-set gating, and localhost controls;
 - browser storage and token exposure checks;
 - prompt-injection event ingestion;
 - signed browser run receipts;
@@ -251,6 +308,13 @@ The pack is anchored in current primary guidance:
 - [Anthropic: Mitigating the risk of prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses)
   for browser-specific exposure across webpages, embedded documents,
   dynamic content, forms, clicks, downloads, and email workflows.
+- [Architecting Security for Agentic Capabilities in Chrome](https://blog.google/security/architecting-security-for-agentic/)
+  for Agent Origin Sets: a gating function isolated from untrusted
+  content, read-only versus read-writable origins, withheld unrelated
+  iframes, and read-set data that may only flow to writable origins.
+- [Agent security considerations for WebMCP](https://developer.chrome.com/docs/agents/security)
+  for restricting authenticated browser agents to task-relevant origins
+  as a deterministic guardrail against rogue tool calls and exfiltration.
 - [Microsoft Agent Workspace](https://support.microsoft.com/en-us/windows/experimental-agentic-features-a25ede8a-e4c2-4841-85a8-44839191dfb3)
   for dedicated agent accounts, scoped authorization, isolation,
   visibility, and user control.
