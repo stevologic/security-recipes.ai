@@ -1926,7 +1926,7 @@
       "title": "Browser Agent Workspace Boundary",
       "page": "/security-remediation/browser-agent-boundary/",
       "category": "agent-runtime",
-      "summary": "Constrain browser-agent origins, sessions, credentials, downloads, uploads, messages, and external actions before side effects occur.",
+      "summary": "Constrain browser-agent origin sets, sessions, credentials, downloads, uploads, messages, and external actions before side effects occur.",
       "phases": [
         {
           "label": "Signal",
@@ -1936,12 +1936,12 @@
         {
           "label": "Scope",
           "title": "Classify browser boundaries",
-          "detail": "Identify authenticated origins, private pages, credentials, downloads, uploads, clipboard, messages, payments, and untrusted content."
+          "detail": "Identify authenticated origins, origin-set read versus write sets, private pages, credentials, downloads, uploads, clipboard, messages, payments, and untrusted content."
         },
         {
           "label": "Decision",
           "title": "Inspect action context",
-          "detail": "Check origin changes, prompt-injection signals, destination, file provenance, account authority, and required confirmation."
+          "detail": "Check origin-set gating, iframe consumption, actuation versus the write set, prompt-injection signals, destination, file provenance, account authority, and required confirmation."
         },
         {
           "label": "Action",
@@ -1951,13 +1951,13 @@
         {
           "label": "Proof",
           "title": "Preserve a browser receipt",
-          "detail": "Record URLs, origins, decisions, redacted action metadata, artifacts, approvals, and session termination state."
+          "detail": "Record URLs, origin sets, gating decisions, redacted action metadata, artifacts, approvals, and session termination state."
         }
       ],
       "gate": {
-        "question": "Does the next browser action remain within approved origins, data, account authority, and user-visible intent?",
-        "pass": "Execute the scoped action and continue origin/action monitoring.",
-        "stop": "Hold, deny, or kill on injection, credential exposure, unapproved external writes, uploads, payments, or origin drift."
+        "question": "Does the next browser action remain within approved origin sets, data, account authority, and user-visible intent?",
+        "pass": "Execute the scoped action and continue origin-set and action monitoring.",
+        "stop": "Hold, deny, or kill on injection, credential exposure, unapproved external writes, uploads, payments, ungated origin expansion, iframe consumption outside the read set, or origin drift."
       },
       "evidence": [
         "task/origin/action allowlist",
