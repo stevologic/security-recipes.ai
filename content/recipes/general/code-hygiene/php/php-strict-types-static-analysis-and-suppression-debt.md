@@ -107,4 +107,4 @@ Inspect only operator-scoped, first-party source and configuration. Exclude gene
 
 - [NIST SP 800-218 Secure Software Development Framework 1.1](https://csrc.nist.gov/pubs/sp/800/218/final) — NIST
 - [PHP type declarations](https://www.php.net/manual/en/language.types.declarations.php) — PHP project
-- [PHP errors](https://www.php.net/manual/en/language.errors.php) — PHP project
+- [PHP errors](https://www.php.net/manual/en/book.errorfunc.php) — PHP project
