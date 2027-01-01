@@ -27,7 +27,27 @@ except ModuleNotFoundError:  # Direct ``python scripts/check_cve_catalog_update.
 
 
 SCHEMA_VERSION = 1
+PUBLICATION_WINDOW_YEARS = 10
 LOGGER = logging.getLogger(__name__)
+
+
+def utc_now() -> datetime:
+    """Clock seam. Tests inject ``now=``; production defaults to real UTC."""
+    return datetime.now(timezone.utc)
+
+
+def _aware_utc(now: datetime | None) -> datetime:
+    clock = utc_now() if now is None else now
+    if clock.tzinfo is None:
+        clock = clock.replace(tzinfo=timezone.utc)
+    return clock.astimezone(timezone.utc)
+
+
+def ten_year_cutoff(today: date) -> date:
+    try:
+        return today.replace(year=today.year - PUBLICATION_WINDOW_YEARS)
+    except ValueError:  # February 29.
+        return today.replace(year=today.year - PUBLICATION_WINDOW_YEARS, day=28)
 
 
 @dataclass(frozen=True)
@@ -140,7 +160,7 @@ def _year_totals(manifest: dict[str, Any]) -> dict[str, int]:
 
 
 def _publication_year_expired(year: str, published_start: date | None) -> bool:
-    """True when the entire calendar year is before the rolling window start."""
+    """True when the entire calendar year is before the independently derived start."""
     if published_start is None:
         return False
     try:
@@ -161,6 +181,214 @@ def _scope_date(manifest: dict[str, Any], key: str) -> date | None:
         return date.fromisoformat(value[:10])
     except ValueError:
         return None
+
+
+def _window_end(manifest: dict[str, Any]) -> date | None:
+    return _scope_date(manifest, "published_end") or _scope_date(manifest, "window_end")
+
+
+def _declared_window_years(manifest: dict[str, Any]) -> int | None:
+    scope = manifest.get("scope")
+    if not isinstance(scope, dict):
+        return None
+    for key in ("window_years", "years", "window_length_years"):
+        value = _integer(scope, key)
+        if value is not None:
+            return value
+    return None
+
+
+def _iter_as_of(manifest: dict[str, Any]) -> list[tuple[str, object, datetime | None]]:
+    """Yield candidate-supplied as-of/generated/updated fields used to derive windows."""
+    found: list[tuple[str, object, datetime | None]] = []
+    for key in ("catalog_updated_at", "generated_at", "updated_at"):
+        raw = manifest.get(key)
+        if raw in (None, ""):
+            continue
+        found.append((key, raw, _timestamp(raw)))
+    return found
+
+
+def _manifest_as_of(manifest: dict[str, Any]) -> datetime | None:
+    for _key, _raw, parsed in _iter_as_of(manifest):
+        if parsed is not None:
+            return parsed
+    return None
+
+
+def _advance_window_start(start: date, as_of: datetime, now: datetime) -> date:
+    """Advance the baseline start by elapsed calendar time from as-of to now."""
+    return start + (now.date() - as_of.date())
+
+
+def _iso(value: datetime | date) -> str:
+    if isinstance(value, datetime):
+        return (
+            value.astimezone(timezone.utc)
+            .replace(microsecond=0)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+    return value.isoformat()
+
+
+def _independent_window(
+    baseline: dict[str, Any],
+    candidate: dict[str, Any],
+    now: datetime,
+) -> tuple[list[Finding], date]:
+    """Derive the rolling-window start from the clock, never from candidate bounds.
+
+    Start A advances the trusted baseline start by elapsed time since the
+    baseline as-of. Start B is now minus the fixed ten-year constant. If they
+    disagree at year granularity, or the baseline as-of is newer than the
+    clock, quarantine rather than quietly picking one. Operational expiry uses
+    B (clock + constant) so a candidate cannot shrink the window.
+    """
+
+    findings: list[Finding] = []
+    derived_start = ten_year_cutoff(now.date())
+    expected_end = now.date()
+
+    baseline_start = _scope_date(baseline, "published_start")
+    baseline_end = _window_end(baseline)
+    baseline_as_of = _manifest_as_of(baseline)
+    if baseline_start is None:
+        findings.append(
+            Finding(
+                "catalog-window-start-unparseable",
+                "Baseline published_start is missing or unparseable.",
+            )
+        )
+    if baseline_end is None:
+        findings.append(
+            Finding(
+                "catalog-window-end-unparseable",
+                "Baseline published_end is missing or unparseable.",
+            )
+        )
+    if baseline_as_of is None:
+        findings.append(
+            Finding(
+                "catalog-window-as-of-unparseable",
+                "Baseline catalog_updated_at/generated_at is missing or unparseable.",
+            )
+        )
+    elif baseline_as_of > now:
+        findings.append(
+            Finding(
+                "catalog-window-baseline-newer-than-clock",
+                "Baseline as-of "
+                f"{_iso(baseline_as_of)} is newer than the checker clock {_iso(now)}.",
+            )
+        )
+    elif baseline_start is not None:
+        start_a = _advance_window_start(baseline_start, baseline_as_of, now)
+        start_b = derived_start
+        if start_a.year != start_b.year:
+            findings.append(
+                Finding(
+                    "catalog-window-derivation-disagreement",
+                    "Independent window starts disagree at year granularity: "
+                    f"baseline-advanced={start_a.isoformat()} vs "
+                    f"clock-minus-{PUBLICATION_WINDOW_YEARS}y={start_b.isoformat()}.",
+                )
+            )
+
+    candidate_start = _scope_date(candidate, "published_start")
+    candidate_end = _window_end(candidate)
+    if candidate_start is None:
+        findings.append(
+            Finding(
+                "catalog-window-start-unparseable",
+                "Candidate published_start is missing or unparseable.",
+            )
+        )
+    if candidate_end is None:
+        findings.append(
+            Finding(
+                "catalog-window-end-unparseable",
+                "Candidate published_end is missing or unparseable.",
+            )
+        )
+
+    window_start = derived_start
+    if candidate_start is not None and candidate_start > window_start:
+        findings.append(
+            Finding(
+                "catalog-window-start-later-than-derived",
+                "Candidate published_start "
+                f"{candidate_start.isoformat()} is later than derived start "
+                f"{window_start.isoformat()}.",
+            )
+        )
+    if candidate_end is not None and candidate_end < expected_end:
+        findings.append(
+            Finding(
+                "catalog-window-end-earlier-than-derived",
+                "Candidate published_end "
+                f"{candidate_end.isoformat()} is earlier than expected "
+                f"{expected_end.isoformat()}.",
+            )
+        )
+    length_mismatch = (
+        candidate_start is not None
+        and candidate_end is not None
+        and ten_year_cutoff(candidate_end) != candidate_start
+    )
+    declared_years = _declared_window_years(candidate)
+    if length_mismatch or (
+        declared_years is not None and declared_years != PUBLICATION_WINDOW_YEARS
+    ):
+        window_label = (
+            f"{candidate_start.isoformat()}..{candidate_end.isoformat()}"
+            if candidate_start is not None and candidate_end is not None
+            else "unparseable"
+        )
+        findings.append(
+            Finding(
+                "catalog-window-length-mismatch",
+                f"Candidate window {window_label} is not the fixed "
+                f"{PUBLICATION_WINDOW_YEARS}-year window.",
+            )
+        )
+
+    as_of_fields = _iter_as_of(candidate)
+    if not as_of_fields:
+        findings.append(
+            Finding(
+                "catalog-window-as-of-unparseable",
+                "Candidate catalog_updated_at/generated_at is missing or unparseable.",
+            )
+        )
+    for key, raw, parsed in as_of_fields:
+        if parsed is None:
+            findings.append(
+                Finding(
+                    "catalog-window-as-of-unparseable",
+                    f"Candidate {key} {raw!r} is missing or unparseable.",
+                )
+            )
+            continue
+        if parsed.date() > now.date():
+            findings.append(
+                Finding(
+                    "catalog-window-as-of-forged",
+                    f"Candidate {key} {_iso(parsed)} is after the checker clock "
+                    f"{_iso(now)}.",
+                )
+            )
+            continue
+        if candidate_end is not None and parsed.date() > candidate_end:
+            findings.append(
+                Finding(
+                    "catalog-window-as-of-forged",
+                    f"Candidate {key} {_iso(parsed)} is inconsistent with window "
+                    f"end {candidate_end.isoformat()}.",
+                )
+            )
+
+    return findings, window_start
 
 
 def _published_date_text(value: object) -> str | None:
@@ -302,10 +530,12 @@ def catalog_anomalies(
     baseline: dict[str, Any],
     candidate: dict[str, Any],
     sync_report: dict[str, Any],
+    now: datetime | None = None,
 ) -> list[Finding]:
     """Return conservative signals that require a person to inspect the refresh."""
 
     findings: list[Finding] = []
+    clock = _aware_utc(now)
     before_totals = baseline.get("totals")
     after_totals = candidate.get("totals")
     before_records = _integer(before_totals, "catalog_records")
@@ -354,11 +584,12 @@ def catalog_anomalies(
 
     before_years = _year_totals(baseline)
     after_years = _year_totals(candidate)
-    new_start = _scope_date(candidate, "published_start")
+    window_findings, window_start = _independent_window(baseline, candidate, clock)
+    findings.extend(window_findings)
     missing_years = sorted(
         year
         for year in set(before_years) - set(after_years)
-        if not _publication_year_expired(year, new_start)
+        if not _publication_year_expired(year, window_start)
     )
     if missing_years:
         findings.append(
@@ -625,12 +856,13 @@ def build_report(
     baseline: dict[str, Any],
     candidate: dict[str, Any],
     sync_report: dict[str, Any],
+    now: datetime | None = None,
 ) -> dict[str, Any]:
-    anomalies = catalog_anomalies(baseline, candidate, sync_report)
+    clock = _aware_utc(now)
+    anomalies = catalog_anomalies(baseline, candidate, sync_report, now=clock)
     return {
         "schema_version": SCHEMA_VERSION,
-        "checked_at": datetime.now(timezone.utc)
-        .replace(microsecond=0)
+        "checked_at": clock.replace(microsecond=0)
         .isoformat()
         .replace("+00:00", "Z"),
         "safe_to_merge": not anomalies,
@@ -727,24 +959,33 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--markdown", type=Path)
     parser.add_argument("--github-output", type=Path)
     parser.add_argument("--fail-on-anomaly", action="store_true")
+    parser.add_argument(
+        "--now",
+        help="ISO-8601 UTC clock overlay. Defaults to real UTC time.",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
+        clock = None
+        if args.now:
+            clock = _timestamp(args.now)
+            if clock is None:
+                raise ValueError(f"--now is not an ISO-8601 timestamp: {args.now}")
         baseline = _load_object(args.baseline, description="baseline manifest")
         candidate = _load_object(args.candidate, description="candidate manifest")
         sync_report = _load_object(
             args.sync_report, description="synchronization report"
         )
-        report = build_report(baseline, candidate, sync_report)
+        report = build_report(baseline, candidate, sync_report, now=clock)
     except ValueError as exc:
         message = str(exc)
         print(message, file=sys.stderr)
         report = {
             "schema_version": SCHEMA_VERSION,
-            "checked_at": datetime.now(timezone.utc)
+            "checked_at": _aware_utc(None)
             .replace(microsecond=0)
             .isoformat()
             .replace("+00:00", "Z"),

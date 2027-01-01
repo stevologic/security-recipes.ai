@@ -1,15 +1,48 @@
 from __future__ import annotations
 
+import copy
 import gzip
 import json
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 from scripts import check_cve_catalog_update as catalog_guard
 from scripts import check_production_health as production
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_MANIFEST_PATH = REPO_ROOT / "static" / "api" / "cve-catalog" / "manifest.json"
+DEFAULT_CLOCK = datetime(2026, 7, 17, 9, 0, tzinfo=timezone.utc)
+NEW_YEAR_CLOCK = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
+YEAR_END_CLOCK = datetime(2026, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
+
+
+def _ten_year_start(day: date) -> date:
+    try:
+        return day.replace(year=day.year - 10)
+    except ValueError:
+        return day.replace(year=day.year - 10, day=28)
+
+
+def _iso_z(value: datetime) -> str:
+    return value.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace(
+        "+00:00", "Z"
+    )
+
+
+def _scope_for_timestamp(updated_at: str) -> dict[str, str]:
+    parsed = datetime.fromisoformat(updated_at.replace("Z", "+00:00")).date()
+    return {
+        "published_start": _ten_year_start(parsed).isoformat(),
+        "published_end": parsed.isoformat(),
+    }
+
+
+def load_repo_manifest() -> dict[str, Any]:
+    return json.loads(REPO_MANIFEST_PATH.read_text(encoding="utf-8"))
 
 
 def manifest(
@@ -21,6 +54,7 @@ def manifest(
 ) -> dict[str, Any]:
     return {
         "catalog_updated_at": updated_at,
+        "scope": _scope_for_timestamp(updated_at),
         "totals": {
             "catalog_records": records,
             "in_scope_kev": in_scope_kev,
@@ -53,6 +87,20 @@ def manifest(
             },
         },
     }
+
+
+def apply_window(
+    payload: dict[str, Any],
+    start: str,
+    end: str,
+    updated_at: str | None = None,
+) -> dict[str, Any]:
+    scope = dict(payload.get("scope") or {})
+    scope["published_start"] = start
+    scope["published_end"] = end
+    payload["scope"] = scope
+    payload["catalog_updated_at"] = updated_at or f"{end}T00:00:00Z"
+    return payload
 
 
 def sync_report(
@@ -89,6 +137,11 @@ def sync_report(
 
 
 class CatalogUpdateGuardTests(unittest.TestCase):
+    def setUp(self) -> None:
+        patcher = patch.object(catalog_guard, "utc_now", lambda: DEFAULT_CLOCK)
+        self.addCleanup(patcher.stop)
+        patcher.start()
+
     def test_small_expected_changes_remain_mergeable(self) -> None:
         baseline = manifest()
         candidate = manifest(records=99_900, in_scope_kev=990, kev_records=1_590)
@@ -244,44 +297,34 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         )
 
     def test_rolling_window_shrink_does_not_quarantine_start_year(self) -> None:
-        baseline = manifest()
-        baseline["scope"] = {
-            "published_start": "2016-10-25",
-            "published_end": "2026-10-25",
-        }
+        now = datetime(2026, 10, 26, tzinfo=timezone.utc)
+        baseline = apply_window(manifest(), "2016-10-25", "2026-10-25")
         baseline["by_publication_year"]["2016"] = {"total": 1_120}
         baseline["published_dates"] = ["2016-10-25"] * 150 + ["2016-10-26"] * 970
-        candidate = manifest()
-        candidate["scope"] = {
-            "published_start": "2016-10-26",
-            "published_end": "2026-10-26",
-        }
+        candidate = apply_window(manifest(), "2016-10-26", "2026-10-26")
         candidate["by_publication_year"]["2016"] = {"total": 970}
 
-        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=now
+        )
 
         self.assertTrue(report["safe_to_merge"])
         self.assertEqual(report["anomalies"], [])
 
     def test_real_drop_in_window_start_year_still_quarantines(self) -> None:
-        baseline = manifest()
-        baseline["scope"] = {
-            "published_start": "2016-10-25",
-            "published_end": "2026-10-25",
-        }
+        now = datetime(2026, 10, 26, tzinfo=timezone.utc)
+        baseline = apply_window(manifest(), "2016-10-25", "2026-10-25")
         baseline["by_publication_year"]["2016"] = {"total": 1_120}
         baseline["records"] = (
             [{"published": "2016-10-25"}] * 150
             + [{"published": "2016-10-26"}] * 970
         )
-        candidate = manifest()
-        candidate["scope"] = {
-            "published_start": "2016-10-26",
-            "published_end": "2026-10-26",
-        }
+        candidate = apply_window(manifest(), "2016-10-26", "2026-10-26")
         candidate["by_publication_year"]["2016"] = {"total": 800}
 
-        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=now
+        )
         codes = {finding["code"] for finding in report["anomalies"]}
 
         self.assertFalse(report["safe_to_merge"])
@@ -297,22 +340,17 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         )
 
     def test_real_drop_in_other_year_still_quarantines(self) -> None:
-        baseline = manifest()
-        baseline["scope"] = {
-            "published_start": "2016-10-25",
-            "published_end": "2026-10-25",
-        }
+        now = datetime(2026, 10, 26, tzinfo=timezone.utc)
+        baseline = apply_window(manifest(), "2016-10-25", "2026-10-25")
         baseline["by_publication_year"]["2016"] = {"total": 1_120}
         baseline["published_dates"] = ["2016-10-25"] * 150 + ["2016-10-26"] * 970
-        candidate = manifest()
-        candidate["scope"] = {
-            "published_start": "2016-10-26",
-            "published_end": "2026-10-26",
-        }
+        candidate = apply_window(manifest(), "2016-10-26", "2026-10-26")
         candidate["by_publication_year"]["2016"] = {"total": 970}
         candidate["by_publication_year"]["2025"] = {"total": 35_000}
 
-        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=now
+        )
         year_drops = [
             finding
             for finding in report["anomalies"]
@@ -326,23 +364,18 @@ class CatalogUpdateGuardTests(unittest.TestCase):
 
     def test_unparseable_published_dates_do_not_hide_a_real_start_year_drop(self) -> None:
         """Karen attack_438: 300 bad dates must not shrink a 1,120 → 820 loss."""
-        baseline = manifest()
-        baseline["scope"] = {
-            "published_start": "2016-10-25",
-            "published_end": "2026-10-25",
-        }
+        now = datetime(2026, 10, 26, tzinfo=timezone.utc)
+        baseline = apply_window(manifest(), "2016-10-25", "2026-10-25")
         baseline["by_publication_year"]["2016"] = {"total": 1_120}
         baseline["published_dates"] = (
             [None, "", "not-a-date"] * 100 + ["2016-10-26"] * 820
         )
-        candidate = manifest()
-        candidate["scope"] = {
-            "published_start": "2016-10-26",
-            "published_end": "2026-10-26",
-        }
+        candidate = apply_window(manifest(), "2016-10-26", "2026-10-26")
         candidate["by_publication_year"]["2016"] = {"total": 820}
 
-        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=now
+        )
         year_drops = [
             finding
             for finding in report["anomalies"]
@@ -359,43 +392,31 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         self,
     ) -> None:
         """A ten-year window advancing 2016-12-31 → 2017-01-01 expires 2016."""
-        baseline = manifest()
-        baseline["scope"] = {
-            "published_start": "2016-12-31",
-            "published_end": "2026-12-31",
-        }
+        baseline = apply_window(manifest(), "2016-12-31", "2026-12-31")
         baseline["by_publication_year"]["2016"] = {"total": 1_120}
-        candidate = manifest()
-        candidate["scope"] = {
-            "published_start": "2017-01-01",
-            "published_end": "2027-01-01",
-        }
+        candidate = apply_window(manifest(), "2017-01-01", "2027-01-01")
         candidate["by_publication_year"].pop("2016", None)
 
-        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=NEW_YEAR_CLOCK
+        )
 
         self.assertTrue(report["safe_to_merge"])
         self.assertEqual(report["anomalies"], [])
 
     def test_new_year_rollover_still_quarantines_a_real_next_year_drop(self) -> None:
         """Karen attack_438: 2016-12-31 → 2017-01-01 must not zero 2017's baseline."""
-        baseline = manifest()
-        baseline["scope"] = {
-            "published_start": "2016-12-31",
-            "published_end": "2026-12-31",
-        }
+        baseline = apply_window(manifest(), "2016-12-31", "2026-12-31")
         baseline["by_publication_year"]["2016"] = {"total": 1_120}
         baseline["by_publication_year"]["2017"] = {"total": 1_000}
         baseline["published_dates"] = ["2016-12-31"] * 1_120
-        candidate = manifest()
-        candidate["scope"] = {
-            "published_start": "2017-01-01",
-            "published_end": "2027-01-01",
-        }
+        candidate = apply_window(manifest(), "2017-01-01", "2027-01-01")
         candidate["by_publication_year"].pop("2016", None)
         candidate["by_publication_year"]["2017"] = {"total": 500}
 
-        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=NEW_YEAR_CLOCK
+        )
         codes = {finding["code"] for finding in report["anomalies"]}
         year_drops = [
             finding
@@ -411,21 +432,15 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         self.assertNotIn("publication-years-missing", codes)
 
     def test_new_year_rollover_still_quarantines_an_interior_year_gap(self) -> None:
-        baseline = manifest()
-        baseline["scope"] = {
-            "published_start": "2016-12-31",
-            "published_end": "2026-12-31",
-        }
+        baseline = apply_window(manifest(), "2016-12-31", "2026-12-31")
         baseline["by_publication_year"]["2016"] = {"total": 1_120}
-        candidate = manifest()
-        candidate["scope"] = {
-            "published_start": "2017-01-01",
-            "published_end": "2027-01-01",
-        }
+        candidate = apply_window(manifest(), "2017-01-01", "2027-01-01")
         candidate["by_publication_year"].pop("2016", None)
         candidate["by_publication_year"].pop("2025", None)
 
-        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=NEW_YEAR_CLOCK
+        )
         missing = [
             finding
             for finding in report["anomalies"]
@@ -438,15 +453,12 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         self.assertNotIn("2016", missing[0]["message"])
 
     def test_baseline_snapshot_recounts_start_year_from_year_index(self) -> None:
+        now = datetime(2026, 10, 26, tzinfo=timezone.utc)
         with tempfile.TemporaryDirectory() as tmpdir:
             catalog_dir = Path(tmpdir) / "cve-catalog"
             index_dir = catalog_dir / "indexes"
             index_dir.mkdir(parents=True)
-            manifest_payload = manifest()
-            manifest_payload["scope"] = {
-                "published_start": "2016-10-25",
-                "published_end": "2026-10-25",
-            }
+            manifest_payload = apply_window(manifest(), "2016-10-25", "2026-10-25")
             manifest_payload["by_publication_year"]["2016"] = {"total": 1_120}
             (catalog_dir / "manifest.json").write_text(
                 json.dumps(manifest_payload) + "\n", encoding="utf-8"
@@ -471,13 +483,11 @@ class CatalogUpdateGuardTests(unittest.TestCase):
             self.assertEqual(snapshot["published_dates"].count("2016-10-25"), 150)
             self.assertEqual(snapshot["published_dates"].count("2016-10-26"), 970)
 
-            candidate = manifest()
-            candidate["scope"] = {
-                "published_start": "2016-10-26",
-                "published_end": "2026-10-26",
-            }
+            candidate = apply_window(manifest(), "2016-10-26", "2026-10-26")
             candidate["by_publication_year"]["2016"] = {"total": 970}
-            report = catalog_guard.build_report(snapshot, candidate, sync_report())
+            report = catalog_guard.build_report(
+                snapshot, candidate, sync_report(), now=now
+            )
             self.assertTrue(report["safe_to_merge"])
             self.assertEqual(report["anomalies"], [])
 
@@ -538,6 +548,325 @@ class CatalogUpdateGuardTests(unittest.TestCase):
             self.assertEqual(result, 1)
             self.assertIn("safe_to_merge=false", output.read_text(encoding="utf-8"))
             self.assertTrue(report.exists())
+
+
+class CatalogClockSeamTests(unittest.TestCase):
+    def test_clock_seam_defaults_to_real_utc_time(self) -> None:
+        before = datetime.now(timezone.utc)
+        observed = catalog_guard.utc_now()
+        after = datetime.now(timezone.utc)
+
+        self.assertGreaterEqual(observed, before)
+        self.assertLessEqual(observed, after)
+        self.assertIsNotNone(observed.tzinfo)
+
+        calls: list[datetime] = []
+
+        def tracking_clock() -> datetime:
+            stamp = datetime.now(timezone.utc)
+            calls.append(stamp)
+            return stamp
+
+        baseline = load_repo_manifest()
+        candidate = copy.deepcopy(baseline)
+        with patch.object(catalog_guard, "utc_now", tracking_clock):
+            catalog_guard.build_report(baseline, candidate, sync_report())
+            with tempfile.TemporaryDirectory() as tmpdir:
+                root = Path(tmpdir)
+                argv = [
+                    "--baseline",
+                    str(root / "baseline.json"),
+                    "--candidate",
+                    str(root / "candidate.json"),
+                    "--sync-report",
+                    str(root / "sync.json"),
+                    "--report",
+                    str(root / "report.json"),
+                ]
+                (root / "baseline.json").write_text(
+                    json.dumps(baseline) + "\n", encoding="utf-8"
+                )
+                (root / "candidate.json").write_text(
+                    json.dumps(candidate) + "\n", encoding="utf-8"
+                )
+                (root / "sync.json").write_text(
+                    json.dumps(sync_report()) + "\n", encoding="utf-8"
+                )
+                catalog_guard.main(argv)
+
+        self.assertGreaterEqual(len(calls), 2)
+        finished = datetime.now(timezone.utc)
+        for stamp in calls:
+            self.assertGreaterEqual(stamp, before)
+            self.assertLessEqual(stamp, finished)
+
+
+class CatalogWindowIndependenceTests(unittest.TestCase):
+    """Window bounds are derived from the clock, not from candidate-supplied dates.
+
+    Every case runs through the sync workflow CLI entry (no ``--now``, clock
+    injected via the ``utc_now`` seam) and the manual check CLI (``--now``).
+    Fixtures use the real in-repo catalog manifest shape.
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo_manifest = load_repo_manifest()
+
+    def _honest_roll(
+        self,
+        baseline: dict[str, Any],
+        *,
+        start: str = "2017-01-01",
+        end: str = "2027-01-01",
+        updated_at: str = "2027-01-01T00:00:00Z",
+    ) -> dict[str, Any]:
+        candidate = apply_window(copy.deepcopy(baseline), start, end, updated_at)
+        candidate["by_publication_year"].pop("2016", None)
+        return candidate
+
+    def _run_cli(
+        self,
+        baseline: dict[str, Any],
+        candidate: dict[str, Any],
+        *,
+        now: datetime,
+        overlay: bool,
+        sync: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        payload = sync if sync is not None else sync_report()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            baseline_path = root / "baseline.json"
+            candidate_path = root / "candidate.json"
+            sync_path = root / "sync.json"
+            report_path = root / "report.json"
+            baseline_path.write_text(json.dumps(baseline) + "\n", encoding="utf-8")
+            candidate_path.write_text(json.dumps(candidate) + "\n", encoding="utf-8")
+            sync_path.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+            argv = [
+                "--baseline",
+                str(baseline_path),
+                "--candidate",
+                str(candidate_path),
+                "--sync-report",
+                str(sync_path),
+                "--report",
+                str(report_path),
+                "--fail-on-anomaly",
+            ]
+            if overlay:
+                argv.extend(["--now", _iso_z(now)])
+                catalog_guard.main(argv)
+            else:
+                with patch.object(catalog_guard, "utc_now", lambda: now):
+                    catalog_guard.main(argv)
+            return json.loads(report_path.read_text(encoding="utf-8"))
+
+    def _evaluate(
+        self,
+        baseline: dict[str, Any],
+        candidate: dict[str, Any],
+        now: datetime,
+        sync: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        workflow = self._run_cli(
+            baseline, candidate, now=now, overlay=False, sync=sync
+        )
+        manual = self._run_cli(
+            baseline, candidate, now=now, overlay=True, sync=sync
+        )
+        self.assertEqual(workflow["safe_to_merge"], manual["safe_to_merge"])
+        self.assertEqual(
+            [item["code"] for item in workflow["anomalies"]],
+            [item["code"] for item in manual["anomalies"]],
+        )
+        library = catalog_guard.build_report(
+            baseline, candidate, sync if sync is not None else sync_report(), now=now
+        )
+        self.assertEqual(library["safe_to_merge"], workflow["safe_to_merge"])
+        self.assertEqual(
+            [item["code"] for item in library["anomalies"]],
+            [item["code"] for item in workflow["anomalies"]],
+        )
+        return workflow
+
+    def _codes(self, report: dict[str, Any]) -> set[str]:
+        return {item["code"] for item in report["anomalies"]}
+
+    def test_missing_2016_at_2026_year_end_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = copy.deepcopy(baseline)
+        candidate["by_publication_year"].pop("2016", None)
+
+        report = self._evaluate(baseline, candidate, YEAR_END_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("publication-years-missing", self._codes(report))
+        self.assertTrue(
+            any(
+                item["code"] == "publication-years-missing" and "2016" in item["message"]
+                for item in report["anomalies"]
+            )
+        )
+
+    def test_missing_2016_at_2027_new_year_is_exempt(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = self._honest_roll(baseline)
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_case_f_candidate_start_2018_dropping_2016_and_2017_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = apply_window(
+            copy.deepcopy(baseline),
+            "2018-01-01",
+            "2028-01-01",
+            "2027-01-01T00:00:00Z",
+        )
+        candidate["by_publication_year"].pop("2016", None)
+        candidate["by_publication_year"].pop("2017", None)
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+        codes = self._codes(report)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertTrue(
+            "catalog-window-start-later-than-derived" in codes
+            or "publication-years-missing" in codes
+        )
+
+    def test_window_end_earlier_than_derived_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = apply_window(
+            copy.deepcopy(baseline), "2016-12-31", "2026-12-31", "2026-12-31T09:18:04Z"
+        )
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-end-earlier-than-derived", self._codes(report))
+        self.assertNotIn("catalog-window-length-mismatch", self._codes(report))
+        self.assertNotIn("catalog-window-start-later-than-derived", self._codes(report))
+
+    def test_window_length_different_from_constant_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = self._honest_roll(
+            baseline, start="2017-01-01", end="2027-06-01", updated_at="2027-01-01T00:00:00Z"
+        )
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-length-mismatch", self._codes(report))
+        self.assertNotIn("catalog-window-end-earlier-than-derived", self._codes(report))
+        self.assertNotIn("catalog-window-start-later-than-derived", self._codes(report))
+
+    def test_forged_as_of_or_generated_date_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = self._honest_roll(baseline)
+        candidate["generated_at"] = "2028-01-01T00:00:00Z"
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-as-of-forged", self._codes(report))
+
+    def test_baseline_newer_than_clock_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        baseline["catalog_updated_at"] = "2028-01-01T00:00:00Z"
+        candidate = self._honest_roll(baseline)
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-baseline-newer-than-clock", self._codes(report))
+
+    def test_stale_baseline_derivation_disagreement_quarantines(self) -> None:
+        baseline = apply_window(
+            copy.deepcopy(self.repo_manifest),
+            "2014-01-01",
+            "2024-01-01",
+            "2026-12-31T09:18:04Z",
+        )
+        candidate = self._honest_roll(self.repo_manifest)
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-derivation-disagreement", self._codes(report))
+
+    def test_interior_missing_year_still_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = self._honest_roll(baseline)
+        candidate["by_publication_year"].pop("2025", None)
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        missing = [
+            item
+            for item in report["anomalies"]
+            if item["code"] == "publication-years-missing"
+        ]
+        self.assertEqual(len(missing), 1)
+        self.assertIn("2025", missing[0]["message"])
+        self.assertNotIn("2016", missing[0]["message"])
+
+    def test_current_start_year_disappearing_before_expiry_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = copy.deepcopy(baseline)
+        candidate["by_publication_year"].pop("2016", None)
+
+        report = self._evaluate(baseline, candidate, YEAR_END_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertTrue(
+            any(
+                item["code"] == "publication-years-missing" and "2016" in item["message"]
+                for item in report["anomalies"]
+            )
+        )
+
+    def test_real_drop_in_remaining_year_still_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = self._honest_roll(baseline)
+        remaining = candidate["by_publication_year"]["2018"]["total"]
+        candidate["by_publication_year"]["2018"]["total"] = max(0, remaining - 5_000)
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("publication-year-drop", self._codes(report))
+        self.assertTrue(
+            any(
+                item["code"] == "publication-year-drop" and "2018" in item["message"]
+                for item in report["anomalies"]
+            )
+        )
+
+    def test_missing_published_start_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = self._honest_roll(baseline)
+        del candidate["scope"]["published_start"]
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-start-unparseable", self._codes(report))
+
+    def test_unparseable_published_start_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = self._honest_roll(baseline)
+        candidate["scope"]["published_start"] = "not-a-date"
+
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-start-unparseable", self._codes(report))
 
 
 class FakeResponse:

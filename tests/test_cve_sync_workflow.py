@@ -317,6 +317,7 @@ class CveSyncWorkflowTests(unittest.TestCase):
         self.assertIn("cve-sync-report.json", sync_step)
         self.assertIn("scripts/check_cve_catalog_update.py", safety_step)
         self.assertIn("--fail-on-anomaly", safety_step)
+        self.assertNotIn("--now", safety_step)
         self.assertRegex(safety_step, r"(?m)^\s*continue-on-error:\s*true\s*$")
         self.assertLess(
             self.workflow.index("Synchronize and optionally enrich"),
