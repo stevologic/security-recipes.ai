@@ -12,11 +12,12 @@ from unittest.mock import patch
 
 from scripts import check_cve_catalog_update as catalog_guard
 from scripts import check_production_health as production
-from scripts.sync_cve_catalog import hash_bytes, json_bytes, ten_year_cutoff
+from scripts.sync_cve_catalog import hash_bytes, json_bytes
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 REPO_CATALOG_DIR = REPO_ROOT / "static" / "api" / "cve-catalog"
 REPO_MANIFEST_PATH = REPO_CATALOG_DIR / "manifest.json"
+ADJACENT_DAY_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "cve-catalog-adjacent-day"
 DEFAULT_CLOCK = datetime(2026, 7, 17, 9, 0, tzinfo=timezone.utc)
 NEW_YEAR_CLOCK = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
 YEAR_END_CLOCK = datetime(2026, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
@@ -1286,22 +1287,91 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertIn("publication-record-enumeration-failed", self._codes(report))
 
     def test_real_adjacent_day_nightly_is_safe(self) -> None:
-        """Adjacent-day year-boundary expiry is mergeable.
+        """FROZEN-677-R2-A3: real 0eab1fec → 2027-01-01 pair, no git show.
 
-        Catalog snapshots change, so pin the policy rather than a historical
-        SHA or production CVE IDs: a consecutive-day roll may drop records
-        published strictly before ten_year_cutoff(published_end).
+        The six 2016-12-31 records in the 0eab1fec year index are expired
+        removals and must stay mergeable. CVE-2026-156147 was dropped from
+        the same pair while still in-window (Deferred, published 2026-12-20);
+        that live catalog defect must quarantine, not be papered over.
         """
-        cutoff = ten_year_cutoff(NEW_YEAR_CLOCK.date())
-        self.assertEqual(cutoff.isoformat(), "2017-01-01")
-        self.assertLess(date.fromisoformat("2016-12-31"), cutoff)
+        fixture = ADJACENT_DAY_FIXTURE
+        baseline_manifest = json.loads(
+            (fixture / "0eab1fec" / "manifest.json").read_text(encoding="utf-8")
+        )
+        year_index = json.loads(
+            gzip.decompress(
+                (fixture / "0eab1fec" / "indexes" / "2016.json.gz").read_bytes()
+            )
+        )
+        expired = {
+            rec["cve"]: rec["published"][:10] for rec in year_index["records"]
+        }
+        self.assertEqual(
+            expired,
+            {
+                "CVE-2016-6856": "2016-12-31",
+                "CVE-2016-6857": "2016-12-31",
+                "CVE-2016-6858": "2016-12-31",
+                "CVE-2016-6859": "2016-12-31",
+                "CVE-2016-9941": "2016-12-31",
+                "CVE-2016-9942": "2016-12-31",
+            },
+        )
 
-        baseline = copy.deepcopy(self.repo_manifest)
-        attach_removed_record(baseline, "CVE-2016-0000001", "2016-12-31")
-        candidate = self._real_candidate(self._honest_roll(baseline))
+        def shard_ids(path: Path) -> set[str]:
+            ids: set[str] = set()
+            for line in gzip.decompress(path.read_bytes()).splitlines():
+                ident = json.loads(line).get("cve")
+                if ident:
+                    ids.add(ident)
+            return ids
+
+        old_0006 = shard_ids(fixture / "0eab1fec" / "shards" / "2016" / "0006.jsonl.gz")
+        old_0009 = shard_ids(fixture / "0eab1fec" / "shards" / "2016" / "0009.jsonl.gz")
+        live_0006 = shard_ids(fixture / "bf6e93b5" / "shards" / "2016" / "0006.jsonl.gz")
+        live_0009 = shard_ids(fixture / "bf6e93b5" / "shards" / "2016" / "0009.jsonl.gz")
+        expired_0006 = {
+            "CVE-2016-6856",
+            "CVE-2016-6857",
+            "CVE-2016-6858",
+            "CVE-2016-6859",
+        }
+        expired_0009 = {"CVE-2016-9941", "CVE-2016-9942"}
+        self.assertTrue(expired_0006 <= old_0006)
+        self.assertTrue(expired_0009 <= old_0009)
+        self.assertTrue(old_0006 - expired_0006 <= live_0006)
+        self.assertTrue(old_0009 - expired_0009 <= live_0009)
+        self.assertFalse(expired_0006 & live_0006)
+        self.assertFalse(expired_0009 & live_0009)
+
+        dropped = None
+        for line in gzip.decompress(
+            (fixture / "0eab1fec" / "shards" / "2026" / "0156.jsonl.gz").read_bytes()
+        ).splitlines():
+            rec = json.loads(line)
+            if rec.get("cve") == "CVE-2026-156147":
+                dropped = rec
+                break
+        self.assertIsNotNone(dropped)
+        self.assertEqual(dropped["published"][:10], "2026-12-20")
+        live_0156 = shard_ids(fixture / "bf6e93b5" / "shards" / "2026" / "0156.jsonl.gz")
+        self.assertNotIn("CVE-2026-156147", live_0156)
+
+        candidate = self._real_candidate(load_repo_manifest())
+        baseline = copy.deepcopy(baseline_manifest)
+        baseline["record_inventory"] = dict(expired)
         report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
         self.assertTrue(report["safe_to_merge"])
         self.assertEqual(report["anomalies"], [])
+
+        quarantined = copy.deepcopy(baseline_manifest)
+        quarantined["record_inventory"] = {
+            **expired,
+            dropped["cve"]: dropped["published"][:10],
+        }
+        bad = self._evaluate(quarantined, candidate, NEW_YEAR_CLOCK)
+        self.assertFalse(bad["safe_to_merge"])
+        self.assertIn("publication-record-not-expired", self._codes(bad))
 
     def test_shard_set_mismatch_quarantines_before_other_checks(self) -> None:
         clock = datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc)
