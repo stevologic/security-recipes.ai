@@ -139,6 +139,17 @@ def _year_totals(manifest: dict[str, Any]) -> dict[str, int]:
     return result
 
 
+def _publication_year_expired(year: str, published_start: date | None) -> bool:
+    """True when the entire calendar year is before the rolling window start."""
+    if published_start is None:
+        return False
+    try:
+        year_number = int(year)
+    except ValueError:
+        return False
+    return year_number < published_start.year
+
+
 def _scope_date(manifest: dict[str, Any], key: str) -> date | None:
     scope = manifest.get("scope")
     if not isinstance(scope, dict):
@@ -343,7 +354,12 @@ def catalog_anomalies(
 
     before_years = _year_totals(baseline)
     after_years = _year_totals(candidate)
-    missing_years = sorted(set(before_years) - set(after_years))
+    new_start = _scope_date(candidate, "published_start")
+    missing_years = sorted(
+        year
+        for year in set(before_years) - set(after_years)
+        if not _publication_year_expired(year, new_start)
+    )
     if missing_years:
         findings.append(
             Finding(

@@ -355,6 +355,28 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         self.assertIn("1,120", year_drops[0]["message"])
         self.assertIn("820", year_drops[0]["message"])
 
+    def test_new_year_rollover_does_not_quarantine_expired_publication_year(
+        self,
+    ) -> None:
+        """A ten-year window advancing 2016-12-31 → 2017-01-01 expires 2016."""
+        baseline = manifest()
+        baseline["scope"] = {
+            "published_start": "2016-12-31",
+            "published_end": "2026-12-31",
+        }
+        baseline["by_publication_year"]["2016"] = {"total": 1_120}
+        candidate = manifest()
+        candidate["scope"] = {
+            "published_start": "2017-01-01",
+            "published_end": "2027-01-01",
+        }
+        candidate["by_publication_year"].pop("2016", None)
+
+        report = catalog_guard.build_report(baseline, candidate, sync_report())
+
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
     def test_new_year_rollover_still_quarantines_a_real_next_year_drop(self) -> None:
         """Karen attack_438: 2016-12-31 → 2017-01-01 must not zero 2017's baseline."""
         baseline = manifest()
@@ -374,6 +396,7 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         candidate["by_publication_year"]["2017"] = {"total": 500}
 
         report = catalog_guard.build_report(baseline, candidate, sync_report())
+        codes = {finding["code"] for finding in report["anomalies"]}
         year_drops = [
             finding
             for finding in report["anomalies"]
@@ -385,13 +408,34 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         self.assertIn("2017", year_drops[0]["message"])
         self.assertIn("1,000", year_drops[0]["message"])
         self.assertIn("500", year_drops[0]["message"])
-        self.assertTrue(
-            any(
-                finding["code"] == "publication-years-missing"
-                and "2016" in finding["message"]
-                for finding in report["anomalies"]
-            )
-        )
+        self.assertNotIn("publication-years-missing", codes)
+
+    def test_new_year_rollover_still_quarantines_an_interior_year_gap(self) -> None:
+        baseline = manifest()
+        baseline["scope"] = {
+            "published_start": "2016-12-31",
+            "published_end": "2026-12-31",
+        }
+        baseline["by_publication_year"]["2016"] = {"total": 1_120}
+        candidate = manifest()
+        candidate["scope"] = {
+            "published_start": "2017-01-01",
+            "published_end": "2027-01-01",
+        }
+        candidate["by_publication_year"].pop("2016", None)
+        candidate["by_publication_year"].pop("2025", None)
+
+        report = catalog_guard.build_report(baseline, candidate, sync_report())
+        missing = [
+            finding
+            for finding in report["anomalies"]
+            if finding["code"] == "publication-years-missing"
+        ]
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertEqual(len(missing), 1)
+        self.assertIn("2025", missing[0]["message"])
+        self.assertNotIn("2016", missing[0]["message"])
 
     def test_baseline_snapshot_recounts_start_year_from_year_index(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
