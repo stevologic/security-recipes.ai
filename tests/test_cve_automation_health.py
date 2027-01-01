@@ -18,6 +18,10 @@ REPO_MANIFEST_PATH = REPO_ROOT / "static" / "api" / "cve-catalog" / "manifest.js
 DEFAULT_CLOCK = datetime(2026, 7, 17, 9, 0, tzinfo=timezone.utc)
 NEW_YEAR_CLOCK = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
 YEAR_END_CLOCK = datetime(2026, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
+PRE_ROLL_START = "2016-12-31"
+PRE_ROLL_END = "2026-12-31"
+PRE_ROLL_AS_OF = "2026-12-31T09:18:04Z"
+PRE_ROLL_2016_TOTAL = 6
 
 
 def _ten_year_start(day: date) -> date:
@@ -43,6 +47,31 @@ def _scope_for_timestamp(updated_at: str) -> dict[str, str]:
 
 def load_repo_manifest() -> dict[str, Any]:
     return json.loads(REPO_MANIFEST_PATH.read_text(encoding="utf-8"))
+
+
+def pre_roll_baseline(payload: dict[str, Any]) -> dict[str, Any]:
+    """Rebuild the 2026-12-31 trusted baseline on the live catalog shape.
+
+    After PR #676 the in-repo catalog is already rolled (2016 expired,
+    published_start 2017-01-01). Year-boundary tests still need a 2016-present
+    baseline, so they overlay that window on the real manifest rather than
+    inventing a new shape.
+    """
+    rebuilt = apply_window(
+        copy.deepcopy(payload), PRE_ROLL_START, PRE_ROLL_END, PRE_ROLL_AS_OF
+    )
+    years = dict(rebuilt.get("by_publication_year") or {})
+    sample = next(iter(years.values()), {}) if years else {}
+    restored = {
+        key: 0
+        for key in sample
+        if key != "total" and isinstance(sample.get(key), int)
+    }
+    restored["total"] = PRE_ROLL_2016_TOTAL
+    years["2016"] = restored
+    years.pop("2027", None)
+    rebuilt["by_publication_year"] = years
+    return rebuilt
 
 
 def manifest(
@@ -606,12 +635,13 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
 
     Every case runs through the sync workflow CLI entry (no ``--now``, clock
     injected via the ``utc_now`` seam) and the manual check CLI (``--now``).
-    Fixtures use the real in-repo catalog manifest shape.
+    Fixtures use the real in-repo catalog manifest shape, overlaid with the
+    2026-12-31 window so 2016 is still present (the live catalog already rolled).
     """
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.repo_manifest = load_repo_manifest()
+        cls.repo_manifest = pre_roll_baseline(load_repo_manifest())
 
     def _honest_roll(
         self,
@@ -715,6 +745,17 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         candidate = self._honest_roll(baseline)
 
         report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_live_rolled_catalog_is_exempt_at_new_year(self) -> None:
+        """PR #676 head on disk (2016 expired) must stay a safe honest roll."""
+        report = self._evaluate(
+            copy.deepcopy(self.repo_manifest),
+            load_repo_manifest(),
+            NEW_YEAR_CLOCK,
+        )
 
         self.assertTrue(report["safe_to_merge"])
         self.assertEqual(report["anomalies"], [])
