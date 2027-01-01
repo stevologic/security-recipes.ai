@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 from scripts import check_cve_catalog_update as catalog_guard
 from scripts import check_production_health as production
-from scripts.sync_cve_catalog import hash_bytes, json_bytes
+from scripts.sync_cve_catalog import hash_bytes, json_bytes, ten_year_cutoff
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 REPO_CATALOG_DIR = REPO_ROOT / "static" / "api" / "cve-catalog"
@@ -28,17 +28,6 @@ PRE_ROLL_START = "2016-12-31"
 PRE_ROLL_END = "2026-12-31"
 PRE_ROLL_AS_OF = "2026-12-31T09:18:04Z"
 PRE_ROLL_2016_TOTAL = 6
-# Expired 2016 records from 0eab1fec (2026-12-31), the consecutive-day
-# predecessor of the live 2027-01-01 catalog. Inlined so CI shallow
-# checkouts do not need that commit.
-PRE_ROLL_2016_IDS = {
-    "CVE-2016-6856": "2016-12-31",
-    "CVE-2016-6857": "2016-12-31",
-    "CVE-2016-6858": "2016-12-31",
-    "CVE-2016-6859": "2016-12-31",
-    "CVE-2016-9941": "2016-12-31",
-    "CVE-2016-9942": "2016-12-31",
-}
 
 
 def _ten_year_start(day: date) -> date:
@@ -1297,15 +1286,19 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertIn("publication-record-enumeration-failed", self._codes(report))
 
     def test_real_adjacent_day_nightly_is_safe(self) -> None:
-        """0eab1fec (2026-12-31) → live 2027-01-01 is a consecutive-day pair.
+        """Adjacent-day year-boundary expiry is mergeable.
 
-        The raw pair also dropped in-window CVE-2026-156147, so this row uses
-        that pair's real candidate files plus only the expired 2016 removals.
-        The 2016 IDs are inlined because CI checkouts are shallow.
+        Catalog snapshots change, so pin the policy rather than a historical
+        SHA or production CVE IDs: a consecutive-day roll may drop records
+        published strictly before ten_year_cutoff(published_end).
         """
-        baseline = pre_roll_baseline(load_repo_manifest())
-        baseline["record_inventory"] = dict(PRE_ROLL_2016_IDS)
-        candidate = self._real_candidate(load_repo_manifest())
+        cutoff = ten_year_cutoff(NEW_YEAR_CLOCK.date())
+        self.assertEqual(cutoff.isoformat(), "2017-01-01")
+        self.assertLess(date.fromisoformat("2016-12-31"), cutoff)
+
+        baseline = copy.deepcopy(self.repo_manifest)
+        attach_removed_record(baseline, "CVE-2016-0000001", "2016-12-31")
+        candidate = self._real_candidate(self._honest_roll(baseline))
         report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
         self.assertTrue(report["safe_to_merge"])
         self.assertEqual(report["anomalies"], [])
