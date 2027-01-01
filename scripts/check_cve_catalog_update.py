@@ -61,8 +61,14 @@ except ModuleNotFoundError:  # Direct ``python scripts/check_cve_catalog_update.
 
 SCHEMA_VERSION = 1
 PUBLICATION_WINDOW_YEARS = 10
-# Max in-window removals across the last 30 nightly catalog commits is 6.
-REMOVAL_VERIFICATION_CAP = 6
+# Per-day cap is 2x the observed max of 6 in-window removals over the last
+# 30 nightlies. Multiplied by elapsed days between baseline published_end
+# and D, with days clamped to 14 (max 168).
+REMOVAL_VERIFICATION_CAP = 12
+BASELINE_WINDOW_STALE_DAYS = 14
+NVD_LOOKUP_RETRY_STATUS = frozenset({403, 429, 503})
+NVD_LOOKUP_ATTEMPTS = 4
+NVD_LOOKUP_MAX_BACKOFF_SECONDS = 30.0
 LOGGER = logging.getLogger(__name__)
 
 
@@ -80,40 +86,99 @@ def nvd_pause() -> None:
     time.sleep(nvd_api_sleep_interval())
 
 
-def fetch_nvd_cve(cve_id: str) -> dict[str, Any]:
-    """Independent cveId lookup. Never use the candidate's upstream value."""
-    url = f"{NVD_API_URL}?{urlencode({'cveId': cve_id})}"
-    try:
-        payload = fetch_bytes(
-            url,
-            extra_headers=nvd_api_headers(),
-            attempts=3,
-            timeout=30,
-            deadline_seconds=60.0,
-        )
-    except HTTPError as exc:
-        raise NvdLookupError(
-            f"NVD CVE API returned HTTP {exc.code} for {cve_id}."
-        ) from exc
-    except Exception as exc:
-        raise NvdLookupError(
-            f"NVD CVE API is unreachable for {cve_id}: {exc}."
-        ) from exc
+def nvd_backoff(seconds: float) -> None:
+    """Retry delay seam so tests do not sleep."""
+    if seconds > 0:
+        time.sleep(seconds)
+
+
+def _retry_after_seconds(exc: HTTPError, attempt: int) -> float:
+    headers = getattr(exc, "headers", None)
+    raw = headers.get("Retry-After") if headers is not None else None
+    if isinstance(raw, str) and raw.strip().isdigit():
+        return min(float(raw.strip()), NVD_LOOKUP_MAX_BACKOFF_SECONDS)
+    return min(float(2**attempt), NVD_LOOKUP_MAX_BACKOFF_SECONDS)
+
+
+def _parse_nvd_cve_payload(requested_id: str, payload: bytes) -> dict[str, Any]:
     try:
         data = json.loads(payload)
     except json.JSONDecodeError as exc:
         raise NvdLookupError(
-            f"NVD CVE API returned invalid JSON for {cve_id}."
+            f"NVD CVE API returned invalid JSON for {requested_id}."
         ) from exc
-    vulns = data.get("vulnerabilities") if isinstance(data, dict) else None
+    if not isinstance(data, dict):
+        raise NvdLookupError(
+            f"NVD CVE API returned invalid JSON for {requested_id}."
+        )
+    vulns = data.get("vulnerabilities")
     if not isinstance(vulns, list) or not vulns:
-        raise NvdLookupError(f"NVD CVE API returned no record for {cve_id}.")
+        raise NvdLookupError(
+            f"NVD CVE API returned no record for {requested_id}."
+        )
+    if len(vulns) > 1:
+        raise NvdLookupError(
+            f"NVD CVE API returned {len(vulns)} records for {requested_id}."
+        )
     cve = vulns[0].get("cve") if isinstance(vulns[0], dict) else None
     if not isinstance(cve, dict):
         raise NvdLookupError(
-            f"NVD CVE API returned a malformed record for {cve_id}."
+            f"NVD CVE API returned a malformed record for {requested_id}."
+        )
+    returned_id = cve.get("id")
+    if returned_id != requested_id:
+        raise NvdLookupError(
+            f"NVD CVE API returned id {returned_id!r} for requested {requested_id}."
         )
     return cve
+
+
+def fetch_nvd_cve(cve_id: str) -> dict[str, Any]:
+    """Independent cveId lookup. Never use the candidate's upstream value.
+
+    Keyless callers keep the 6.1s pacing via ``nvd_pause``. HTTP 403/429/503
+    retry with bounded exponential backoff (honoring Retry-After), then fail
+    closed. A mismatch, empty or multi-record body, non-JSON body, or
+    non-200 status is ``NvdLookupError``, never a false safe.
+    """
+    url = f"{NVD_API_URL}?{urlencode({'cveId': cve_id})}"
+    last_error: Exception | None = None
+    for attempt in range(NVD_LOOKUP_ATTEMPTS):
+        try:
+            payload = fetch_bytes(
+                url,
+                extra_headers=nvd_api_headers(),
+                attempts=1,
+                timeout=30,
+                deadline_seconds=60.0,
+                retryable_http_codes=frozenset(),
+            )
+            return _parse_nvd_cve_payload(cve_id, payload)
+        except NvdLookupError:
+            raise
+        except HTTPError as exc:
+            last_error = exc
+            retryable = exc.code in NVD_LOOKUP_RETRY_STATUS
+            if not retryable or attempt + 1 >= NVD_LOOKUP_ATTEMPTS:
+                raise NvdLookupError(
+                    f"NVD CVE API returned HTTP {exc.code} for {cve_id}."
+                ) from exc
+            nvd_backoff(_retry_after_seconds(exc, attempt))
+        except Exception as exc:
+            raise NvdLookupError(
+                f"NVD CVE API is unreachable for {cve_id}: {exc}."
+            ) from exc
+    raise NvdLookupError(
+        f"NVD CVE API returned HTTP {getattr(last_error, 'code', 'unknown')} "
+        f"for {cve_id}."
+    ) from last_error
+
+
+def removal_verification_cap(baseline_end: date | None, clock_date: date) -> int:
+    """Per-day N multiplied by elapsed days, clamped to the 14-day stale bound."""
+    elapsed = 1 if baseline_end is None else (clock_date - baseline_end).days
+    days = min(BASELINE_WINDOW_STALE_DAYS, max(elapsed, 1))
+    return REMOVAL_VERIFICATION_CAP * days
 
 
 def _nvd_confirms_reason(
@@ -396,6 +461,18 @@ def _independent_window(
                     "Baseline published_end "
                     f"{baseline_end.isoformat()} is later than candidate published_end "
                     f"{window_end.isoformat()}.",
+                )
+            )
+        stale_days = (clock_date - baseline_end).days
+        if stale_days > BASELINE_WINDOW_STALE_DAYS:
+            findings.append(
+                Finding(
+                    "catalog-baseline-window-stale",
+                    "Baseline published_end "
+                    f"{baseline_end.isoformat()} is {stale_days} days before "
+                    f"clock {clock_date.isoformat()} (limit "
+                    f"{BASELINE_WINDOW_STALE_DAYS} days); quarantine for "
+                    "manual review.",
                 )
             )
     if baseline_as_of is None:
@@ -929,6 +1006,7 @@ def _removed_record_findings(
     candidate: dict[str, Any],
     cutoff: date,
     *,
+    clock: datetime,
     candidate_dir: Path | None = None,
     record_removals_path: Path | None = None,
 ) -> list[Finding]:
@@ -1000,13 +1078,14 @@ def _removed_record_findings(
             )
             continue
         entries_by_id[ident] = entry
-    if len(in_window) > REMOVAL_VERIFICATION_CAP:
+    cap = removal_verification_cap(_window_end(baseline), clock.date())
+    if len(in_window) > cap:
         findings.append(
             Finding(
                 "removal-verification-cap",
                 "In-window removals "
                 f"{len(in_window)} exceed verification cap "
-                f"{REMOVAL_VERIFICATION_CAP}.",
+                f"{cap}.",
             )
         )
         return findings
@@ -1253,6 +1332,7 @@ def catalog_anomalies(
             baseline,
             candidate,
             window_start,
+            clock=clock,
             candidate_dir=candidate_dir,
             record_removals_path=record_removals_path,
         )

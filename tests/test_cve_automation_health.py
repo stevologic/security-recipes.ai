@@ -3,12 +3,17 @@ from __future__ import annotations
 import copy
 import gzip
 import json
+import os
+import shutil
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta, timezone
+from email.message import Message
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from scripts import check_cve_catalog_update as catalog_guard
 from scripts import check_production_health as production
@@ -18,6 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 REPO_CATALOG_DIR = REPO_ROOT / "static" / "api" / "cve-catalog"
 REPO_MANIFEST_PATH = REPO_CATALOG_DIR / "manifest.json"
 ADJACENT_DAY_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "cve-catalog-adjacent-day"
+MULTI_DAY_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "cve-catalog-multi-day"
 DEFAULT_CLOCK = datetime(2026, 7, 17, 9, 0, tzinfo=timezone.utc)
 NEW_YEAR_CLOCK = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
 YEAR_END_CLOCK = datetime(2026, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
@@ -255,14 +261,87 @@ def sync_report(
     }
 
 
-def load_nvd_fixture(cve_id: str) -> dict[str, Any]:
-    payload = json.loads(
-        (ADJACENT_DAY_FIXTURE / "nvd" / f"{cve_id}.json").read_text(encoding="utf-8")
+def load_nvd_fixture_path(cve_id: str) -> Path:
+    candidates = (
+        ADJACENT_DAY_FIXTURE / "nvd" / f"{cve_id}.json",
+        MULTI_DAY_FIXTURE / "nvd" / f"{cve_id}.json",
     )
+    for path in candidates:
+        if path.is_file():
+            return path
+    raise AssertionError(f"NVD fixture {cve_id} is not recorded")
+
+
+def load_nvd_fixture(cve_id: str) -> dict[str, Any]:
+    payload = json.loads(load_nvd_fixture_path(cve_id).read_text(encoding="utf-8"))
     expected = f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve_id}"
     if payload.get("_source") != expected:
         raise AssertionError(f"NVD fixture {cve_id} is missing recorded source URL")
     return payload["vulnerabilities"][0]["cve"]
+
+
+def load_nvd_fixture_bytes(cve_id: str) -> bytes:
+    load_nvd_fixture(cve_id)
+    return load_nvd_fixture_path(cve_id).read_bytes()
+
+
+def _http_error(code: int, retry_after: str | None = None) -> HTTPError:
+    headers = Message()
+    if retry_after is not None:
+        headers["Retry-After"] = retry_after
+    return HTTPError(
+        "https://services.nvd.nist.gov/rest/json/cves/2.0",
+        code,
+        "nvd lookup failed",
+        headers,
+        BytesIO(b""),
+    )
+
+
+def copy_catalog_dropping_record(
+    src: Path,
+    dest: Path,
+    *,
+    cve_id: str,
+    shard_rel: str,
+    index_rel: str,
+    manifest: dict[str, Any],
+) -> dict[str, Any]:
+    """Hardlink-copy a real catalog and drop one CVE from shard + year index."""
+    shutil.copytree(src, dest, copy_function=os.link)
+    shard_path = dest / shard_rel
+    records = [
+        json.loads(line)
+        for line in gzip.decompress(shard_path.read_bytes()).splitlines()
+        if line.strip()
+    ]
+    kept = [record for record in records if record.get("cve") != cve_id]
+    shard_path.unlink()
+    shard_bytes = _gzip_jsonl(shard_path, kept)
+    index_path = dest / index_rel
+    index = json.loads(gzip.decompress(index_path.read_bytes()))
+    index["records"] = [
+        record
+        for record in index.get("records") or []
+        if record.get("cve") != cve_id
+    ]
+    index_path.unlink()
+    _gzip_json(index_path, index)
+    shaped = copy.deepcopy(manifest)
+    for entry in shaped.get("shard_manifest") or []:
+        if entry.get("path") == shard_rel:
+            entry["sha256"] = hash_bytes(shard_bytes)
+            entry["bytes"] = len(shard_bytes)
+            entry["records"] = len(kept)
+    shaped["shard_set_sha256"] = hash_bytes(
+        json_bytes(
+            [
+                {"path": entry["path"], "sha256": entry["sha256"]}
+                for entry in shaped["shard_manifest"]
+            ]
+        )
+    )
+    return shaped
 
 
 def _patch_nvd_lookups(test_case: unittest.TestCase) -> None:
@@ -301,6 +380,46 @@ class CatalogUpdateGuardTests(unittest.TestCase):
         self.assertTrue(report["enrichment"]["healthy"])
         self.assertEqual(report["enrichment"]["metrics"]["failed"], 1)
         self.assertIn("1 enrichment request", report["enrichment"]["warnings"][0])
+
+    def test_baseline_window_end_d_minus_14_is_safe_via_build_report(self) -> None:
+        clock = DEFAULT_CLOCK
+        baseline = apply_window(
+            manifest(), "2016-07-03", "2026-07-03", "2026-07-03T09:00:00Z"
+        )
+        candidate = apply_window(
+            manifest(), "2016-07-17", "2026-07-17", "2026-07-17T09:00:00Z"
+        )
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=clock
+        )
+        anomalies = catalog_guard.catalog_anomalies(
+            baseline, candidate, sync_report(), now=clock
+        )
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+        self.assertEqual(anomalies, [])
+
+    def test_baseline_window_end_d_minus_15_quarantines_via_build_report(self) -> None:
+        clock = DEFAULT_CLOCK
+        baseline = apply_window(
+            manifest(), "2016-07-02", "2026-07-02", "2026-07-02T09:00:00Z"
+        )
+        candidate = apply_window(
+            manifest(), "2016-07-17", "2026-07-17", "2026-07-17T09:00:00Z"
+        )
+        report = catalog_guard.build_report(
+            baseline, candidate, sync_report(), now=clock
+        )
+        anomalies = catalog_guard.catalog_anomalies(
+            baseline, candidate, sync_report(), now=clock
+        )
+        codes = {finding["code"] for finding in report["anomalies"]}
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-baseline-window-stale", codes)
+        self.assertEqual(
+            {finding.code for finding in anomalies},
+            codes,
+        )
 
     def test_large_source_regression_is_quarantined(self) -> None:
         baseline = manifest()
@@ -1047,6 +1166,75 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertFalse(report["safe_to_merge"])
         self.assertIn("catalog-window-derivation-disagreement", self._codes(report))
 
+    def test_consistent_baseline_same_year_earlier_is_safe(self) -> None:
+        """inconsistent baseline start, same year earlier (2016-12-01..2026-12-01).
+
+        The baseline is the trusted live main catalog, and the per-record rule
+        judges each removal against ten_year_cutoff(D). An internally
+        consistent baseline is safe when every removal is justified.
+        """
+        clock = datetime(2026, 12, 10, 0, 0, tzinfo=timezone.utc)
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2016-12-01", "2026-12-01", "2026-12-01T00:00:00Z"
+        )
+        candidate = self._real_candidate(
+            apply_window(
+                copy.deepcopy(shape),
+                "2016-12-10",
+                "2026-12-10",
+                "2026-12-10T00:00:00Z",
+            )
+        )
+        report = self._evaluate(baseline, candidate, clock)
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_consistent_baseline_disagreement_across_years_is_safe(self) -> None:
+        """disagreement across years (2016-10-01..2026-10-01).
+
+        The baseline is the trusted live main catalog, and the per-record rule
+        judges each removal against ten_year_cutoff(D). An internally
+        consistent baseline is safe when every removal is justified.
+        """
+        clock = datetime(2026, 10, 10, 0, 0, tzinfo=timezone.utc)
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2016-10-01", "2026-10-01", "2026-10-01T00:00:00Z"
+        )
+        candidate = self._real_candidate(
+            apply_window(
+                copy.deepcopy(shape),
+                "2016-10-10",
+                "2026-10-10",
+                "2026-10-10T00:00:00Z",
+            )
+        )
+        report = self._evaluate(baseline, candidate, clock)
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_baseline_window_end_d_minus_14_is_safe(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2016-12-18", "2026-12-18", "2026-12-18T00:00:00Z"
+        )
+        candidate = self._real_candidate(load_repo_manifest())
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+        self.assertNotIn("catalog-baseline-window-stale", self._codes(report))
+
+    def test_baseline_window_end_d_minus_15_quarantines(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2016-12-17", "2026-12-17", "2026-12-17T00:00:00Z"
+        )
+        candidate = self._real_candidate(load_repo_manifest())
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-baseline-window-stale", self._codes(report))
+
     def test_interior_missing_year_still_quarantines(self) -> None:
         baseline = copy.deepcopy(self.repo_manifest)
         candidate = self._honest_roll(baseline)
@@ -1392,16 +1580,18 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 dropped = rec
                 break
         self.assertIsNotNone(dropped)
+        candidate_manifest = json.loads(
+            (fixture / "bf6e93b5" / "manifest.json").read_text(encoding="utf-8")
+        )
         with tempfile.TemporaryDirectory() as tmpdir:
             catalog_dir = Path(tmpdir) / "cve-catalog"
-            keep = {"cve": "CVE-2020-11111", "published": "2020-06-01"}
-            mini = write_mini_catalog(
+            shaped = copy_catalog_dropping_record(
+                REPO_CATALOG_DIR,
                 catalog_dir,
-                shards={"shards/2020/0000.jsonl.gz": [keep]},
-                partitions={"2020": [keep]},
-                start="2017-01-01",
-                end="2027-01-01",
-                updated_at="2027-01-01T08:18:02Z",
+                cve_id=dropped["cve"],
+                shard_rel="shards/2026/0156.jsonl.gz",
+                index_rel="indexes/2026.json.gz",
+                manifest=candidate_manifest,
             )
             quarantined = copy.deepcopy(baseline_manifest)
             quarantined["record_inventory"] = {
@@ -1411,17 +1601,63 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
             apply_window(
                 quarantined, "2016-12-31", "2026-12-31", "2026-12-31T09:18:04Z"
             )
-            mini_candidate = self._real_candidate(mini)
-            self.assertNotIn("record_removals", mini_candidate)
+            real_candidate = self._real_candidate(shaped)
+            self.assertNotIn("record_removals", real_candidate)
             bad = self._evaluate(
                 quarantined,
-                mini_candidate,
+                real_candidate,
                 NEW_YEAR_CLOCK,
                 candidate_dir=catalog_dir,
                 record_removals=removals,
             )
             self.assertFalse(bad["safe_to_merge"])
             self.assertIn("publication-record-not-expired", self._codes(bad))
+
+    def test_real_multi_day_nightly_is_safe(self) -> None:
+        """Real a608e8c9 (2026-12-29) vs bf6e93b5, recorded NVD payloads."""
+        fixture = MULTI_DAY_FIXTURE
+        baseline_manifest = json.loads(
+            (fixture / "a608e8c9" / "manifest.json").read_text(encoding="utf-8")
+        )
+        inventory = json.loads(
+            (fixture / "a608e8c9" / "record_inventory.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(len(inventory), 60)
+        self.assertIn("CVE-2026-156147", inventory)
+        self.assertIn("CVE-2026-64850", inventory)
+        removals = json.loads(
+            (fixture / "bf6e93b5" / "record_removals.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.nvd_by_id["CVE-2026-156147"] = load_nvd_fixture("CVE-2026-156147")
+        self.nvd_by_id["CVE-2026-64850"] = load_nvd_fixture("CVE-2026-64850")
+        self.assertEqual(self.nvd_by_id["CVE-2026-156147"]["vulnStatus"], "Rejected")
+        self.assertEqual(self.nvd_by_id["CVE-2026-64850"]["vulnStatus"], "Rejected")
+        candidate = self._real_candidate(load_repo_manifest())
+        self.assertNotIn("record_removals", candidate)
+        baseline = copy.deepcopy(baseline_manifest)
+        baseline["record_inventory"] = dict(inventory)
+        elapsed = (
+            NEW_YEAR_CLOCK.date()
+            - date.fromisoformat(baseline["scope"]["published_end"])
+        ).days
+        self.assertEqual(elapsed, 3)
+        self.assertEqual(catalog_guard.removal_verification_cap(
+            date.fromisoformat(baseline["scope"]["published_end"]),
+            NEW_YEAR_CLOCK.date(),
+        ), 36)
+        report = self._evaluate(
+            baseline,
+            candidate,
+            NEW_YEAR_CLOCK,
+            record_removals_path=fixture / "bf6e93b5" / "record_removals.json",
+        )
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+        self.assertEqual(len(removals), 2)
 
     def test_forged_rejected_entry_unconfirmed_by_analyzed_nvd_quarantines(self) -> None:
         analyzed = load_nvd_fixture("CVE-2026-156441")
@@ -1469,7 +1705,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
     ) -> None:
         rejected = load_nvd_fixture("CVE-2026-156147")
         cap = catalog_guard.REMOVAL_VERIFICATION_CAP
-        self.assertEqual(cap, 6)
+        self.assertEqual(cap, 12)
         with tempfile.TemporaryDirectory() as tmpdir:
             catalog_dir = Path(tmpdir) / "cve-catalog"
             keep = {"cve": "CVE-2020-11111", "published": "2020-06-01"}
@@ -1486,6 +1722,59 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 baseline = copy.deepcopy(candidate)
                 apply_window(
                     baseline, "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+                )
+                inventory = {keep["cve"]: keep["published"]}
+                removals = []
+                for index in range(count):
+                    ident = f"CVE-2018-{index + 1:07d}"
+                    inventory[ident] = "2018-06-01"
+                    removals.append(
+                        {
+                            "cve": ident,
+                            "reason": "rejected",
+                            "upstream": "Rejected",
+                        }
+                    )
+                    self.nvd_by_id[ident] = rejected
+                baseline["record_inventory"] = inventory
+                shaped = self._real_candidate(copy.deepcopy(candidate))
+                self.assertNotIn("record_removals", shaped)
+                return self._evaluate(
+                    baseline,
+                    shaped,
+                    MIDYEAR_CLOCK,
+                    candidate_dir=catalog_dir,
+                    record_removals=removals,
+                )
+
+            exact = evaluate_count(cap)
+            self.assertTrue(exact["safe_to_merge"])
+            self.assertEqual(exact["anomalies"], [])
+            over = evaluate_count(cap + 1)
+            self.assertFalse(over["safe_to_merge"])
+            self.assertIn("removal-verification-cap", self._codes(over))
+
+    def test_removal_verification_cap_scales_with_elapsed_days(self) -> None:
+        rejected = load_nvd_fixture("CVE-2026-156147")
+        elapsed_days = 3
+        cap = catalog_guard.REMOVAL_VERIFICATION_CAP * elapsed_days
+        self.assertEqual(cap, 36)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            catalog_dir = Path(tmpdir) / "cve-catalog"
+            keep = {"cve": "CVE-2020-11111", "published": "2020-06-01"}
+            candidate = write_mini_catalog(
+                catalog_dir,
+                shards={"shards/2020/0000.jsonl.gz": [keep]},
+                partitions={"2020": [keep]},
+                start="2017-01-11",
+                end="2027-01-11",
+                updated_at="2027-01-11T00:00:00Z",
+            )
+
+            def evaluate_count(count: int) -> dict[str, Any]:
+                baseline = copy.deepcopy(candidate)
+                apply_window(
+                    baseline, "2017-01-08", "2027-01-08", "2027-01-08T00:00:00Z"
                 )
                 inventory = {keep["cve"]: keep["published"]}
                 removals = []
@@ -1794,6 +2083,137 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
             "catalog-window-derivation-disagreement" in self._codes(report)
             or "catalog-window-baseline-rule-mismatch" in self._codes(report)
         )
+
+
+class CatalogNvdCveFetchTests(unittest.TestCase):
+    def setUp(self) -> None:
+        backoff = patch.object(catalog_guard, "nvd_backoff", lambda _seconds: None)
+        backoff.start()
+        self.addCleanup(backoff.stop)
+
+    def _fetch(self, payload: bytes | HTTPError) -> dict[str, Any]:
+        side_effect = payload if isinstance(payload, HTTPError) else [payload]
+        with patch.object(catalog_guard, "fetch_bytes", side_effect=side_effect):
+            return catalog_guard.fetch_nvd_cve("CVE-2026-156147")
+
+    def test_returned_id_mismatch_raises(self) -> None:
+        envelope = json.loads(load_nvd_fixture_bytes("CVE-2026-156147"))
+        envelope["vulnerabilities"][0]["cve"]["id"] = "CVE-1999-0001"
+        with self.assertRaises(catalog_guard.NvdLookupError) as raised:
+            self._fetch(json.dumps(envelope).encode("utf-8"))
+        self.assertIn("returned id", str(raised.exception))
+
+    def test_empty_vulnerabilities_raises(self) -> None:
+        payload = json.dumps({"vulnerabilities": []}).encode("utf-8")
+        with self.assertRaises(catalog_guard.NvdLookupError) as raised:
+            self._fetch(payload)
+        self.assertIn("no record", str(raised.exception))
+
+    def test_more_than_one_result_raises(self) -> None:
+        envelope = json.loads(load_nvd_fixture_bytes("CVE-2026-156147"))
+        envelope["vulnerabilities"].append(copy.deepcopy(envelope["vulnerabilities"][0]))
+        with self.assertRaises(catalog_guard.NvdLookupError) as raised:
+            self._fetch(json.dumps(envelope).encode("utf-8"))
+        self.assertIn("2 records", str(raised.exception))
+
+    def test_body_not_json_raises(self) -> None:
+        with self.assertRaises(catalog_guard.NvdLookupError) as raised:
+            self._fetch(b"not-json")
+        self.assertIn("invalid JSON", str(raised.exception))
+
+    def test_status_not_200_raises(self) -> None:
+        with self.assertRaises(catalog_guard.NvdLookupError) as raised:
+            self._fetch(_http_error(404))
+        self.assertIn("HTTP 404", str(raised.exception))
+
+
+class CatalogNvdRetryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        pause = patch.object(catalog_guard, "nvd_pause", lambda: None)
+        backoff = patch.object(catalog_guard, "nvd_backoff", lambda _seconds: None)
+        pause.start()
+        backoff.start()
+        self.addCleanup(pause.stop)
+        self.addCleanup(backoff.stop)
+        self._window = CatalogWindowIndependenceTests()
+
+    def _evaluate(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        return CatalogWindowIndependenceTests._evaluate(self._window, *args, **kwargs)
+
+    def _real_candidate(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return CatalogWindowIndependenceTests._real_candidate(self._window, payload)
+
+    def _codes(self, report: dict[str, Any]) -> set[str]:
+        return CatalogWindowIndependenceTests._codes(self._window, report)
+
+    def _one_rejected_removal(self) -> tuple[dict[str, Any], dict[str, Any], Path, list[dict[str, Any]]]:
+        tmpdir = tempfile.TemporaryDirectory()
+        self.addCleanup(tmpdir.cleanup)
+        catalog_dir = Path(tmpdir.name) / "cve-catalog"
+        keep = {"cve": "CVE-2020-11111", "published": "2020-06-01"}
+        candidate = write_mini_catalog(
+            catalog_dir,
+            shards={"shards/2020/0000.jsonl.gz": [keep]},
+            partitions={"2020": [keep]},
+            start="2017-01-11",
+            end="2027-01-11",
+            updated_at="2027-01-11T00:00:00Z",
+        )
+        baseline = copy.deepcopy(candidate)
+        apply_window(baseline, "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z")
+        baseline["record_inventory"] = {
+            keep["cve"]: keep["published"],
+            "CVE-2026-156147": "2026-12-20",
+        }
+        candidate = self._real_candidate(candidate)
+        removals = [
+            {
+                "cve": "CVE-2026-156147",
+                "reason": "rejected",
+                "upstream": "Rejected",
+            }
+        ]
+        return baseline, candidate, catalog_dir, removals
+
+    def test_http_429_then_success_is_safe(self) -> None:
+        baseline, candidate, catalog_dir, removals = self._one_rejected_removal()
+        calls = {"n": 0}
+        success = load_nvd_fixture_bytes("CVE-2026-156147")
+
+        def fake_fetch(*_args: object, **_kwargs: object) -> bytes:
+            calls["n"] += 1
+            if calls["n"] % 2 == 1:
+                raise _http_error(429, "1")
+            return success
+
+        with patch.object(catalog_guard, "fetch_bytes", side_effect=fake_fetch):
+            report = self._evaluate(
+                baseline,
+                candidate,
+                MIDYEAR_CLOCK,
+                candidate_dir=catalog_dir,
+                record_removals=removals,
+            )
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_persistent_http_429_is_nvd_lookup_failed(self) -> None:
+        baseline, candidate, catalog_dir, removals = self._one_rejected_removal()
+        with patch.object(
+            catalog_guard,
+            "fetch_bytes",
+            side_effect=_http_error(429, "1"),
+        ):
+            report = self._evaluate(
+                baseline,
+                candidate,
+                MIDYEAR_CLOCK,
+                candidate_dir=catalog_dir,
+                record_removals=removals,
+            )
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("nvd-lookup-failed", self._codes(report))
+        self.assertNotIn("safe", [item["code"] for item in report["anomalies"]])
 
 
 class FakeResponse:
