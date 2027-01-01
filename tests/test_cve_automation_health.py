@@ -3,7 +3,6 @@ from __future__ import annotations
 import copy
 import gzip
 import json
-import subprocess
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta, timezone
@@ -29,6 +28,17 @@ PRE_ROLL_START = "2016-12-31"
 PRE_ROLL_END = "2026-12-31"
 PRE_ROLL_AS_OF = "2026-12-31T09:18:04Z"
 PRE_ROLL_2016_TOTAL = 6
+# Expired 2016 records from 0eab1fec (2026-12-31), the consecutive-day
+# predecessor of the live 2027-01-01 catalog. Inlined so CI shallow
+# checkouts do not need that commit.
+PRE_ROLL_2016_IDS = {
+    "CVE-2016-6856": "2016-12-31",
+    "CVE-2016-6857": "2016-12-31",
+    "CVE-2016-6858": "2016-12-31",
+    "CVE-2016-6859": "2016-12-31",
+    "CVE-2016-9941": "2016-12-31",
+    "CVE-2016-9942": "2016-12-31",
+}
 
 
 def _ten_year_start(day: date) -> date:
@@ -1291,28 +1301,10 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
 
         The raw pair also dropped in-window CVE-2026-156147, so this row uses
         that pair's real candidate files plus only the expired 2016 removals.
+        The 2016 IDs are inlined because CI checkouts are shallow.
         """
-        old_raw = subprocess.check_output(
-            ["git", "show", "0eab1fec:static/api/cve-catalog/manifest.json"],
-            cwd=REPO_ROOT,
-        )
-        baseline = json.loads(old_raw)
-        index_raw = subprocess.check_output(
-            ["git", "show", "0eab1fec:static/api/cve-catalog/indexes/2016.json.gz"],
-            cwd=REPO_ROOT,
-        )
-        old_2016 = json.loads(gzip.decompress(index_raw))
-        inventory: dict[str, str | None] = {}
-        for record in old_2016.get("records") or []:
-            ident = record.get("cve") if isinstance(record, dict) else None
-            if isinstance(ident, str) and ident:
-                published = record.get("published") if isinstance(record, dict) else None
-                inventory[ident] = (
-                    published[:10]
-                    if isinstance(published, str) and len(published) >= 10
-                    else None
-                )
-        baseline["record_inventory"] = inventory
+        baseline = pre_roll_baseline(load_repo_manifest())
+        baseline["record_inventory"] = dict(PRE_ROLL_2016_IDS)
         candidate = self._real_candidate(load_repo_manifest())
         report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
         self.assertTrue(report["safe_to_merge"])
