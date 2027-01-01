@@ -99,6 +99,9 @@ DEFAULT_CACHE_DIR = ROOT / "tmp" / "nvd-cve-feeds"
 NVD_FEED_ROOT = "https://nvd.nist.gov/feeds/json/cve/2.0"
 NVD_DETAIL_ROOT = "https://nvd.nist.gov/vuln/detail"
 NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+REMOVAL_REASON_REJECTED = "rejected"
+REMOVAL_REASON_RESCORED = "rescored-below-metric-policy"
+REMOVAL_REASON_PUBLISHED = "published-out-of-window"
 NVD_API_PAGE_SIZE = 2000
 # 15 × 5 min/page + 43 min observed feeds + 11.3 min measured tail = 129.3 min
 # against the 150-minute job (20.7 min headroom). 50 pages at 5 min is 250 min
@@ -2824,6 +2827,102 @@ def emit_markdown_drift_warnings(entries: list[dict[str, Any]]) -> None:
         print(format_markdown_drift_warning(cve, group), flush=True)
 
 
+def classify_cve_exclusion(
+    cve: dict[str, Any],
+    start_date: date,
+    end_date: date,
+) -> tuple[str, Any] | None:
+    """Return (reason, upstream value) when an NVD CVE is out of catalog scope.
+
+    The three legitimate in-window departures are rejected status, every
+    NVD-supplied CVSS observation below 4.0, and a published date that no
+    longer sits inside the rolling window. Invalid IDs and unparseable
+    dates are not classified; ``normalize_cve`` still drops those rows.
+    """
+    cve_id = str(cve.get("id") or "").upper()
+    if not re.fullmatch(r"CVE-\d{4}-\d+", cve_id):
+        return None
+    status = str(cve.get("vulnStatus") or "")
+    if status.lower() in {"reject", "rejected"}:
+        return REMOVAL_REASON_REJECTED, status
+    try:
+        published = parse_date(str(cve.get("published") or ""))
+    except ValueError:
+        return None
+    if published < start_date or published > end_date:
+        return REMOVAL_REASON_PUBLISHED, published.isoformat()
+    if selected_metric(extract_metrics(cve)) is None:
+        scores = [metric.score for metric in extract_metrics(cve)]
+        return REMOVAL_REASON_RESCORED, max(scores) if scores else None
+    return None
+
+
+def previous_catalog_record_ids(output_dir: Path) -> set[str]:
+    """CVE IDs from the catalog already on disk, before this run overwrites it."""
+    try:
+        manifest_path = _existing_catalog_file(output_dir, "manifest.json")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError, OSError, json.JSONDecodeError):
+        return set()
+    if not isinstance(manifest, dict):
+        return set()
+    complete = manifest.get("complete_index")
+    partitions = complete.get("partitions") if isinstance(complete, dict) else None
+    if not isinstance(partitions, list):
+        return set()
+    ids: set[str] = set()
+    for entry in partitions:
+        if not isinstance(entry, dict):
+            continue
+        rel = entry.get("path")
+        if not isinstance(rel, str) or not rel:
+            continue
+        try:
+            path = _existing_catalog_file(output_dir, rel)
+            index = json.loads(gzip.decompress(path.read_bytes()))
+        except (FileNotFoundError, ValueError, OSError, json.JSONDecodeError):
+            continue
+        records = index.get("records") if isinstance(index, dict) else None
+        if not isinstance(records, list):
+            continue
+        for record in records:
+            ident = record.get("cve") if isinstance(record, dict) else None
+            if isinstance(ident, str) and ident.strip():
+                ids.add(ident.strip().upper())
+    return ids
+
+
+def note_cve_exclusion(
+    cve: dict[str, Any],
+    *,
+    previous_ids: set[str],
+    exclusions: dict[str, dict[str, Any]],
+    start_date: date,
+    end_date: date,
+) -> None:
+    cve_id = str(cve.get("id") or "").upper()
+    if cve_id not in previous_ids or cve_id in exclusions:
+        return
+    classified = classify_cve_exclusion(cve, start_date, end_date)
+    if classified is None:
+        return
+    reason, upstream = classified
+    exclusions[cve_id] = {"cve": cve_id, "reason": reason, "upstream": upstream}
+
+
+def record_removals_for_catalog(
+    previous_ids: set[str],
+    kept_ids: set[str],
+    exclusions: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Removal entries for IDs that left the catalog with a classified reason."""
+    return [
+        exclusions[cve_id]
+        for cve_id in sorted(previous_ids - kept_ids)
+        if cve_id in exclusions
+    ]
+
+
 def apply_markdown_inventory(
     record: dict[str, Any], recipes: list[ExistingRecipe]
 ) -> dict[str, Any]:
@@ -2852,7 +2951,7 @@ def normalize_cve(
     cve_id = str(cve.get("id") or "").upper()
     if not re.fullmatch(r"CVE-\d{4}-\d+", cve_id):
         return None
-    if str(cve.get("vulnStatus") or "").lower() in {"reject", "rejected"}:
+    if classify_cve_exclusion(cve, start_date, end_date) is not None:
         return None
     try:
         published = parse_date(str(cve.get("published") or ""))
@@ -3208,6 +3307,7 @@ def build_outputs(
     source_timestamp_override: str | None = None,
     sources_override: dict[str, Any] | None = None,
     nvd_api_catchup: dict[str, Any] | None = None,
+    record_removals: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[Path, bytes], dict[str, Any]]:
     outputs: dict[Path, bytes] = {}
     index_records: list[dict[str, Any]] = []
@@ -3474,6 +3574,7 @@ def build_outputs(
         "archetypes_asset": archetypes_manifest,
         "shard_set_sha256": shard_set_sha256,
         "shard_manifest": shard_manifest,
+        "record_removals": list(record_removals or []),
     }
     # The audit manifest intentionally carries every source and shard hash and
     # is therefore much larger than the metadata the interactive catalog needs
@@ -4493,6 +4594,8 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     feed_sources: list[dict[str, Any]] = []
+    previous_ids = previous_catalog_record_ids(output_dir)
+    exclusions: dict[str, dict[str, Any]] = {}
     with tempfile.TemporaryDirectory(prefix="normalized-cve-records-", dir=cache_dir) as spool_tmp:
         spool_root = Path(spool_tmp)
         spool_paths: list[Path] = []
@@ -4518,6 +4621,13 @@ def main(argv: list[str] | None = None) -> int:
                     existing=existing,
                 )
                 if record is None:
+                    note_cve_exclusion(
+                        cve,
+                        previous_ids=previous_ids,
+                        exclusions=exclusions,
+                        start_date=start_date,
+                        end_date=end_date,
+                    )
                     continue
                 # Canonicalize source text before cache selection or enrichment so
                 # evidence fingerprints describe the same record we publish.
@@ -4563,6 +4673,13 @@ def main(argv: list[str] | None = None) -> int:
                     existing=existing,
                 )
                 if record is None:
+                    note_cve_exclusion(
+                        cve,
+                        previous_ids=previous_ids,
+                        exclusions=exclusions,
+                        start_date=start_date,
+                        end_date=end_date,
+                    )
                     continue
                 record = normalize_catalog_record_text(record)
                 catchup_catalog[record["cve"]] = record
@@ -4656,6 +4773,9 @@ def main(argv: list[str] | None = None) -> int:
             existing=effective_existing,
             presorted=True,
             nvd_api_catchup=api_catchup,
+            record_removals=record_removals_for_catalog(
+                previous_ids, seen_cves, exclusions
+            ),
         )
         sorted_drift = sort_markdown_metadata_drift(markdown_drift)
         enforce_markdown_drift_cap(sorted_drift)

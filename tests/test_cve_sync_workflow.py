@@ -116,8 +116,10 @@ class CveSyncWorkflowTests(unittest.TestCase):
             "Synchronize and optionally enrich exact rolling ten-year catalog"
         )
         self.assertIn("NVD_API_KEY: ${{ secrets.NVD_API_KEY }}", sync_step)
+        safety_step = self.step("Quarantine suspicious catalog deltas")
+        self.assertIn("NVD_API_KEY: ${{ secrets.NVD_API_KEY }}", safety_step)
         self.assertEqual(
-            self.workflow.count("NVD_API_KEY: ${{ secrets.NVD_API_KEY }}"), 1
+            self.workflow.count("NVD_API_KEY: ${{ secrets.NVD_API_KEY }}"), 2
         )
         self.assertNotIn("NVD_API_KEY", self.workflow.split("steps:", 1)[0])
         self.assertNotIn("if: ${{ secrets.NVD_API_KEY", self.workflow)

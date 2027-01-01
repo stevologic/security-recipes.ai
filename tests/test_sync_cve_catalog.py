@@ -346,6 +346,65 @@ def write_catalog_fixture(
 
 
 class SyncCveCatalogTests(unittest.TestCase):
+    def test_classify_cve_exclusion_covers_rejected_rescore_and_amended_date(
+        self,
+    ) -> None:
+        start = catalog.parse_date("2017-01-01")
+        end = catalog.parse_date("2027-01-01")
+        rejected = nvd_record("CVE-2026-156147", status="Rejected")
+        self.assertEqual(
+            catalog.classify_cve_exclusion(rejected, start, end),
+            (catalog.REMOVAL_REASON_REJECTED, "Rejected"),
+        )
+        low = nvd_record(
+            "CVE-2018-0000001",
+            published="2018-06-01T00:00:00.000Z",
+            observations=[cvss_observation("3.1", 3.3, severity="LOW")],
+        )
+        reason, upstream = catalog.classify_cve_exclusion(low, start, end)
+        self.assertEqual(reason, catalog.REMOVAL_REASON_RESCORED)
+        self.assertEqual(upstream, 3.3)
+        amended = nvd_record(
+            "CVE-2018-0000001",
+            published="2016-12-31T00:00:00.000Z",
+        )
+        self.assertEqual(
+            catalog.classify_cve_exclusion(amended, start, end),
+            (catalog.REMOVAL_REASON_PUBLISHED, "2016-12-31"),
+        )
+        kept = nvd_record("CVE-2018-0000001", published="2018-06-01T00:00:00.000Z")
+        self.assertIsNone(catalog.classify_cve_exclusion(kept, start, end))
+        self.assertEqual(
+            catalog.record_removals_for_catalog(
+                {"CVE-2026-156147", "CVE-2018-0000001", "CVE-2016-6856"},
+                {"CVE-2018-0000001"},
+                {
+                    "CVE-2026-156147": {
+                        "cve": "CVE-2026-156147",
+                        "reason": catalog.REMOVAL_REASON_REJECTED,
+                        "upstream": "Rejected",
+                    },
+                    "CVE-2016-6856": {
+                        "cve": "CVE-2016-6856",
+                        "reason": catalog.REMOVAL_REASON_PUBLISHED,
+                        "upstream": "2016-12-31",
+                    },
+                },
+            ),
+            [
+                {
+                    "cve": "CVE-2016-6856",
+                    "reason": catalog.REMOVAL_REASON_PUBLISHED,
+                    "upstream": "2016-12-31",
+                },
+                {
+                    "cve": "CVE-2026-156147",
+                    "reason": catalog.REMOVAL_REASON_REJECTED,
+                    "upstream": "Rejected",
+                },
+            ],
+        )
+
     def test_english_description_truncates_at_a_complete_sentence(self) -> None:
         complete_sentence = (
             "The affected component accepts attacker-controlled input and reaches the vulnerable "

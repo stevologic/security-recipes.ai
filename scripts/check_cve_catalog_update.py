@@ -9,33 +9,132 @@ import json
 import logging
 import os
 import sys
+import time
 from dataclasses import asdict, dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.error import HTTPError
+from urllib.parse import urlencode
 
 try:
     from scripts.cve_ai_enrichment import (
         DEFAULT_CVE_ENRICH_MODEL,
         RECOMMENDED_DAYBREAK_SPEC,
     )
-    from scripts.sync_cve_catalog import hash_bytes, json_bytes, ten_year_cutoff
+    from scripts.sync_cve_catalog import (
+        NVD_API_URL,
+        REMOVAL_REASON_PUBLISHED,
+        REMOVAL_REASON_REJECTED,
+        REMOVAL_REASON_RESCORED,
+        extract_metrics,
+        fetch_bytes,
+        hash_bytes,
+        json_bytes,
+        nvd_api_headers,
+        nvd_api_sleep_interval,
+        parse_date,
+        selected_metric,
+        ten_year_cutoff,
+    )
 except ModuleNotFoundError:  # Direct ``python scripts/check_cve_catalog_update.py``.
     from cve_ai_enrichment import (  # type: ignore[no-redef]
         DEFAULT_CVE_ENRICH_MODEL,
         RECOMMENDED_DAYBREAK_SPEC,
     )
-    from sync_cve_catalog import hash_bytes, json_bytes, ten_year_cutoff  # type: ignore[no-redef]
+    from sync_cve_catalog import (  # type: ignore[no-redef]
+        NVD_API_URL,
+        REMOVAL_REASON_PUBLISHED,
+        REMOVAL_REASON_REJECTED,
+        REMOVAL_REASON_RESCORED,
+        extract_metrics,
+        fetch_bytes,
+        hash_bytes,
+        json_bytes,
+        nvd_api_headers,
+        nvd_api_sleep_interval,
+        parse_date,
+        selected_metric,
+        ten_year_cutoff,
+    )
 
 
 SCHEMA_VERSION = 1
 PUBLICATION_WINDOW_YEARS = 10
+# Max in-window removals across the last 30 nightly catalog commits is 6.
+REMOVAL_VERIFICATION_CAP = 6
 LOGGER = logging.getLogger(__name__)
+
+
+class NvdLookupError(Exception):
+    """NVD CVE API 2.0 lookup failed; callers must quarantine."""
 
 
 def utc_now() -> datetime:
     """Clock seam. Tests inject ``now=``; production defaults to real UTC."""
     return datetime.now(timezone.utc)
+
+
+def nvd_pause() -> None:
+    """Public NVD interval is 6.1s; authenticated interval is 0.6s."""
+    time.sleep(nvd_api_sleep_interval())
+
+
+def fetch_nvd_cve(cve_id: str) -> dict[str, Any]:
+    """Independent cveId lookup. Never use the candidate's upstream value."""
+    url = f"{NVD_API_URL}?{urlencode({'cveId': cve_id})}"
+    try:
+        payload = fetch_bytes(
+            url,
+            extra_headers=nvd_api_headers(),
+            attempts=3,
+            timeout=30,
+            deadline_seconds=60.0,
+        )
+    except HTTPError as exc:
+        raise NvdLookupError(
+            f"NVD CVE API returned HTTP {exc.code} for {cve_id}."
+        ) from exc
+    except Exception as exc:
+        raise NvdLookupError(
+            f"NVD CVE API is unreachable for {cve_id}: {exc}."
+        ) from exc
+    try:
+        data = json.loads(payload)
+    except json.JSONDecodeError as exc:
+        raise NvdLookupError(
+            f"NVD CVE API returned invalid JSON for {cve_id}."
+        ) from exc
+    vulns = data.get("vulnerabilities") if isinstance(data, dict) else None
+    if not isinstance(vulns, list) or not vulns:
+        raise NvdLookupError(f"NVD CVE API returned no record for {cve_id}.")
+    cve = vulns[0].get("cve") if isinstance(vulns[0], dict) else None
+    if not isinstance(cve, dict):
+        raise NvdLookupError(
+            f"NVD CVE API returned a malformed record for {cve_id}."
+        )
+    return cve
+
+
+def _nvd_confirms_reason(
+    reason: str,
+    nvd_cve: dict[str, Any],
+    cutoff: date,
+    window_end: date | None,
+) -> bool:
+    if reason == REMOVAL_REASON_REJECTED:
+        return str(nvd_cve.get("vulnStatus") or "").lower() in {"reject", "rejected"}
+    if reason == REMOVAL_REASON_RESCORED:
+        return selected_metric(extract_metrics(nvd_cve)) is None
+    if reason == REMOVAL_REASON_PUBLISHED:
+        try:
+            published = parse_date(str(nvd_cve.get("published") or ""))
+        except ValueError:
+            return False
+        if published < cutoff:
+            return True
+        return window_end is not None and published > window_end
+    return False
 
 
 def _aware_utc(now: datetime | None) -> datetime:
@@ -782,6 +881,29 @@ def _shard_integrity_findings(
     return []
 
 
+def _inventory_present(baseline: dict[str, Any]) -> bool:
+    raw = baseline.get("record_inventory")
+    return isinstance(raw, (dict, list))
+
+
+def _candidate_removal_entries(candidate: dict[str, Any]) -> list[dict[str, str]]:
+    raw = candidate.get("record_removals")
+    if not isinstance(raw, list):
+        return []
+    entries: list[dict[str, str]] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        ident = item.get("cve") or item.get("id")
+        reason = item.get("reason")
+        if not isinstance(ident, str) or not ident.strip():
+            continue
+        if not isinstance(reason, str) or not reason.strip():
+            continue
+        entries.append({"cve": ident.strip().upper(), "reason": reason.strip()})
+    return entries
+
+
 def _removed_record_findings(
     baseline: dict[str, Any],
     candidate: dict[str, Any],
@@ -789,14 +911,25 @@ def _removed_record_findings(
     *,
     candidate_dir: Path | None = None,
 ) -> list[Finding]:
-    """Quarantine a removed record unless its baseline published date is < cutoff.
+    """Quarantine a removed record unless it expired or NVD confirms the reason.
 
     The removed set is baseline IDs minus candidate IDs. Candidate IDs come
     from shard files and complete_index partitions, never from a manifest
     field alone. Dates come only from the baseline. A candidate-supplied
     published_dates list, including a forged date for a dropped record, is
-    ignored. If candidate IDs cannot be enumerated, fail closed.
+    ignored. If candidate IDs cannot be enumerated, fail closed. In-window
+    removals need a generator entry whose reason is confirmed by an
+    independent NVD CVE API 2.0 cveId lookup, never by the candidate's
+    upstream value. Verification is capped; NVD failures fail closed.
     """
+    if not _inventory_present(baseline):
+        return [
+            Finding(
+                "baseline-inventory-missing",
+                "Baseline snapshot has no record_inventory, so removals "
+                "cannot be checked.",
+            )
+        ]
     candidate_ids, error = _candidate_record_ids(candidate, candidate_dir)
     if error is not None or candidate_ids is None:
         return [
@@ -808,6 +941,21 @@ def _removed_record_findings(
         ]
     baseline_dates = _baseline_record_dates(baseline)
     findings: list[Finding] = []
+    entries_by_id: dict[str, dict[str, str]] = {}
+    for entry in _candidate_removal_entries(candidate):
+        ident = entry["cve"]
+        if ident in candidate_ids or ident not in baseline_dates:
+            findings.append(
+                Finding(
+                    "removal-forged",
+                    f"Candidate removal entry for {ident} is forged because "
+                    "the record is still in the candidate shards or is not "
+                    "in the baseline.",
+                )
+            )
+            continue
+        entries_by_id[ident] = entry
+    in_window: list[str] = []
     for ident in sorted(set(baseline_dates) - candidate_ids):
         published = baseline_dates[ident]
         if published is None:
@@ -819,13 +967,47 @@ def _removed_record_findings(
                 )
             )
             continue
-        if not _record_published_expired(published, cutoff):
+        if _record_published_expired(published, cutoff):
+            continue
+        in_window.append(ident)
+    if len(in_window) > REMOVAL_VERIFICATION_CAP:
+        findings.append(
+            Finding(
+                "removal-verification-cap",
+                "In-window removals "
+                f"{len(in_window)} exceed verification cap "
+                f"{REMOVAL_VERIFICATION_CAP}.",
+            )
+        )
+        return findings
+    window_end = _window_end(candidate)
+    for index, ident in enumerate(in_window):
+        entry = entries_by_id.get(ident)
+        published = baseline_dates[ident]
+        if entry is None:
             findings.append(
                 Finding(
                     "publication-record-not-expired",
                     "Removed record published "
-                    f"{published.isoformat()} is not strictly earlier than "
+                    f"{published.isoformat() if published else 'unknown'} "
+                    "is not strictly earlier than "
                     f"{cutoff.isoformat()}.",
+                )
+            )
+            continue
+        if index:
+            nvd_pause()
+        try:
+            nvd_cve = fetch_nvd_cve(ident)
+        except NvdLookupError as exc:
+            findings.append(Finding("nvd-lookup-failed", str(exc)))
+            continue
+        if not _nvd_confirms_reason(entry["reason"], nvd_cve, cutoff, window_end):
+            findings.append(
+                Finding(
+                    "nvd-removal-unconfirmed",
+                    "NVD did not confirm candidate removal reason "
+                    f"{entry['reason']!r} for {ident}.",
                 )
             )
     return findings
@@ -929,8 +1111,6 @@ def attach_baseline_record_inventory(
     """Copy unique CVE IDs and baseline published dates onto the snapshot."""
     shards = _shard_entries(manifest) or []
     partitions = _partition_entries(manifest) or []
-    if not shards and not partitions:
-        return manifest
     inventory: dict[str, date | None] = {}
     sources = (
         (shards, "shard", _ids_and_dates_from_shard),
@@ -951,8 +1131,6 @@ def attach_baseline_record_inventory(
                     path,
                     exc,
                 )
-    if not inventory:
-        return manifest
     enriched = dict(manifest)
     enriched["record_inventory"] = {
         ident: published.isoformat() if published is not None else None
