@@ -18,6 +18,10 @@ REPO_MANIFEST_PATH = REPO_ROOT / "static" / "api" / "cve-catalog" / "manifest.js
 DEFAULT_CLOCK = datetime(2026, 7, 17, 9, 0, tzinfo=timezone.utc)
 NEW_YEAR_CLOCK = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
 YEAR_END_CLOCK = datetime(2026, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
+MIDYEAR_CLOCK = datetime(2027, 1, 11, 0, 0, tzinfo=timezone.utc)
+YEAR_END_2027_CLOCK = datetime(2027, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
+NEW_YEAR_2028_CLOCK = datetime(2028, 1, 1, 0, 0, tzinfo=timezone.utc)
+FEB29_CLOCK = datetime(2028, 2, 29, 12, 0, tzinfo=timezone.utc)
 PRE_ROLL_START = "2016-12-31"
 PRE_ROLL_END = "2026-12-31"
 PRE_ROLL_AS_OF = "2026-12-31T09:18:04Z"
@@ -663,6 +667,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         now: datetime,
         overlay: bool,
         sync: dict[str, Any] | None = None,
+        extra_argv: list[str] | None = None,
     ) -> dict[str, Any]:
         payload = sync if sync is not None else sync_report()
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -685,6 +690,8 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 str(report_path),
                 "--fail-on-anomaly",
             ]
+            if extra_argv:
+                argv.extend(extra_argv)
             if overlay:
                 argv.extend(["--now", _iso_z(now)])
                 catalog_guard.main(argv)
@@ -699,12 +706,23 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         candidate: dict[str, Any],
         now: datetime,
         sync: dict[str, Any] | None = None,
+        extra_argv: list[str] | None = None,
     ) -> dict[str, Any]:
         workflow = self._run_cli(
-            baseline, candidate, now=now, overlay=False, sync=sync
+            baseline,
+            candidate,
+            now=now,
+            overlay=False,
+            sync=sync,
+            extra_argv=extra_argv,
         )
         manual = self._run_cli(
-            baseline, candidate, now=now, overlay=True, sync=sync
+            baseline,
+            candidate,
+            now=now,
+            overlay=True,
+            sync=sync,
+            extra_argv=extra_argv,
         )
         self.assertEqual(workflow["safe_to_merge"], manual["safe_to_merge"])
         self.assertEqual(
@@ -765,7 +783,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         candidate = apply_window(
             copy.deepcopy(baseline),
             "2018-01-01",
-            "2028-01-01",
+            "2027-01-01",
             "2027-01-01T00:00:00Z",
         )
         candidate["by_publication_year"].pop("2016", None)
@@ -775,15 +793,18 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         codes = self._codes(report)
 
         self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-start-later-than-derived", codes)
         self.assertTrue(
-            "catalog-window-start-later-than-derived" in codes
-            or "publication-years-missing" in codes
+            any(
+                item["code"] == "publication-years-missing" and "2017" in item["message"]
+                for item in report["anomalies"]
+            )
         )
 
     def test_window_end_earlier_than_derived_quarantines(self) -> None:
         baseline = copy.deepcopy(self.repo_manifest)
         candidate = apply_window(
-            copy.deepcopy(baseline), "2016-12-31", "2026-12-31", "2026-12-31T09:18:04Z"
+            copy.deepcopy(baseline), "2016-12-30", "2026-12-30", "2026-12-30T00:00:00Z"
         )
 
         report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
@@ -908,6 +929,262 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
 
         self.assertFalse(report["safe_to_merge"])
         self.assertIn("catalog-window-start-unparseable", self._codes(report))
+
+    def test_midyear_nightly_advances_one_day_and_stays_safe(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+        )
+        candidate = apply_window(
+            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_candidate_start_2017_01_01_on_2027_01_11_quarantines(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+        )
+        candidate = apply_window(
+            copy.deepcopy(shape), "2017-01-01", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-start-mismatch", self._codes(report))
+
+    def test_start_one_day_later_and_one_day_earlier_quarantine(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+        )
+        later = apply_window(
+            copy.deepcopy(shape), "2017-01-12", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+        earlier = apply_window(
+            copy.deepcopy(shape), "2017-01-10", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+
+        later_report = self._evaluate(baseline, later, MIDYEAR_CLOCK)
+        earlier_report = self._evaluate(baseline, earlier, MIDYEAR_CLOCK)
+
+        self.assertFalse(later_report["safe_to_merge"])
+        self.assertIn(
+            "catalog-window-start-later-than-derived", self._codes(later_report)
+        )
+        self.assertFalse(earlier_report["safe_to_merge"])
+        self.assertIn("catalog-window-start-mismatch", self._codes(earlier_report))
+
+    def test_start_a_year_early_quarantines(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+        )
+        candidate = apply_window(
+            copy.deepcopy(shape), "2016-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-start-mismatch", self._codes(report))
+
+    def test_honest_roll_at_2027_year_end_and_2028_new_year_is_safe(self) -> None:
+        shape = load_repo_manifest()
+        baseline_nye = apply_window(
+            copy.deepcopy(shape), "2017-12-30", "2027-12-30", "2027-12-30T00:00:00Z"
+        )
+        candidate_nye = apply_window(
+            copy.deepcopy(shape), "2017-12-31", "2027-12-31", "2027-12-31T00:00:00Z"
+        )
+        nye = self._evaluate(baseline_nye, candidate_nye, YEAR_END_2027_CLOCK)
+        self.assertTrue(nye["safe_to_merge"])
+        self.assertEqual(nye["anomalies"], [])
+
+        baseline_nyd = apply_window(
+            copy.deepcopy(shape), "2017-12-31", "2027-12-31", "2027-12-31T00:00:00Z"
+        )
+        candidate_nyd = apply_window(
+            copy.deepcopy(shape), "2018-01-01", "2028-01-01", "2028-01-01T00:00:00Z"
+        )
+        candidate_nyd["by_publication_year"].pop("2017", None)
+        nyd = self._evaluate(baseline_nyd, candidate_nyd, NEW_YEAR_2028_CLOCK)
+        self.assertTrue(nyd["safe_to_merge"])
+        self.assertEqual(nyd["anomalies"], [])
+
+    def test_feb29_cutoff_is_day_28_with_no_exception(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2018-02-28", "2028-02-28", "2028-02-28T00:00:00Z"
+        )
+        safe_candidate = apply_window(
+            copy.deepcopy(shape), "2018-02-28", "2028-02-29", "2028-02-29T00:00:00Z"
+        )
+        bad_candidate = apply_window(
+            copy.deepcopy(shape), "2018-03-01", "2028-02-29", "2028-02-29T00:00:00Z"
+        )
+        try:
+            safe = self._evaluate(baseline, safe_candidate, FEB29_CLOCK)
+            bad = self._evaluate(baseline, bad_candidate, FEB29_CLOCK)
+        except Exception as exc:  # pragma: no cover - mutant crash path
+            self.fail(f"Feb 29 raised {exc}")
+
+        self.assertTrue(safe["safe_to_merge"])
+        self.assertEqual(safe["anomalies"], [])
+        self.assertFalse(bad["safe_to_merge"])
+        self.assertIn("catalog-window-start-later-than-derived", self._codes(bad))
+
+    def test_published_end_two_days_stale_or_future_quarantines(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        stale = apply_window(
+            copy.deepcopy(baseline), "2016-12-30", "2026-12-30", "2026-12-30T00:00:00Z"
+        )
+        future = apply_window(
+            copy.deepcopy(baseline), "2017-01-03", "2027-01-03", "2027-01-03T00:00:00Z"
+        )
+
+        stale_report = self._evaluate(baseline, stale, NEW_YEAR_CLOCK)
+        future_report = self._evaluate(baseline, future, NEW_YEAR_CLOCK)
+
+        self.assertFalse(stale_report["safe_to_merge"])
+        self.assertIn(
+            "catalog-window-end-earlier-than-derived", self._codes(stale_report)
+        )
+        self.assertFalse(future_report["safe_to_merge"])
+        self.assertIn("catalog-window-end-in-the-future", self._codes(future_report))
+
+    def test_baseline_end_later_than_candidate_end_quarantines(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2017-01-12", "2027-01-12", "2027-01-12T00:00:00Z"
+        )
+        candidate = apply_window(
+            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn(
+            "catalog-window-baseline-end-later-than-candidate", self._codes(report)
+        )
+
+    def test_later_start_reject_is_pinned(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+        )
+        candidate = apply_window(
+            copy.deepcopy(shape), "2017-01-12", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("catalog-window-start-later-than-derived", self._codes(report))
+
+    def test_removed_record_is_exempt_only_if_strictly_before_cutoff(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+        )
+        year_2017 = int(baseline["by_publication_year"]["2017"]["total"])
+        expired = apply_window(
+            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+        expired["published_dates"] = []
+        expired["by_publication_year"]["2017"]["total"] = year_2017 - 1
+        baseline_expired = copy.deepcopy(baseline)
+        baseline_expired["published_dates"] = ["2017-01-10"]
+        expired_report = self._evaluate(baseline_expired, expired, MIDYEAR_CLOCK)
+        self.assertTrue(expired_report["safe_to_merge"])
+        self.assertEqual(expired_report["anomalies"], [])
+
+        kept = apply_window(
+            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+        kept["published_dates"] = []
+        kept["by_publication_year"]["2017"]["total"] = year_2017 - 1
+        baseline_kept = copy.deepcopy(baseline)
+        baseline_kept["published_dates"] = ["2017-01-11"]
+        kept_report = self._evaluate(baseline_kept, kept, MIDYEAR_CLOCK)
+        self.assertFalse(kept_report["safe_to_merge"])
+        self.assertIn("publication-record-not-expired", self._codes(kept_report))
+
+        undated = apply_window(
+            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+        undated["published_dates"] = []
+        undated["by_publication_year"]["2017"]["total"] = year_2017 - 1
+        baseline_undated = copy.deepcopy(baseline)
+        baseline_undated["published_dates"] = [None]
+        undated_report = self._evaluate(baseline_undated, undated, MIDYEAR_CLOCK)
+        self.assertFalse(undated_report["safe_to_merge"])
+        self.assertIn(
+            "publication-record-undated-removal", self._codes(undated_report)
+        )
+
+    def test_explicit_nondefault_start_date_quarantines_manual_cli(self) -> None:
+        baseline = copy.deepcopy(self.repo_manifest)
+        candidate = self._honest_roll(baseline)
+        extra = ["--start-date", "2016-01-01"]
+        workflow = self._run_cli(
+            baseline, candidate, now=NEW_YEAR_CLOCK, overlay=False, extra_argv=extra
+        )
+        manual = self._run_cli(
+            baseline, candidate, now=NEW_YEAR_CLOCK, overlay=True, extra_argv=extra
+        )
+
+        self.assertEqual(workflow["safe_to_merge"], manual["safe_to_merge"])
+        self.assertFalse(manual["safe_to_merge"])
+        self.assertIn(
+            "catalog-window-nondefault-start-date", self._codes(manual)
+        )
+        message = next(
+            item["message"]
+            for item in manual["anomalies"]
+            if item["code"] == "catalog-window-nondefault-start-date"
+        )
+        self.assertIn("--start-date", message)
+        self.assertIn("2016-01-01", message)
+        self.assertIn("human review", message.lower())
+
+    def test_live_main_baseline_accepts_2027_01_02_candidate(self) -> None:
+        baseline = load_repo_manifest()
+        candidate = apply_window(
+            copy.deepcopy(baseline),
+            "2017-01-02",
+            "2027-01-02",
+            "2027-01-02T00:00:00Z",
+        )
+        clock = datetime(2027, 1, 2, 0, 0, tzinfo=timezone.utc)
+
+        report = self._evaluate(baseline, candidate, clock)
+
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_baseline_year_inconsistent_with_boundaries_quarantines(self) -> None:
+        shape = load_repo_manifest()
+        baseline = apply_window(
+            copy.deepcopy(shape), "2014-01-01", "2024-01-01", "2026-12-31T09:18:04Z"
+        )
+        candidate = apply_window(
+            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        )
+
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+
+        self.assertFalse(report["safe_to_merge"])
+        self.assertTrue(
+            "catalog-window-derivation-disagreement" in self._codes(report)
+            or "catalog-window-baseline-rule-mismatch" in self._codes(report)
+        )
 
 
 class FakeResponse:

@@ -9,8 +9,9 @@ import json
 import logging
 import os
 import sys
+from collections import Counter
 from dataclasses import asdict, dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -19,11 +20,13 @@ try:
         DEFAULT_CVE_ENRICH_MODEL,
         RECOMMENDED_DAYBREAK_SPEC,
     )
+    from scripts.sync_cve_catalog import ten_year_cutoff
 except ModuleNotFoundError:  # Direct ``python scripts/check_cve_catalog_update.py``.
     from cve_ai_enrichment import (  # type: ignore[no-redef]
         DEFAULT_CVE_ENRICH_MODEL,
         RECOMMENDED_DAYBREAK_SPEC,
     )
+    from sync_cve_catalog import ten_year_cutoff  # type: ignore[no-redef]
 
 
 SCHEMA_VERSION = 1
@@ -41,13 +44,6 @@ def _aware_utc(now: datetime | None) -> datetime:
     if clock.tzinfo is None:
         clock = clock.replace(tzinfo=timezone.utc)
     return clock.astimezone(timezone.utc)
-
-
-def ten_year_cutoff(today: date) -> date:
-    try:
-        return today.replace(year=today.year - PUBLICATION_WINDOW_YEARS)
-    except ValueError:  # February 29.
-        return today.replace(year=today.year - PUBLICATION_WINDOW_YEARS, day=28)
 
 
 @dataclass(frozen=True)
@@ -170,6 +166,11 @@ def _publication_year_expired(year: str, published_start: date | None) -> bool:
     return year_number < published_start.year
 
 
+def _record_published_expired(published: date, cutoff: date) -> bool:
+    """Exempt a removed record only when its own date is strictly earlier than cutoff."""
+    return published < cutoff
+
+
 def _scope_date(manifest: dict[str, Any], key: str) -> date | None:
     scope = manifest.get("scope")
     if not isinstance(scope, dict):
@@ -237,22 +238,27 @@ def _independent_window(
     candidate: dict[str, Any],
     now: datetime,
 ) -> tuple[list[Finding], date]:
-    """Derive the rolling-window start from the clock, never from candidate bounds.
+    """Pin the rolling window to the generator's ten_year_cutoff, never to candidate math.
 
-    Start A advances the trusted baseline start by elapsed time since the
-    baseline as-of. Start B is now minus the fixed ten-year constant. If they
-    disagree at year granularity, or the baseline as-of is newer than the
-    clock, quarantine rather than quietly picking one. Operational expiry uses
-    B (clock + constant) so a candidate cannot shrink the window.
+    D is the candidate published_end. It must equal the injected clock's UTC
+    date or the day before it. Candidate published_start must equal
+    ten_year_cutoff(D) exactly. The baseline must satisfy the same start rule
+    against its own published_end, and that end must be no later than D.
     """
 
     findings: list[Finding] = []
-    derived_start = ten_year_cutoff(now.date())
-    expected_end = now.date()
+    clock_date = now.date()
+    previous_date = clock_date - timedelta(days=1)
+    clock_cutoff = ten_year_cutoff(clock_date)
 
     baseline_start = _scope_date(baseline, "published_start")
     baseline_end = _window_end(baseline)
     baseline_as_of = _manifest_as_of(baseline)
+    candidate_start = _scope_date(candidate, "published_start")
+    candidate_end = _window_end(candidate)
+    window_end = candidate_end
+    derived_start = ten_year_cutoff(window_end) if window_end is not None else clock_cutoff
+
     if baseline_start is None:
         findings.append(
             Finding(
@@ -267,6 +273,26 @@ def _independent_window(
                 "Baseline published_end is missing or unparseable.",
             )
         )
+    else:
+        expected_baseline_start = ten_year_cutoff(baseline_end)
+        if baseline_start is not None and baseline_start != expected_baseline_start:
+            findings.append(
+                Finding(
+                    "catalog-window-baseline-rule-mismatch",
+                    "Baseline published_start "
+                    f"{baseline_start.isoformat()} is not ten_year_cutoff("
+                    f"{baseline_end.isoformat()})={expected_baseline_start.isoformat()}.",
+                )
+            )
+        if window_end is not None and baseline_end > window_end:
+            findings.append(
+                Finding(
+                    "catalog-window-baseline-end-later-than-candidate",
+                    "Baseline published_end "
+                    f"{baseline_end.isoformat()} is later than candidate published_end "
+                    f"{window_end.isoformat()}.",
+                )
+            )
     if baseline_as_of is None:
         findings.append(
             Finding(
@@ -284,7 +310,7 @@ def _independent_window(
         )
     elif baseline_start is not None:
         start_a = _advance_window_start(baseline_start, baseline_as_of, now)
-        start_b = derived_start
+        start_b = clock_cutoff
         if start_a.year != start_b.year:
             findings.append(
                 Finding(
@@ -295,8 +321,6 @@ def _independent_window(
                 )
             )
 
-    candidate_start = _scope_date(candidate, "published_start")
-    candidate_end = _window_end(candidate)
     if candidate_start is None:
         findings.append(
             Finding(
@@ -304,15 +328,44 @@ def _independent_window(
                 "Candidate published_start is missing or unparseable.",
             )
         )
-    if candidate_end is None:
+    if window_end is None:
         findings.append(
             Finding(
                 "catalog-window-end-unparseable",
                 "Candidate published_end is missing or unparseable.",
             )
         )
+    elif window_end != clock_date and window_end != previous_date:
+        if window_end > clock_date:
+            findings.append(
+                Finding(
+                    "catalog-window-end-in-the-future",
+                    "Candidate published_end "
+                    f"{window_end.isoformat()} is after the checker clock "
+                    f"{clock_date.isoformat()}.",
+                )
+            )
+        else:
+            findings.append(
+                Finding(
+                    "catalog-window-end-earlier-than-derived",
+                    "Candidate published_end "
+                    f"{window_end.isoformat()} is earlier than allowed "
+                    f"{previous_date.isoformat()} (clock {clock_date.isoformat()}).",
+                )
+            )
 
     window_start = derived_start
+    if candidate_start is not None and candidate_start != derived_start:
+        findings.append(
+            Finding(
+                "catalog-window-start-mismatch",
+                "Candidate published_start "
+                f"{candidate_start.isoformat()} is not ten_year_cutoff("
+                f"{(window_end or clock_date).isoformat()})={derived_start.isoformat()}. "
+                "A non-default generator --start-date is not a safe catalog refresh.",
+            )
+        )
     if candidate_start is not None and candidate_start > window_start:
         findings.append(
             Finding(
@@ -322,27 +375,18 @@ def _independent_window(
                 f"{window_start.isoformat()}.",
             )
         )
-    if candidate_end is not None and candidate_end < expected_end:
-        findings.append(
-            Finding(
-                "catalog-window-end-earlier-than-derived",
-                "Candidate published_end "
-                f"{candidate_end.isoformat()} is earlier than expected "
-                f"{expected_end.isoformat()}.",
-            )
-        )
     length_mismatch = (
         candidate_start is not None
-        and candidate_end is not None
-        and ten_year_cutoff(candidate_end) != candidate_start
+        and window_end is not None
+        and ten_year_cutoff(window_end) != candidate_start
     )
     declared_years = _declared_window_years(candidate)
     if length_mismatch or (
         declared_years is not None and declared_years != PUBLICATION_WINDOW_YEARS
     ):
         window_label = (
-            f"{candidate_start.isoformat()}..{candidate_end.isoformat()}"
-            if candidate_start is not None and candidate_end is not None
+            f"{candidate_start.isoformat()}..{window_end.isoformat()}"
+            if candidate_start is not None and window_end is not None
             else "unparseable"
         )
         findings.append(
@@ -379,12 +423,12 @@ def _independent_window(
                 )
             )
             continue
-        if candidate_end is not None and parsed.date() > candidate_end:
+        if window_end is not None and parsed.date() > window_end:
             findings.append(
                 Finding(
                     "catalog-window-as-of-forged",
                     f"Candidate {key} {_iso(parsed)} is inconsistent with window "
-                    f"end {candidate_end.isoformat()}.",
+                    f"end {window_end.isoformat()}.",
                 )
             )
 
@@ -426,6 +470,68 @@ def _published_dates(manifest: dict[str, Any]) -> list[str]:
     return dates
 
 
+def _published_date_entries(manifest: dict[str, Any]) -> list[date | None] | None:
+    """Per-record published dates, including None for missing/unparseable values.
+
+    Returns None when the manifest has no per-record date list at all.
+    """
+    raw_dates = manifest.get("published_dates")
+    if isinstance(raw_dates, list):
+        entries: list[date | None] = []
+        for item in raw_dates:
+            raw = item.get("published") if isinstance(item, dict) else item
+            text = _published_date_text(raw)
+            entries.append(date.fromisoformat(text) if text else None)
+        return entries
+    records = manifest.get("records")
+    if not isinstance(records, list):
+        return None
+    entries = []
+    for record in records:
+        if not isinstance(record, dict):
+            entries.append(None)
+            continue
+        text = _published_date_text(record.get("published"))
+        entries.append(date.fromisoformat(text) if text else None)
+    return entries
+
+
+def _removed_record_findings(
+    baseline: dict[str, Any],
+    candidate: dict[str, Any],
+    cutoff: date,
+) -> list[Finding]:
+    """Quarantine a removed record unless its own published date is < cutoff."""
+    before = _published_date_entries(baseline)
+    after = _published_date_entries(candidate)
+    if before is None or after is None:
+        return []
+    findings: list[Finding] = []
+    removed = Counter(before) - Counter(after)
+    for published, count in removed.items():
+        if count <= 0:
+            continue
+        if published is None:
+            findings.append(
+                Finding(
+                    "publication-record-undated-removal",
+                    "A removed record has no published date, so it cannot be "
+                    "treated as expired.",
+                )
+            )
+            continue
+        if not _record_published_expired(published, cutoff):
+            findings.append(
+                Finding(
+                    "publication-record-not-expired",
+                    "Removed record published "
+                    f"{published.isoformat()} is not strictly earlier than "
+                    f"{cutoff.isoformat()}.",
+                )
+            )
+    return findings
+
+
 def _expired_start_year_count(
     published_dates: list[str],
     published_start: date,
@@ -445,6 +551,7 @@ def _expired_start_year_count(
 def _comparable_year_totals(
     baseline: dict[str, Any],
     candidate: dict[str, Any],
+    cutoff: date | None = None,
 ) -> dict[str, int]:
     """Adjust only the shared start year by subtracting expired window records.
 
@@ -454,7 +561,7 @@ def _comparable_year_totals(
     """
     before_years = _year_totals(baseline)
     old_start = _scope_date(baseline, "published_start")
-    new_start = _scope_date(candidate, "published_start")
+    new_start = cutoff or _scope_date(candidate, "published_start")
     if old_start is None or new_start is None or old_start.year != new_start.year:
         return before_years
     start_year = f"{new_start.year:04d}"
@@ -586,6 +693,7 @@ def catalog_anomalies(
     after_years = _year_totals(candidate)
     window_findings, window_start = _independent_window(baseline, candidate, clock)
     findings.extend(window_findings)
+    findings.extend(_removed_record_findings(baseline, candidate, window_start))
     missing_years = sorted(
         year
         for year in set(before_years) - set(after_years)
@@ -598,7 +706,9 @@ def catalog_anomalies(
                 "Publication-year partitions disappeared: " + ", ".join(missing_years),
             )
         )
-    comparable_before = _comparable_year_totals(baseline, candidate)
+    comparable_before = _comparable_year_totals(
+        baseline, candidate, cutoff=window_start
+    )
     for year in sorted(set(comparable_before) & set(after_years)):
         before = comparable_before[year]
         after = after_years[year]
@@ -963,7 +1073,43 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--now",
         help="ISO-8601 UTC clock overlay. Defaults to real UTC time.",
     )
+    parser.add_argument(
+        "--start-date",
+        help=(
+            "Optional generator --start-date overlay. A value that is not "
+            "ten_year_cutoff of the clock (or of published_end) quarantines."
+        ),
+    )
     return parser.parse_args(argv)
+
+
+def _explicit_start_date_finding(
+    start_date: str, clock: datetime, candidate: dict[str, Any]
+) -> Finding | None:
+    parsed = _scope_date({"scope": {"published_start": start_date}}, "published_start")
+    if parsed is None:
+        try:
+            parsed = date.fromisoformat(start_date.strip()[:10])
+        except ValueError:
+            return Finding(
+                "catalog-window-nondefault-start-date",
+                f"Explicit --start-date {start_date!r} is not a parseable date. "
+                "A non-default generator --start-date is not a safe catalog refresh.",
+            )
+    window_end = _window_end(candidate)
+    expected = ten_year_cutoff(window_end) if window_end is not None else ten_year_cutoff(
+        clock.date()
+    )
+    if parsed != expected:
+        return Finding(
+            "catalog-window-nondefault-start-date",
+            "Explicit --start-date "
+            f"{parsed.isoformat()} is not the generator default "
+            f"ten_year_cutoff({(window_end or clock.date()).isoformat()})"
+            f"={expected.isoformat()}. A non-default --start-date cannot auto-merge; "
+            "it is a manual rebuild that needs human review.",
+        )
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -980,6 +1126,15 @@ def main(argv: list[str] | None = None) -> int:
             args.sync_report, description="synchronization report"
         )
         report = build_report(baseline, candidate, sync_report, now=clock)
+        if args.start_date:
+            extra = _explicit_start_date_finding(
+                args.start_date, _aware_utc(clock), candidate
+            )
+            if extra is not None:
+                anomalies = list(report.get("anomalies") or [])
+                anomalies.append(asdict(extra))
+                report["anomalies"] = anomalies
+                report["safe_to_merge"] = False
     except ValueError as exc:
         message = str(exc)
         print(message, file=sys.stderr)
