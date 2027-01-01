@@ -9,7 +9,6 @@ import json
 import logging
 import os
 import sys
-from collections import Counter
 from dataclasses import asdict, dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -20,13 +19,13 @@ try:
         DEFAULT_CVE_ENRICH_MODEL,
         RECOMMENDED_DAYBREAK_SPEC,
     )
-    from scripts.sync_cve_catalog import ten_year_cutoff
+    from scripts.sync_cve_catalog import hash_bytes, json_bytes, ten_year_cutoff
 except ModuleNotFoundError:  # Direct ``python scripts/check_cve_catalog_update.py``.
     from cve_ai_enrichment import (  # type: ignore[no-redef]
         DEFAULT_CVE_ENRICH_MODEL,
         RECOMMENDED_DAYBREAK_SPEC,
     )
-    from sync_cve_catalog import ten_year_cutoff  # type: ignore[no-redef]
+    from sync_cve_catalog import hash_bytes, json_bytes, ten_year_cutoff  # type: ignore[no-redef]
 
 
 SCHEMA_VERSION = 1
@@ -50,6 +49,13 @@ def _aware_utc(now: datetime | None) -> datetime:
 class Finding:
     code: str
     message: str
+
+
+_SHARD_SET_CACHE: dict[tuple[str, tuple[str, ...]], tuple[str | None, Finding | None]] = {}
+_CANDIDATE_ID_CACHE: dict[
+    tuple[str, tuple[str, ...], tuple[str, ...]],
+    tuple[set[str] | None, Finding | None],
+] = {}
 
 
 def _load_object(path: Path, *, description: str) -> dict[str, Any]:
@@ -474,6 +480,8 @@ def _published_date_entries(manifest: dict[str, Any]) -> list[date | None] | Non
     """Per-record published dates, including None for missing/unparseable values.
 
     Returns None when the manifest has no per-record date list at all.
+    Candidate dates are never used to decide removals; this helper remains
+    only so a restored ``return []`` short-circuit is still a reachable mutant.
     """
     raw_dates = manifest.get("published_dates")
     if isinstance(raw_dates, list):
@@ -496,27 +504,318 @@ def _published_date_entries(manifest: dict[str, Any]) -> list[date | None] | Non
     return entries
 
 
+def _partition_entries(manifest: dict[str, Any]) -> list[dict[str, Any]] | None:
+    complete = manifest.get("complete_index")
+    if not isinstance(complete, dict):
+        return None
+    raw = complete.get("partitions")
+    if not isinstance(raw, list):
+        return None
+    return [entry for entry in raw if isinstance(entry, dict)]
+
+
+def _shard_entries(manifest: dict[str, Any]) -> list[dict[str, Any]] | None:
+    raw = manifest.get("shard_manifest")
+    if not isinstance(raw, list):
+        return None
+    return [entry for entry in raw if isinstance(entry, dict)]
+
+
+def _relative_file_path(entry: dict[str, Any]) -> str | None:
+    rel = entry.get("path")
+    if not isinstance(rel, str) or not rel.strip():
+        return None
+    return rel
+
+
+def _cve_id(record: object) -> str | None:
+    if not isinstance(record, dict):
+        return None
+    value = record.get("cve")
+    if not isinstance(value, str):
+        return None
+    ident = value.strip()
+    return ident or None
+
+
+def _parse_published(value: object) -> date | None:
+    text = _published_date_text(value)
+    return date.fromisoformat(text) if text else None
+
+
+def _ids_and_dates_from_shard(path: Path) -> dict[str, date | None]:
+    records: dict[str, date | None] = {}
+    payload = gzip.decompress(path.read_bytes())
+    for raw_line in payload.splitlines():
+        if not raw_line.strip():
+            continue
+        record = json.loads(raw_line)
+        ident = _cve_id(record)
+        if ident is None:
+            continue
+        published = _parse_published(record.get("published") if isinstance(record, dict) else None)
+        if ident not in records or (records[ident] is None and published is not None):
+            records[ident] = published
+    return records
+
+
+def _ids_and_dates_from_index(path: Path) -> dict[str, date | None]:
+    index = json.loads(gzip.decompress(path.read_bytes()))
+    if not isinstance(index, dict):
+        raise ValueError(f"year index must be a JSON object: {path}")
+    raw_records = index.get("records")
+    records: dict[str, date | None] = {}
+    if not isinstance(raw_records, list):
+        return records
+    for record in raw_records:
+        ident = _cve_id(record)
+        if ident is None:
+            continue
+        published = _parse_published(record.get("published") if isinstance(record, dict) else None)
+        if ident not in records or (records[ident] is None and published is not None):
+            records[ident] = published
+    return records
+
+
+def _merge_inventory(
+    target: dict[str, date | None], incoming: dict[str, date | None]
+) -> None:
+    for ident, published in incoming.items():
+        if ident not in target or (target[ident] is None and published is not None):
+            target[ident] = published
+
+
+def _enumeration_failed(message: str) -> Finding:
+    return Finding("publication-record-enumeration-failed", message)
+
+
+def _read_declared_files(
+    catalog_dir: Path,
+    entries: list[dict[str, Any]],
+    *,
+    kind: str,
+) -> tuple[dict[str, date | None] | None, Finding | None]:
+    inventory: dict[str, date | None] = {}
+    reader = _ids_and_dates_from_shard if kind == "shard" else _ids_and_dates_from_index
+    for entry in entries:
+        rel = _relative_file_path(entry)
+        if rel is None:
+            return None, _enumeration_failed(
+                f"Candidate {kind} inventory contains an unreadable path."
+            )
+        path = catalog_dir / rel
+        try:
+            _merge_inventory(inventory, reader(path))
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            return None, _enumeration_failed(
+                f"Candidate {kind} {rel} is missing or unreadable: {exc}."
+            )
+    return inventory, None
+
+
+def _candidate_record_ids(
+    candidate: dict[str, Any],
+    candidate_dir: Path | None,
+) -> tuple[set[str] | None, Finding | None]:
+    """Unique CVE IDs from the candidate's own shards and complete_index partitions.
+
+    Duplicate IDs across shards are counted once. Movement between shards is
+    not a removal. Never trust a manifest field of IDs or published_dates.
+    """
+    shards = _shard_entries(candidate)
+    partitions = _partition_entries(candidate)
+    if shards is None and partitions is None:
+        return set(), None
+    if candidate_dir is None:
+        return None, _enumeration_failed(
+            "Candidate catalog directory is missing, so record IDs cannot be enumerated."
+        )
+    shard_paths = tuple(_relative_file_path(entry) or "" for entry in (shards or []))
+    partition_paths = tuple(_relative_file_path(entry) or "" for entry in (partitions or []))
+    cache_key = (str(candidate_dir.resolve()), shard_paths, partition_paths)
+    cached = _CANDIDATE_ID_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    if partitions is None:
+        error = _enumeration_failed(
+            "Candidate complete_index partitions are missing, so record IDs "
+            "cannot be enumerated."
+        )
+        _CANDIDATE_ID_CACHE[cache_key] = (None, error)
+        return None, error
+    ids: set[str] = set()
+    if shards is not None:
+        shard_inventory, error = _read_declared_files(candidate_dir, shards, kind="shard")
+        if error is not None:
+            _CANDIDATE_ID_CACHE[cache_key] = (None, error)
+            return None, error
+        assert shard_inventory is not None
+        ids.update(shard_inventory)
+    partition_inventory, error = _read_declared_files(
+        candidate_dir, partitions, kind="partition"
+    )
+    if error is not None:
+        _CANDIDATE_ID_CACHE[cache_key] = (None, error)
+        return None, error
+    assert partition_inventory is not None
+    ids.update(partition_inventory)
+    _CANDIDATE_ID_CACHE[cache_key] = (ids, None)
+    return ids, None
+
+
+def _baseline_record_dates(baseline: dict[str, Any]) -> dict[str, date | None]:
+    """Publish dates for baseline records. Candidate-supplied dates are ignored."""
+    dates: dict[str, date | None] = {}
+    raw_inventory = baseline.get("record_inventory")
+    if isinstance(raw_inventory, dict):
+        for ident, value in raw_inventory.items():
+            if not isinstance(ident, str) or not ident.strip():
+                continue
+            if value is None:
+                dates[ident] = None
+            else:
+                dates[ident] = _parse_published(value)
+        return dates
+    if isinstance(raw_inventory, list):
+        for item in raw_inventory:
+            if isinstance(item, dict):
+                ident = _cve_id(item) or (
+                    item.get("id") if isinstance(item.get("id"), str) else None
+                )
+                published = _parse_published(item.get("published"))
+            elif isinstance(item, (list, tuple)) and item:
+                ident = item[0] if isinstance(item[0], str) else None
+                published = _parse_published(item[1] if len(item) > 1 else None)
+            else:
+                continue
+            if not ident:
+                continue
+            dates[ident] = published
+        return dates
+    records = baseline.get("records")
+    if isinstance(records, list):
+        for record in records:
+            ident = _cve_id(record)
+            if ident is None:
+                continue
+            dates[ident] = _parse_published(
+                record.get("published") if isinstance(record, dict) else None
+            )
+    return dates
+
+
+def _recomputed_shard_set_sha256(
+    catalog_dir: Path,
+    entries: list[dict[str, Any]],
+) -> tuple[str | None, Finding | None]:
+    paths = tuple(_relative_file_path(entry) or "" for entry in entries)
+    cache_key = (str(catalog_dir.resolve()), paths)
+    cached = _SHARD_SET_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    inventory: list[dict[str, str]] = []
+    for rel in paths:
+        if not rel:
+            result = (
+                None,
+                Finding(
+                    "catalog-shard-missing-or-unreadable",
+                    "Candidate shard inventory contains an unreadable path.",
+                ),
+            )
+            _SHARD_SET_CACHE[cache_key] = result
+            return result
+        path = catalog_dir / rel
+        try:
+            digest = hash_bytes(path.read_bytes())
+        except OSError as exc:
+            result = (
+                None,
+                Finding(
+                    "catalog-shard-missing-or-unreadable",
+                    f"Candidate shard {rel} is missing or unreadable: {exc}.",
+                ),
+            )
+            _SHARD_SET_CACHE[cache_key] = result
+            return result
+        inventory.append({"path": rel, "sha256": digest})
+    result = (hash_bytes(json_bytes(inventory)), None)
+    _SHARD_SET_CACHE[cache_key] = result
+    return result
+
+
+def _shard_integrity_findings(
+    candidate: dict[str, Any],
+    candidate_dir: Path | None,
+) -> list[Finding]:
+    """Recompute shard_set_sha256 from the candidate's actual shard files first."""
+    raw = candidate.get("shard_manifest")
+    if not isinstance(raw, list):
+        return []
+    if any(not isinstance(entry, dict) for entry in raw):
+        return [
+            Finding(
+                "catalog-shard-missing-or-unreadable",
+                "Candidate shard inventory contains an unreadable entry.",
+            )
+        ]
+    if candidate_dir is None:
+        return [
+            Finding(
+                "catalog-shard-missing-or-unreadable",
+                "Candidate catalog directory is missing, so shard integrity "
+                "cannot be verified.",
+            )
+        ]
+    digest, error = _recomputed_shard_set_sha256(candidate_dir, raw)
+    if error is not None:
+        return [error]
+    declared = candidate.get("shard_set_sha256")
+    if not isinstance(declared, str) or not declared or digest != declared:
+        return [
+            Finding(
+                "catalog-shard-set-mismatch",
+                "Recomputed shard_set_sha256 from the candidate shard files "
+                "does not match the manifest.",
+            )
+        ]
+    return []
+
+
 def _removed_record_findings(
     baseline: dict[str, Any],
     candidate: dict[str, Any],
     cutoff: date,
+    *,
+    candidate_dir: Path | None = None,
 ) -> list[Finding]:
-    """Quarantine a removed record unless its own published date is < cutoff."""
-    before = _published_date_entries(baseline)
-    after = _published_date_entries(candidate)
-    if before is None or after is None:
-        return []
+    """Quarantine a removed record unless its baseline published date is < cutoff.
+
+    The removed set is baseline IDs minus candidate IDs. Candidate IDs come
+    from shard files and complete_index partitions, never from a manifest
+    field alone. Dates come only from the baseline. A candidate-supplied
+    published_dates list, including a forged date for a dropped record, is
+    ignored. If candidate IDs cannot be enumerated, fail closed.
+    """
+    candidate_ids, error = _candidate_record_ids(candidate, candidate_dir)
+    if error is not None or candidate_ids is None:
+        return [
+            error
+            or _enumeration_failed(
+                "Candidate records cannot be enumerated from shard files and "
+                "complete_index partitions."
+            )
+        ]
+    baseline_dates = _baseline_record_dates(baseline)
     findings: list[Finding] = []
-    removed = Counter(before) - Counter(after)
-    for published, count in removed.items():
-        if count <= 0:
-            continue
+    for ident in sorted(set(baseline_dates) - candidate_ids):
+        published = baseline_dates[ident]
         if published is None:
             findings.append(
                 Finding(
                     "publication-record-undated-removal",
-                    "A removed record has no published date, so it cannot be "
-                    "treated as expired.",
+                    "A removed record has no published date in the baseline, "
+                    "so it cannot be treated as expired.",
                 )
             )
             continue
@@ -623,9 +922,49 @@ def attach_baseline_published_dates(
     return enriched
 
 
+def attach_baseline_record_inventory(
+    manifest: dict[str, Any],
+    catalog_dir: Path,
+) -> dict[str, Any]:
+    """Copy unique CVE IDs and baseline published dates onto the snapshot."""
+    shards = _shard_entries(manifest) or []
+    partitions = _partition_entries(manifest) or []
+    if not shards and not partitions:
+        return manifest
+    inventory: dict[str, date | None] = {}
+    sources = (
+        (shards, "shard", _ids_and_dates_from_shard),
+        (partitions, "partition", _ids_and_dates_from_index),
+    )
+    for entries, kind, reader in sources:
+        for entry in entries:
+            rel = _relative_file_path(entry)
+            if rel is None:
+                continue
+            path = catalog_dir / rel
+            try:
+                _merge_inventory(inventory, reader(path))
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                LOGGER.warning(
+                    "CVE baseline snapshot could not read %s %s: %s",
+                    kind,
+                    path,
+                    exc,
+                )
+    if not inventory:
+        return manifest
+    enriched = dict(manifest)
+    enriched["record_inventory"] = {
+        ident: published.isoformat() if published is not None else None
+        for ident, published in inventory.items()
+    }
+    return enriched
+
+
 def write_baseline_snapshot(catalog_dir: Path, dest: Path) -> Path:
     manifest = _load_object(catalog_dir / "manifest.json", description="baseline manifest")
     snapshot = attach_baseline_published_dates(manifest, catalog_dir)
+    snapshot = attach_baseline_record_inventory(snapshot, catalog_dir)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(
         json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -638,8 +977,13 @@ def catalog_anomalies(
     candidate: dict[str, Any],
     sync_report: dict[str, Any],
     now: datetime | None = None,
+    candidate_dir: Path | None = None,
 ) -> list[Finding]:
     """Return conservative signals that require a person to inspect the refresh."""
+
+    shard_findings = _shard_integrity_findings(candidate, candidate_dir)
+    if shard_findings:
+        return shard_findings
 
     findings: list[Finding] = []
     clock = _aware_utc(now)
@@ -693,7 +1037,13 @@ def catalog_anomalies(
     after_years = _year_totals(candidate)
     window_findings, window_start = _independent_window(baseline, candidate, clock)
     findings.extend(window_findings)
-    findings.extend(_removed_record_findings(baseline, candidate, window_start))
+    # Per-record removal is authoritative: year-missing exemptions and
+    # year-drop thresholds cannot suppress a quarantined record.
+    findings.extend(
+        _removed_record_findings(
+            baseline, candidate, window_start, candidate_dir=candidate_dir
+        )
+    )
     missing_years = sorted(
         year
         for year in set(before_years) - set(after_years)
@@ -967,9 +1317,12 @@ def build_report(
     candidate: dict[str, Any],
     sync_report: dict[str, Any],
     now: datetime | None = None,
+    candidate_dir: Path | None = None,
 ) -> dict[str, Any]:
     clock = _aware_utc(now)
-    anomalies = catalog_anomalies(baseline, candidate, sync_report, now=clock)
+    anomalies = catalog_anomalies(
+        baseline, candidate, sync_report, now=clock, candidate_dir=candidate_dir
+    )
     return {
         "schema_version": SCHEMA_VERSION,
         "checked_at": clock.replace(microsecond=0)
@@ -1064,6 +1417,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument(
+        "--candidate-dir",
+        type=Path,
+        help=(
+            "Catalog directory holding the candidate shard files and "
+            "complete_index partitions. Defaults to the candidate manifest's "
+            "parent when that file is named manifest.json."
+        ),
+    )
     parser.add_argument("--sync-report", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--markdown", type=Path)
@@ -1125,7 +1487,16 @@ def main(argv: list[str] | None = None) -> int:
         sync_report = _load_object(
             args.sync_report, description="synchronization report"
         )
-        report = build_report(baseline, candidate, sync_report, now=clock)
+        candidate_dir = args.candidate_dir
+        if candidate_dir is None and args.candidate.name == "manifest.json":
+            candidate_dir = args.candidate.parent
+        report = build_report(
+            baseline,
+            candidate,
+            sync_report,
+            now=clock,
+            candidate_dir=candidate_dir,
+        )
         if args.start_date:
             extra = _explicit_start_date_finding(
                 args.start_date, _aware_utc(clock), candidate

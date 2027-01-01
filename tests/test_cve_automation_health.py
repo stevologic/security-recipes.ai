@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import gzip
 import json
+import subprocess
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta, timezone
@@ -12,9 +13,11 @@ from unittest.mock import patch
 
 from scripts import check_cve_catalog_update as catalog_guard
 from scripts import check_production_health as production
+from scripts.sync_cve_catalog import hash_bytes, json_bytes
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-REPO_MANIFEST_PATH = REPO_ROOT / "static" / "api" / "cve-catalog" / "manifest.json"
+REPO_CATALOG_DIR = REPO_ROOT / "static" / "api" / "cve-catalog"
+REPO_MANIFEST_PATH = REPO_CATALOG_DIR / "manifest.json"
 DEFAULT_CLOCK = datetime(2026, 7, 17, 9, 0, tzinfo=timezone.utc)
 NEW_YEAR_CLOCK = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
 YEAR_END_CLOCK = datetime(2026, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
@@ -134,6 +137,85 @@ def apply_window(
     payload["scope"] = scope
     payload["catalog_updated_at"] = updated_at or f"{end}T00:00:00Z"
     return payload
+
+
+def attach_removed_record(
+    baseline: dict[str, Any],
+    cve_id: str,
+    published: str | None,
+) -> dict[str, Any]:
+    inventory = dict(baseline.get("record_inventory") or {})
+    inventory[cve_id] = published
+    baseline["record_inventory"] = inventory
+    return baseline
+
+
+def _gzip_jsonl(path: Path, records: list[dict[str, Any]]) -> bytes:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = "".join(json.dumps(record, separators=(",", ":")) + "\n" for record in records)
+    compressed = gzip.compress(payload.encode("utf-8"))
+    path.write_bytes(compressed)
+    return compressed
+
+
+def _gzip_json(path: Path, payload: dict[str, Any]) -> bytes:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    compressed = gzip.compress(json.dumps(payload).encode("utf-8"))
+    path.write_bytes(compressed)
+    return compressed
+
+
+def write_mini_catalog(
+    catalog_dir: Path,
+    shards: dict[str, list[dict[str, Any]]],
+    partitions: dict[str, list[dict[str, Any]]],
+    *,
+    start: str = "2017-01-11",
+    end: str = "2027-01-11",
+    updated_at: str = "2027-01-11T00:00:00Z",
+) -> dict[str, Any]:
+    shard_manifest = []
+    for rel, records in shards.items():
+        payload = _gzip_jsonl(catalog_dir / rel, records)
+        shard_manifest.append(
+            {
+                "path": rel,
+                "records": len(records),
+                "sha256": hash_bytes(payload),
+                "bytes": len(payload),
+            }
+        )
+    partition_entries = []
+    for year, records in partitions.items():
+        rel = f"indexes/{year}.json.gz"
+        payload = _gzip_json(
+            catalog_dir / rel,
+            {"year": year, "records": records},
+        )
+        partition_entries.append(
+            {
+                "path": rel,
+                "records": len(records),
+                "sha256": hash_bytes(payload),
+                "year": year,
+            }
+        )
+    shard_set = hash_bytes(
+        json_bytes([{"path": item["path"], "sha256": item["sha256"]} for item in shard_manifest])
+    )
+    manifest_payload = apply_window(manifest(), start, end, updated_at)
+    manifest_payload["shard_manifest"] = shard_manifest
+    manifest_payload["shard_set_sha256"] = shard_set
+    manifest_payload["complete_index"] = {
+        "format": "published-year-partitions",
+        "partitions": partition_entries,
+        "path": "index.json",
+        "records": sum(len(records) for records in partitions.values()),
+    }
+    (catalog_dir / "manifest.json").write_text(
+        json.dumps(manifest_payload) + "\n", encoding="utf-8"
+    )
+    return manifest_payload
 
 
 def sync_report(
@@ -524,6 +606,37 @@ class CatalogUpdateGuardTests(unittest.TestCase):
             self.assertTrue(report["safe_to_merge"])
             self.assertEqual(report["anomalies"], [])
 
+    def test_baseline_snapshot_captures_record_ids_from_shards_and_indexes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            catalog_dir = Path(tmpdir) / "cve-catalog"
+            write_mini_catalog(
+                catalog_dir,
+                shards={
+                    "shards/2017/0000.jsonl.gz": [
+                        {"cve": "CVE-2017-11111", "published": "2017-01-10"},
+                        {"cve": "CVE-2017-22222", "published": "2017-06-01"},
+                    ]
+                },
+                partitions={
+                    "2017": [
+                        {"cve": "CVE-2017-11111", "published": "2017-01-10"},
+                        {"cve": "CVE-2017-22222", "published": "2017-06-01"},
+                    ]
+                },
+                start="2017-01-10",
+                end="2027-01-10",
+                updated_at="2027-01-10T00:00:00Z",
+            )
+            snapshot_path = Path(tmpdir) / "baseline.json"
+            catalog_guard.write_baseline_snapshot(catalog_dir, snapshot_path)
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                snapshot["record_inventory"]["CVE-2017-11111"], "2017-01-10"
+            )
+            self.assertEqual(
+                snapshot["record_inventory"]["CVE-2017-22222"], "2017-06-01"
+            )
+
     def test_corrupt_year_index_fallback_logs_a_warning(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             catalog_dir = Path(tmpdir) / "cve-catalog"
@@ -603,7 +716,9 @@ class CatalogClockSeamTests(unittest.TestCase):
         baseline = load_repo_manifest()
         candidate = copy.deepcopy(baseline)
         with patch.object(catalog_guard, "utc_now", tracking_clock):
-            catalog_guard.build_report(baseline, candidate, sync_report())
+            catalog_guard.build_report(
+                baseline, candidate, sync_report(), candidate_dir=REPO_CATALOG_DIR
+            )
             with tempfile.TemporaryDirectory() as tmpdir:
                 root = Path(tmpdir)
                 argv = [
@@ -611,6 +726,8 @@ class CatalogClockSeamTests(unittest.TestCase):
                     str(root / "baseline.json"),
                     "--candidate",
                     str(root / "candidate.json"),
+                    "--candidate-dir",
+                    str(REPO_CATALOG_DIR),
                     "--sync-report",
                     str(root / "sync.json"),
                     "--report",
@@ -668,6 +785,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         overlay: bool,
         sync: dict[str, Any] | None = None,
         extra_argv: list[str] | None = None,
+        candidate_dir: Path | None = REPO_CATALOG_DIR,
     ) -> dict[str, Any]:
         payload = sync if sync is not None else sync_report()
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -690,6 +808,8 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 str(report_path),
                 "--fail-on-anomaly",
             ]
+            if candidate_dir is not None:
+                argv.extend(["--candidate-dir", str(candidate_dir)])
             if extra_argv:
                 argv.extend(extra_argv)
             if overlay:
@@ -707,6 +827,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         now: datetime,
         sync: dict[str, Any] | None = None,
         extra_argv: list[str] | None = None,
+        candidate_dir: Path | None = REPO_CATALOG_DIR,
     ) -> dict[str, Any]:
         workflow = self._run_cli(
             baseline,
@@ -715,6 +836,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
             overlay=False,
             sync=sync,
             extra_argv=extra_argv,
+            candidate_dir=candidate_dir,
         )
         manual = self._run_cli(
             baseline,
@@ -723,6 +845,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
             overlay=True,
             sync=sync,
             extra_argv=extra_argv,
+            candidate_dir=candidate_dir,
         )
         self.assertEqual(workflow["safe_to_merge"], manual["safe_to_merge"])
         self.assertEqual(
@@ -730,7 +853,11 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
             [item["code"] for item in manual["anomalies"]],
         )
         library = catalog_guard.build_report(
-            baseline, candidate, sync if sync is not None else sync_report(), now=now
+            baseline,
+            candidate,
+            sync if sync is not None else sync_report(),
+            now=now,
+            candidate_dir=candidate_dir,
         )
         self.assertEqual(library["safe_to_merge"], workflow["safe_to_merge"])
         self.assertEqual(
@@ -738,6 +865,12 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
             [item["code"] for item in workflow["anomalies"]],
         )
         return workflow
+
+    def _real_candidate(self, payload: dict[str, Any]) -> dict[str, Any]:
+        candidate = copy.deepcopy(payload)
+        candidate.pop("published_dates", None)
+        self.assertNotIn("published_dates", candidate)
+        return candidate
 
     def _codes(self, report: dict[str, Any]) -> set[str]:
         return {item["code"] for item in report["anomalies"]}
@@ -794,6 +927,9 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
 
         self.assertFalse(report["safe_to_merge"])
         self.assertIn("catalog-window-start-later-than-derived", codes)
+        self.assertNotIn("catalog-window-end-earlier-than-derived", codes)
+        self.assertNotIn("catalog-window-end-in-the-future", codes)
+        self.assertNotIn("catalog-window-end-unparseable", codes)
         self.assertTrue(
             any(
                 item["code"] == "publication-years-missing" and "2017" in item["message"]
@@ -1028,11 +1164,8 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         bad_candidate = apply_window(
             copy.deepcopy(shape), "2018-03-01", "2028-02-29", "2028-02-29T00:00:00Z"
         )
-        try:
-            safe = self._evaluate(baseline, safe_candidate, FEB29_CLOCK)
-            bad = self._evaluate(baseline, bad_candidate, FEB29_CLOCK)
-        except Exception as exc:  # pragma: no cover - mutant crash path
-            self.fail(f"Feb 29 raised {exc}")
+        safe = self._evaluate(baseline, safe_candidate, FEB29_CLOCK)
+        bad = self._evaluate(baseline, bad_candidate, FEB29_CLOCK)
 
         self.assertTrue(safe["safe_to_merge"])
         self.assertEqual(safe["anomalies"], [])
@@ -1088,46 +1221,144 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertFalse(report["safe_to_merge"])
         self.assertIn("catalog-window-start-later-than-derived", self._codes(report))
 
-    def test_removed_record_is_exempt_only_if_strictly_before_cutoff(self) -> None:
+    def _real_shape_removal(
+        self,
+        published: str | None,
+        cve_id: str = "CVE-2017-0000001",
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
         shape = load_repo_manifest()
         baseline = apply_window(
             copy.deepcopy(shape), "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
         )
-        year_2017 = int(baseline["by_publication_year"]["2017"]["total"])
-        expired = apply_window(
-            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        attach_removed_record(baseline, cve_id, published)
+        candidate = self._real_candidate(
+            apply_window(
+                copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+            )
         )
-        expired["published_dates"] = []
-        expired["by_publication_year"]["2017"]["total"] = year_2017 - 1
-        baseline_expired = copy.deepcopy(baseline)
-        baseline_expired["published_dates"] = ["2017-01-10"]
-        expired_report = self._evaluate(baseline_expired, expired, MIDYEAR_CLOCK)
+        return baseline, candidate
+
+    def test_removed_record_is_exempt_only_if_strictly_before_cutoff(self) -> None:
+        expired_baseline, expired_candidate = self._real_shape_removal("2017-01-10")
+        expired_report = self._evaluate(
+            expired_baseline, expired_candidate, MIDYEAR_CLOCK
+        )
         self.assertTrue(expired_report["safe_to_merge"])
         self.assertEqual(expired_report["anomalies"], [])
 
-        kept = apply_window(
-            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
-        )
-        kept["published_dates"] = []
-        kept["by_publication_year"]["2017"]["total"] = year_2017 - 1
-        baseline_kept = copy.deepcopy(baseline)
-        baseline_kept["published_dates"] = ["2017-01-11"]
-        kept_report = self._evaluate(baseline_kept, kept, MIDYEAR_CLOCK)
+        kept_baseline, kept_candidate = self._real_shape_removal("2017-01-11")
+        kept_report = self._evaluate(kept_baseline, kept_candidate, MIDYEAR_CLOCK)
         self.assertFalse(kept_report["safe_to_merge"])
         self.assertIn("publication-record-not-expired", self._codes(kept_report))
 
-        undated = apply_window(
-            copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+        undated_baseline, undated_candidate = self._real_shape_removal(None)
+        undated_report = self._evaluate(
+            undated_baseline, undated_candidate, MIDYEAR_CLOCK
         )
-        undated["published_dates"] = []
-        undated["by_publication_year"]["2017"]["total"] = year_2017 - 1
-        baseline_undated = copy.deepcopy(baseline)
-        baseline_undated["published_dates"] = [None]
-        undated_report = self._evaluate(baseline_undated, undated, MIDYEAR_CLOCK)
         self.assertFalse(undated_report["safe_to_merge"])
         self.assertIn(
             "publication-record-undated-removal", self._codes(undated_report)
         )
+
+    def test_candidate_forged_date_for_dropped_record_is_ignored(self) -> None:
+        baseline, candidate = self._real_shape_removal("2017-01-11")
+        candidate["published_dates"] = ["2016-01-01"]
+        candidate["record_inventory"] = {"CVE-2017-0000001": "2016-01-01"}
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("publication-record-not-expired", self._codes(report))
+
+    def test_per_record_rule_is_not_exempted_by_year_missing_or_drop(self) -> None:
+        baseline, candidate = self._real_shape_removal("2017-01-11")
+        candidate["by_publication_year"]["2018"]["total"] = max(
+            0, int(candidate["by_publication_year"]["2018"]["total"]) - 50
+        )
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("publication-record-not-expired", self._codes(report))
+        self.assertNotIn("publication-years-missing", self._codes(report))
+        self.assertNotIn("publication-year-drop", self._codes(report))
+
+    def test_candidate_missing_partitions_while_record_removed_quarantines(self) -> None:
+        baseline, candidate = self._real_shape_removal("2017-01-11")
+        candidate.pop("complete_index", None)
+        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("publication-record-enumeration-failed", self._codes(report))
+
+    def test_real_adjacent_day_nightly_is_safe(self) -> None:
+        """0eab1fec (2026-12-31) → live 2027-01-01 is a consecutive-day pair.
+
+        The raw pair also dropped in-window CVE-2026-156147, so this row uses
+        that pair's real candidate files plus only the expired 2016 removals.
+        """
+        old_raw = subprocess.check_output(
+            ["git", "show", "0eab1fec:static/api/cve-catalog/manifest.json"],
+            cwd=REPO_ROOT,
+        )
+        baseline = json.loads(old_raw)
+        index_raw = subprocess.check_output(
+            ["git", "show", "0eab1fec:static/api/cve-catalog/indexes/2016.json.gz"],
+            cwd=REPO_ROOT,
+        )
+        old_2016 = json.loads(gzip.decompress(index_raw))
+        inventory: dict[str, str | None] = {}
+        for record in old_2016.get("records") or []:
+            ident = record.get("cve") if isinstance(record, dict) else None
+            if isinstance(ident, str) and ident:
+                published = record.get("published") if isinstance(record, dict) else None
+                inventory[ident] = (
+                    published[:10]
+                    if isinstance(published, str) and len(published) >= 10
+                    else None
+                )
+        baseline["record_inventory"] = inventory
+        candidate = self._real_candidate(load_repo_manifest())
+        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+        self.assertTrue(report["safe_to_merge"])
+        self.assertEqual(report["anomalies"], [])
+
+    def test_shard_set_mismatch_quarantines_before_other_checks(self) -> None:
+        clock = datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc)
+        baseline = copy.deepcopy(load_repo_manifest())
+        candidate = self._real_candidate(load_repo_manifest())
+        candidate["shard_set_sha256"] = "0" * 64
+        report = self._evaluate(baseline, candidate, clock)
+        self.assertFalse(report["safe_to_merge"])
+        self.assertEqual(self._codes(report), {"catalog-shard-set-mismatch"})
+
+    def test_record_movement_or_duplicate_id_is_not_removal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            catalog_dir = Path(tmpdir) / "cve-catalog"
+            keep_a = {
+                "cve": "CVE-2020-11111",
+                "published": "2020-06-01",
+            }
+            keep_b = {
+                "cve": "CVE-2020-22222",
+                "published": "2020-06-02",
+            }
+            candidate = write_mini_catalog(
+                catalog_dir,
+                shards={
+                    "shards/2020/0000.jsonl.gz": [keep_a, keep_a],
+                    "shards/2020/0001.jsonl.gz": [keep_a, keep_b],
+                },
+                partitions={
+                    "2020": [keep_a, keep_b, keep_b],
+                },
+            )
+            baseline = copy.deepcopy(candidate)
+            attach_removed_record(baseline, "CVE-2020-11111", "2020-06-01")
+            attach_removed_record(baseline, "CVE-2020-22222", "2020-06-02")
+            apply_window(
+                baseline, "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+            )
+            report = self._evaluate(
+                baseline, candidate, MIDYEAR_CLOCK, candidate_dir=catalog_dir
+            )
+            self.assertTrue(report["safe_to_merge"])
+            self.assertEqual(report["anomalies"], [])
 
     def test_explicit_nondefault_start_date_quarantines_manual_cli(self) -> None:
         baseline = copy.deepcopy(self.repo_manifest)
