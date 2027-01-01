@@ -317,6 +317,17 @@ class CveSyncWorkflowTests(unittest.TestCase):
 
         self.assertIn("--run-report", sync_step)
         self.assertIn("cve-sync-report.json", sync_step)
+        self.assertIn(
+            "--record-removals \"$RUNNER_TEMP/cve-record-removals.json\"",
+            sync_step,
+        )
+        self.assertIn(
+            "--record-removals \"$RUNNER_TEMP/cve-record-removals.json\"",
+            safety_step,
+        )
+        self.assertNotIn(
+            "static/api/cve-catalog/cve-record-removals.json", self.workflow
+        )
         self.assertIn("scripts/check_cve_catalog_update.py", safety_step)
         self.assertIn("--fail-on-anomaly", safety_step)
         self.assertNotIn("--now", safety_step)

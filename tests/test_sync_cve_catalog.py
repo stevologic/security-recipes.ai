@@ -404,6 +404,31 @@ class SyncCveCatalogTests(unittest.TestCase):
                 },
             ],
         )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_dir = Path(tmpdir) / "catalog"
+            output_dir.mkdir()
+            sidecar = Path(tmpdir) / "record-removals.json"
+            catalog.write_record_removals_sidecar(
+                sidecar,
+                [{"cve": "CVE-2026-156147", "reason": "rejected", "upstream": "Rejected"}],
+                output_dir=output_dir,
+            )
+            self.assertEqual(
+                json.loads(sidecar.read_text(encoding="utf-8")),
+                [
+                    {
+                        "cve": "CVE-2026-156147",
+                        "reason": "rejected",
+                        "upstream": "Rejected",
+                    }
+                ],
+            )
+            with self.assertRaises(ValueError):
+                catalog.write_record_removals_sidecar(
+                    output_dir / "record-removals.json",
+                    [],
+                    output_dir=output_dir,
+                )
 
     def test_english_description_truncates_at_a_complete_sentence(self) -> None:
         complete_sentence = (

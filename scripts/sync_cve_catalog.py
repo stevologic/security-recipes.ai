@@ -2923,6 +2923,34 @@ def record_removals_for_catalog(
     ]
 
 
+def write_record_removals_sidecar(
+    path: Path,
+    removals: list[dict[str, Any]],
+    *,
+    output_dir: Path,
+    dry_run: bool = False,
+) -> None:
+    """Write removal entries outside the published catalog tree.
+
+    The published manifest contract must stay byte-for-byte unchanged, so this
+    sidecar is never written under ``output_dir``.
+    """
+    dest = path.resolve()
+    root = output_dir.resolve()
+    if dest == root or root in dest.parents:
+        raise ValueError(
+            f"record-removals sidecar {dest} must be outside catalog output "
+            f"directory {root}"
+        )
+    if dry_run:
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(removals, indent=2, sort_keys=True) + "\n"
+    temporary = dest.with_suffix(dest.suffix + ".tmp")
+    temporary.write_text(payload, encoding="utf-8")
+    os.replace(temporary, dest)
+
+
 def apply_markdown_inventory(
     record: dict[str, Any], recipes: list[ExistingRecipe]
 ) -> dict[str, Any]:
@@ -3307,7 +3335,6 @@ def build_outputs(
     source_timestamp_override: str | None = None,
     sources_override: dict[str, Any] | None = None,
     nvd_api_catchup: dict[str, Any] | None = None,
-    record_removals: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[Path, bytes], dict[str, Any]]:
     outputs: dict[Path, bytes] = {}
     index_records: list[dict[str, Any]] = []
@@ -3574,7 +3601,6 @@ def build_outputs(
         "archetypes_asset": archetypes_manifest,
         "shard_set_sha256": shard_set_sha256,
         "shard_manifest": shard_manifest,
-        "record_removals": list(record_removals or []),
     }
     # The audit manifest intentionally carries every source and shard hash and
     # is therefore much larger than the metadata the interactive catalog needs
@@ -4482,6 +4508,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "health checks."
         ),
     )
+    parser.add_argument(
+        "--record-removals",
+        type=Path,
+        help=(
+            "Write non-published removal entries (id, reason, upstream) outside "
+            "the catalog output directory. The safety checker reads this sidecar; "
+            "it is not part of the published manifest contract."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -4773,15 +4808,22 @@ def main(argv: list[str] | None = None) -> int:
             existing=effective_existing,
             presorted=True,
             nvd_api_catchup=api_catchup,
-            record_removals=record_removals_for_catalog(
-                previous_ids, seen_cves, exclusions
-            ),
+        )
+        record_removals = record_removals_for_catalog(
+            previous_ids, seen_cves, exclusions
         )
         sorted_drift = sort_markdown_metadata_drift(markdown_drift)
         enforce_markdown_drift_cap(sorted_drift)
         emit_markdown_drift_warnings(sorted_drift)
         generated_recipe_summary = generated_recipes.reconcile()
     write_summary = write_outputs(output_dir, outputs, dry_run=args.dry_run)
+    if args.record_removals is not None:
+        write_record_removals_sidecar(
+            resolve_path(args.record_removals),
+            record_removals,
+            output_dir=output_dir,
+            dry_run=args.dry_run,
+        )
     enrichment_cache_changed = enrichment_cache.write(dry_run=args.dry_run)
     leftovers = canonical_priority_cve_ids(
         (*enrichment_cache.unprocessed_cves, *enrichment_cache.deferred_priority_cves)

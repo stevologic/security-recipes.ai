@@ -820,6 +820,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         sync: dict[str, Any] | None = None,
         extra_argv: list[str] | None = None,
         candidate_dir: Path | None = REPO_CATALOG_DIR,
+        record_removals_path: Path | None = None,
     ) -> dict[str, Any]:
         payload = sync if sync is not None else sync_report()
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -844,6 +845,8 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
             ]
             if candidate_dir is not None:
                 argv.extend(["--candidate-dir", str(candidate_dir)])
+            if record_removals_path is not None:
+                argv.extend(["--record-removals", str(record_removals_path)])
             if extra_argv:
                 argv.extend(extra_argv)
             if overlay:
@@ -862,43 +865,56 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         sync: dict[str, Any] | None = None,
         extra_argv: list[str] | None = None,
         candidate_dir: Path | None = REPO_CATALOG_DIR,
+        record_removals: list[dict[str, Any]] | None = None,
+        record_removals_path: Path | None = None,
+        omit_sidecar: bool = False,
     ) -> dict[str, Any]:
-        workflow = self._run_cli(
-            baseline,
-            candidate,
-            now=now,
-            overlay=False,
-            sync=sync,
-            extra_argv=extra_argv,
-            candidate_dir=candidate_dir,
-        )
-        manual = self._run_cli(
-            baseline,
-            candidate,
-            now=now,
-            overlay=True,
-            sync=sync,
-            extra_argv=extra_argv,
-            candidate_dir=candidate_dir,
-        )
-        self.assertEqual(workflow["safe_to_merge"], manual["safe_to_merge"])
-        self.assertEqual(
-            [item["code"] for item in workflow["anomalies"]],
-            [item["code"] for item in manual["anomalies"]],
-        )
-        library = catalog_guard.build_report(
-            baseline,
-            candidate,
-            sync if sync is not None else sync_report(),
-            now=now,
-            candidate_dir=candidate_dir,
-        )
-        self.assertEqual(library["safe_to_merge"], workflow["safe_to_merge"])
-        self.assertEqual(
-            [item["code"] for item in library["anomalies"]],
-            [item["code"] for item in workflow["anomalies"]],
-        )
-        return workflow
+        with tempfile.TemporaryDirectory() as sidecar_dir:
+            path = record_removals_path
+            if path is None and not omit_sidecar:
+                path = Path(sidecar_dir) / "record-removals.json"
+                path.write_text(
+                    json.dumps(record_removals or []) + "\n", encoding="utf-8"
+                )
+            workflow = self._run_cli(
+                baseline,
+                candidate,
+                now=now,
+                overlay=False,
+                sync=sync,
+                extra_argv=extra_argv,
+                candidate_dir=candidate_dir,
+                record_removals_path=path,
+            )
+            manual = self._run_cli(
+                baseline,
+                candidate,
+                now=now,
+                overlay=True,
+                sync=sync,
+                extra_argv=extra_argv,
+                candidate_dir=candidate_dir,
+                record_removals_path=path,
+            )
+            self.assertEqual(workflow["safe_to_merge"], manual["safe_to_merge"])
+            self.assertEqual(
+                [item["code"] for item in workflow["anomalies"]],
+                [item["code"] for item in manual["anomalies"]],
+            )
+            library = catalog_guard.build_report(
+                baseline,
+                candidate,
+                sync if sync is not None else sync_report(),
+                now=now,
+                candidate_dir=candidate_dir,
+                record_removals_path=path,
+            )
+            self.assertEqual(library["safe_to_merge"], workflow["safe_to_merge"])
+            self.assertEqual(
+                [item["code"] for item in library["anomalies"]],
+                [item["code"] for item in workflow["anomalies"]],
+            )
+            return workflow
 
     def _real_candidate(self, payload: dict[str, Any]) -> dict[str, Any]:
         candidate = copy.deepcopy(payload)
@@ -1343,10 +1359,15 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.nvd_by_id["CVE-2026-156147"] = rejected
 
         candidate = self._real_candidate(load_repo_manifest())
-        candidate["record_removals"] = removals
+        self.assertNotIn("record_removals", candidate)
         baseline = copy.deepcopy(baseline_manifest)
         baseline["record_inventory"] = dict(inventory)
-        report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
+        report = self._evaluate(
+            baseline,
+            candidate,
+            NEW_YEAR_CLOCK,
+            record_removals_path=fixture / "bf6e93b5" / "record_removals.json",
+        )
         self.assertTrue(report["safe_to_merge"])
         self.assertEqual(report["anomalies"], [])
 
@@ -1391,9 +1412,13 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 quarantined, "2016-12-31", "2026-12-31", "2026-12-31T09:18:04Z"
             )
             mini_candidate = self._real_candidate(mini)
-            mini_candidate["record_removals"] = removals
+            self.assertNotIn("record_removals", mini_candidate)
             bad = self._evaluate(
-                quarantined, mini_candidate, NEW_YEAR_CLOCK, candidate_dir=catalog_dir
+                quarantined,
+                mini_candidate,
+                NEW_YEAR_CLOCK,
+                candidate_dir=catalog_dir,
+                record_removals=removals,
             )
             self.assertFalse(bad["safe_to_merge"])
             self.assertIn("publication-record-not-expired", self._codes(bad))
@@ -1422,15 +1447,19 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 baseline, "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
             )
             candidate = self._real_candidate(candidate)
-            candidate["record_removals"] = [
-                {
-                    "cve": "CVE-2026-156441",
-                    "reason": "rejected",
-                    "upstream": "Rejected",
-                }
-            ]
+            self.assertNotIn("record_removals", candidate)
             report = self._evaluate(
-                baseline, candidate, MIDYEAR_CLOCK, candidate_dir=catalog_dir
+                baseline,
+                candidate,
+                MIDYEAR_CLOCK,
+                candidate_dir=catalog_dir,
+                record_removals=[
+                    {
+                        "cve": "CVE-2026-156441",
+                        "reason": "rejected",
+                        "upstream": "Rejected",
+                    }
+                ],
             )
             self.assertFalse(report["safe_to_merge"])
             self.assertIn("nvd-removal-unconfirmed", self._codes(report))
@@ -1473,9 +1502,13 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                     self.nvd_by_id[ident] = rejected
                 baseline["record_inventory"] = inventory
                 shaped = self._real_candidate(copy.deepcopy(candidate))
-                shaped["record_removals"] = removals
+                self.assertNotIn("record_removals", shaped)
                 return self._evaluate(
-                    baseline, shaped, MIDYEAR_CLOCK, candidate_dir=catalog_dir
+                    baseline,
+                    shaped,
+                    MIDYEAR_CLOCK,
+                    candidate_dir=catalog_dir,
+                    record_removals=removals,
                 )
 
             exact = evaluate_count(cap)
@@ -1506,15 +1539,19 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 "CVE-2018-0000001": "2018-06-01",
             }
             candidate = self._real_candidate(candidate)
-            candidate["record_removals"] = [
-                {
-                    "cve": "CVE-2018-0000001",
-                    "reason": "rejected",
-                    "upstream": "Rejected",
-                }
-            ]
+            self.assertNotIn("record_removals", candidate)
             report = self._evaluate(
-                baseline, candidate, MIDYEAR_CLOCK, candidate_dir=catalog_dir
+                baseline,
+                candidate,
+                MIDYEAR_CLOCK,
+                candidate_dir=catalog_dir,
+                record_removals=[
+                    {
+                        "cve": "CVE-2018-0000001",
+                        "reason": "rejected",
+                        "upstream": "Rejected",
+                    }
+                ],
             )
             self.assertFalse(report["safe_to_merge"])
             self.assertIn("nvd-lookup-failed", self._codes(report))
@@ -1542,15 +1579,19 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 "CVE-2018-0000001": "2018-06-01",
             }
             candidate = self._real_candidate(candidate)
-            candidate["record_removals"] = [
-                {
-                    "cve": "CVE-2018-0000001",
-                    "reason": "rescored-below-metric-policy",
-                    "upstream": 3.3,
-                }
-            ]
+            self.assertNotIn("record_removals", candidate)
             report = self._evaluate(
-                baseline, candidate, MIDYEAR_CLOCK, candidate_dir=catalog_dir
+                baseline,
+                candidate,
+                MIDYEAR_CLOCK,
+                candidate_dir=catalog_dir,
+                record_removals=[
+                    {
+                        "cve": "CVE-2018-0000001",
+                        "reason": "rescored-below-metric-policy",
+                        "upstream": 3.3,
+                    }
+                ],
             )
             self.assertTrue(report["safe_to_merge"])
             self.assertEqual(report["anomalies"], [])
@@ -1578,15 +1619,19 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 "CVE-2018-0000001": "2018-06-01",
             }
             candidate = self._real_candidate(candidate)
-            candidate["record_removals"] = [
-                {
-                    "cve": "CVE-2018-0000001",
-                    "reason": "rescored-below-metric-policy",
-                    "upstream": 3.3,
-                }
-            ]
+            self.assertNotIn("record_removals", candidate)
             report = self._evaluate(
-                baseline, candidate, MIDYEAR_CLOCK, candidate_dir=catalog_dir
+                baseline,
+                candidate,
+                MIDYEAR_CLOCK,
+                candidate_dir=catalog_dir,
+                record_removals=[
+                    {
+                        "cve": "CVE-2018-0000001",
+                        "reason": "rescored-below-metric-policy",
+                        "upstream": 3.3,
+                    }
+                ],
             )
             self.assertFalse(report["safe_to_merge"])
             self.assertIn("nvd-removal-unconfirmed", self._codes(report))
@@ -1616,15 +1661,19 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 "CVE-2018-0000001": "2018-06-01",
             }
             candidate = self._real_candidate(candidate)
-            candidate["record_removals"] = [
-                {
-                    "cve": "CVE-2018-0000001",
-                    "reason": "published-out-of-window",
-                    "upstream": "2002-12-31",
-                }
-            ]
+            self.assertNotIn("record_removals", candidate)
             report = self._evaluate(
-                baseline, candidate, MIDYEAR_CLOCK, candidate_dir=catalog_dir
+                baseline,
+                candidate,
+                MIDYEAR_CLOCK,
+                candidate_dir=catalog_dir,
+                record_removals=[
+                    {
+                        "cve": "CVE-2018-0000001",
+                        "reason": "published-out-of-window",
+                        "upstream": "2002-12-31",
+                    }
+                ],
             )
             self.assertTrue(report["safe_to_merge"])
             self.assertEqual(report["anomalies"], [])
@@ -1636,6 +1685,15 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
         self.assertFalse(report["safe_to_merge"])
         self.assertIn("baseline-inventory-missing", self._codes(report))
+
+    def test_missing_sidecar_with_in_window_removal_quarantines(self) -> None:
+        baseline, candidate = self._real_shape_removal("2017-01-11")
+        self.assertNotIn("record_removals", candidate)
+        report = self._evaluate(
+            baseline, candidate, MIDYEAR_CLOCK, omit_sidecar=True
+        )
+        self.assertFalse(report["safe_to_merge"])
+        self.assertIn("removal-sidecar-missing", self._codes(report))
 
     def test_shard_set_mismatch_quarantines_before_other_checks(self) -> None:
         clock = datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc)

@@ -886,10 +886,15 @@ def _inventory_present(baseline: dict[str, Any]) -> bool:
     return isinstance(raw, (dict, list))
 
 
-def _candidate_removal_entries(candidate: dict[str, Any]) -> list[dict[str, str]]:
-    raw = candidate.get("record_removals")
-    if not isinstance(raw, list):
-        return []
+def _sidecar_missing_finding(detail: str) -> Finding:
+    return Finding(
+        "removal-sidecar-missing",
+        "Removal sidecar is missing or unreadable, so in-window removals "
+        f"cannot be verified. {detail}",
+    )
+
+
+def _removal_sidecar_entries(raw: list[Any]) -> list[dict[str, str]]:
     entries: list[dict[str, str]] = []
     for item in raw:
         if not isinstance(item, dict):
@@ -904,12 +909,28 @@ def _candidate_removal_entries(candidate: dict[str, Any]) -> list[dict[str, str]
     return entries
 
 
+def _load_removal_sidecar(
+    path: Path | None,
+) -> tuple[list[dict[str, str]] | None, Finding | None]:
+    """Load generator removal entries. Never read them from the candidate manifest."""
+    if path is None:
+        return None, _sidecar_missing_finding("No --record-removals path was provided.")
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return None, _sidecar_missing_finding(f"{path}: {exc}.")
+    if not isinstance(payload, list):
+        return None, _sidecar_missing_finding(f"{path} is not a JSON array.")
+    return _removal_sidecar_entries(payload), None
+
+
 def _removed_record_findings(
     baseline: dict[str, Any],
     candidate: dict[str, Any],
     cutoff: date,
     *,
     candidate_dir: Path | None = None,
+    record_removals_path: Path | None = None,
 ) -> list[Finding]:
     """Quarantine a removed record unless it expired or NVD confirms the reason.
 
@@ -918,9 +939,11 @@ def _removed_record_findings(
     field alone. Dates come only from the baseline. A candidate-supplied
     published_dates list, including a forged date for a dropped record, is
     ignored. If candidate IDs cannot be enumerated, fail closed. In-window
-    removals need a generator entry whose reason is confirmed by an
-    independent NVD CVE API 2.0 cveId lookup, never by the candidate's
-    upstream value. Verification is capped; NVD failures fail closed.
+    removals need a generator sidecar entry whose reason is confirmed by an
+    independent NVD CVE API 2.0 cveId lookup, never by the sidecar's
+    upstream value or any candidate manifest field. A missing sidecar
+    quarantines when in-window removals exist. Verification is capped;
+    NVD failures fail closed.
     """
     if not _inventory_present(baseline):
         return [
@@ -941,20 +964,6 @@ def _removed_record_findings(
         ]
     baseline_dates = _baseline_record_dates(baseline)
     findings: list[Finding] = []
-    entries_by_id: dict[str, dict[str, str]] = {}
-    for entry in _candidate_removal_entries(candidate):
-        ident = entry["cve"]
-        if ident in candidate_ids or ident not in baseline_dates:
-            findings.append(
-                Finding(
-                    "removal-forged",
-                    f"Candidate removal entry for {ident} is forged because "
-                    "the record is still in the candidate shards or is not "
-                    "in the baseline.",
-                )
-            )
-            continue
-        entries_by_id[ident] = entry
     in_window: list[str] = []
     for ident in sorted(set(baseline_dates) - candidate_ids):
         published = baseline_dates[ident]
@@ -970,6 +979,27 @@ def _removed_record_findings(
         if _record_published_expired(published, cutoff):
             continue
         in_window.append(ident)
+    sidecar_entries, sidecar_error = _load_removal_sidecar(record_removals_path)
+    if sidecar_error is not None:
+        if in_window:
+            findings.append(sidecar_error)
+            return findings
+        sidecar_entries = []
+    assert sidecar_entries is not None
+    entries_by_id: dict[str, dict[str, str]] = {}
+    for entry in sidecar_entries:
+        ident = entry["cve"]
+        if ident in candidate_ids or ident not in baseline_dates:
+            findings.append(
+                Finding(
+                    "removal-forged",
+                    f"Removal entry for {ident} is forged because "
+                    "the record is still in the candidate shards or is not "
+                    "in the baseline.",
+                )
+            )
+            continue
+        entries_by_id[ident] = entry
     if len(in_window) > REMOVAL_VERIFICATION_CAP:
         findings.append(
             Finding(
@@ -1006,7 +1036,7 @@ def _removed_record_findings(
             findings.append(
                 Finding(
                     "nvd-removal-unconfirmed",
-                    "NVD did not confirm candidate removal reason "
+                    "NVD did not confirm removal reason "
                     f"{entry['reason']!r} for {ident}.",
                 )
             )
@@ -1156,6 +1186,7 @@ def catalog_anomalies(
     sync_report: dict[str, Any],
     now: datetime | None = None,
     candidate_dir: Path | None = None,
+    record_removals_path: Path | None = None,
 ) -> list[Finding]:
     """Return conservative signals that require a person to inspect the refresh."""
 
@@ -1219,7 +1250,11 @@ def catalog_anomalies(
     # year-drop thresholds cannot suppress a quarantined record.
     findings.extend(
         _removed_record_findings(
-            baseline, candidate, window_start, candidate_dir=candidate_dir
+            baseline,
+            candidate,
+            window_start,
+            candidate_dir=candidate_dir,
+            record_removals_path=record_removals_path,
         )
     )
     missing_years = sorted(
@@ -1496,10 +1531,16 @@ def build_report(
     sync_report: dict[str, Any],
     now: datetime | None = None,
     candidate_dir: Path | None = None,
+    record_removals_path: Path | None = None,
 ) -> dict[str, Any]:
     clock = _aware_utc(now)
     anomalies = catalog_anomalies(
-        baseline, candidate, sync_report, now=clock, candidate_dir=candidate_dir
+        baseline,
+        candidate,
+        sync_report,
+        now=clock,
+        candidate_dir=candidate_dir,
+        record_removals_path=record_removals_path,
     )
     return {
         "schema_version": SCHEMA_VERSION,
@@ -1604,6 +1645,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "parent when that file is named manifest.json."
         ),
     )
+    parser.add_argument(
+        "--record-removals",
+        type=Path,
+        help=(
+            "Non-published sidecar of generator removal entries (id, reason, "
+            "upstream). Never taken from the candidate manifest."
+        ),
+    )
     parser.add_argument("--sync-report", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--markdown", type=Path)
@@ -1674,6 +1723,7 @@ def main(argv: list[str] | None = None) -> int:
             sync_report,
             now=clock,
             candidate_dir=candidate_dir,
+            record_removals_path=args.record_removals,
         )
         if args.start_date:
             extra = _explicit_start_date_finding(
