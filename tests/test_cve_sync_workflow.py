@@ -116,8 +116,10 @@ class CveSyncWorkflowTests(unittest.TestCase):
             "Synchronize and optionally enrich exact rolling ten-year catalog"
         )
         self.assertIn("NVD_API_KEY: ${{ secrets.NVD_API_KEY }}", sync_step)
+        safety_step = self.step("Quarantine suspicious catalog deltas")
+        self.assertIn("NVD_API_KEY: ${{ secrets.NVD_API_KEY }}", safety_step)
         self.assertEqual(
-            self.workflow.count("NVD_API_KEY: ${{ secrets.NVD_API_KEY }}"), 1
+            self.workflow.count("NVD_API_KEY: ${{ secrets.NVD_API_KEY }}"), 2
         )
         self.assertNotIn("NVD_API_KEY", self.workflow.split("steps:", 1)[0])
         self.assertNotIn("if: ${{ secrets.NVD_API_KEY", self.workflow)
@@ -315,8 +317,20 @@ class CveSyncWorkflowTests(unittest.TestCase):
 
         self.assertIn("--run-report", sync_step)
         self.assertIn("cve-sync-report.json", sync_step)
+        self.assertIn(
+            "--record-removals \"$RUNNER_TEMP/cve-record-removals.json\"",
+            sync_step,
+        )
+        self.assertIn(
+            "--record-removals \"$RUNNER_TEMP/cve-record-removals.json\"",
+            safety_step,
+        )
+        self.assertNotIn(
+            "static/api/cve-catalog/cve-record-removals.json", self.workflow
+        )
         self.assertIn("scripts/check_cve_catalog_update.py", safety_step)
         self.assertIn("--fail-on-anomaly", safety_step)
+        self.assertNotIn("--now", safety_step)
         self.assertRegex(safety_step, r"(?m)^\s*continue-on-error:\s*true\s*$")
         self.assertLess(
             self.workflow.index("Synchronize and optionally enrich"),
