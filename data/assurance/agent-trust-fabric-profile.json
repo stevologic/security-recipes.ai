@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-15",
+  "last_reviewed": "2026-12-31",
   "intent": "Create an enterprise Agent Trust Fabric profile for SecurityRecipes that turns identity, behavior, context, least-privilege scope, telemetry, containment, source freshness, and buyer proof into one deterministic trust verdict before an agent retrieves secure context, invokes MCP tools, delegates, writes memory, or performs high-impact actions.",
   "positioning": {
     "buyer": "AI platform, product security, CISO, GRC, model-risk, SOC, procurement-security, and acquisition diligence teams",
     "category": "Agentic AI zero-trust decision fabric",
     "enterprise_promise": "SecurityRecipes can answer the board-level question 'which agents can we trust right now?' with generated evidence, source hashes, runtime decisions, and MCP tools instead of narrative policy.",
-    "why_now": "2026 agent deployments are moving from pilots to autonomous action. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2 and the Agent Control Standard add the runtime-hook requirement: an Observed Agent must pause at a pre-execution hook such as toolCallRequest and honor a Guardian disposition before the action takes effect. CISA's December 11, 2026 revision of Careful Adoption of Agentic AI Services defines the system's harness, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral defense-in-depth case study. Unique short-lived sender-constrained credentials and a pre-execution hook are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, the agent can write its own logs, a production-looking run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence, or the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface."
+    "why_now": "2026 agent deployments are moving from pilots to autonomous action. NIST's October 27, 2026 design tenets, drawn from NCCoE comments and stakeholder engagement, require cryptographically verifiable identities distinct from humans and service accounts, attenuated sub-agent delegation, zero standing privilege, short-lived audience-specific grants, signed mandate statements, architectural separation of policy from reasoning, deterministic access decisions, consent-fatigue-aware HITL thresholds, continuous monitoring, and independent append-only evidence. OWASP's November 10, 2026 Securing Agentic Applications V2 and the Agent Control Standard add the runtime-hook requirement: an Observed Agent must pause at a pre-execution hook such as toolCallRequest and honor a Guardian disposition before the action takes effect. CISA's December 11, 2026 revision of Careful Adoption of Agentic AI Services defines the system's harness, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral defense-in-depth case study. OWASP's December 11, 2026 GenAI Data Security Best Practices v2.0 Part 4 adds architectural patterns for agent identity, credential management, memory isolation, delegation, tool sandboxing, human oversight, and secure data exchange. Unique short-lived sender-constrained credentials, a pre-execution hook, and a governed harness are necessary but not sufficient when a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, the agent can write its own logs, a production-looking run presents observe-only, post-execution, fail-open, documentation-only, or model-side hook evidence, the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface, declared memory is shared or unscoped across principals, or a downstream hop evaluates authorization against the intermediate agent's service identity instead of the originating user."
   },
   "source_references": [
     {
@@ -145,6 +145,15 @@
       "why_it_matters": "ACS defines how an Observed Agent exposes middleware hooks to a separate Guardian that returns allow, deny, modify, ask, or defer before the action executes. toolCallRequest fires after a tool call is parsed and before it is dispatched; observe-only, post-execution, fail-open, documentation-only, or model-side hooks are not that enforcement point."
     },
     {
+      "id": "owasp-genai-data-security-v2-part4-2026",
+      "name": "GenAI Data Security Best Practices v2.0 – Part 4",
+      "publisher": "OWASP GenAI Security Project",
+      "published": "2026-12-11",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/",
+      "source_class": "industry_guidance",
+      "why_it_matters": "December 11, 2026 OWASP Part 4 (Agentic AI, Tools, Plugins and MCP) names architectural patterns and tiered controls for agent identity, credential management, memory isolation, delegation, tool sandboxing, human oversight, and secure data exchange. A unique credential, pre-execution hook, and governed harness are not enough when declared memory is shared or unscoped across principals, or when a downstream hop evaluates authorization against the intermediate agent's service identity instead of the originating user."
+    },
+    {
       "id": "cisa-careful-adoption-agentic-ai-2026",
       "name": "Careful Adoption of Agentic AI Services",
       "publisher": "CISA, ASD's ACSC, NSA, and international partners",
@@ -254,7 +263,7 @@
       "id": "identity",
       "title": "Verifiable Agent Identity",
       "weight": 20,
-      "question": "Who is the agent, which unique delegated identity is it using, and is that identity a shared human credential, static token, unconstrained bearer, standing privilege, unattenuated sub-agent grant, model-driven access decision, or local user-account impersonation?",
+      "question": "Who is the agent, which unique delegated identity is it using, and is that identity a shared human credential, static token, unconstrained bearer, standing privilege, unattenuated sub-agent grant, model-driven access decision, local user-account impersonation, or a downstream hop that substitutes the agent's service identity for originating-user authorization?",
       "required_evidence": [
         "agent_identity_ledger",
         "agentic_entitlement_review_pack",
@@ -277,7 +286,8 @@
         "local_user_account_impersonation",
         "unattenuated_subagent_delegation",
         "standing_privilege",
-        "model_driven_access_grant"
+        "model_driven_access_grant",
+        "agent_service_identity_delegation"
       ]
     },
     {
@@ -324,7 +334,8 @@
         "egress_denied",
         "production_write_without_approval",
         "standing_privilege",
-        "unattenuated_subagent_delegation"
+        "unattenuated_subagent_delegation",
+        "agent_service_identity_delegation"
       ]
     },
     {
@@ -360,7 +371,7 @@
       "id": "data-boundary",
       "title": "Context Output and Egress Governance",
       "weight": 12,
-      "question": "What is the agent serving or sending outside the trust boundary?",
+      "question": "What is the agent serving or sending outside the trust boundary, and is declared memory isolated per principal rather than shared or unscoped?",
       "required_evidence": [
         "context_egress_boundary_pack",
         "agentic_run_receipt_pack",
@@ -375,7 +386,9 @@
         "secret_egress",
         "cross_tenant_context_access",
         "public_corpus_write",
-        "zero_data_retention_gap"
+        "zero_data_retention_gap",
+        "shared_memory_isolation",
+        "unscoped_memory_isolation"
       ]
     },
     {
@@ -442,7 +455,7 @@
         "write_scoped_branch",
         "request_step_up"
       ],
-      "promotion_gate": "Action runtime, authorization, egress, telemetry, approval, and receipt evidence are bound to the run, the agent credential is sender-constrained to its identity anchor, standing privilege is absent, any sub-agent grant is attenuated below the parent scope, a declared runtime hook is a pre-execution enforcement point such as toolCallRequest rather than observe-only, post-execution, fail-open, documentation-only, or model-side evidence, and a declared harness is a governed control layer rather than unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface."
+      "promotion_gate": "Action runtime, authorization, egress, telemetry, approval, and receipt evidence are bound to the run, the agent credential is sender-constrained to its identity anchor, standing privilege is absent, any sub-agent grant is attenuated below the parent scope, a declared runtime hook is a pre-execution enforcement point such as toolCallRequest rather than observe-only, post-execution, fail-open, documentation-only, or model-side evidence, a declared harness is a governed control layer rather than unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface, declared memory is isolated per principal rather than shared or unscoped, and a declared delegation hop evaluates authorization against the originating user rather than the intermediate agent's service identity."
     },
     {
       "id": "principal",
@@ -483,7 +496,9 @@
       "agent retains standing privilege while idle instead of a just-in-time task-scoped grant",
       "access grant is determined by the reasoning model instead of a separated deterministic policy engine",
       "declared runtime hook is observe-only, post-execution, fail-open, documentation-only, model-side, or otherwise not a pre-execution enforcement point",
-      "declared harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface without a customer/provider control split"
+      "declared harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface without a customer/provider control split",
+      "declared memory is shared, unscoped, global, or otherwise not isolated per principal",
+      "declared delegation hop evaluates authorization against the intermediate agent's service identity instead of the originating user"
     ],
     "kill_when": [
       "token passthrough is observed",
