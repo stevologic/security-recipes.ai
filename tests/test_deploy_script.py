@@ -1,13 +1,17 @@
 from __future__ import annotations
 
+import contextlib
+import http.client
 import json
 import os
 import shutil
+import socket
 import stat
 import subprocess
 import tempfile
 import time
 import unittest
+from collections.abc import Iterator
 from pathlib import Path
 
 
@@ -42,6 +46,218 @@ def bash_binary() -> str | None:
 
 
 BASH = bash_binary()
+NGINX_RUNTIME_IMAGE = "nginx:1.31-alpine"
+SERVER_ABSOLUTE_REDIRECT_OFF = "    absolute_redirect off;\n"
+SERVER_ABSOLUTE_REDIRECT_ON = "    absolute_redirect on;\n"
+MCP_TRAILING_SLASH_LOCATION = "    location = /mcp/ {\n        return 307 /mcp$is_args$args;\n    }"
+MCP_TRAILING_SLASH_LOCATION_ABSOLUTE_ON = (
+    "    location = /mcp/ {\n        absolute_redirect on;\n        return 307 /mcp$is_args$args;\n    }"
+)
+MCP_SLASH_REDIRECT_CASES = (
+    ("GET", "/mcp/", "/mcp"),
+    ("HEAD", "/mcp/", "/mcp"),
+    ("POST", "/mcp/", "/mcp"),
+    ("GET", "/mcp/?a=1&b=2", "/mcp?a=1&b=2"),
+    ("HEAD", "/mcp/?a=1&b=2", "/mcp?a=1&b=2"),
+    ("POST", "/mcp/?a=1&b=2", "/mcp?a=1&b=2"),
+)
+
+
+def docker_binary() -> str | None:
+    docker = shutil.which("docker")
+    if not docker:
+        return None
+    probe = subprocess.run(
+        [docker, "version"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        check=False,
+    )
+    if probe.returncode != 0:
+        return None
+    return docker
+
+
+def _free_loopback_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.bind(("127.0.0.1", 0))
+        return int(probe.getsockname()[1])
+
+
+def _wait_for_nginx_http(
+    port: int, *, process: subprocess.Popen[bytes] | None = None, timeout: float = 8.0
+) -> None:
+    deadline = time.monotonic() + timeout
+    last_error: Exception | None = None
+    while time.monotonic() < deadline:
+        if process is not None and process.poll() is not None:
+            raise RuntimeError(f"nginx exited before accepting connections (code {process.returncode})")
+        try:
+            _mcp_redirect_response(port, "HEAD", "/")
+            return
+        except (OSError, http.client.HTTPException) as exc:
+            last_error = exc
+            time.sleep(0.05)
+    raise TimeoutError(f"nginx did not answer HTTP on 127.0.0.1:{port}") from last_error
+
+
+def _mcp_redirect_response(port: int, method: str, path: str) -> tuple[int, str]:
+    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+    try:
+        connection.request(method, path, headers={"Host": "security-recipes.test"})
+        response = connection.getresponse()
+        location = response.getheader("Location") or ""
+        response.read()
+        return response.status, location
+    finally:
+        connection.close()
+
+
+def _render_site_config(source: str, *, listen_port: int | None, cache_dir: Path | None) -> str:
+    rendered = source.replace("${MCP_UPSTREAM}", "mcp-server")
+    if listen_port is not None:
+        rendered = rendered.replace("listen       80;", f"listen       127.0.0.1:{listen_port};")
+        rendered = rendered.replace("listen  [::]:80;", "# IPv6 listen disabled for unprivileged test")
+    if cache_dir is not None:
+        rendered = rendered.replace("/var/cache/nginx/cve-landing", str(cache_dir))
+    return rendered
+
+
+@contextlib.contextmanager
+def _serving_host_nginx(site_source: str) -> Iterator[int]:
+    nginx = shutil.which("nginx")
+    if not nginx:
+        raise unittest.SkipTest("nginx is not installed")
+
+    port = _free_loopback_port()
+    with tempfile.TemporaryDirectory(prefix="nginx-mcp-redirect-") as raw:
+        prefix = Path(raw)
+        cache_dir = prefix / "cache"
+        temp_dir = prefix / "tmp"
+        cache_dir.mkdir()
+        temp_dir.mkdir()
+        site_path = prefix / "site.conf"
+        site_path.write_text(
+            _render_site_config(site_source, listen_port=port, cache_dir=cache_dir),
+            encoding="utf-8",
+        )
+        conf_path = prefix / "nginx.conf"
+        conf_path.write_text(
+            "\n".join(
+                [
+                    f"pid {prefix / 'nginx.pid'};",
+                    f"error_log {prefix / 'error.log'} info;",
+                    "worker_processes 1;",
+                    "daemon off;",
+                    "events { worker_connections 32; }",
+                    "http {",
+                    f"    client_body_temp_path {temp_dir / 'client_body'};",
+                    f"    proxy_temp_path {temp_dir / 'proxy'};",
+                    f"    fastcgi_temp_path {temp_dir / 'fastcgi'};",
+                    f"    uwsgi_temp_path {temp_dir / 'uwsgi'};",
+                    f"    scgi_temp_path {temp_dir / 'scgi'};",
+                    f"    access_log {prefix / 'access.log'};",
+                    f"    include {site_path};",
+                    "}",
+                    "",
+                ]
+            ),
+            encoding="utf-8",
+        )
+        process = subprocess.Popen(
+            [nginx, "-c", str(conf_path), "-p", str(prefix)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        try:
+            try:
+                _wait_for_nginx_http(port, process=process)
+            except Exception as exc:
+                error_log = prefix / "error.log"
+                extra = error_log.read_text(encoding="utf-8") if error_log.exists() else ""
+                raise RuntimeError(f"{exc}\n{extra}") from exc
+            yield port
+        finally:
+            process.terminate()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=5)
+
+
+@contextlib.contextmanager
+def _serving_docker_nginx(site_source: str) -> Iterator[int]:
+    docker = docker_binary()
+    if not docker:
+        raise unittest.SkipTest("Docker is not available")
+
+    name = f"sr-nginx-mcp-{os.getpid()}-{time.time_ns()}"
+    with tempfile.TemporaryDirectory(prefix="nginx-mcp-redirect-") as raw:
+        conf_path = Path(raw) / "default.conf"
+        conf_path.write_text(
+            _render_site_config(site_source, listen_port=None, cache_dir=None),
+            encoding="utf-8",
+        )
+        run = subprocess.run(
+            [
+                docker,
+                "run",
+                "--detach",
+                "--name",
+                name,
+                "--publish",
+                "127.0.0.1::80",
+                "--volume",
+                f"{conf_path}:/etc/nginx/conf.d/default.conf:ro",
+                NGINX_RUNTIME_IMAGE,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+        if run.returncode != 0:
+            raise RuntimeError(f"docker run {NGINX_RUNTIME_IMAGE} failed: {run.stderr}")
+        try:
+            inspect = subprocess.run(
+                [
+                    docker,
+                    "inspect",
+                    "--format",
+                    '{{(index (index .NetworkSettings.Ports "80/tcp") 0).HostPort}}',
+                    name,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=True,
+            )
+            port = int(inspect.stdout.strip())
+            _wait_for_nginx_http(port, timeout=20.0)
+            yield port
+        finally:
+            subprocess.run(
+                [docker, "rm", "--force", name],
+                capture_output=True,
+                text=True,
+                timeout=20,
+                check=False,
+            )
+
+
+@contextlib.contextmanager
+def serving_nginx(site_source: str) -> Iterator[int]:
+    if shutil.which("nginx"):
+        with _serving_host_nginx(site_source) as port:
+            yield port
+            return
+    if docker_binary():
+        with _serving_docker_nginx(site_source) as port:
+            yield port
+            return
+    raise unittest.SkipTest("nginx is not installed and Docker is unavailable")
 
 
 class DeployScriptStaticTests(unittest.TestCase):
@@ -185,7 +401,6 @@ class DeployScriptStaticTests(unittest.TestCase):
         mcp_server = (ROOT / "mcp_server.py").read_text(encoding="utf-8")
         mcp_block = nginx[nginx.index("# Hosted MCP endpoint") : nginx.index("# Public, revision-pinned exact lookup.")]
 
-        self.assertIn("absolute_redirect off", nginx)
         self.assertIn("map $http_x_forwarded_proto $mcp_forwarded_proto", nginx)
         self.assertIn("location = /mcp/", mcp_block)
         self.assertIn("return 307 /mcp$is_args$args", mcp_block)
@@ -193,6 +408,38 @@ class DeployScriptStaticTests(unittest.TestCase):
         self.assertNotIn("proxy_set_header X-Forwarded-Proto $scheme", mcp_block)
         self.assertIn('"proxy_headers": True', mcp_server)
         self.assertIn('"forwarded_allow_ips": "*"', mcp_server)
+
+    def _assert_relative_mcp_slash_redirect(self, port: int) -> None:
+        for method, path, location in MCP_SLASH_REDIRECT_CASES:
+            status, actual = _mcp_redirect_response(port, method, path)
+            self.assertEqual(status, 307, f"{method} {path} -> {status} {actual}")
+            self.assertEqual(actual, location, f"{method} {path} -> {status} {actual}")
+
+    def test_mcp_trailing_slash_redirect_returns_relative_307(self) -> None:
+        source = NGINX_CONFIG.read_text(encoding="utf-8")
+        self.assertIn(SERVER_ABSOLUTE_REDIRECT_OFF, source)
+        self.assertIn(MCP_TRAILING_SLASH_LOCATION, source)
+
+        with serving_nginx(source) as port:
+            self._assert_relative_mcp_slash_redirect(port)
+
+        mutants = {
+            "server absolute_redirect on": source.replace(
+                SERVER_ABSOLUTE_REDIRECT_OFF, SERVER_ABSOLUTE_REDIRECT_ON, 1
+            ),
+            "deleted server absolute_redirect off": source.replace(SERVER_ABSOLUTE_REDIRECT_OFF, "", 1),
+            "location absolute_redirect on": source.replace(
+                MCP_TRAILING_SLASH_LOCATION,
+                MCP_TRAILING_SLASH_LOCATION_ABSOLUTE_ON,
+                1,
+            ),
+        }
+        for label, mutant in mutants.items():
+            with self.subTest(mutant=label):
+                self.assertNotEqual(mutant, source)
+                with serving_nginx(mutant) as port:
+                    with self.assertRaises(AssertionError):
+                        self._assert_relative_mcp_slash_redirect(port)
 
     def test_compose_bounds_logs_and_health_checks_the_edge(self) -> None:
         compose = COMPOSE_FILE.read_text(encoding="utf-8")
