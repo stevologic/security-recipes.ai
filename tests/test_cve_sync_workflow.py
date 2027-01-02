@@ -292,10 +292,15 @@ class CveSyncWorkflowTests(unittest.TestCase):
             "tests.test_sync_cve_catalog",
             "tests.test_cve_recipe_catalog",
             "tests.test_cve_sync_workflow",
+            "tests.test_cve_automation_health",
         )
         for module in expected_modules:
             with self.subTest(module=module):
                 self.assertIn(module, unit_step)
+        self.assertLess(
+            self.workflow.index("Run catalog unit tests"),
+            self.workflow.index("Open or refresh catalog pull request"),
+        )
 
     def test_baseline_snapshot_preserves_start_year_index_dates(self) -> None:
         preserve_step = self.step("Preserve baseline catalog manifest")
