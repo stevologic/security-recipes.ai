@@ -167,6 +167,18 @@ class DeployScriptStaticTests(unittest.TestCase):
             compose,
         )
         self.assertIn("live_mcp_upstream()", deploy)
+        live_mcp = deploy[
+            deploy.index(
+                "# Staging shares the active production MCP"
+            ) : deploy.index("\nmcp_service_revision()")
+        ]
+        self.assertIn(
+            "Fall back to the transitional singleton when the live",
+            live_mcp,
+        )
+        self.assertIn("slot's MCP_UPSTREAM is empty or absent", live_mcp)
+        self.assertIn("mcp-server-blue|mcp-server-green|mcp-server", live_mcp)
+        self.assertNotIn("mcp_service_for_slot", live_mcp)
         self.assertNotIn(
             'SECURITY_RECIPES_DEV_MCP_UPSTREAM="mcp-server"',
             deploy,
@@ -884,8 +896,8 @@ fi
 if [[ "${1:-}" == "inspect" ]]; then
   if [[ "$*" == *".Config.Env"* ]]; then
     case "${@: -1}" in
-      blue-id) printf 'MCP_UPSTREAM=%s\n' "${FAKE_BLUE_MCP_UPSTREAM:-mcp-server-blue}" ;;
-      green-id) printf 'MCP_UPSTREAM=%s\n' "${FAKE_GREEN_MCP_UPSTREAM:-mcp-server-green}" ;;
+      blue-id) printf 'MCP_UPSTREAM=%s\n' "${FAKE_BLUE_MCP_UPSTREAM-mcp-server-blue}" ;;
+      green-id) printf 'MCP_UPSTREAM=%s\n' "${FAKE_GREEN_MCP_UPSTREAM-mcp-server-green}" ;;
       dev-id)
         if [[ -n "${FAKE_DEV_MCP_UPSTREAM:-}" && -f "${FAKE_DEV_MCP_UPSTREAM}" ]]; then
           printf 'MCP_UPSTREAM=%s\n' "$(cat "$FAKE_DEV_MCP_UPSTREAM")"
@@ -1063,14 +1075,15 @@ case "${1:-}" in
           printf '%s' "$revision" > "$FAKE_GREEN_REVISION"
           printf '%s' "${FAKE_CANDIDATE_HEALTH:-1}" > "$FAKE_GREEN_HEALTH"
         else
-          if [[ "$active" == "security-recipes" ]]; then
-            expected="${FAKE_BLUE_MCP_UPSTREAM:-mcp-server-blue}"
-          else
-            expected="${FAKE_GREEN_MCP_UPSTREAM:-mcp-server-green}"
-          fi
-          [[ "${SECURITY_RECIPES_DEV_MCP_UPSTREAM:-}" == "$expected" ]] || exit 13
+          case "${SECURITY_RECIPES_DEV_MCP_UPSTREAM:-}" in
+            mcp-server-blue|mcp-server-green|mcp-server)
+              ;;
+            *)
+              exit 13
+              ;;
+          esac
           if [[ -n "${FAKE_DEV_MCP_UPSTREAM:-}" ]]; then
-            printf '%s' "$expected" > "$FAKE_DEV_MCP_UPSTREAM"
+            printf '%s' "${SECURITY_RECIPES_DEV_MCP_UPSTREAM}" > "$FAKE_DEV_MCP_UPSTREAM"
           fi
           printf '%s' "$revision" > "$FAKE_DEV_REVISION"
           printf '%s' "${FAKE_CANDIDATE_HEALTH:-1}" > "$FAKE_DEV_HEALTH"
@@ -1197,10 +1210,18 @@ for argument in "$@"; do
         "$argument" == *"/actions/workflows/build.yml/runs" ]]; then
     event_filter=""
     workflow_filter=""
+    sha_filter=""
+    branch_filter=""
     previous=""
     for query_argument in "$@"; do
       if [[ "$previous" == "--data-urlencode" && "$query_argument" == event=* ]]; then
         event_filter="${query_argument#event=}"
+      fi
+      if [[ "$previous" == "--data-urlencode" && "$query_argument" == head_sha=* ]]; then
+        sha_filter="${query_argument#head_sha=}"
+      fi
+      if [[ "$previous" == "--data-urlencode" && "$query_argument" == branch=* ]]; then
+        branch_filter="${query_argument#branch=}"
       fi
       if [[ "$query_argument" == *"/actions/workflows/build.yml/runs" &&
             "${FAKE_CI_UNSCOPED_WORKFLOW:-}" != "1" ]]; then
@@ -1212,13 +1233,17 @@ for argument in "$@"; do
       fi
       previous="$query_argument"
     done
-    jq --arg event "$event_filter" --arg workflow "$workflow_filter" '
+    jq --arg event "$event_filter" --arg workflow "$workflow_filter" \
+      --arg sha "$sha_filter" --arg branch "$branch_filter" \
+      --arg unscoped_sha "${FAKE_CI_UNSCOPED_SHA:-}" '
       . as $root
       | {workflow_runs: [
           $root.workflow_runs[]
           | select(
               .event == $event
               and ($workflow == "" or .path == $workflow)
+              and ($unscoped_sha == "1" or $sha == "" or .head_sha == $sha)
+              and ($branch == "" or .head_branch == $branch)
             )
         ]}
       | .total_count = (
@@ -1370,6 +1395,112 @@ exit 0
             ],
         }
         self.ci_response.write_text(json.dumps(payload), encoding="utf-8")
+
+    def development_workflow_response(self, sha: str = "d" * 40) -> None:
+        self.ci_response.write_text(
+            json.dumps(
+                {
+                    "total_count": 2,
+                    "workflow_runs": [
+                        {
+                            "id": 11,
+                            "run_attempt": 1,
+                            "name": "Build",
+                            "head_branch": "development",
+                            "head_sha": sha,
+                            "event": "push",
+                            "path": ".github/workflows/build.yml",
+                            "status": "completed",
+                            "conclusion": "success",
+                            "html_url": "https://github.test/runs/11",
+                        },
+                        {
+                            "id": 12,
+                            "run_attempt": 1,
+                            "name": "CodeQL",
+                            "head_branch": "development",
+                            "head_sha": sha,
+                            "event": "dynamic",
+                            "path": "dynamic/github-code-scanning/codeql",
+                            "status": "completed",
+                            "conclusion": "success",
+                            "html_url": "https://github.test/runs/12",
+                        },
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+    def mixed_workflow_response(
+        self, production_sha: str = "b" * 40, development_sha: str = "d" * 40
+    ) -> None:
+        self.workflow_response()
+        payload = json.loads(self.ci_response.read_text(encoding="utf-8"))
+        if production_sha != "b" * 40:
+            for run in payload["workflow_runs"]:
+                run["head_sha"] = production_sha
+        payload["workflow_runs"].extend(
+            [
+                {
+                    "id": 11,
+                    "run_attempt": 1,
+                    "name": "Build",
+                    "head_branch": "development",
+                    "head_sha": development_sha,
+                    "event": "push",
+                    "path": ".github/workflows/build.yml",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "html_url": "https://github.test/runs/11",
+                },
+                {
+                    "id": 12,
+                    "run_attempt": 1,
+                    "name": "CodeQL",
+                    "head_branch": "development",
+                    "head_sha": development_sha,
+                    "event": "dynamic",
+                    "path": "dynamic/github-code-scanning/codeql",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "html_url": "https://github.test/runs/12",
+                },
+            ]
+        )
+        payload["total_count"] = len(payload["workflow_runs"])
+        self.ci_response.write_text(json.dumps(payload), encoding="utf-8")
+
+    def make_green_active(self) -> None:
+        self.proxy_active.write_text("security-recipes-green", encoding="utf-8")
+        self.proxy_fallback.write_text("security-recipes", encoding="utf-8")
+        (self.repo / ".git" / "deploy-state").write_text(
+            "version=2\n"
+            "active_service=security-recipes-green\n"
+            f"deployed_sha={'a' * 40}\n"
+            "fallback_service=security-recipes\n"
+            f"fallback_sha={'a' * 40}\n",
+            encoding="utf-8",
+        )
+
+    def serve_development(
+        self, sha: str = "d" * 40, mcp_upstream: str = "mcp-server-blue"
+    ) -> None:
+        self.development_sha.write_text(sha, encoding="utf-8")
+        self.dev_revision.write_text(sha, encoding="utf-8")
+        self.dev_health.write_text("1", encoding="utf-8")
+        self.dev_mcp_upstream.write_text(mcp_upstream, encoding="utf-8")
+
+    def assert_development_recreated(self, upstream: str) -> None:
+        self.assertEqual(self.dev_mcp_upstream.read_text(encoding="utf-8"), upstream)
+        self.assertTrue(
+            any(
+                "compose up -d --no-deps --force-recreate --no-build --pull never"
+                in command
+                and command.endswith("security-recipes-dev")
+                for command in self.commands()
+            )
+        )
 
     def run_deploy(
         self, *args: str, **extra_environment: str
@@ -1887,6 +2018,114 @@ exit 0
         )
         self.assert_no_outage()
 
+    def test_unchanged_production_points_development_at_green_mcp(self) -> None:
+        self.make_green_active()
+        self.target_sha.write_text("a" * 40)
+        self.development_sha.write_text("d" * 40, encoding="utf-8")
+        self.development_workflow_response()
+
+        result = self.run_deploy()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Development site is serving", result.stdout)
+        self.assertEqual(self.dev_revision.read_text(), "d" * 40)
+        self.assert_development_recreated("mcp-server-green")
+        self.assertFalse(
+            any(
+                command.endswith(" security-recipes-green")
+                for command in self.commands()
+                if "compose up" in command
+            )
+        )
+        self.assert_no_outage()
+
+    def test_unchanged_development_keeps_green_mcp_upstream(self) -> None:
+        self.make_green_active()
+        self.target_sha.write_text("a" * 40)
+        self.serve_development(mcp_upstream="mcp-server-green")
+
+        result = self.run_deploy()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Development site already serving", result.stdout)
+        self.assertEqual(self.dev_mcp_upstream.read_text(), "mcp-server-green")
+        self.assertFalse(
+            any(
+                "compose up" in command and command.endswith("security-recipes-dev")
+                for command in self.commands()
+            )
+        )
+        self.assert_no_outage()
+
+    def test_unchanged_development_keeps_legacy_singleton_mcp_upstream(self) -> None:
+        self.target_sha.write_text("a" * 40)
+        self.serve_development(mcp_upstream="mcp-server")
+
+        result = self.run_deploy(FAKE_BLUE_MCP_UPSTREAM="mcp-server")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Development site already serving", result.stdout)
+        self.assertEqual(self.dev_mcp_upstream.read_text(), "mcp-server")
+        self.assertFalse(
+            any(
+                "compose up" in command and command.endswith("security-recipes-dev")
+                for command in self.commands()
+            )
+        )
+        self.assert_no_outage()
+
+    def test_unchanged_development_repairs_wrong_color_mcp_upstream(self) -> None:
+        self.make_green_active()
+        self.target_sha.write_text("a" * 40)
+        self.serve_development(mcp_upstream="mcp-server-blue")
+        self.development_workflow_response()
+
+        result = self.run_deploy()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("recreating to share live mcp-server-green", result.stdout)
+        self.assert_development_recreated("mcp-server-green")
+        self.assert_no_outage()
+
+    def test_empty_prod_mcp_upstream_falls_back_to_singleton_for_development(
+        self,
+    ) -> None:
+        self.target_sha.write_text("a" * 40)
+        self.serve_development(mcp_upstream="mcp-server-blue")
+        self.development_workflow_response()
+
+        result = self.run_deploy(FAKE_BLUE_MCP_UPSTREAM="")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("recreating to share live mcp-server.", result.stdout)
+        self.assert_development_recreated("mcp-server")
+        self.assert_no_outage()
+
+    def test_blue_to_green_cutover_recreates_development_on_green_mcp(self) -> None:
+        self.serve_development(mcp_upstream="mcp-server-blue")
+        self.mixed_workflow_response()
+
+        result = self.run_deploy()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.proxy_active.read_text(), "security-recipes-green")
+        self.assertIn("recreating to share live mcp-server-green", result.stdout)
+        self.assert_development_recreated("mcp-server-green")
+        self.assert_no_outage()
+
+    def test_green_to_blue_cutover_recreates_development_on_blue_mcp(self) -> None:
+        self.make_green_active()
+        self.serve_development(mcp_upstream="mcp-server-green")
+        self.mixed_workflow_response()
+
+        result = self.run_deploy()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.proxy_active.read_text(), "security-recipes")
+        self.assertIn("recreating to share live mcp-server-blue", result.stdout)
+        self.assert_development_recreated("mcp-server-blue")
+        self.assert_no_outage()
+
     def test_unchanged_release_repairs_a_missing_traffic_report(self) -> None:
         self.target_sha.write_text("a" * 40)
 
@@ -2166,7 +2405,7 @@ printf 'fake 10000000 9999000 %s 99%% /\n' "${FAKE_FREE_KB:-1024}"
         payload["workflow_runs"][0]["head_sha"] = "c" * 40
         self.ci_response.write_text(json.dumps(payload))
 
-        result = self.run_deploy()
+        result = self.run_deploy(FAKE_CI_UNSCOPED_SHA="1")
 
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("returned workflow runs outside", result.stdout)

@@ -1384,18 +1384,19 @@ slot_mcp_upstream() {
 }
 
 # Staging shares the active production MCP so the 2 GB droplet does not run a
-# third catalog process. Fall back to the transitional singleton only while
-# the live slot has not yet migrated to a paired MCP.
+# third catalog process. Fall back to the transitional singleton when the live
+# slot's MCP_UPSTREAM is empty or absent, matching validate_slot_mcp_contract.
 live_mcp_upstream() {
   local upstream
   upstream="$(slot_mcp_upstream "${ACTIVE_SERVICE}" 2>/dev/null || true)"
   case "${upstream}" in
     mcp-server-blue|mcp-server-green|mcp-server)
       printf '%s' "${upstream}"
-      return 0
+      ;;
+    *)
+      printf '%s' 'mcp-server'
       ;;
   esac
-  mcp_service_for_slot "${ACTIVE_SERVICE}" 2>/dev/null || printf '%s' 'mcp-server'
 }
 
 mcp_service_revision() {
