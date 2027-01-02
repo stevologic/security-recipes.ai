@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_reviewed": "2026-12-16",
+  "last_reviewed": "2027-01-02",
   "intent": "Maintain a source-backed market and threat radar for SecurityRecipes so the secure context layer tracks current agentic AI risk, MCP security guidance, enterprise buyer pressure, and product opportunities before they become stale documentation.",
   "positioning": {
     "buyer": "AI Platform, Security Engineering, AppSec, Product Security, GRC, procurement security, vendor-risk, and acquisition diligence teams",
@@ -246,11 +246,11 @@
     {
       "id": "cisa-careful-adoption-agentic-ai-2026",
       "name": "Careful Adoption of Agentic AI Services",
-      "publisher": "CISA, ASD's ACSC, NSA, Canadian Cyber Centre, NCSC-NZ, NCSC-UK",
+      "publisher": "CISA, ASD's ACSC, NSA, and international partners",
       "published": "2026-05-01",
-      "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services",
+      "url": "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services",
       "source_class": "government_guidance",
-      "why_it_matters": "May 1, 2026 joint guidance: expanded attack surface, privilege creep, behavioral misalignment and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture."
+      "why_it_matters": "May 1, 2026 joint guidance, revised December 11, 2026: expanded attack surface, privilege creep, behavioral misalignment, and obscure event records; avoid broad or unrestricted access, start with low-risk non-sensitive use cases, and account for agentic AI in the security model and risk posture. The December 11 revision defines the system's harness and integrates harness-specific considerations across the recommendations, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral case study that illustrates defense-in-depth. A unique credential is not enough when the harness is unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface."
     },
     {
       "id": "cisa-agentic-offensive-frameworks-2026",
@@ -609,15 +609,16 @@
         "nist-agentic-identity-design-tenets-2026",
         "cisa-careful-adoption-agentic-ai-2026"
       ],
-      "trend": "NIST's August 27, 2026 identity guidance warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals. NCCoE's September 29, 2026 comments summary, based on more than 600 responses, confirms an evolutionary path: reuse OAuth, SPIFFE, and MCP rather than a parallel identity stack; issue distinct verifiable non-human identities at ephemeral-agent scale; and treat local user-or-admin impersonation plus credential sharing as anti-patterns, especially for externally owned agents. NIST's October 27, 2026 design tenets, drawn from those comments and stakeholder engagement, add attenuated sub-agent delegation, zero standing privilege, signed mandates, and architectural separation of policy from reasoning; in our reading, unique short-lived credentials alone are not sufficient. OWASP's November 10, 2026 builder-and-defender guide treats identity and access controls as lifecycle work across single-agent and multi-agent systems, not a post-deployment IAM memo. The first NCCoE implementation use case is identity, authentication, and authorization of AI agents in the software development lifecycle.",
-      "enterprise_risk": "Shared bot accounts, human-token borrowing, local user-account impersonation, weak owner links, and missing revocation paths make incidents hard to contain or explain, and they undermine non-repudiation when an agent acts without a distinct identity. Ephemeral sub-agents and shadow local agents amplify this unless persistent trust anchors are paired with short-lived scoped credentials. A buyer can still fail if a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, delegated intent has no signed mandate, or the agent can write its own logs.",
+      "trend": "NIST's August 27, 2026 identity guidance warns that agent rollouts are repeating IAM mistakes: shared human credentials, long-lived API keys and bearer tokens, overly broad access, local user-account impersonation, and over-reliance on human-in-the-loop approvals. NCCoE's September 29, 2026 comments summary, based on more than 600 responses, confirms an evolutionary path: reuse OAuth, SPIFFE, and MCP rather than a parallel identity stack; issue distinct verifiable non-human identities at ephemeral-agent scale; and treat local user-or-admin impersonation plus credential sharing as anti-patterns, especially for externally owned agents. NIST's October 27, 2026 design tenets, drawn from those comments and stakeholder engagement, add attenuated sub-agent delegation, zero standing privilege, signed mandates, and architectural separation of policy from reasoning; in our reading, unique short-lived credentials alone are not sufficient. OWASP's November 10, 2026 builder-and-defender guide treats identity and access controls as lifecycle work across single-agent and multi-agent systems, not a post-deployment IAM memo. CISA's December 11, 2026 careful-adoption revision defines the system's harness, adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, and includes a vendor-neutral defense-in-depth case study; in our reading, unique short-lived credentials still fail on an unmanaged harness or an unreviewed provider-operated surface. The first NCCoE implementation use case is identity, authentication, and authorization of AI agents in the software development lifecycle.",
+      "enterprise_risk": "Shared bot accounts, human-token borrowing, local user-account impersonation, weak owner links, and missing revocation paths make incidents hard to contain or explain, and they undermine non-repudiation when an agent acts without a distinct identity. Ephemeral sub-agents and shadow local agents amplify this unless persistent trust anchors are paired with short-lived scoped credentials. A buyer can still fail if a sub-agent keeps parent-wide scope, idle agents retain standing privilege, the reasoning model grants access, delegated intent has no signed mandate, the agent can write its own logs, or unique short-lived credentials sit on an unmanaged harness or an unreviewed provider-operated surface.",
       "control_objectives": [
         "Issue per-run or per-workflow non-human identities instead of sharing human or local user credentials.",
         "Bind delegated scopes to workflow, agent class, owner, and run ID, and attenuate sub-agent and downstream scopes so they cannot claim more authority than the parent.",
         "Require short-lived, audience-restricted credentials, zero standing privilege when idle, and runtime revocation.",
         "Keep access decisions deterministic and architecturally separate from the reasoning model; require signed mandate statements for delegated intent.",
         "Preserve human owner and reviewer linkage in audit evidence without treating HITL prompts as a substitute for unique agent identity.",
-        "Prefer existing OAuth, SPIFFE, and MCP identity mechanisms over a parallel agent identity stack, and keep the secure path the easy path so impersonation does not become the default."
+        "Prefer existing OAuth, SPIFFE, and MCP identity mechanisms over a parallel agent identity stack, and keep the secure path the easy path so impersonation does not become the default.",
+        "Treat the agent harness as a governed control layer rather than unmanaged, model-only, prompt-only, documentation-only, or an unreviewed provider-operated surface, including when a managed service provider operates the agent."
       ],
       "mapped_capability_ids": [
         "agent-identity-ledger",
@@ -687,7 +688,7 @@
         "nist-caissi-si-incident-readiness-2026",
         "owasp-genai-exploit-roundup-q3-2026"
       ],
-      "trend": "CISA's November 30, 2026 alert, last revised December 15, 2026, records that threat actors use LLM-driven agentic offensive frameworks (AOFs)—ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI—to automate intrusion stages with SI agents. AOFs do not change TTPs or targeted vulnerabilities; they raise speed and scale without new TTPs. As of November 2026, CISA had observed and responded to numerous AOF-enabled incidents across FCEB agencies, SLTT governments, and critical infrastructure. The Canadian Centre for Cyber Security contributed. The December 15 revision publishes a SIGMA detection rule in CISA's Detection Rules repository. May 1, 2026 careful-adoption guidance already required accounting for agentic AI in the security model; NIST CAISSI, NSA SISC, and CISA still require that agents cannot interfere with monitors and logs.",
+      "trend": "CISA's November 30, 2026 alert, last revised December 15, 2026, records that threat actors use LLM-driven agentic offensive frameworks (AOFs)—ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI—to automate intrusion stages with SI agents. AOFs do not change TTPs or targeted vulnerabilities; they raise speed and scale without new TTPs. As of November 2026, CISA had observed and responded to numerous AOF-enabled incidents across FCEB agencies, SLTT governments, and critical infrastructure. The Canadian Centre for Cyber Security contributed. The December 15 revision publishes a SIGMA detection rule in CISA's Detection Rules repository. May 1, 2026 careful-adoption guidance, revised December 11, 2026, already required accounting for agentic AI in the security model and now treats the harness and managed service providers that operate agents as in-scope dependencies; NIST CAISSI, NSA SISC, and CISA still require that agents cannot interfere with monitors and logs.",
       "enterprise_risk": "A buyer can treat agentic security as only prompt injection or connector intake and still miss SI-agent offensive frameworks that multiply attack paths without new TTPs. Host-local logs, missing preapproved containment owners, unrehearsed identity or API-authorization playbooks, and treating high-volume bursts, disabled security tools, or anomalous outbound traffic as triage-and-monitor noise leave AOF-enabled compromise on a human-speed response path.",
       "control_objectives": [
         "Apply least privilege to public-facing appliances and service principals, not only interactive user roles.",
@@ -1035,13 +1036,14 @@
         "nist-ai-600-1",
         "cisa-careful-adoption-agentic-ai-2026"
       ],
-      "trend": "Enterprises are shifting from generic AI governance to consequence-driven assessment of what an agent can do, how autonomous it is, which systems it can reach, and how far a failure can spread.",
-      "enterprise_risk": "Without a capability risk register, teams may scale low-friction agent workflows and high-impact agent workflows under the same approval path, hiding financial, privacy, supply-chain, and MCP access consequences.",
+      "trend": "Enterprises are shifting from generic AI governance to consequence-driven assessment of what an agent can do, how autonomous it is, which systems it can reach, and how far a failure can spread. CISA's December 11, 2026 careful-adoption revision adds managed service providers as a security-critical dependency because they operate agents on behalf of organizations, so capability scores must include the provider-operated harness rather than treating it as out-of-scope infrastructure.",
+      "enterprise_risk": "Without a capability risk register, teams may scale low-friction agent workflows and high-impact agent workflows under the same approval path, hiding financial, privacy, supply-chain, and MCP access consequences. A buyer can still fail if managed service providers that operate agents, and the harness they run, stay outside the capability score.",
       "control_objectives": [
         "Score workflows by system criticality, AI autonomy, access permissions, and impact radius.",
         "Separate inherent capability risk from residual risk after compensating controls.",
         "Require architecture review for high residual-risk workflows.",
-        "Tie risk decisions to generated readiness, connector trust, red-team, and gateway-policy evidence."
+        "Tie risk decisions to generated readiness, connector trust, red-team, and gateway-policy evidence.",
+        "Score managed service providers that operate agents, and the harness they run, instead of treating them as out-of-scope infrastructure."
       ],
       "mapped_capability_ids": [
         "agent-capability-risk-register",
