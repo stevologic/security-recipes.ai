@@ -3,8 +3,6 @@ from __future__ import annotations
 import copy
 import gzip
 import json
-import os
-import shutil
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta, timezone
@@ -24,17 +22,89 @@ REPO_CATALOG_DIR = REPO_ROOT / "static" / "api" / "cve-catalog"
 REPO_MANIFEST_PATH = REPO_CATALOG_DIR / "manifest.json"
 ADJACENT_DAY_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "cve-catalog-adjacent-day"
 MULTI_DAY_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "cve-catalog-multi-day"
+WINDOW_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "cve-catalog-window"
+MAIN_BASELINE_MANIFEST = WINDOW_FIXTURE / "239ef065" / "manifest.json"
+NIGHTLY_CANDIDATE_MANIFEST = WINDOW_FIXTURE / "2b8b8616" / "manifest.json"
+CATALOG_FIXTURE_DIGESTS = REPO_ROOT / "tests" / "fixtures" / "catalog-fixtures.json"
 DEFAULT_CLOCK = datetime(2026, 7, 17, 9, 0, tzinfo=timezone.utc)
-NEW_YEAR_CLOCK = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
-YEAR_END_CLOCK = datetime(2026, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
-MIDYEAR_CLOCK = datetime(2027, 1, 11, 0, 0, tzinfo=timezone.utc)
-YEAR_END_2027_CLOCK = datetime(2027, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
-NEW_YEAR_2028_CLOCK = datetime(2028, 1, 1, 0, 0, tzinfo=timezone.utc)
-FEB29_CLOCK = datetime(2028, 2, 29, 12, 0, tzinfo=timezone.utc)
-PRE_ROLL_START = "2016-12-31"
-PRE_ROLL_END = "2026-12-31"
-PRE_ROLL_AS_OF = "2026-12-31T09:18:04Z"
-PRE_ROLL_2016_TOTAL = 6
+
+
+def _load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _parse_utc(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def _clock_on(day: date, hour: int = 0, minute: int = 0, second: int = 0) -> datetime:
+    return datetime(day.year, day.month, day.day, hour, minute, second, tzinfo=timezone.utc)
+
+
+def _next_leap_day(after: date) -> date:
+    year = after.year
+    while True:
+        try:
+            leap = date(year, 2, 29)
+        except ValueError:
+            year += 1
+            continue
+        if leap >= after:
+            return leap
+        year += 1
+
+
+def catalog_shape(payload: dict[str, Any]) -> dict[str, Any]:
+    """Keep the committed manifest shape without binding tests to on-disk shards."""
+    shaped = copy.deepcopy(payload)
+    shaped.pop("shard_manifest", None)
+    shaped.pop("shard_set_sha256", None)
+    shaped.pop("complete_index", None)
+    if not isinstance(shaped.get("record_inventory"), (dict, list)):
+        shaped["record_inventory"] = {}
+    return shaped
+
+
+def load_frozen_manifest(path: Path) -> dict[str, Any]:
+    return catalog_shape(_load_json(path))
+
+
+def load_live_repo_manifest() -> dict[str, Any]:
+    """Read the mutable in-repo catalog. Clock-seam only; see C1 inventory."""
+    return json.loads(REPO_MANIFEST_PATH.read_text(encoding="utf-8"))
+
+
+# Clocks and pre-roll bounds are derived from committed fixtures, never wall time.
+_MAIN_FIXTURE = _load_json(MAIN_BASELINE_MANIFEST)
+_MAIN_AS_OF = _parse_utc(str(_MAIN_FIXTURE["catalog_updated_at"]))
+_MAIN_END = date.fromisoformat(str(_MAIN_FIXTURE["scope"]["published_end"]))
+_MAIN_START = date.fromisoformat(str(_MAIN_FIXTURE["scope"]["published_start"]))
+MAIN_AS_OF_ISO = str(_MAIN_FIXTURE["catalog_updated_at"])
+MAIN_START = _MAIN_START.isoformat()
+MAIN_END = _MAIN_END.isoformat()
+NEW_YEAR_CLOCK = _clock_on(_MAIN_END)
+YEAR_END_CLOCK = NEW_YEAR_CLOCK - timedelta(seconds=1)
+MIDYEAR_END_DATE = _MAIN_END + timedelta(days=10)
+MIDYEAR_START_DATE = catalog_guard.ten_year_cutoff(MIDYEAR_END_DATE)
+MIDYEAR_CLOCK = _clock_on(MIDYEAR_END_DATE)
+YEAR_END_2027_CLOCK = datetime(
+    _MAIN_END.year, 12, 31, 23, 59, 59, tzinfo=timezone.utc
+)
+NEW_YEAR_2028_CLOCK = _clock_on(date(_MAIN_END.year + 1, 1, 1))
+FEB29_DATE = _next_leap_day(_MAIN_END)
+FEB29_CLOCK = _clock_on(FEB29_DATE, 12)
+
+_NIGHTLY_FIXTURE = _load_json(NIGHTLY_CANDIDATE_MANIFEST)
+NIGHTLY_AS_OF = _parse_utc(str(_NIGHTLY_FIXTURE["catalog_updated_at"]))
+NIGHTLY_START = str(_NIGHTLY_FIXTURE["scope"]["published_start"])
+NIGHTLY_END = str(_NIGHTLY_FIXTURE["scope"]["published_end"])
+NIGHTLY_AS_OF_ISO = str(_NIGHTLY_FIXTURE["catalog_updated_at"])
+
+_PRE_ROLL_FIXTURE = _load_json(ADJACENT_DAY_FIXTURE / "0eab1fec" / "manifest.json")
+PRE_ROLL_START = str(_PRE_ROLL_FIXTURE["scope"]["published_start"])
+PRE_ROLL_END = str(_PRE_ROLL_FIXTURE["scope"]["published_end"])
+PRE_ROLL_AS_OF = str(_PRE_ROLL_FIXTURE["catalog_updated_at"])
+PRE_ROLL_2016_TOTAL = int(_PRE_ROLL_FIXTURE["by_publication_year"]["2016"]["total"])
 
 
 def _ten_year_start(day: date) -> date:
@@ -59,7 +129,20 @@ def _scope_for_timestamp(updated_at: str) -> dict[str, str]:
 
 
 def load_repo_manifest() -> dict[str, Any]:
-    return json.loads(REPO_MANIFEST_PATH.read_text(encoding="utf-8"))
+    """Frozen 239ef065 catalog shape. Does not open the mutable in-repo catalog."""
+    return load_frozen_manifest(MAIN_BASELINE_MANIFEST)
+
+
+def assert_catalog_fixture_digests(test_case: unittest.TestCase) -> None:
+    payload = _load_json(CATALOG_FIXTURE_DIGESTS)
+    entries = list(payload.get("files") or []) + list(payload.get("companions") or [])
+    test_case.assertGreaterEqual(len(payload.get("files") or []), 12)
+    for entry in entries:
+        path = REPO_ROOT / "tests" / "fixtures" / entry["path"]
+        test_case.assertTrue(path.is_file(), entry["path"])
+        digest = hash_bytes(path.read_bytes())
+        test_case.assertEqual(digest, entry["sha256"], entry["path"])
+        test_case.assertEqual(path.stat().st_size, entry["bytes"], entry["path"])
 
 
 def pre_roll_baseline(payload: dict[str, Any]) -> dict[str, Any]:
@@ -296,52 +379,6 @@ def _http_error(code: int, retry_after: str | None = None) -> HTTPError:
         headers,
         BytesIO(b""),
     )
-
-
-def copy_catalog_dropping_record(
-    src: Path,
-    dest: Path,
-    *,
-    cve_id: str,
-    shard_rel: str,
-    index_rel: str,
-    manifest: dict[str, Any],
-) -> dict[str, Any]:
-    """Hardlink-copy a real catalog and drop one CVE from shard + year index."""
-    shutil.copytree(src, dest, copy_function=os.link)
-    shard_path = dest / shard_rel
-    records = [
-        json.loads(line)
-        for line in gzip.decompress(shard_path.read_bytes()).splitlines()
-        if line.strip()
-    ]
-    kept = [record for record in records if record.get("cve") != cve_id]
-    shard_path.unlink()
-    shard_bytes = _gzip_jsonl(shard_path, kept)
-    index_path = dest / index_rel
-    index = json.loads(gzip.decompress(index_path.read_bytes()))
-    index["records"] = [
-        record
-        for record in index.get("records") or []
-        if record.get("cve") != cve_id
-    ]
-    index_path.unlink()
-    _gzip_json(index_path, index)
-    shaped = copy.deepcopy(manifest)
-    for entry in shaped.get("shard_manifest") or []:
-        if entry.get("path") == shard_rel:
-            entry["sha256"] = hash_bytes(shard_bytes)
-            entry["bytes"] = len(shard_bytes)
-            entry["records"] = len(kept)
-    shaped["shard_set_sha256"] = hash_bytes(
-        json_bytes(
-            [
-                {"path": entry["path"], "sha256": entry["sha256"]}
-                for entry in shaped["shard_manifest"]
-            ]
-        )
-    )
-    return shaped
 
 
 def _patch_nvd_lookups(test_case: unittest.TestCase) -> None:
@@ -863,7 +900,7 @@ class CatalogClockSeamTests(unittest.TestCase):
             calls.append(stamp)
             return stamp
 
-        baseline = load_repo_manifest()
+        baseline = load_live_repo_manifest()
         candidate = copy.deepcopy(baseline)
         with patch.object(catalog_guard, "utc_now", tracking_clock):
             catalog_guard.build_report(
@@ -906,13 +943,20 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
 
     Every case runs through the sync workflow CLI entry (no ``--now``, clock
     injected via the ``utc_now`` seam) and the manual check CLI (``--now``).
-    Fixtures use the real in-repo catalog manifest shape, overlaid with the
-    2026-12-31 window so 2016 is still present (the live catalog already rolled).
+    Fixtures use the frozen 239ef065 catalog manifest shape, overlaid with the
+    0eab1fec 2026-12-31 window so 2016 is still present (the rolled catalog
+    fixture already expired 2016). Clocks come from those fixtures' as-of /
+    window-end values. The mutable in-repo catalog is never opened.
     """
 
     @classmethod
     def setUpClass(cls) -> None:
+        assert_catalog_fixture_digests(cls())
         cls.repo_manifest = pre_roll_baseline(load_repo_manifest())
+        cls.nightly_candidate = load_frozen_manifest(NIGHTLY_CANDIDATE_MANIFEST)
+        cls.adjacent_candidate = load_frozen_manifest(
+            ADJACENT_DAY_FIXTURE / "bf6e93b5" / "manifest.json"
+        )
 
     def setUp(self) -> None:
         _patch_nvd_lookups(self)
@@ -921,9 +965,9 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self,
         baseline: dict[str, Any],
         *,
-        start: str = "2017-01-01",
-        end: str = "2027-01-01",
-        updated_at: str = "2027-01-01T00:00:00Z",
+        start: str = MAIN_START,
+        end: str = MAIN_END,
+        updated_at: str = MAIN_AS_OF_ISO,
     ) -> dict[str, Any]:
         candidate = apply_window(copy.deepcopy(baseline), start, end, updated_at)
         candidate["by_publication_year"].pop("2016", None)
@@ -938,7 +982,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         overlay: bool,
         sync: dict[str, Any] | None = None,
         extra_argv: list[str] | None = None,
-        candidate_dir: Path | None = REPO_CATALOG_DIR,
+        candidate_dir: Path | None = None,
         record_removals_path: Path | None = None,
     ) -> dict[str, Any]:
         payload = sync if sync is not None else sync_report()
@@ -983,7 +1027,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         now: datetime,
         sync: dict[str, Any] | None = None,
         extra_argv: list[str] | None = None,
-        candidate_dir: Path | None = REPO_CATALOG_DIR,
+        candidate_dir: Path | None = None,
         record_removals: list[dict[str, Any]] | None = None,
         record_removals_path: Path | None = None,
         omit_sidecar: bool = False,
@@ -1044,6 +1088,20 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
     def _codes(self, report: dict[str, Any]) -> set[str]:
         return {item["code"] for item in report["anomalies"]}
 
+    def test_committed_catalog_fixtures_match_recorded_digests(self) -> None:
+        assert_catalog_fixture_digests(self)
+        self.assertEqual(
+            hash_bytes(MAIN_BASELINE_MANIFEST.read_bytes()),
+            hash_bytes(
+                (ADJACENT_DAY_FIXTURE / "bf6e93b5" / "manifest.json").read_bytes()
+            ),
+        )
+        self.assertEqual(
+            date.fromisoformat(NIGHTLY_END),
+            _MAIN_END + timedelta(days=1),
+        )
+        self.assertEqual(_MAIN_AS_OF, _parse_utc(MAIN_AS_OF_ISO))
+
     def test_missing_2016_at_2026_year_end_quarantines(self) -> None:
         baseline = copy.deepcopy(self.repo_manifest)
         candidate = copy.deepcopy(baseline)
@@ -1070,7 +1128,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertEqual(report["anomalies"], [])
 
     def test_live_rolled_catalog_is_exempt_at_new_year(self) -> None:
-        """PR #676 head on disk (2016 expired) must stay a safe honest roll."""
+        """Frozen 239ef065 rolled catalog (2016 expired) must stay a safe honest roll."""
         report = self._evaluate(
             copy.deepcopy(self.repo_manifest),
             load_repo_manifest(),
@@ -1169,21 +1227,26 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
     def test_consistent_baseline_same_year_earlier_is_safe(self) -> None:
         """inconsistent baseline start, same year earlier (2016-12-01..2026-12-01).
 
-        The baseline is the trusted live main catalog, and the per-record rule
+        The baseline is the trusted frozen main catalog, and the per-record rule
         judges each removal against ten_year_cutoff(D). An internally
         consistent baseline is safe when every removal is justified.
         """
-        clock = datetime(2026, 12, 10, 0, 0, tzinfo=timezone.utc)
+        clock_day = date.fromisoformat(PRE_ROLL_END) - timedelta(days=21)
+        clock = _clock_on(clock_day)
         shape = load_repo_manifest()
+        baseline_end = clock_day - timedelta(days=9)
         baseline = apply_window(
-            copy.deepcopy(shape), "2016-12-01", "2026-12-01", "2026-12-01T00:00:00Z"
+            copy.deepcopy(shape),
+            catalog_guard.ten_year_cutoff(baseline_end).isoformat(),
+            baseline_end.isoformat(),
+            f"{baseline_end.isoformat()}T00:00:00Z",
         )
         candidate = self._real_candidate(
             apply_window(
                 copy.deepcopy(shape),
-                "2016-12-10",
-                "2026-12-10",
-                "2026-12-10T00:00:00Z",
+                catalog_guard.ten_year_cutoff(clock_day).isoformat(),
+                clock_day.isoformat(),
+                f"{clock_day.isoformat()}T00:00:00Z",
             )
         )
         report = self._evaluate(baseline, candidate, clock)
@@ -1193,21 +1256,26 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
     def test_consistent_baseline_disagreement_across_years_is_safe(self) -> None:
         """disagreement across years (2016-10-01..2026-10-01).
 
-        The baseline is the trusted live main catalog, and the per-record rule
+        The baseline is the trusted frozen main catalog, and the per-record rule
         judges each removal against ten_year_cutoff(D). An internally
         consistent baseline is safe when every removal is justified.
         """
-        clock = datetime(2026, 10, 10, 0, 0, tzinfo=timezone.utc)
+        clock_day = date.fromisoformat(PRE_ROLL_END) - timedelta(days=82)
+        clock = _clock_on(clock_day)
         shape = load_repo_manifest()
+        baseline_end = clock_day - timedelta(days=9)
         baseline = apply_window(
-            copy.deepcopy(shape), "2016-10-01", "2026-10-01", "2026-10-01T00:00:00Z"
+            copy.deepcopy(shape),
+            catalog_guard.ten_year_cutoff(baseline_end).isoformat(),
+            baseline_end.isoformat(),
+            f"{baseline_end.isoformat()}T00:00:00Z",
         )
         candidate = self._real_candidate(
             apply_window(
                 copy.deepcopy(shape),
-                "2016-10-10",
-                "2026-10-10",
-                "2026-10-10T00:00:00Z",
+                catalog_guard.ten_year_cutoff(clock_day).isoformat(),
+                clock_day.isoformat(),
+                f"{clock_day.isoformat()}T00:00:00Z",
             )
         )
         report = self._evaluate(baseline, candidate, clock)
@@ -1216,8 +1284,13 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
 
     def test_baseline_window_end_d_minus_14_is_safe(self) -> None:
         shape = load_repo_manifest()
+        stale_end = _MAIN_END - timedelta(days=14)
+        stale_start = catalog_guard.ten_year_cutoff(stale_end)
         baseline = apply_window(
-            copy.deepcopy(shape), "2016-12-18", "2026-12-18", "2026-12-18T00:00:00Z"
+            copy.deepcopy(shape),
+            stale_start.isoformat(),
+            stale_end.isoformat(),
+            f"{stale_end.isoformat()}T00:00:00Z",
         )
         candidate = self._real_candidate(load_repo_manifest())
         report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
@@ -1227,8 +1300,13 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
 
     def test_baseline_window_end_d_minus_15_quarantines(self) -> None:
         shape = load_repo_manifest()
+        stale_end = _MAIN_END - timedelta(days=15)
+        stale_start = catalog_guard.ten_year_cutoff(stale_end)
         baseline = apply_window(
-            copy.deepcopy(shape), "2016-12-17", "2026-12-17", "2026-12-17T00:00:00Z"
+            copy.deepcopy(shape),
+            stale_start.isoformat(),
+            stale_end.isoformat(),
+            f"{stale_end.isoformat()}T00:00:00Z",
         )
         candidate = self._real_candidate(load_repo_manifest())
         report = self._evaluate(baseline, candidate, NEW_YEAR_CLOCK)
@@ -1444,6 +1522,7 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertIn(
             "catalog-window-baseline-end-later-than-candidate", self._codes(report)
         )
+        self.assertIn("catalog-timestamp-regressed", self._codes(report))
 
     def test_later_start_reject_is_pinned(self) -> None:
         shape = load_repo_manifest()
@@ -1465,26 +1544,37 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         cve_id: str = "CVE-2017-0000001",
     ) -> tuple[dict[str, Any], dict[str, Any]]:
         shape = load_repo_manifest()
+        previous_end = MIDYEAR_END_DATE - timedelta(days=1)
+        previous_start = catalog_guard.ten_year_cutoff(previous_end)
         baseline = apply_window(
-            copy.deepcopy(shape), "2017-01-10", "2027-01-10", "2027-01-10T00:00:00Z"
+            copy.deepcopy(shape),
+            previous_start.isoformat(),
+            previous_end.isoformat(),
+            f"{previous_end.isoformat()}T00:00:00Z",
         )
         attach_removed_record(baseline, cve_id, published)
         candidate = self._real_candidate(
             apply_window(
-                copy.deepcopy(shape), "2017-01-11", "2027-01-11", "2027-01-11T00:00:00Z"
+                copy.deepcopy(shape),
+                MIDYEAR_START_DATE.isoformat(),
+                MIDYEAR_END_DATE.isoformat(),
+                f"{MIDYEAR_END_DATE.isoformat()}T00:00:00Z",
             )
         )
         return baseline, candidate
 
     def test_removed_record_is_exempt_only_if_strictly_before_cutoff(self) -> None:
-        expired_baseline, expired_candidate = self._real_shape_removal("2017-01-10")
+        cutoff = catalog_guard.ten_year_cutoff(MIDYEAR_END_DATE)
+        expired_baseline, expired_candidate = self._real_shape_removal(
+            (cutoff - timedelta(days=1)).isoformat()
+        )
         expired_report = self._evaluate(
             expired_baseline, expired_candidate, MIDYEAR_CLOCK
         )
         self.assertTrue(expired_report["safe_to_merge"])
         self.assertEqual(expired_report["anomalies"], [])
 
-        kept_baseline, kept_candidate = self._real_shape_removal("2017-01-11")
+        kept_baseline, kept_candidate = self._real_shape_removal(cutoff.isoformat())
         kept_report = self._evaluate(kept_baseline, kept_candidate, MIDYEAR_CLOCK)
         self.assertFalse(kept_report["safe_to_merge"])
         self.assertIn("publication-record-not-expired", self._codes(kept_report))
@@ -1499,7 +1589,9 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         )
 
     def test_candidate_forged_date_for_dropped_record_is_ignored(self) -> None:
-        baseline, candidate = self._real_shape_removal("2017-01-11")
+        baseline, candidate = self._real_shape_removal(
+            catalog_guard.ten_year_cutoff(MIDYEAR_END_DATE).isoformat()
+        )
         candidate["published_dates"] = ["2016-01-01"]
         candidate["record_inventory"] = {"CVE-2017-0000001": "2016-01-01"}
         report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
@@ -1507,7 +1599,9 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertIn("publication-record-not-expired", self._codes(report))
 
     def test_per_record_rule_is_not_exempted_by_year_missing_or_drop(self) -> None:
-        baseline, candidate = self._real_shape_removal("2017-01-11")
+        baseline, candidate = self._real_shape_removal(
+            catalog_guard.ten_year_cutoff(MIDYEAR_END_DATE).isoformat()
+        )
         candidate["by_publication_year"]["2018"]["total"] = max(
             0, int(candidate["by_publication_year"]["2018"]["total"]) - 50
         )
@@ -1518,9 +1612,31 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertNotIn("publication-year-drop", self._codes(report))
 
     def test_candidate_missing_partitions_while_record_removed_quarantines(self) -> None:
-        baseline, candidate = self._real_shape_removal("2017-01-11")
-        candidate.pop("complete_index", None)
-        report = self._evaluate(baseline, candidate, MIDYEAR_CLOCK)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            catalog_dir = Path(tmpdir) / "cve-catalog"
+            keep = {"cve": "CVE-2020-11111", "published": "2020-06-01"}
+            candidate = write_mini_catalog(
+                catalog_dir,
+                shards={"shards/2020/0000.jsonl.gz": [keep]},
+                partitions={"2020": [keep]},
+                start=MIDYEAR_START_DATE.isoformat(),
+                end=MIDYEAR_END_DATE.isoformat(),
+                updated_at=f"{MIDYEAR_END_DATE.isoformat()}T00:00:00Z",
+            )
+            previous_end = MIDYEAR_END_DATE - timedelta(days=1)
+            previous_start = catalog_guard.ten_year_cutoff(previous_end)
+            baseline = apply_window(
+                copy.deepcopy(candidate),
+                previous_start.isoformat(),
+                previous_end.isoformat(),
+                f"{previous_end.isoformat()}T00:00:00Z",
+            )
+            attach_removed_record(baseline, "CVE-2017-0000001", previous_end.isoformat())
+            candidate.pop("complete_index", None)
+            candidate = self._real_candidate(candidate)
+            report = self._evaluate(
+                baseline, candidate, MIDYEAR_CLOCK, candidate_dir=catalog_dir
+            )
         self.assertFalse(report["safe_to_merge"])
         self.assertIn("publication-record-enumeration-failed", self._codes(report))
 
@@ -1546,14 +1662,19 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertEqual(rejected["vulnStatus"], "Rejected")
         self.nvd_by_id["CVE-2026-156147"] = rejected
 
-        candidate = self._real_candidate(load_repo_manifest())
+        candidate = self._real_candidate(self.adjacent_candidate)
         self.assertNotIn("record_removals", candidate)
         baseline = copy.deepcopy(baseline_manifest)
         baseline["record_inventory"] = dict(inventory)
+        adjacent_end = date.fromisoformat(str(baseline_manifest["scope"]["published_end"]))
+        candidate_clock = _clock_on(
+            date.fromisoformat(str(self.adjacent_candidate["scope"]["published_end"]))
+        )
+        self.assertEqual((candidate_clock.date() - adjacent_end).days, 1)
         report = self._evaluate(
             baseline,
             candidate,
-            NEW_YEAR_CLOCK,
+            candidate_clock,
             record_removals_path=fixture / "bf6e93b5" / "record_removals.json",
         )
         self.assertTrue(report["safe_to_merge"])
@@ -1574,24 +1695,34 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
             ident = rec.get("cve")
             if (
                 ident in live_0156
-                and rec.get("published", "") >= "2017-01-01"
+                and rec.get("published", "")
+                >= catalog_guard.ten_year_cutoff(candidate_clock.date()).isoformat()
                 and rec.get("status") not in {"Reject", "Rejected"}
             ):
                 dropped = rec
                 break
         self.assertIsNotNone(dropped)
-        candidate_manifest = json.loads(
-            (fixture / "bf6e93b5" / "manifest.json").read_text(encoding="utf-8")
-        )
+        keep_records = [
+            json.loads(line)
+            for line in gzip.decompress(
+                (fixture / "bf6e93b5" / "shards" / "2026" / "0156.jsonl.gz").read_bytes()
+            ).splitlines()
+            if line.strip() and json.loads(line).get("cve") != dropped["cve"]
+        ]
         with tempfile.TemporaryDirectory() as tmpdir:
             catalog_dir = Path(tmpdir) / "cve-catalog"
-            shaped = copy_catalog_dropping_record(
-                REPO_CATALOG_DIR,
+            shaped = write_mini_catalog(
                 catalog_dir,
-                cve_id=dropped["cve"],
-                shard_rel="shards/2026/0156.jsonl.gz",
-                index_rel="indexes/2026.json.gz",
-                manifest=candidate_manifest,
+                shards={"shards/2026/0156.jsonl.gz": keep_records},
+                partitions={
+                    "2026": [
+                        {"cve": rec["cve"], "published": rec.get("published")}
+                        for rec in keep_records
+                    ]
+                },
+                start=MAIN_START,
+                end=MAIN_END,
+                updated_at=MAIN_AS_OF_ISO,
             )
             quarantined = copy.deepcopy(baseline_manifest)
             quarantined["record_inventory"] = {
@@ -1599,14 +1730,14 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
                 dropped["cve"]: dropped["published"][:10],
             }
             apply_window(
-                quarantined, "2016-12-31", "2026-12-31", "2026-12-31T09:18:04Z"
+                quarantined, PRE_ROLL_START, PRE_ROLL_END, PRE_ROLL_AS_OF
             )
             real_candidate = self._real_candidate(shaped)
             self.assertNotIn("record_removals", real_candidate)
             bad = self._evaluate(
                 quarantined,
                 real_candidate,
-                NEW_YEAR_CLOCK,
+                candidate_clock,
                 candidate_dir=catalog_dir,
                 record_removals=removals,
             )
@@ -1636,23 +1767,26 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.nvd_by_id["CVE-2026-64850"] = load_nvd_fixture("CVE-2026-64850")
         self.assertEqual(self.nvd_by_id["CVE-2026-156147"]["vulnStatus"], "Rejected")
         self.assertEqual(self.nvd_by_id["CVE-2026-64850"]["vulnStatus"], "Rejected")
-        candidate = self._real_candidate(load_repo_manifest())
+        candidate = self._real_candidate(self.adjacent_candidate)
         self.assertNotIn("record_removals", candidate)
         baseline = copy.deepcopy(baseline_manifest)
         baseline["record_inventory"] = dict(inventory)
+        candidate_clock = _clock_on(
+            date.fromisoformat(str(self.adjacent_candidate["scope"]["published_end"]))
+        )
         elapsed = (
-            NEW_YEAR_CLOCK.date()
+            candidate_clock.date()
             - date.fromisoformat(baseline["scope"]["published_end"])
         ).days
         self.assertEqual(elapsed, 3)
         self.assertEqual(catalog_guard.removal_verification_cap(
             date.fromisoformat(baseline["scope"]["published_end"]),
-            NEW_YEAR_CLOCK.date(),
+            candidate_clock.date(),
         ), 36)
         report = self._evaluate(
             baseline,
             candidate,
-            NEW_YEAR_CLOCK,
+            candidate_clock,
             record_removals_path=fixture / "bf6e93b5" / "record_removals.json",
         )
         self.assertTrue(report["safe_to_merge"])
@@ -1976,7 +2110,9 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertIn("baseline-inventory-missing", self._codes(report))
 
     def test_missing_sidecar_with_in_window_removal_quarantines(self) -> None:
-        baseline, candidate = self._real_shape_removal("2017-01-11")
+        baseline, candidate = self._real_shape_removal(
+            catalog_guard.ten_year_cutoff(MIDYEAR_END_DATE).isoformat()
+        )
         self.assertNotIn("record_removals", candidate)
         report = self._evaluate(
             baseline, candidate, MIDYEAR_CLOCK, omit_sidecar=True
@@ -1985,11 +2121,23 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
         self.assertIn("removal-sidecar-missing", self._codes(report))
 
     def test_shard_set_mismatch_quarantines_before_other_checks(self) -> None:
-        clock = datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc)
-        baseline = copy.deepcopy(load_repo_manifest())
-        candidate = self._real_candidate(load_repo_manifest())
-        candidate["shard_set_sha256"] = "0" * 64
-        report = self._evaluate(baseline, candidate, clock)
+        clock = _clock_on(_MAIN_END, 12)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            catalog_dir = Path(tmpdir) / "cve-catalog"
+            keep = {"cve": "CVE-2020-11111", "published": "2020-06-01"}
+            baseline = write_mini_catalog(
+                catalog_dir,
+                shards={"shards/2020/0000.jsonl.gz": [keep]},
+                partitions={"2020": [keep]},
+                start=MAIN_START,
+                end=MAIN_END,
+                updated_at=MAIN_AS_OF_ISO,
+            )
+            candidate = self._real_candidate(baseline)
+            candidate["shard_set_sha256"] = "0" * 64
+            report = self._evaluate(
+                baseline, candidate, clock, candidate_dir=catalog_dir
+            )
         self.assertFalse(report["safe_to_merge"])
         self.assertEqual(self._codes(report), {"catalog-shard-set-mismatch"})
 
@@ -2054,15 +2202,12 @@ class CatalogWindowIndependenceTests(unittest.TestCase):
     def test_live_main_baseline_accepts_2027_01_02_candidate(self) -> None:
         baseline = load_repo_manifest()
         baseline["record_inventory"] = dict(baseline.get("record_inventory") or {})
-        candidate = apply_window(
-            copy.deepcopy(baseline),
-            "2017-01-02",
-            "2027-01-02",
-            "2027-01-02T00:00:00Z",
-        )
-        clock = datetime(2027, 1, 2, 0, 0, tzinfo=timezone.utc)
+        candidate = self._real_candidate(self.nightly_candidate)
+        self.assertEqual(candidate["scope"]["published_start"], NIGHTLY_START)
+        self.assertEqual(candidate["scope"]["published_end"], NIGHTLY_END)
+        self.assertEqual(candidate["catalog_updated_at"], NIGHTLY_AS_OF_ISO)
 
-        report = self._evaluate(baseline, candidate, clock)
+        report = self._evaluate(baseline, candidate, NIGHTLY_AS_OF)
 
         self.assertTrue(report["safe_to_merge"])
         self.assertEqual(report["anomalies"], [])
